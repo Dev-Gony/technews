@@ -1837,5 +1837,151 @@
     "voice": "Leda",
     "series": "AI 대결",
     "publish_at": "2026-11-30T12:00:00+09:00"
+  },
+  {
+    "date": "2026-11-29",
+    "link": "https://news.hada.io/topic?id=38029",
+    "title": "게임 안 만들어 본 사람이 AI로 낸 게임, 일주일 매출 약 18억?",
+    "video_id": "MIpWPz70sng",
+    "voice": "Leda",
+    "publish_at": "2026-11-30T18:00:00+09:00",
+    "series": "이게 된다고?",
+    "pick_score": 8,
+    "script": {
+      "title": "게임 안 만들어 본 사람이 AI로 낸 게임, 일주일 매출 약 18억?",
+      "cover": "게임 초보가\n일주일 매출 약 18억",
+      "style": "news",
+      "series": "이게 된다고?",
+      "cuts": [
+        {
+          "line": "게임 초보가 / 일주일 매출 / 약 18억 냈대요.",
+          "emphasis": [
+            "18억"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "AI와 함께 / 슬롯바운드를 / 스팀에 냈대요.",
+          "emphasis": [
+            "슬롯바운드를"
+          ],
+          "heading": "AI로 만든\n첫 게임",
+          "section": "무슨 일",
+          "visual": {
+            "type": "image",
+            "image": "img1",
+            "label": "슬롯바운드"
+          }
+        },
+        {
+          "line": "코드는 AI가 / 공장 벨트처럼 / 쭉쭉 만들어요.",
+          "emphasis": [
+            "AI가"
+          ],
+          "heading": "코드는\nAI가 쓴다",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "deploy3d",
+            "beats": [
+              {
+                "target": "belt",
+                "label": "AI가 쓰는 코드"
+              },
+              {
+                "target": "white",
+                "label": "개발자"
+              }
+            ]
+          }
+        },
+        {
+          "line": "고칠 때마다 / 검사 터널이 / 전부 확인해요.",
+          "emphasis": [
+            "검사"
+          ],
+          "heading": "고칠 때마다\n자동 점검",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "deploy3d",
+            "beats": [
+              {
+                "target": "white",
+                "label": "개발자"
+              },
+              {
+                "target": "gate",
+                "label": "자동 테스트"
+              }
+            ]
+          }
+        },
+        {
+          "line": "그래도 출시까지 / 392일 걸렸대요.",
+          "emphasis": [
+            "392일"
+          ],
+          "heading": "출시까지\n392일",
+          "section": "얼마나",
+          "visual": {
+            "type": "number",
+            "value": "392일",
+            "label": "개발 시작부터 출시까지"
+          }
+        },
+        {
+          "line": "출시 뒤에도 / 이용자 제보로 / 계속 고쳤대요.",
+          "emphasis": [
+            "제보로"
+          ],
+          "heading": "출시 뒤에도\n계속 고쳤다",
+          "section": "나한테는",
+          "visual": {
+            "type": "scene3d",
+            "scene": "deploy3d",
+            "beats": [
+              {
+                "target": "flag",
+                "label": "출시"
+              },
+              {
+                "target": "blue",
+                "label": "이용자"
+              },
+              {
+                "target": "white",
+                "label": "개발자"
+              }
+            ]
+          }
+        },
+        {
+          "line": "AI가 만들어도 / 검사는 사람이네요.",
+          "emphasis": [],
+          "heading": "AI가 쓰고\n사람이 검증",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "게임 개발 경험이 없던 1인 개발자가 AI로 코드를 쓰고 직접 테스트하며 '슬롯바운드'를 392일 만에 스팀에 출시했다. 출시 일주일 총매출은 약 18억 원이다.",
+      "images": [
+        {
+          "id": "img1",
+          "url": "https://revfactory.github.io/slotbound-case-study/og-image-v2.jpg",
+          "alt": "원문 대표 이미지",
+          "source": "revfactory.github.io",
+          "width": 1080,
+          "height": 568
+        }
+      ]
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
