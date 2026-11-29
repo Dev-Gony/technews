@@ -1,0 +1,259 @@
+{
+  "schema_version": 1,
+  "issue_number": 71,
+  "issue_date": "2026-11-29",
+  "generated_at": "2026-11-29T10:52:55.512126+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI Agent, LLM API 보안, 코드베이스 자동화, 개발 생산성, 공급망 보안\n\n[오늘의 한줄 포인트]\n\nAI는 단순한 코드 보조 도구를 넘어, 에이전트 기반의 자동화와 보안 검증을 통해 개발 워크플로의 근본적인 변화를 이끌고 있습니다.\n\n[오늘 왜 중요한가]\n\n최근 AI를 활용한 개발 생산성 향상 사례가 급증하고 있으나, 동시에 API 사용 경로의 불투명성과 같은 보안 리스크도 함께 커지고 있습니다. 실무자들은 AI 도구를 도입하는 과정에서 생산성 극대화와 데이터 보안이라는 두 가지 과제를 동시에 해결해야 하는 시점에 와 있습니다.\n\n[왜 이 글들을 골랐나]\n\n• 7번: 대규모 코드베이스에서 AI 에이전트를 활용해 PR과 리뷰를 자동화한 실무 사례는 향후 개발 조직의 표준 모델이 될 가능성이 높습니다.\n• 4번: AI를 활용한 1인 개발 워크플로를 통해 실제 매출 성과를 낸 사례는 AI 도구의 실질적인 활용법을 제시합니다.\n• 1번: LLM API 사용 시 데이터가 어디로 흐르는지 확인하는 것은 민감 데이터를 다루는 백엔드 개발자에게 필수적인 보안 점검 사항입니다.\n\n[오늘 공부해볼 것]\n\n• AI 에이전트 기반의 코드 리뷰 파이프라인 구축: AI가 단순히 코드를 짜는 것을 넘어, 테스트와 리뷰까지 자동화하는 워크플로를 이해하기 위해.\n• LLM API 공급망 보안(Supply Chain Security): API 호출 시 데이터가 거치는 중간 경로와 보안 정책을 검증하는 방법을 익히기 위해.\n• AI 활용 단위 테스트 자동 생성: AI를 통해 코드 품질을 유지하면서 개발 속도를 높이는 실무적인 테스트 자동화 기법을 습득하기 위해.",
+  "stats": {
+    "candidate_count": 20,
+    "detailed_count": 7,
+    "brief_count": 3,
+    "excluded_count": 10,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "모든 코드가 엉망이다, 내 코드만 빼고 [영상]",
+      "link": "https://news.hada.io/topic?id=38035",
+      "published_at": "2026-11-29T09:40:02+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI Agent를 활용한 대규모 코드베이스 관리와 자동화 워크플로를 다루고 있어, 현재 가장 중요한 기술 트렌드와 일치합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트를 활용한 대규모 PR 자동화 및 코드베이스 관리 전략",
+      "key_points": [
+        "Grok Bot 팀은 AI 에이전트를 통해 월 3,000건의 PR을 처리하며, 이를 위해 6개월간 자동화 환경을 구축했습니다.",
+        "에이전트의 오용을 막기 위해 반복되는 리뷰 지적 사항을 API 설계와 린트 규칙(예: useEffect 사용 제한)으로 강제했습니다.",
+        "에이전트가 앱을 직접 실행해 검증하고, 리뷰어는 영상과 테스트 결과만 확인하는 방식으로 리뷰 효율을 극대화했습니다."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "Automated Code Review",
+        "Formal Verification"
+      ],
+      "recommended_for": "대규모 코드베이스의 생산성 향상과 AI 에이전트 도입을 고민하는 백엔드 및 아키텍처 담당자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "슬롯바운드 - AI로 만들고 약 20억 매출을 낸 1인 개발 게임",
+      "link": "https://news.hada.io/topic?id=38029",
+      "published_at": "2026-11-29T09:04:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI를 활용한 1인 개발 워크플로와 성공 사례를 다루고 있어, AI Agent 및 생산성 도구 활용 측면에서 매우 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "1인 개발자가 AI를 활용해 코드 작성 및 테스트를 자동화하여 스팀 게임 '슬롯바운드'로 단기간에 큰 매출을 달성함",
+      "key_points": [
+        "게임 개발 경험이 없는 개발자가 AI를 주력 도구로 사용하여 392일 만에 상용 게임을 출시함.",
+        "코딩은 AI가 담당하고, 개발자는 자동 테스트와 플레이 검증에 집중하는 워크플로를 구축함.",
+        "데모 공개 후 위시리스트 확보와 지속적인 업데이트를 통해 출시 초기 높은 매출을 기록함."
+      ],
+      "topics": [
+        "AI-Assisted Development",
+        "Automated Testing",
+        "Game Development Workflow"
+      ],
+      "recommended_for": "AI를 활용한 개발 생산성 향상과 1인 개발 워크플로에 관심 있는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "AI 기반 자동 테스트 및 코드 생성 워크플로 도입",
+        "steps": [
+          "현재 진행 중인 프로젝트의 특정 모듈에 대해 AI를 활용한 단위 테스트 코드 자동 생성 시도",
+          "GitHub Actions 등을 활용하여 코드 변경 시 자동 테스트가 실행되는 파이프라인 구축",
+          "AI가 작성한 코드의 품질을 검증하기 위한 정적 분석 도구(Linter 등) 연동"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Novita, StreamLake 등은 ByteDance Ark 래퍼다",
+      "link": "https://news.hada.io/topic?id=38016",
+      "published_at": "2026-11-29T04:38:07+09:00",
+      "selection_score": 14,
+      "selection_reason": "LLM API 서비스의 실제 백엔드 경로와 데이터 보안 이슈를 다루고 있어 실무적 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Novita 등 주요 LLM API 서비스들이 실제로는 ByteDance Ark를 경유하며 데이터 처리 경로의 불투명성이 확인됨",
+      "key_points": [
+        "Novita, StreamLake 등 서비스의 DeepSeek API 요청이 ByteDance Ark로 전달되는 경로가 추적됨.",
+        "ZDR(데이터 무보관) 정책을 표방함에도 불구하고, 실제 요청 처리 과정에서 보안 시스템이 프롬프트를 열람하는 등 불일치가 발견됨.",
+        "MiniMax 등 타 모델 서비스에서도 유사한 경로 전달 및 보안 시스템의 데이터 접근 사례가 확인됨."
+      ],
+      "topics": [
+        "LLM API Wrapper",
+        "ZDR (Zero Data Retention)",
+        "Supply Chain Security"
+      ],
+      "recommended_for": "LLM API를 사용하여 민감한 데이터를 처리하는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 사용 중인 LLM API의 실제 데이터 처리 경로 및 보안 정책 재검토",
+        "steps": [
+          "현재 프로젝트에서 사용하는 LLM API 제공업체의 재위탁(Sub-processor) 목록 확인",
+          "API 요청 시 네트워크 트래픽을 캡처하여 실제 엔드포인트가 서비스 제공자의 도메인과 일치하는지 확인",
+          "민감 데이터 포함 여부에 따라 직접 모델을 호스팅하거나 보안이 검증된 엔터프라이즈 API로 전환 검토"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "GeekNews",
+      "title": "AI가 공개키 암호를 위협할 수 있다고 수학자들이 경고",
+      "link": "https://news.hada.io/topic?id=38021",
+      "published_at": "2026-11-29T05:50:22+09:00",
+      "selection_score": 12,
+      "selection_reason": "암호화 기술의 근간을 흔들 수 있는 AI의 잠재적 위협은 보안 및 인프라 설계 측면에서 매우 중요한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI의 수학적 문제 해결 능력이 향상됨에 따라 현대 암호화 기술의 근간인 공개키 암호 체계가 위협받을 수 있다는 경고가 제기됨",
+      "key_points": [
+        "AI가 리만 가설 등 난제를 해결하면서, 공개키 암호의 기반이 되는 수학적 난제들도 곧 풀릴 수 있다는 우려가 확산됨.",
+        "일부 수학자들은 이미 AI가 효율적인 소인수분해 알고리즘을 발견했을 가능성을 제기함.",
+        "RSA 및 타원곡선 암호 등 현재의 표준 암호화 방식이 AI에 의해 무력화될 위험이 있음."
+      ],
+      "topics": [
+        "공개키 암호 (Public Key Cryptography)",
+        "소인수분해 알고리즘",
+        "양자 내성 암호 (Post-Quantum Cryptography)"
+      ],
+      "recommended_for": "보안 인프라를 설계하거나 암호화 기술을 다루는 백엔드 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Gmail의 외부 주소 ‘다른 주소로 메일 보내기’, 2027년 1월 종료",
+      "link": "https://news.hada.io/topic?id=38023",
+      "published_at": "2026-11-29T07:37:57+09:00",
+      "selection_score": 13,
+      "selection_reason": "실무에서 사용하는 메일 서비스의 정책 변경으로, 즉각적인 대응과 대안 마련이 필요한 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Gmail이 2027년 1월부터 외부 도메인 주소의 'Send as' 기능을 종료함에 따라 대안 마련이 필요함",
+      "key_points": [
+        "Gmail 웹/앱에서 Google이 호스팅하지 않는 외부 도메인 주소로 메일을 보내는 기능이 2027년 1월 중단됨.",
+        "기존 메일 전달 기능은 유지되나, Gmail 인터페이스 내에서 외부 주소로 답장하는 기능이 제거됨.",
+        "대안으로 Cloudflare SMTP 연동, 별도 메일 호스팅 서비스 이용, Google Workspace 전환 등이 제시됨."
+      ],
+      "topics": [
+        "SMTP (Simple Mail Transfer Protocol)",
+        "Email Routing",
+        "Google Workspace"
+      ],
+      "recommended_for": "개인 도메인을 Gmail과 연동하여 업무용 메일로 사용하는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "내 게임을 C3로 다시 작성했다",
+      "link": "https://news.hada.io/topic?id=38031",
+      "published_at": "2026-11-29T09:08:40+09:00",
+      "selection_score": 12,
+      "selection_reason": "빌드 성능 개선을 위해 언어를 전환한 구체적인 사례로, 성능 최적화와 개발 생산성 향상에 대한 실무적 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "빌드 성능 개선을 위해 Zig에서 C3 언어로 전환하여 컴파일 시간을 15초에서 3초로 단축함",
+      "key_points": [
+        "기존 Zig로 작성된 게임 코드를 C3로 전환하여 Windows 환경에서의 빌드 병목 현상을 해결함.",
+        "C3는 GC와 RAII가 없는 메모리 모델을 제공하며, 빠른 컴파일 속도와 모딩 지원에 최적화됨.",
+        "기존 코드 개념을 일대일로 옮길 수 있을 만큼 언어 간 호환성이 높았음."
+      ],
+      "topics": [
+        "C3 Language",
+        "Build Performance",
+        "Hot Reloading"
+      ],
+      "recommended_for": "빌드 속도 저하로 고민 중인 시스템 프로그래밍 및 게임 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "npkill - node_modules와 빌드 캐시를 찾아 지우는 터미널 도구",
+      "link": "https://news.hada.io/topic?id=38033",
+      "published_at": "2026-11-29T09:30:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "개발 환경의 디스크 공간 확보 및 자동화 도구로서 실무 생산성 향상에 즉각적으로 활용 가능한 유용한 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "node_modules 등 불필요한 개발 캐시 폴더를 터미널에서 손쉽게 찾아 삭제하는 도구 npkill 소개",
+      "key_points": [
+        "npx npkill 명령어로 프로젝트 내 용량을 많이 차지하는 node_modules, .next, .venv 등을 즉시 검색할 수 있습니다.",
+        "터미널 UI를 통해 폴더별 용량과 마지막 수정 시간을 확인하고 선택적으로 삭제하여 디스크 공간을 확보합니다.",
+        "Python, Rust, Java, Unity 등 20개 이상의 언어 프로필을 지원하며, 특정 파일 존재 여부나 수정 기간 필터링 기능을 제공합니다."
+      ],
+      "topics": [
+        "Disk Cleanup",
+        "Development Environment Optimization"
+      ],
+      "recommended_for": "로컬 개발 환경의 디스크 용량 부족을 자주 겪는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "로컬 개발 환경의 불필요한 캐시 폴더 정리하기",
+        "steps": [
+          "터미널에서 npx npkill 실행",
+          "용량을 많이 차지하는 오래된 프로젝트 폴더 확인",
+          "스페이스바를 눌러 불필요한 폴더를 선택하고 삭제"
+        ],
+        "effort": "15~30분"
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "Google, 곧 Android 개발자 주소를 전 세계에 공개",
+      "link": "https://news.hada.io/topic?id=38020",
+      "published_at": "2026-11-29T05:47:22+09:00",
+      "selection_score": 10,
+      "selection_reason": "플랫폼 정책 변화가 개발자에게 미치는 영향이 크므로 확인이 필요한 정보입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 개발 경쟁은 불가피하지 않다",
+      "link": "https://news.hada.io/topic?id=38022",
+      "published_at": "2026-11-29T06:33:04+09:00",
+      "selection_score": 9,
+      "selection_reason": "AI 개발 방향성에 대한 철학적 고찰로, 업계의 흐름을 파악하는 데 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Tiny Hat: 레트로 게임 개발을 위한 새로운 Linux 배포판",
+      "link": "https://news.hada.io/topic?id=38025",
+      "published_at": "2026-11-29T08:01:02+09:00",
+      "selection_score": 10,
+      "selection_reason": "레트로 게임 개발 및 경량 리눅스 환경에 관심 있는 개발자에게 유용한 도구이며, 시스템 최적화 사례로 참고할 만합니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
