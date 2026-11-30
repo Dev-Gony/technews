@@ -1992,5 +1992,154 @@
     "voice": "Leda",
     "series": "AI 대결",
     "publish_at": "2026-12-01T12:00:00+09:00"
+  },
+  {
+    "date": "2026-11-29",
+    "link": "https://news.hada.io/topic?id=38021",
+    "title": "AI가 인터넷 자물쇠를 풀 수도 있다고?",
+    "video_id": "7DKQaz-nQCw",
+    "voice": "Leda",
+    "publish_at": "2026-12-01T18:00:00+09:00",
+    "series": "이게 된다고?",
+    "pick_score": 6,
+    "script": {
+      "title": "AI가 인터넷 자물쇠를 풀 수도 있다고?",
+      "cover": "인터넷 자물쇠\n풀릴 수도",
+      "style": "news",
+      "series": "이게 된다고?",
+      "cuts": [
+        {
+          "line": "인터넷 / 자물쇠가 / 풀릴 수도 / 있대요.",
+          "emphasis": [
+            "자물쇠가"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "AI가 / 오래 못 푼 / 수학 문제를 / 줄줄이 풀었대요.",
+          "emphasis": [
+            "AI가"
+          ],
+          "heading": "AI가 수학 문제를\n줄줄이 풀었다",
+          "section": "무슨 일",
+          "visual": {
+            "type": "scene3d",
+            "scene": "math3d",
+            "beats": [
+              {
+                "target": "blue",
+                "label": "AI"
+              },
+              {
+                "target": "board",
+                "label": "오래 못 푼 문제"
+              }
+            ]
+          }
+        },
+        {
+          "line": "큰 숫자 둘 곱하기는 / 순식간이래요.",
+          "emphasis": [
+            "순식간이래요."
+          ],
+          "heading": "큰 숫자 곱하기는\n순식간",
+          "section": "어떻게",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "되돌리긴 어려워서 / 금고 자물쇠가 돼요.",
+          "emphasis": [
+            "자물쇠가"
+          ],
+          "heading": "되돌리기 어려워서\n자물쇠가 된다",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "vault3d",
+            "beats": [
+              {
+                "target": "lock",
+                "label": "되돌리기 어려운 수학"
+              },
+              {
+                "target": "safe",
+                "label": "금고"
+              }
+            ]
+          }
+        },
+        {
+          "line": "필즈상 수학자는 / 수학적으론 이 자물쇠 깨기가 / 리만 가설보다 / 안 어렵대요.",
+          "emphasis": [
+            "필즈상"
+          ],
+          "heading": "수학적으론 자물쇠 깨기가\n리만 가설보다 안 어렵다",
+          "section": "경고",
+          "visual": {
+            "type": "keywords",
+            "items": [
+              "리만 가설",
+              "공개키 암호"
+            ]
+          }
+        },
+        {
+          "line": "자물쇠가 뚫리면 / 금융과 / 개인정보가 / 위험해질 수 있어요.",
+          "emphasis": [
+            "금융과",
+            "개인정보가"
+          ],
+          "heading": "뚫리면 금융과\n개인정보가 위험",
+          "section": "나한테는",
+          "visual": {
+            "type": "scene3d",
+            "scene": "vault3d",
+            "beats": [
+              {
+                "target": "lock",
+                "label": "자물쇠"
+              },
+              {
+                "target": "safe",
+                "label": "금융과 개인정보"
+              }
+            ]
+          }
+        },
+        {
+          "line": "AI 회사가 / 이미 찾았단 소문은 / 확인된 게 없대요.",
+          "emphasis": [
+            "소문은"
+          ],
+          "heading": "소문은 있지만\n확인은 안 됐다",
+          "section": "정리",
+          "visual": {
+            "type": "quote",
+            "quote": "실제 암호 해독 기술의 발견이나 은폐 여부가 확인된 것은 아님",
+            "label": "GeekNews 정리"
+          }
+        },
+        {
+          "line": "솔직히 / 좀 불안하네요.",
+          "emphasis": [
+            "불안하네요."
+          ],
+          "heading": "수학이 자물쇠를\n지키고 있었다",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "AI가 오랫동안 풀리지 않던 수학 문제를 잇달아 풀면서, 공개키 암호(RSA, 타원곡선 암호)의 바탕이 되는 수학 문제도 곧 풀릴 수 있다고 수학자들이 경고했어요. 다만 실제로 암호를 푸는 기술이 발견됐는지는 확인되지 않았어요.",
+      "images": []
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
