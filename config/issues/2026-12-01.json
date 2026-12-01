@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "issue_number": 73,
+  "issue_date": "2026-12-01",
+  "generated_at": "2026-12-01T18:46:24.753594+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAgentic Workflow, PII Masking, Data Consistency, LLM Proxy, Code Review Automation\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 보조 도구를 넘어, 코드 리뷰부터 데이터 보안, 시스템 설계까지 실무 워크플로의 핵심 엔진으로 자리 잡고 있습니다.\n\n[오늘 왜 중요한가]\n\n이제 AI를 단순히 활용하는 단계를 지나, 에이전트 기반의 워크플로를 설계하고 그 과정에서 발생하는 데이터 정합성과 보안 문제를 해결하는 능력이 엔지니어의 핵심 역량이 되었습니다. 오늘 소개된 사례들은 AI를 실무 시스템에 안전하고 효율적으로 통합하는 구체적인 방법론을 제시합니다.\n\n[왜 이 글들을 골랐나]\n\n• 15번: 개인정보 보호와 LLM 활용이라는 상충하는 가치를 로컬 프록시 기술로 해결한 실무적이고 즉각적인 솔루션이기 때문입니다.\n• 12번: 기능 구현을 넘어 실시간 데이터 처리와 상태 관리에서 발생하는 복잡한 정합성 문제를 다루어 아키텍처 설계 역량을 높여주기 때문입니다.\n• 4번: 단일 모델의 한계를 넘어 다중 에이전트 협업을 통해 코드 리뷰의 품질과 비용 효율을 동시에 잡는 최신 엔지니어링 전략을 보여주기 때문입니다.\n\n[오늘 공부해볼 것]\n\n• LLM 프록시와 PII 마스킹: 외부 LLM API 사용 시 데이터 유출을 방지하기 위한 로컬 필터링 및 마스킹 파이프라인 구축 원리를 학습합니다.\n• 트레이딩 시스템의 상태 관리: 실시간 데이터가 빈번하게 발생하는 환경에서 비동기 상태 관리와 데이터 정합성을 유지하는 패턴을 연구합니다.\n• 다중 에이전트 투표 시스템: 코드 리뷰나 품질 검수 시 여러 모델의 결과를 취합하여 오탐을 줄이는 에이전트 집계(Aggregation) 로직을 설계해 봅니다.",
+  "stats": {
+    "candidate_count": 28,
+    "detailed_count": 15,
+    "brief_count": 5,
+    "excluded_count": 8,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Show GN: KoTag Guard - 위인명과 고객명을 구분해 마스킹하는 로컬 한국어 LLM 프록시",
+      "link": "https://news.hada.io/topic?id=38185",
+      "published_at": "2026-12-01T17:37:11+09:00",
+      "selection_score": 15,
+      "selection_reason": "LLM, RAG, 개인정보 보호, 한국어 특화 모델 등 사용자의 핵심 관심사가 모두 포함된 매우 가치 있는 오픈소스 프로젝트입니다.",
+      "feedback_bias": 0,
+      "one_line": "개인정보와 일반 명사를 구분하여 마스킹하는 로컬 한국어 LLM 프록시 KoTag Guard",
+      "key_points": [
+        "이력서 등 민감 정보가 포함된 문서를 외부 LLM에 전달하기 전 로컬에서 안전하게 마스킹한다.",
+        "일반 NER 모델의 한계를 극복하여 위인명이나 지명은 보존하고 개인정보만 선별적으로 처리한다.",
+        "로컬 LLM 프록시 방식을 통해 데이터 유출 없이 업무 생산성을 높일 수 있다."
+      ],
+      "topics": [
+        "LLM Proxy",
+        "PII Masking",
+        "Local LLM"
+      ],
+      "recommended_for": "LLM을 업무에 활용하면서 데이터 보안과 개인정보 보호가 중요한 백엔드 및 AI 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "KoTag Guard를 활용한 개인정보 마스킹 파이프라인 구축",
+        "steps": [
+          "GitHub에서 KoTag Guard 저장소 확인 및 로컬 환경 설치",
+          "샘플 이력서 데이터를 사용하여 마스킹 성능 및 LLM 답변 품질 테스트",
+          "사내 업무 자동화 워크플로에 프록시 계층으로 통합 가능성 검토"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "트레이딩 주문 UI에서 찾은 위험한 동작 5가지와 고친 방법",
+      "link": "https://news.hada.io/topic?id=38181",
+      "published_at": "2026-12-01T15:03:22+09:00",
+      "selection_score": 15,
+      "selection_reason": "백엔드 및 프론트엔드 연동 시 발생할 수 있는 데이터 정합성 문제를 다루고 있어 실무 아키텍처 설계에 큰 교훈을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "트레이딩 UI 개발 시 발생하기 쉬운 데이터 정합성 및 상태 관리 오류 사례",
+      "key_points": [
+        "기능별 테스트를 통과해도 종목 변경이나 연결 끊김 등 상태 전환 시점에서 오류가 발생할 수 있다.",
+        "시장가 주문 시 호가(Ask/Bid)와 실제 체결가 간의 불일치 문제를 주의해야 한다.",
+        "금융 데이터 처리 시 비동기 상태 관리와 데이터 정합성 검증이 핵심이다."
+      ],
+      "topics": [
+        "Data Consistency",
+        "Race Condition",
+        "State Management"
+      ],
+      "recommended_for": "금융 서비스나 실시간 데이터 처리 UI를 개발하는 프론트엔드 및 백엔드 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "link": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review",
+      "published_at": "Mon, 30 Nov 2026 17:30:00 +0000",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트를 활용한 코드 리뷰 시스템 설계와 비용/성능 최적화 전략을 다루어 개발 생산성에 직결됩니다.",
+      "feedback_bias": 0,
+      "one_line": "여러 개의 독립적인 AI 리뷰어를 조합하고 에이전트가 결과를 취합하여 코드 리뷰의 품질과 비용을 최적화하는 전략",
+      "key_points": [
+        "단일 고성능 모델보다 여러 개의 소형 모델을 독립적으로 실행하는 것이 버그 탐지 확률을 높이고 비용 효율적입니다.",
+        "투표(Voting) 방식을 통해 저비용으로 노이즈를 제거하고, 에이전트 집계(Agentic Aggregation)를 통해 정밀한 최종 리뷰를 생성합니다.",
+        "리뷰 목적(반복 개발 vs 최종 머지)에 따라 모델 조합과 리뷰 티어를 구분하여 개발 생산성을 극대화했습니다."
+      ],
+      "topics": [
+        "Agentic Aggregation",
+        "Code Review Automation",
+        "Model Ensemble"
+      ],
+      "recommended_for": "AI 기반 코드 리뷰 시스템을 도입하거나 에이전트 워크플로의 비용/성능을 최적화하려는 팀 리드",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 팀의 코드 리뷰 워크플로에 투표 기반의 다중 에이전트 리뷰 방식 도입 검토",
+        "steps": [
+          "기존 코드 리뷰에서 자주 발생하는 오탐(False Positive) 유형 분류",
+          "두 개의 서로 다른 LLM 모델을 사용하여 동일한 PR을 리뷰하고 결과 비교",
+          "결과를 취합하는 간단한 로직(투표 방식)을 파이프라인에 적용하여 정밀도 변화 측정"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "당근",
+      "title": "Slipper: 에이전트로 모바일 앱을 디버깅하고 테스트하기",
+      "link": "https://medium.com/daangn/slipper-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%95%B1%EC%9D%84-%EB%94%94%EB%B2%84%EA%B9%85%ED%95%98%EA%B3%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0-042a562b9938",
+      "published_at": "Mon, 30 Nov 2026 07:26:54 GMT",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트를 활용한 모바일 테스트 자동화 및 디버깅 워크플로 개선 사례로, 실무적 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "모바일 앱 테스트 자동화를 위해 에이전트와 기기를 연결하고 로그/UI를 제어하는 Slipper 도구 소개",
+      "key_points": [
+        "Slipper는 모바일 기기의 화면, 네트워크, 로그 데이터를 에이전트가 직접 조회하고 조작할 수 있게 돕는 맥 앱이자 MCP 서버입니다.",
+        "화면 구조를 텍스트로 변환하여 에이전트의 토큰 사용량과 처리 시간을 30% 이상 절감했습니다.",
+        "에이전트가 앱 내부 신호를 기반으로 대기 조건을 설정하거나, 서버 측에서 로그를 대조해 테스트 결과를 판정하여 신뢰도를 높였습니다."
+      ],
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "UI Automation",
+        "Agentic Workflow"
+      ],
+      "recommended_for": "모바일 앱 QA 자동화 및 에이전트 기반 개발 워크플로를 구축하려는 모바일 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "현재 개발 중인 앱의 특정 화면 요소를 MCP 도구로 텍스트화하여 에이전트에게 전달해보기",
+        "steps": [
+          "앱의 UI 계층 구조를 JSON 형태로 추출하는 간단한 스크립트 작성",
+          "추출된 데이터를 LLM에게 전달하여 특정 버튼의 위치와 상태를 파악하게 함",
+          "에이전트가 해당 요소를 클릭하도록 명령을 생성하는 프로토타입 구현"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "LINE Engineering",
+      "title": "수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지",
+      "link": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn",
+      "published_at": "Mon, 30 Nov 2026 02:00:00 GMT",
+      "selection_score": 11,
+      "selection_reason": "데이터 처리 및 분류 모델링을 통한 업무 자동화와 성능 개선 사례로 실무 활용도가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenSearch의 MinHash와 k-NN을 활용하여 수동 모니터링을 줄이는 유사 텍스트 필터링 시스템 구축",
+      "key_points": [
+        "완전 매칭 필터의 한계를 극복하기 위해 MinHash 기반의 근사 유사도 검색을 도입하여 유사 텍스트를 빠르게 식별합니다.",
+        "검색된 후보군에 대해 정확한 Jaccard 유사도를 재계산하여 정밀도를 높이고, k-NN 분류를 통해 정책을 자동 적용합니다.",
+        "데이터셋 특성에 맞춰 유사도 임계값을 조절하고, 짧은 텍스트의 경우 글자 수에 따른 가중치를 적용하여 거짓 양성을 제어합니다."
+      ],
+      "topics": [
+        "MinHash",
+        "Jaccard Similarity",
+        "k-NN (k-Nearest Neighbors)"
+      ],
+      "recommended_for": "대규모 텍스트 데이터 분류 및 콘텐츠 모더레이션 시스템을 설계하는 백엔드/ML 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Benchmarking MoE Training on Ironwood, Part 1: Scaling to 8K Chips",
+      "link": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips",
+      "published_at": "",
+      "selection_score": 12,
+      "selection_reason": "대규모 LLM 학습을 위한 인프라 최적화 및 분산 처리 전략을 다루는 고수준 기술 아키텍처 글입니다.",
+      "feedback_bias": 0,
+      "one_line": "MaxText와 JAX를 사용하여 8K 규모의 Ironwood 칩에서 MoE 모델을 학습시키는 인프라 최적화 전략",
+      "key_points": [
+        "대규모 MoE 모델 학습을 위해 FSDP(Fully Sharded Data Parallelism)와 EP(Expert Parallelism)를 결합한 분산 처리 전략을 사용합니다.",
+        "FP8 양자화를 도입하여 통신 오버헤드를 획기적으로 줄이고 학습 효율을 극대화했습니다.",
+        "GMM v2 및 splash attention과 같은 커스텀 커널 최적화를 통해 대규모 클러스터에서의 연산 성능을 확보했습니다."
+      ],
+      "topics": [
+        "MoE (Mixture-of-Experts)",
+        "FSDP",
+        "FP8 Quantization"
+      ],
+      "recommended_for": "대규모 언어 모델 학습 인프라 및 분산 컴퓨팅 아키텍처에 관심 있는 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 비밀 산타 - 이모지 3개와 힌트 한 줄로 남기는 익명 크리스마스 편지",
+      "link": "https://news.hada.io/topic?id=38167",
+      "published_at": "2026-12-01T10:24:04+09:00",
+      "selection_score": 12,
+      "selection_reason": "Supabase, Cloudflare 등 최신 웹 스택을 활용한 실무 프로젝트 사례로 참고 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Supabase와 Cloudflare를 활용하여 로그인 없이 익명으로 메시지를 주고받는 크리스마스 웹 서비스 구현 사례",
+      "key_points": [
+        "사용자 편의를 위해 로그인 절차를 생략하고, Supabase DB RPC를 활용하여 특정 시점까지 메시지를 마스킹하는 기능을 구현했습니다.",
+        "Vite, React, Tailwind CSS 등 최신 웹 스택을 사용하여 빠르게 프로토타입을 개발했습니다.",
+        "데이터베이스 레벨에서 접근 제어를 수행하여 비즈니스 로직의 보안과 무결성을 유지했습니다."
+      ],
+      "topics": [
+        "Supabase RPC",
+        "Serverless Architecture",
+        "Web Development Stack"
+      ],
+      "recommended_for": "빠른 웹 서비스 개발 및 Supabase 활용 사례를 찾는 풀스택 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "2027년 AI 엔지니어가 되는 가장 빠른 방법 - 전 Codex 개발자의 조언 [영상]",
+      "link": "https://news.hada.io/topic?id=38169",
+      "published_at": "2026-12-01T11:10:01+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 엔지니어링 커리어와 실무 역량 강화에 직결되는 핵심적인 조언을 담고 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "실제 문제 해결 경험과 정량적 성과를 강조하는 것이 AI 엔지니어 채용의 핵심이다.",
+      "key_points": [
+        "AI 엔지니어는 모델링 능력뿐만 아니라 서비스 규모에 맞는 시스템 설계 능력이 필수적이다.",
+        "포트폴리오는 실제 사용자의 피드백을 받아 개선한 과정을 포함하여 설계 판단 근거를 보여주어야 한다.",
+        "이력서에는 구체적인 데이터와 지표를 사용하여 본인의 기여도가 결과에 미친 영향을 명시해야 한다."
+      ],
+      "topics": [
+        "Applied AI Engineering",
+        "System Design",
+        "Quantitative Impact"
+      ],
+      "recommended_for": "AI 엔지니어 커리어를 준비하거나 이직을 고민하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "현재 프로젝트의 성과 지표 구체화하기",
+        "steps": [
+          "진행 중인 프로젝트에서 개선한 핵심 지표(latency, accuracy, cost 등)를 리스트업한다.",
+          "해당 지표를 개선하기 위해 적용한 기술적 의사결정 과정을 문서화한다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: SUNO 가사 다운로더 - Suno 곡 가사를 SRT·LRC 자막으로 한 번에 저장하는 크롬 확장",
+      "link": "https://news.hada.io/topic?id=38171",
+      "published_at": "2026-12-01T11:17:57+09:00",
+      "selection_score": 12,
+      "selection_reason": "브라우저 확장 프로그램 개발 및 자동화 도구 제작 사례로 실무적 활용도가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Suno의 가사를 SRT/LRC 형식으로 추출해주는 브라우저 확장 프로그램 개발 사례.",
+      "key_points": [
+        "사용자의 불편함(자막 싱크 작업)을 해결하기 위해 직접 브라우저 확장 프로그램을 개발한 사례이다.",
+        "서버 통신 없이 브라우저 로컬 환경에서만 파일을 생성하여 보안과 개인정보 보호를 고려했다.",
+        "사용자 피드백을 반영하여 플레이리스트 일괄 다운로드 등 편의 기능을 제공한다."
+      ],
+      "topics": [
+        "Browser Extension",
+        "DOM Manipulation",
+        "Local File Processing"
+      ],
+      "recommended_for": "웹 자동화 도구 개발에 관심 있는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "The Last Boring Slide - 스스로 고쳐 쓰는 AI 발표 자료",
+      "link": "https://news.hada.io/topic?id=38172",
+      "published_at": "2026-12-01T11:20:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI를 활용한 콘텐츠 제작 워크플로와 비용 효율성을 보여주는 흥미로운 사례입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI를 활용해 40분 만에 제작한 인터랙티브 3D 발표 자료 사례.",
+      "key_points": [
+        "AI가 스스로 디자인을 수정하고 인터랙티브 요소를 생성하는 고도화된 콘텐츠 제작 워크플로를 보여준다.",
+        "프롬프트 기반의 자동화로 제작 시간과 비용을 획기적으로 단축할 수 있음을 입증했다.",
+        "AI 정렬 문제(Alignment Problem)와 같은 복잡한 개념을 시각적으로 효과적으로 전달했다."
+      ],
+      "topics": [
+        "AI-Assisted Content Creation",
+        "Interactive Presentation",
+        "AI Alignment"
+      ],
+      "recommended_for": "AI를 활용한 콘텐츠 제작 및 워크플로 자동화에 관심 있는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: HimitsuObfuscator - LLVM 17 기반의 GPL 제약 없는 화이트리스트 방식 C/C++ 난독화 도구",
+      "link": "https://news.hada.io/topic?id=38178",
+      "published_at": "2026-12-01T13:23:42+09:00",
+      "selection_score": 14,
+      "selection_reason": "C/C++ 난독화 도구로서 라이선스 제약이 없고 화이트리스트 방식을 채택해 실무 안정성을 고려한 점이 개발자에게 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "안정성과 라이선스 자유도를 확보한 LLVM 기반 C/C++ 난독화 도구.",
+      "key_points": [
+        "화이트리스트 방식을 도입하여 난독화로 인한 빌드 및 런타임 오류 가능성을 최소화했다.",
+        "GPL 등 상업적 이용에 제약이 있는 라이선스를 배제하여 기업 환경에서 사용하기 적합하다.",
+        "LLVM 17 기반으로 설계되어 최신 컴파일러 인프라와 호환성을 유지한다."
+      ],
+      "topics": [
+        "Code Obfuscation",
+        "LLVM Pass",
+        "Software Security"
+      ],
+      "recommended_for": "C/C++ 코드 보호 및 보안이 중요한 백엔드/시스템 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "프로젝트 코드 보호를 위한 난독화 도구 검토",
+        "steps": [
+          "HimitsuObfuscator의 GitHub 저장소에서 화이트리스트 설정 방식을 확인한다.",
+          "현재 빌드 시스템(CMake 등)에 적용 가능한지 테스트 환경을 구성한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "usb2shell: USB 연결만으로 Linux에서 root 권한 획득",
+      "link": "https://news.hada.io/topic?id=38179",
+      "published_at": "2026-12-01T13:32:50+09:00",
+      "selection_score": 14,
+      "selection_reason": "Linux 커널의 심각한 보안 취약점(CVE-2026-98232)으로, 서버 및 시스템 보안 담당자가 반드시 인지해야 할 중대한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "Linux 커널의 USB SCSI 드라이버 취약점(CVE-2026-98232)으로 인한 root 권한 탈취 주의.",
+      "key_points": [
+        "Linux 6.5 이상 커널의 SCSI 코어 취약점으로, 조작된 USB 연결만으로 root 권한 획득이 가능하다.",
+        "사용자 조작 없이 자동 장치 검색 과정에서 발생하므로 물리적 보안이 매우 중요하다.",
+        "KASLR이 활성화된 환경에서도 공격이 성공할 수 있어 서버 보안 패치가 시급하다."
+      ],
+      "topics": [
+        "Kernel Vulnerability",
+        "SCSI Core",
+        "Privilege Escalation"
+      ],
+      "recommended_for": "Linux 서버 관리자 및 시스템 보안 담당자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "운영 중인 서버의 커널 버전 확인 및 패치 검토",
+        "steps": [
+          "운영 중인 서버의 커널 버전을 확인한다 (uname -r).",
+          "CVE-2026-98232 관련 보안 패치가 배포되었는지 배포판 보안 공지를 확인한다.",
+          "필요 시 USB 포트 물리적 접근 제한 정책을 검토한다."
+        ],
+        "effort": "15~30분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: Unmouse - 마우스 클릭을 대신해주는 MacOS 단축키 유틸",
+      "link": "https://news.hada.io/topic?id=38180",
+      "published_at": "2026-12-01T14:14:45+09:00",
+      "selection_score": 12,
+      "selection_reason": "개발 생산성 향상을 위한 macOS 유틸리티로, 키보드 중심 워크플로를 선호하는 개발자에게 실질적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "macOS에서 키보드만으로 마우스 클릭을 대체하는 오픈소스 유틸리티 Unmouse",
+      "key_points": [
+        "화면 내 클릭 가능한 요소에 라벨을 생성하여 단축키로 마우스 클릭을 대신 수행한다.",
+        "Homerow나 Shortcat과 유사한 기능을 제공하며 키보드 중심의 워크플로를 지원한다.",
+        "Homebrew를 통해 간편하게 설치하여 생산성을 높일 수 있다."
+      ],
+      "topics": [
+        "Keyboard-driven workflow",
+        "macOS Accessibility API"
+      ],
+      "recommended_for": "마우스 사용을 최소화하고 키보드만으로 macOS를 제어하고 싶은 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Unmouse 설치 및 키보드 기반 내비게이션 테스트",
+        "steps": [
+          "brew install --cask gincheong/tap/unmouse 명령어로 설치",
+          "설정에서 단축키를 지정하고 브라우저나 IDE에서 마우스 없이 요소 클릭 시도",
+          "기존 사용 중인 툴과 비교하여 워크플로 개선 여부 확인"
+        ],
+        "effort": "15~30분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 국내 스타벅스 와이파이 인증창 스킵하고 바로 연결시켜주는 macOS 도구 만들었습니다",
+      "link": "https://news.hada.io/topic?id=38182",
+      "published_at": "2026-12-01T15:09:03+09:00",
+      "selection_score": 12,
+      "selection_reason": "업무 자동화 측면에서 유용하지만, 특정 환경에 국한된 도구로 범용적인 기술적 가치는 상대적으로 낮습니다.",
+      "feedback_bias": 0,
+      "one_line": "스타벅스 와이파이 인증창을 자동으로 스킵해주는 macOS용 자동화 도구",
+      "key_points": [
+        "스타벅스 와이파이 연결 시 나타나는 동의 창을 자동으로 처리하여 즉시 연결한다.",
+        "Homebrew를 통해 설치 가능하며 백그라운드에서 동작한다.",
+        "반복적인 네트워크 인증 과정을 자동화하여 업무 환경을 개선한다."
+      ],
+      "topics": [
+        "Network Automation",
+        "macOS CLI Tool"
+      ],
+      "recommended_for": "카페에서 자주 작업하며 네트워크 연결 과정을 자동화하고 싶은 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "논문 작성은 더 이상 능력의 신호가 아니다",
+      "link": "https://news.hada.io/topic?id=38183",
+      "published_at": "2026-12-01T15:32:50+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트가 지식 생산의 패러다임을 어떻게 바꾸고 있는지 보여주는 통찰력 있는 글로, 향후 업무 방식 변화를 시사합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 발전으로 인한 논문 작성의 가치 변화와 지식 생산 패러다임의 전환",
+      "key_points": [
+        "AI 에이전트를 활용해 고품질의 논문을 단기간에 대량 생산할 수 있게 되었다.",
+        "문서 작성 자체가 더 이상 개인의 높은 능력을 증명하는 지표가 되기 어렵다.",
+        "향후 지식 생산의 가치는 단순 작성이 아닌 문제 정의와 결과의 통찰력으로 이동할 것이다."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "AI-assisted Research"
+      ],
+      "recommended_for": "AI 에이전트의 활용 범위와 미래 업무 방식 변화에 관심 있는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "당근",
+      "title": "Collecting Web Behavior Logs at Karrot: Building the KarrotAnalytics Web SDK",
+      "link": "https://medium.com/daangn/collecting-web-behavior-logs-at-karrot-building-the-karrotanalytics-web-sdk-16b483ca404b",
+      "published_at": "Mon, 30 Nov 2026 02:37:30 GMT",
+      "selection_score": 10,
+      "selection_reason": "데이터 분석 및 SDK 설계 관점에서 실무적인 로깅 인프라 구축 사례를 상세히 다루고 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "Private vulnerability reporting is reshaping open source security on GitHub",
+      "link": "https://github.blog/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github",
+      "published_at": "Mon, 30 Nov 2026 16:00:00 +0000",
+      "selection_score": 10,
+      "selection_reason": "오픈소스 보안 및 취약점 관리 워크플로의 변화를 보여주는 중요한 업계 리포트입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 고팡 HWP→HWPX - 공공문서 1,061건을 한글 저장본과 같게 바꾸는 웹 변환기",
+      "link": "https://news.hada.io/topic?id=38163",
+      "published_at": "2026-12-01T09:48:31+09:00",
+      "selection_score": 9,
+      "selection_reason": "웹어셈블리를 활용한 로컬 데이터 처리 도구로, 프론트엔드 및 자동화 도구 개발 관점에서 참고할 만합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "DevRel은 마케팅보다 저널리즘에 가깝다, 채용도 그에 맞춰야 한다",
+      "link": "https://news.hada.io/topic?id=38168",
+      "published_at": "2026-12-01T11:00:02+09:00",
+      "selection_score": 10,
+      "selection_reason": "개발자 생태계와 DevRel의 역할에 대한 통찰을 제공하여 개발 생산성 및 조직 문화 측면에서 유의미합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 데이북스 - 읽은 날 달력에 스탬프를 찍는 독서 습관 앱",
+      "link": "https://news.hada.io/topic?id=38170",
+      "published_at": "2026-12-01T11:15:56+09:00",
+      "selection_score": 9,
+      "selection_reason": "1인 개발 앱 사례로 개인 프로젝트 워크플로를 참고하기에 적절합니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}

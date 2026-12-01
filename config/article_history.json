@@ -1,6 +1,243 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "당근",
+      "title": "Slipper: 에이전트로 모바일 앱을 디버깅하고 테스트하기",
+      "link": "https://medium.com/daangn/slipper-%EC%97%90%EC%9D%B4%EC%A0%84%ED%8A%B8%EB%A1%9C-%EB%AA%A8%EB%B0%94%EC%9D%BC-%EC%95%B1%EC%9D%84-%EB%94%94%EB%B2%84%EA%B9%85%ED%95%98%EA%B3%A0-%ED%85%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EA%B8%B0-042a562b9938",
+      "published_at": "Mon, 30 Nov 2026 07:26:54 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "UI Automation",
+        "Agentic Workflow"
+      ],
+      "one_line": "모바일 앱 테스트 자동화를 위해 에이전트와 기기를 연결하고 로그/UI를 제어하는 Slipper 도구 소개",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "LINE Engineering",
+      "title": "수동 모니터링을 줄이는 유사 텍스트 필터: MinHash 기반 검색부터 k-NN 분류까지",
+      "link": "https://techblog.lycorp.co.jp/ko/similar-text-filter-minhash-knn",
+      "published_at": "Mon, 30 Nov 2026 02:00:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "MinHash",
+        "Jaccard Similarity",
+        "k-NN (k-Nearest Neighbors)"
+      ],
+      "one_line": "OpenSearch의 MinHash와 k-NN을 활용하여 수동 모니터링을 줄이는 유사 텍스트 필터링 시스템 구축",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "Google Developers",
+      "title": "Benchmarking MoE Training on Ironwood, Part 1: Scaling to 8K Chips",
+      "link": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-1-scaling-to-8k-chips",
+      "published_at": "",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "MoE (Mixture-of-Experts)",
+        "FSDP",
+        "FP8 Quantization"
+      ],
+      "one_line": "MaxText와 JAX를 사용하여 8K 규모의 Ironwood 칩에서 MoE 모델을 학습시키는 인프라 최적화 전략",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GitHub Blog",
+      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
+      "link": "https://github.blog/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review",
+      "published_at": "Mon, 30 Nov 2026 17:30:00 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Aggregation",
+        "Code Review Automation",
+        "Model Ensemble"
+      ],
+      "one_line": "여러 개의 독립적인 AI 리뷰어를 조합하고 에이전트가 결과를 취합하여 코드 리뷰의 품질과 비용을 최적화하는 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 비밀 산타 - 이모지 3개와 힌트 한 줄로 남기는 익명 크리스마스 편지",
+      "link": "https://news.hada.io/topic?id=38167",
+      "published_at": "2026-12-01T10:24:04+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Supabase RPC",
+        "Serverless Architecture",
+        "Web Development Stack"
+      ],
+      "one_line": "Supabase와 Cloudflare를 활용하여 로그인 없이 익명으로 메시지를 주고받는 크리스마스 웹 서비스 구현 사례",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "2027년 AI 엔지니어가 되는 가장 빠른 방법 - 전 Codex 개발자의 조언 [영상]",
+      "link": "https://news.hada.io/topic?id=38169",
+      "published_at": "2026-12-01T11:10:01+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Applied AI Engineering",
+        "System Design",
+        "Quantitative Impact"
+      ],
+      "one_line": "실제 문제 해결 경험과 정량적 성과를 강조하는 것이 AI 엔지니어 채용의 핵심이다.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: SUNO 가사 다운로더 - Suno 곡 가사를 SRT·LRC 자막으로 한 번에 저장하는 크롬 확장",
+      "link": "https://news.hada.io/topic?id=38171",
+      "published_at": "2026-12-01T11:17:57+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Browser Extension",
+        "DOM Manipulation",
+        "Local File Processing"
+      ],
+      "one_line": "Suno의 가사를 SRT/LRC 형식으로 추출해주는 브라우저 확장 프로그램 개발 사례.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "The Last Boring Slide - 스스로 고쳐 쓰는 AI 발표 자료",
+      "link": "https://news.hada.io/topic?id=38172",
+      "published_at": "2026-12-01T11:20:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "AI-Assisted Content Creation",
+        "Interactive Presentation",
+        "AI Alignment"
+      ],
+      "one_line": "AI를 활용해 40분 만에 제작한 인터랙티브 3D 발표 자료 사례.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: HimitsuObfuscator - LLVM 17 기반의 GPL 제약 없는 화이트리스트 방식 C/C++ 난독화 도구",
+      "link": "https://news.hada.io/topic?id=38178",
+      "published_at": "2026-12-01T13:23:42+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Code Obfuscation",
+        "LLVM Pass",
+        "Software Security"
+      ],
+      "one_line": "안정성과 라이선스 자유도를 확보한 LLVM 기반 C/C++ 난독화 도구.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "usb2shell: USB 연결만으로 Linux에서 root 권한 획득",
+      "link": "https://news.hada.io/topic?id=38179",
+      "published_at": "2026-12-01T13:32:50+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Kernel Vulnerability",
+        "SCSI Core",
+        "Privilege Escalation"
+      ],
+      "one_line": "Linux 커널의 USB SCSI 드라이버 취약점(CVE-2026-98232)으로 인한 root 권한 탈취 주의.",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: Unmouse - 마우스 클릭을 대신해주는 MacOS 단축키 유틸",
+      "link": "https://news.hada.io/topic?id=38180",
+      "published_at": "2026-12-01T14:14:45+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Keyboard-driven workflow",
+        "macOS Accessibility API"
+      ],
+      "one_line": "macOS에서 키보드만으로 마우스 클릭을 대체하는 오픈소스 유틸리티 Unmouse",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "트레이딩 주문 UI에서 찾은 위험한 동작 5가지와 고친 방법",
+      "link": "https://news.hada.io/topic?id=38181",
+      "published_at": "2026-12-01T15:03:22+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Consistency",
+        "Race Condition",
+        "State Management"
+      ],
+      "one_line": "트레이딩 UI 개발 시 발생하기 쉬운 데이터 정합성 및 상태 관리 오류 사례",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 국내 스타벅스 와이파이 인증창 스킵하고 바로 연결시켜주는 macOS 도구 만들었습니다",
+      "link": "https://news.hada.io/topic?id=38182",
+      "published_at": "2026-12-01T15:09:03+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Network Automation",
+        "macOS CLI Tool"
+      ],
+      "one_line": "스타벅스 와이파이 인증창을 자동으로 스킵해주는 macOS용 자동화 도구",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "논문 작성은 더 이상 능력의 신호가 아니다",
+      "link": "https://news.hada.io/topic?id=38183",
+      "published_at": "2026-12-01T15:32:50+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "AI-assisted Research"
+      ],
+      "one_line": "AI 에이전트의 발전으로 인한 논문 작성의 가치 변화와 지식 생산 패러다임의 전환",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-01T18:46:25.089325+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: KoTag Guard - 위인명과 고객명을 구분해 마스킹하는 로컬 한국어 LLM 프록시",
+      "link": "https://news.hada.io/topic?id=38185",
+      "published_at": "2026-12-01T17:37:11+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM Proxy",
+        "PII Masking",
+        "Local LLM"
+      ],
+      "one_line": "개인정보와 일반 명사를 구분하여 마스킹하는 로컬 한국어 LLM 프록시 KoTag Guard",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-11-30T11:27:31.047906+09:00",
       "company": "당근",
       "title": "당근의 웹 사용자 행동 로그 수집: KarrotAnalytics Web SDK 개발기",
@@ -7746,247 +7983,7 @@
       ],
       "one_line": "AI 에이전트의 반복 작업 중단 문제를 해결하기 위한 모니터링 및 자동화 전략",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-27T09:15:37.575863+09:00",
-      "company": "GeekNews",
-      "title": "어텐션이 필요한 것은 아니다 (2025)",
-      "link": "https://news.hada.io/topic?id=36046",
-      "published_at": "2026-10-26T23:03:15+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Grassmann 다양체",
-        "시퀀스 모델링",
-        "어텐션 메커니즘"
-      ],
-      "one_line": "어텐션 메커니즘을 대체하기 위한 Grassmann 다양체 기반의 새로운 시퀀스 모델 연구",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Cohere, Rerank 5 공개 - 검색 결과 재정렬부터 문서 속 핵심 구절 추출까지",
-      "link": "https://news.hada.io/topic?id=35959",
-      "published_at": "2026-10-25T15:34:52+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Rerank",
-        "RAG",
-        "Context Focus"
-      ],
-      "one_line": "Cohere가 검색 품질과 구절 추출 기능을 강화한 Rerank 5를 공개했습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Ask GN: 대화가 길어지면 AI가 점점 멍청해지는거 같은데 뭔 문제에요?",
-      "link": "https://news.hada.io/topic?id=35961",
-      "published_at": "2026-10-25T16:28:49+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Context Window",
-        "Prompt Engineering",
-        "Session Management"
-      ],
-      "one_line": "LLM 대화가 길어질 때 발생하는 성능 저하 문제를 해결하기 위한 실무적 관리 팁입니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Qwen3.8-27B 모델 5개, GVS5H 하네스로 Fable 5에 필적하는 성능 달성",
-      "link": "https://news.hada.io/topic?id=35963",
-      "published_at": "2026-10-25T16:37:06+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Orchestration",
-        "Multi-Agent System"
-      ],
-      "one_line": "학습 없이 여러 모델 인스턴스를 협업시키는 GVS5H 하네스로 코딩 성능을 극대화했습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Cerebras, 조 단위 파라미터 AI 모델 배포",
-      "link": "https://news.hada.io/topic?id=35965",
-      "published_at": "2026-10-25T18:34:04+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Wafer-Scale Engine",
-        "Pipeline Parallelism",
-        "SRAM"
-      ],
-      "one_line": "Cerebras가 웨이퍼 스케일 엔진을 활용해 수조 파라미터 모델을 초고속으로 배포하는 기술을 공개했습니다.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Corgi - 여러 AI 코딩 에이전트를 한눈에 관리하는 터미널 도구",
-      "link": "https://news.hada.io/topic?id=35971",
-      "published_at": "2026-10-25T21:37:48+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Terminal Multiplexer",
-        "AI Coding Agent",
-        "Developer Productivity"
-      ],
-      "one_line": "여러 AI 코딩 에이전트를 터미널에서 통합 관리하는 도구 Corgi가 공개되었습니다.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Bbtree: 가장 빠른 정렬 맵",
-      "link": "https://news.hada.io/topic?id=35973",
-      "published_at": "2026-10-25T22:40:00+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Cache-conscious B-tree",
-        "LSM Tree Memtable",
-        "Asynchronous Memory Access Chaining"
-      ],
-      "one_line": "Rust 기반의 고성능 정렬 맵 'bbtree'가 캐시 미스 최소화와 비동기 탐색을 통해 기존 스킵리스트 대비 압도적 성능을 달성함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "연 15만 달러짜리 Looker를 AI가 만든 HTML 대시보드로 대체할 수 있을까?",
-      "link": "https://news.hada.io/topic?id=35975",
-      "published_at": "2026-10-25T23:39:16+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic BI",
-        "Semantic Layer",
-        "Defense in Depth (Dashboard Security)"
-      ],
-      "one_line": "AI 에이전트와 HTML/dbt/Snowflake 조합으로 연 15만 달러 규모의 Looker를 대체한 실무 사례와 보안 설계 원칙.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "Kimi K3.1, Artificial Analysis에서 55점 기록하며 파레토 선에 위치",
-      "link": "https://news.hada.io/topic?id=35984",
-      "published_at": "2026-10-26T03:40:39+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Intelligence Index",
-        "Context Window",
-        "Inference Cost Efficiency"
-      ],
-      "one_line": "Kimi K3.1 Pro가 벤치마크에서 높은 지능 점수를 기록하며 파레토 선에 진입, 가격 대비 성능 효율을 입증함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-26T08:03:03.251124+09:00",
-      "company": "GeekNews",
-      "title": "OpenAI의 프런티어 모델 훈련 환경 보안 강화",
-      "link": "https://news.hada.io/topic?id=35985",
-      "published_at": "2026-10-26T03:43:39+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Sandbox Escape",
-        "Defense in Depth",
-        "Side-channel Attack (Cache Timing)"
-      ],
-      "one_line": "OpenAI가 프런티어 모델 훈련 환경의 보안을 위해 가상머신 격리, 네트워크 통제, 레드팀 공격 실험을 강화함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-25T07:54:50.127151+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: AIDAN - 가입 없이 10문항 무료 연습과 4개 언어 교재",
-      "link": "https://news.hada.io/topic?id=35903",
-      "published_at": "2026-10-24T13:27:21+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 에이전트",
-        "업무 자동화",
-        "프롬프트 엔지니어링"
-      ],
-      "one_line": "가입 없이 AI 기본기부터 에이전트 개발까지 실습할 수 있는 학습 플랫폼 'AIDAN' 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-25T07:54:50.127151+09:00",
-      "company": "GeekNews",
-      "title": "이것이 사이버 보안의 새로운 일상인가?",
-      "link": "https://news.hada.io/topic?id=35907",
-      "published_at": "2026-10-24T15:35:43+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "RCE(원격 코드 실행)",
-        "CVE",
-        "공급망 공격"
-      ],
-      "one_line": "LLM이 취약점 분석 및 공격 코드 생성 속도를 가속화하며 보안 패치 대응의 중요성이 커짐",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-25T07:54:50.127151+09:00",
-      "company": "GeekNews",
-      "title": "CVE Tracker - 1999년부터의 CVE 공개 건수를 시각화하는 대시보드",
-      "link": "https://news.hada.io/topic?id=35908",
-      "published_at": "2026-10-24T16:33:11+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE",
-        "CVSS",
-        "데이터 시각화"
-      ],
-      "one_line": "1999년부터의 CVE 공개 건수를 시각화하여 보안 트렌드를 파악할 수 있는 대시보드",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-25T07:54:50.127151+09:00",
-      "company": "GeekNews",
-      "title": "진화하는 위협: Node, Python 등에서 원격 코드 실행을 일으키는 http2shell",
-      "link": "https://news.hada.io/topic?id=35909",
-      "published_at": "2026-10-24T16:36:11+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "RCE",
-        "Brotli",
-        "메모리 안전성"
-      ],
-      "one_line": "Brotli 압축 라이브러리의 메모리 안전성 결함으로 인한 HTTP2Shell(RCE) 취약점 주의",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-25T07:54:50.127151+09:00",
-      "company": "GeekNews",
-      "title": "분산 SQLite의 12년",
-      "link": "https://news.hada.io/topic?id=35911",
-      "published_at": "2026-10-24T17:32:35+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "분산 데이터베이스",
-        "Raft",
-        "CRDT"
-      ],
-      "one_line": "rqlite부터 클라우드 서비스까지, 분산 SQLite 아키텍처의 12년 발전 과정 요약",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-11-30T11:27:31.047906+09:00"
+  "updated_at": "2026-12-01T18:46:25.089325+09:00"
 }
