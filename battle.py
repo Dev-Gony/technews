@@ -386,8 +386,13 @@ def main():
     answers, times = ask_both(battle["prompt"])
     print(f"Claude ({times[CLAUDE_LABEL]}초): {answers[CLAUDE_LABEL]}\nGemini ({times[GEMINI_LABEL]}초): {answers[GEMINI_LABEL]}")
     truth, result = grade(battle.get("check"), answers)
-    extra = follow_ups(battle, answers, {"truth": truth, "result": result})
-    print(f"해명: {extra['explain']}\n점수: {extra['rating']}")
+    try:
+        extra = follow_ups(battle, answers, {"truth": truth, "result": result})
+        print(f"해명: {extra['explain']}\n점수: {extra['rating']}")
+    except Exception as error:
+        # 무료 Gemini가 붐벼서 뒤 턴을 못 받으면, 첫 답까지만으로 만든다 (영상을 거르지 않게)
+        print(f"해명·점수 턴을 못 받아 첫 답까지만 씁니다: {error}")
+        extra = None
     script, grading = build_script(battle, answers, times, extra)
     shorts.save_json(os.path.join(work_dir, "answers.json"),
                      {"battle": battle, "answers": answers, "times": times, "grading": grading, "follow_ups": extra})
