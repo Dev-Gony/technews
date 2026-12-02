@@ -10,6 +10,7 @@
 import argparse
 import os
 import re
+import shutil
 import urllib.parse
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -63,10 +64,31 @@ def first_number(text):
     return float(match.group()) if match else None
 
 
+SERIES_BY_KIND = {
+    "dadjoke": "AI 아재개그 대결",
+    "nonsense": "AI 개멍청 테스트",
+    "quiz": "AI 개멍청 테스트",
+    "mission": "AI 병맛 미션",
+}
+
+# 정답이 없는 문제(아재개그·미션)에서 답 뒤에 붙는 반응 자막. AI를 놀리는 농담이지 사실 주장이 아니다.
+FUNNY_REACTIONS = ["(정적…)", "(진지함)", "(웃으라고 한 거지?)", "(나름 뿌듯)", "(썰렁)", "(이게 맞나)", "(자신감 무엇)"]
+
+
+def normalize(text):
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", text or "").lower()
+
+
 def grade(check, answers):
-    """정답이 있는 문제만 채점. 돌려주는 값: (정답 문자열, {이름: 맞았나}). 채점할 수 없으면 (None, {})."""
+    """정답이 있는 문제만 채점. 돌려주는 값: (화면에 쓸 정답, {이름: 맞았나}). 채점할 수 없으면 (None, {})."""
     if not check:
         return None, {}
+
+    if check["type"] == "nonsense":
+        # 넌센스 퀴즈: 우리 목록의 정답(여러 표기 허용)이 답 안에 들어 있으면 정답
+        accepted = [normalize(answer) for answer in check["answers"]]
+        shown = check.get("show") or check["answers"][0]
+        return shown, {name: any(word in normalize(answer) for word in accepted) for name, answer in answers.items()}
 
     if check["type"] == "count":
         truth = float(check["text"].count(check["char"]))
@@ -89,71 +111,145 @@ def speak_seconds(value):
     return f"{value:g}초"
 
 
-def speed_bars(times):
-    """둘 다 맞혔을 때 화면: 두 AI의 걸린 시간 막대 (짧을수록 빠름)."""
-    names = (CLAUDE_LABEL, GEMINI_LABEL)
-    return {"type": "compare", "label": "답 받기까지 걸린 시간",
-            "bars": [{"label": name, "value": times[name], "display": speak_seconds(times[name])} for name in names],
-            # 짧을수록 빠르다: 더 빠른 쪽을 강조
-            "focus": min(range(len(names)), key=lambda index: times[names[index]])}
+def verdict_of(truth, result, times):
+    """(말할 문장, 화면 스티커 글씨, 둘 다 틀렸나)."""
+    spoken = {CLAUDE_LABEL: "클로드", GEMINI_LABEL: "제미나이"}
+
+    if truth is None:
+        return "누가 더 웃겨요? / 댓글로 골라 주세요.", "누가 더 웃겨요?\n댓글로 투표!", False
+
+    winners = [name for name, ok in result.items() if ok]
+
+    if len(winners) == 2:
+        # 둘 다 맞히면 승부는 빠르기로 (11/28 사용자)
+        fast, slow = sorted(winners, key=lambda name: times[name])
+        gap = round(times[slow] - times[fast], 1)
+
+        if gap <= 0:
+            return f"정답은 {truth}. / 둘 다 정답!", f"둘 다 정답!\n정답: {truth}", False
+
+        return (f"정답은 {truth}. / 둘 다 맞혔는데 / {spoken[fast]}가 {speak_seconds(gap)} 더 빨랐어요.",
+                f"{fast} 승!\n{speak_seconds(gap)} 더 빠름", False)
+
+    if winners:
+        return f"정답은 {truth}. / {spoken[winners[0]]}만 맞혔어요!", f"{winners[0]} 승!\n정답: {truth}", False
+
+    return f"정답은 {truth}. / 둘 다 땡!", f"둘 다 땡!\n정답: {truth}", True
 
 
 def build_script(battle, answers, times):
+    """채팅형 쇼츠 대본. 돌려주는 값: (script, grading). cut마다 role이 있다 (hook/question/Claude/Gemini/verdict/cta)."""
     truth, result = grade(battle.get("check"), answers)
-    claude, gemini = answers[CLAUDE_LABEL], answers[GEMINI_LABEL]
+    say, sticker, all_wrong = verdict_of(truth, result, times)
+    kind = battle.get("kind") or ("nonsense" if (battle.get("check") or {}).get("type") == "nonsense" else "mission")
+    verb = "내 봤어요." if kind in ("nonsense", "quiz") else "시켜 봤어요."
+    question = battle["cover"].replace("\n", " ")
+
+    def cut(role, line, emphasis=()):
+        return {"role": role, "line": shorts.speakable_numbers(line), "emphasis": list(emphasis), "heading": "", "section": "",
+                "visual": {"type": "none"}}
+
     cuts = [
-        {"line": f"AI 두 개한테 / {battle['hook']} / 시켜 봤어요.", "emphasis": [], "heading": "", "section": "",
-         "visual": {"type": "hook"}},
-        {"line": "같은 문제를 / 클로드와 제미나이에게 / 똑같이 줬어요.", "emphasis": [], "heading": "같은 문제,\n두 AI",
-         "section": "대결", "visual": {"type": "scene3d", "scene": "chat3d",
-                                      "beats": [{"target": "white", "label": "Claude"}, {"target": "blue", "label": "Gemini"},
-                                                {"target": "typing", "label": "생각 중"}]}},
-        # 대사는 짧게(커버 문구), 화면 카드에는 두 AI에게 준 문제 원문 그대로
-        {"line": f"문제는요, / {chunk_line(battle['cover'].replace(chr(10), ' '))}", "emphasis": [], "heading": "오늘의 문제", "section": "문제",
-         "visual": {"type": "quote", "quote": battle["prompt"], "label": "같은 문제를 그대로 줬어요"}},
-        {"line": f"먼저 클로드. / {chunk_line(claude)}", "emphasis": [], "heading": "클로드의 답", "section": "Claude",
-         "visual": {"type": "chat", "label": CLAUDE_LABEL, "quote": claude,
-                    "value": f"Claude {shorts.CANDIDATE_MODEL.title()} · {speak_seconds(times[CLAUDE_LABEL])} 걸림"}},
-        {"line": f"제미나이는요, / {chunk_line(gemini)}", "emphasis": [], "heading": "제미나이의 답", "section": "Gemini",
-         "visual": {"type": "chat", "label": GEMINI_LABEL, "quote": gemini,
-                    "value": f"{shorts.GEMINI_SCRIPT_MODEL} · {speak_seconds(times[GEMINI_LABEL])} 걸림"}},
+        cut("hook", f"AI 두 개한테 / {battle['hook']} / {verb}"),
+        cut("question", chunk_line(question)),
+        cut(CLAUDE_LABEL, f"클로드는요, / {chunk_line(answers[CLAUDE_LABEL])}"),
+        cut(GEMINI_LABEL, f"제미나이는요, / {chunk_line(answers[GEMINI_LABEL])}"),
+        cut("verdict", say, [truth] if truth else []),
     ]
 
     if truth is not None:
-        winners = [name for name, ok in result.items() if ok]
-        spoken = {CLAUDE_LABEL: "클로드", GEMINI_LABEL: "제미나이"}
+        cuts.append(cut("cta", "AI 솔직히 / 좀 멍청하죠? / 정답 알면 댓글로!" if all_wrong else "여러분은 / 바로 맞히셨나요? / 댓글로 알려 주세요."))
 
-        if len(winners) == 2:
-            # 둘 다 맞히면 승부는 빠르기로 (11/28 사용자: 둘 다 정답이면 걸린 시간으로)
-            fast, slow = sorted(winners, key=lambda name: times[name])
-            gap = round(times[slow] - times[fast], 1)
-            verdict = f"둘 다 정답! / 그런데 {spoken[fast]}가 / {speak_seconds(gap)} 더 빨랐어요." if gap > 0 else "둘 다 정답, / 시간도 똑같았어요."
-        elif winners:
-            verdict = f"{spoken[winners[0]]} 승!"
-        else:
-            verdict = "둘 다 틀렸어요."
-        cuts.append({"line": f"정답은 / {truth}. / {verdict}", "emphasis": [truth], "heading": f"정답 {truth}", "section": "채점",
-                     # 둘 다 맞히면 걸린 시간 막대로 빠르기를 보여 주고, 아니면 정답을 처음부터 그대로 (숫자 카운트업은 중간에 틀린 숫자가 보임)
-                     "visual": speed_bars(times) if len(winners) == 2 else {"type": "keywords", "items": [f"정답 {truth}"]}})
-        cuts.append({"line": "여러분은 / 바로 맞히셨나요? / 댓글로 알려 주세요.", "emphasis": [], "heading": "여러분은\n맞혔나요?",
-                     "section": "정리", "visual": {"type": "none"}})
-    else:
-        cuts.append({"line": "여러분이 보기엔 / 누가 이겼나요? / 댓글로 골라 주세요.", "emphasis": [], "heading": "누가\n이겼나요?",
-                     "section": "투표", "visual": {"type": "none"}})
-
+    series = SERIES_BY_KIND.get(kind, "AI 대결")
     script = {
         "title": battle["title"],
-        "question": battle["prompt"][:30],
         "cover": battle["cover"],
-        "summary": f"같은 문제를 Claude({shorts.CANDIDATE_MODEL})와 Gemini({shorts.GEMINI_SCRIPT_MODEL})에게 그대로 주고 받은 답을 그대로 보여 줍니다.",
-        "tips": [],
-        "caution": "",
-        "hashtags": ["AI대결", "Claude", "Gemini", "AI", "챗봇"],
+        "series": series,
+        "hashtags": ["AI개멍청", "넌센스퀴즈" if kind in ("nonsense", "quiz") else "아재개그" if kind == "dadjoke" else "AI병맛", "Claude", "Gemini", "AI"],
+        "sticker": sticker,
         "cuts": cuts,
     }
-    script = shorts.validate_script(script)
-    script["series"] = "AI 대결"
-    return script, {"truth": truth, "result": result}
+    return script, {"truth": truth, "result": result, "all_wrong": all_wrong}
+
+
+def build_chat_props(script, battle, answers, times, grading, narration_path, cut_words, run_name):
+    """ChatShort(video/src/chat/ChatShort.tsx) props. 말풍선·반응·자막 타이밍은 내레이션 단어 시각에 맞춘다."""
+    public_dir = os.path.join(shorts.VIDEO_PROJECT_DIR, "public", run_name)
+    os.makedirs(public_dir, exist_ok=True)
+    shutil.copyfile(narration_path, os.path.join(public_dir, "narration.mp3"))
+
+    total = shorts.ms_to_frame(shorts.audio_duration(narration_path) * 1000 + 900)
+    cuts = script["cuts"]
+    starts = [0] + [shorts.ms_to_frame(words[0]["startMs"]) if words else 0 for words in cut_words[1:]]
+    ends = starts[1:] + [total]
+    role_at = {cut["role"]: index for index, cut in enumerate(cuts)}
+    messages, reactions, sfx, captions = [], [], [{"src": "sfx/impact.wav", "from": 0, "volume": 0.45}], []
+
+    for index, (cut, words) in enumerate(zip(cuts, cut_words)):
+        chunks = shorts.caption_chunks(words, cut["emphasis"], shorts.caption_segments(cut))
+        froms = [shorts.ms_to_frame(chunk["startMs"]) for chunk in chunks]
+
+        for number, chunk in enumerate(chunks):
+            to = froms[number + 1] if number + 1 < len(froms) else ends[index]
+            captions.append({"text": chunk["text"], "from": froms[number], "to": max(to, froms[number] + 1), "emphasis": chunk["emphasis"]})
+
+    question_at = starts[role_at["question"]]
+    # 두 AI에게 준 문제 문장 그대로 (넌센스 퀴즈라는 말까지)
+    messages.append({"who": "me", "text": battle["prompt"], "from": question_at})
+    sfx.append({"src": "sfx/pop.wav", "from": question_at, "volume": 0.4})
+    model = {CLAUDE_LABEL: f"{shorts.CANDIDATE_MODEL.title()} · {speak_seconds(times[CLAUDE_LABEL])}",
+             GEMINI_LABEL: f"{shorts.GEMINI_SCRIPT_MODEL} · {speak_seconds(times[GEMINI_LABEL])}"}
+    funny = sum(ord(ch) for ch in battle["id"])
+
+    for number, name in enumerate((CLAUDE_LABEL, GEMINI_LABEL)):
+        at = starts[role_at[name]]
+        length = max(ends[role_at[name]] - at, 20)
+        type_frames = max(int(length * 0.5), 8)
+        stamp = None if grading["truth"] is None else ("right" if grading["result"].get(name) else "wrong")
+        messages.append({"who": name, "text": answers[name], "from": at, "typeFrames": type_frames, "meta": model[name],
+                         **({"stamp": stamp} if stamp else {})})
+        sfx.append({"src": "sfx/pop.wav", "from": at, "volume": 0.35})
+        done = at + 10 + type_frames + 6
+
+        if stamp == "wrong":
+            reactions.append({"text": "(??????)", "from": done, "color": "#FF4D4D"})
+            sfx.append({"src": "sfx/impact.wav", "from": done, "volume": 0.6})
+        elif stamp == "right":
+            reactions.append({"text": "(오… 맞힘)", "from": done, "color": "#3DDC84"})
+            sfx.append({"src": "sfx/chime.wav", "from": done, "volume": 0.5})
+        else:
+            reactions.append({"text": FUNNY_REACTIONS[(funny + number) % len(FUNNY_REACTIONS)], "from": done})
+
+    verdict_at = starts[role_at["verdict"]]
+    sfx.append({"src": "sfx/whoosh1.wav", "from": max(verdict_at - 3, 0), "volume": 0.35})
+
+    return {
+        "tag": f"{shorts.CHANNEL_NAME.upper()} · {script['series']}",
+        "title": [line.strip() for line in battle["cover"].split("\n") if line.strip()][:2],
+        "room": "AI 단톡방",
+        "messages": messages,
+        "reactions": reactions,
+        "captions": captions,
+        "verdict": {"text": script["sticker"], "from": verdict_at},
+        "audio": f"{run_name}/narration.mp3",
+        "sfx": sfx,
+        "durationInFrames": total,
+    }
+
+
+def render_chat(props, work_dir, output_path, run_name):
+    """ChatShort 렌더 → 배경음. 렌더용 public 폴더는 끝나면 지운다."""
+    import bgm
+
+    bgm.write_sfx(os.path.join(shorts.VIDEO_PROJECT_DIR, "public", "sfx"))
+    rendered = os.path.join(work_dir, "rendered.mp4")
+
+    try:
+        shorts.render_with_remotion(props, work_dir, rendered, composition="ChatShort")
+    finally:
+        shutil.rmtree(os.path.join(shorts.VIDEO_PROJECT_DIR, "public", run_name), ignore_errors=True)
+
+    return shorts.add_bgm(rendered, work_dir, output_path) if shorts.BGM_VOLUME > 0 else rendered
 
 
 def build_description(script, battle, answers, grading, times):
@@ -211,8 +307,9 @@ def main():
 
     voice = shorts.GEMINI_TTS_VOICES[0]
     narration, cut_words, voice = shorts.synthesize_narration(script["cuts"], work_dir, voice)
-    source_label = "AI 대결 · 실제 답 그대로"
-    video = shorts.build_video(script, narration, cut_words, source_label, work_dir, os.path.join(work_dir, "short.mp4"))
+    run_name = f"run-battle-{battle['id']}"
+    props = build_chat_props(script, battle, answers, times, grading, narration, cut_words, run_name)
+    video = render_chat(props, work_dir, os.path.join(work_dir, "short.mp4"), run_name)
     description = build_description(script, battle, answers, grading, times)
     report = shorts.probe_video(video)
     problems = shorts.find_video_problems(report, [("제목", script["title"]), ("설명란", description),
@@ -244,12 +341,7 @@ def main():
     video_id, privacy = shorts.youtube_upload_file(video, metadata)
     note = ""
 
-    if shorts.THUMBNAIL_ENABLED:
-        try:
-            problem = shorts.set_youtube_thumbnail(video_id, shorts.render_thumbnail(script, work_dir))
-        except Exception as error:
-            problem = str(error)
-        note = "" if problem is None else f"\n썸네일 적용 실패: {problem}"
+    # 채팅형 쇼츠는 잡지 썸네일과 화면이 달라서 썸네일을 따로 넣지 않는다 (YouTube가 영상 장면에서 고른다)
 
     when = f"예약 공개 {publish_at:%m/%d %H:%M} KST" if publish_at else privacy
     print(f"업로드 완료 ({when}): https://youtu.be/{video_id}{note}")
@@ -260,7 +352,7 @@ def main():
         "title": script["title"],
         "video_id": video_id,
         "voice": voice,
-        "series": "AI 대결",
+        "series": script["series"],
         **({"publish_at": publish_at.isoformat()} if publish_at else {}),
     })
     shorts.save_json(shorts.SHORTS_HISTORY_FILE, history)

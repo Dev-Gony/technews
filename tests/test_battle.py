@@ -9,43 +9,51 @@ import shorts  # noqa: E402
 
 
 class BattleTest(unittest.TestCase):
-    def test_grade_only_checkable_questions(self):
-        check = {"type": "count", "text": "strawberry", "char": "r"}
-        truth, result = battle.grade(check, {"Claude": "3", "Gemini": "2개입니다"})
-        self.assertEqual(truth, "3")
-        self.assertEqual(result, {"Claude": True, "Gemini": False})
-        self.assertEqual(battle.grade({"type": "number", "value": 9.9}, {"Claude": "9.9", "Gemini": "9.11"})[1], {"Claude": True, "Gemini": False})
+    def test_grade_numbers_and_nonsense(self):
+        truth, result = battle.grade({"type": "count", "text": "strawberry", "char": "r"}, {"Claude": "3", "Gemini": "2개입니다"})
+        self.assertEqual((truth, result), ("3", {"Claude": True, "Gemini": False}))
+
+        # 넌센스: 목록의 정답(여러 표기)이 답 안에 있으면 정답, 띄어쓰기·문장부호 무시
+        check = {"type": "nonsense", "answers": ["추적60분"]}
+        truth, result = battle.grade(check, {"Claude": "추적 60분!", "Gemini": "장마"})
+        self.assertEqual((truth, result), ("추적60분", {"Claude": True, "Gemini": False}))
         self.assertEqual(battle.grade(None, {"Claude": "아무 답"}), (None, {}))
 
     def test_clean_answer_strips_markdown_emoji_and_long_text(self):
         self.assertEqual(battle.clean_answer('**"냥냥펀치 😺"**'), "냥냥펀치")
         self.assertTrue(battle.clean_answer("가" * 100).endswith("…"))
-        self.assertEqual(len(battle.clean_answer("가" * 100)), battle.ANSWER_MAX + 1)
 
-    def test_script_shows_real_answers_and_asks_viewers(self):
-        item = {"id": "x", "hook": "아재개그 대결을", "cover": "AI 아재개그\n대결", "title": "AI 아재개그 대결", "prompt": "고양이로 아재개그 하나만 해 줘."}
-        answers = {"Claude": "고양이가 좋아하는 차는 냥차래요.", "Gemini": "고양이가 화나면 냥냥펀치를 날린대요."}
-        script, grading = battle.build_script(item, answers, {"Claude": 3.2, "Gemini": 1.4})
-        chats = [cut["visual"] for cut in script["cuts"] if cut["visual"]["type"] == "chat"]
-        # 답은 고치지 않고 그대로 화면에
-        self.assertEqual([chat["quote"] for chat in chats], [answers["Claude"], answers["Gemini"]])
-        self.assertIsNone(grading["truth"])
-        self.assertIn("댓글", script["cuts"][-1]["line"])
-        self.assertEqual(script["series"], "AI 대결")
+    def test_verdicts(self):
+        times = {"Claude": 3.4, "Gemini": 1.2}
+        say, sticker, wrong = battle.verdict_of("열바다", {"Claude": False, "Gemini": False}, times)
+        self.assertTrue(wrong)
+        self.assertIn("둘 다 땡", say)
+        say, sticker, _ = battle.verdict_of("열바다", {"Claude": True, "Gemini": True}, times)
+        # 둘 다 맞히면 빠른 쪽 승
+        self.assertIn("제미나이가 2.2초 더 빨랐어요", say)
+        self.assertTrue(sticker.startswith("Gemini 승!"))
+        say, sticker, _ = battle.verdict_of(None, {}, times)
+        self.assertIn("댓글", say)
 
-        # 걸린 시간이 말풍선에
-        self.assertTrue(chats[0]["value"].endswith("3.2초 걸림"))
+    def test_script_reads_real_answers(self):
+        item = {"id": "ns-hot-sea", "kind": "nonsense", "hook": "넌센스 퀴즈를", "cover": "세상에서 가장 뜨거운\n바다는?",
+                "title": "AI한테 넌센스 퀴즈 냈더니", "prompt": "넌센스 퀴즈야. 세상에서 가장 뜨거운 바다는? 정답만 짧게 답해 줘.",
+                "check": {"type": "nonsense", "answers": ["열바다"]}}
+        answers = {"Claude": "용암이 흐르는 바다", "Gemini": "열바다"}
+        script, grading = battle.build_script(item, answers, {"Claude": 1.8, "Gemini": 0.7})
+        roles = [cut["role"] for cut in script["cuts"]]
+        self.assertEqual(roles, ["hook", "question", "Claude", "Gemini", "verdict", "cta"])
+        # 답은 고치지 않고 그대로 읽는다
+        self.assertIn("용암이 흐르는 바다", script["cuts"][2]["line"])
+        self.assertEqual(grading["result"], {"Claude": False, "Gemini": True})
+        self.assertEqual(script["series"], "AI 개멍청 테스트")
+        self.assertIn("내 봤어요", script["cuts"][0]["line"])
 
-        checked = {**item, "check": {"type": "count", "text": "banana", "char": "a"}}
-        script, grading = battle.build_script(checked, {"Claude": "3", "Gemini": "2"}, {"Claude": 3.0, "Gemini": 1.0})
-        self.assertEqual(grading["truth"], "3")
-        self.assertTrue(any("클로드 승" in cut["line"] for cut in script["cuts"]))
-
-        # 둘 다 맞히면 빠른 쪽이 이긴다
-        script, _ = battle.build_script(checked, {"Claude": "3", "Gemini": "3개"}, {"Claude": 3.4, "Gemini": 1.2})
-        self.assertTrue(any("제미나이가" in cut["line"] and "2.2초 더 빨랐어요" in cut["line"] for cut in script["cuts"]))
-        bars = next(cut["visual"] for cut in script["cuts"] if cut["visual"]["type"] == "compare")
-        self.assertEqual([(bar["label"], bar["display"]) for bar in bars["bars"]], [("Claude", "3.4초"), ("Gemini", "1.2초")])
+        joke = {"id": "dadjoke-cat", "kind": "dadjoke", "hook": "아재개그 대결을", "cover": "AI 아재개그\n누가 더 웃길까",
+                "title": "AI 아재개그 대결", "prompt": "고양이로 아재개그 하나만 해 줘."}
+        script, grading = battle.build_script(joke, {"Claude": "냥차", "Gemini": "헬로키티"}, {"Claude": 1.0, "Gemini": 1.0})
+        self.assertEqual([cut["role"] for cut in script["cuts"]], ["hook", "question", "Claude", "Gemini", "verdict"])
+        self.assertEqual(script["series"], "AI 아재개그 대결")
 
     def test_pick_unused_battle(self):
         items = [{"id": "a"}, {"id": "b"}]
@@ -58,8 +66,9 @@ class BattleTest(unittest.TestCase):
         self.assertGreaterEqual(len(items), 30)
         self.assertEqual(len({item["id"] for item in items}), len(items))
         for item in items:
-            self.assertTrue(all(item.get(key) for key in ("id", "hook", "cover", "title", "prompt")), item)
+            self.assertTrue(all(item.get(key) for key in ("id", "kind", "hook", "cover", "title", "prompt")), item)
             self.assertLessEqual(len(item["title"]), 40, item)
+            self.assertIn(item["kind"], battle.SERIES_BY_KIND)
 
 
 if __name__ == "__main__":

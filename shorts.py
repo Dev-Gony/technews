@@ -2796,7 +2796,7 @@ def render_attempts(props):
     return attempts
 
 
-def render_with_remotion(props, work_dir, output_path):
+def render_with_remotion(props, work_dir, output_path, composition="Short"):
     npx = shutil.which("npx")
 
     if not npx:
@@ -2808,7 +2808,7 @@ def render_with_remotion(props, work_dir, output_path):
     for attempt, (name, extra, attempt_props) in enumerate(render_attempts(props), start=1):
         save_json(props_path, attempt_props)
         command = [
-            npx, "remotion", "render", "src/index.ts", "Short",
+            npx, "remotion", "render", "src/index.ts", composition,
             os.path.abspath(output_path),
             f"--props={props_path}",
             # YouTube가 다시 압축해도 글자·3D 경계가 뭉개지지 않게 원본 화질을 높게 (기본 crf 18)
