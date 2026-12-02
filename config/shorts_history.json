@@ -2150,5 +2150,160 @@
     "voice": "Leda",
     "series": "AI 대결",
     "publish_at": "2026-12-02T12:00:00+09:00"
+  },
+  {
+    "date": "2026-12-01",
+    "link": "https://news.hada.io/topic?id=38182",
+    "title": "스벅 와이파이 동의 창, 이제 안 눌러도 되는 법",
+    "video_id": "F49pct-6Wvg",
+    "voice": "Leda",
+    "publish_at": "2026-12-02T18:00:00+09:00",
+    "series": "써먹는 AI",
+    "pick_score": 5,
+    "script": {
+      "title": "스벅 와이파이 동의 창, 이제 안 눌러도 되는 법",
+      "cover": "와이파이 동의 버튼\n대신 눌러 준대요",
+      "style": "news",
+      "series": "써먹는 AI",
+      "cuts": [
+        {
+          "line": "스벅 와이파이 / 동의 버튼을 / 대신 눌러 준대요.",
+          "emphasis": [
+            "대신"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "스벅 와이파이 / 동의 창을 / 알아서 넘겨요.",
+          "emphasis": [
+            "동의"
+          ],
+          "heading": "동의 창을\n알아서 넘긴다",
+          "section": "무슨 일",
+          "visual": {
+            "type": "image",
+            "image": "img1",
+            "label": "freepass-wifi"
+          }
+        },
+        {
+          "line": "내 대신 / 심부름 꼬마가 / 버튼을 눌러 줘요.",
+          "emphasis": [
+            "심부름 꼬마"
+          ],
+          "heading": "꼬마가 버튼을\n대신 누른다",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "terminal3d",
+            "beats": [
+              {
+                "target": "red",
+                "label": "나"
+              },
+              {
+                "target": "white",
+                "label": "심부름 꼬마"
+              },
+              {
+                "target": "terminal",
+                "label": "버튼"
+              }
+            ]
+          }
+        },
+        {
+          "line": "다른 와이파이에선 / 아무 요청도 안 보내요.",
+          "emphasis": [
+            "다른 와이파이"
+          ],
+          "heading": "스벅에서만\n움직인다",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "terminal3d",
+            "beats": [
+              {
+                "target": "blue",
+                "label": "다른 와이파이"
+              },
+              {
+                "target": "terminal",
+                "label": "요청 안 보냄"
+              }
+            ]
+          }
+        },
+        {
+          "line": "설치하고 / 켜면 끝, / 끄는 건 off예요.",
+          "emphasis": [
+            "off"
+          ],
+          "heading": "설치, 켜기,\n끄기",
+          "section": "따라 하기",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "brew로 설치",
+              "on으로 켜기",
+              "off로 끄기"
+            ]
+          }
+        },
+        {
+          "line": "켜 두면 / 직접 누른 것처럼 / KT 약관에 동의해요.",
+          "emphasis": [
+            "KT 약관"
+          ],
+          "heading": "켜기 전에\n약관 먼저",
+          "section": "주의",
+          "visual": {
+            "type": "scene3d",
+            "scene": "terminal3d",
+            "beats": [
+              {
+                "target": "white",
+                "label": "꼬마"
+              },
+              {
+                "target": "red",
+                "label": "나"
+              },
+              {
+                "target": "blue",
+                "label": "KT 약관"
+              }
+            ]
+          }
+        },
+        {
+          "line": "저도 / 오늘 켜 볼래요.",
+          "emphasis": [
+            "오늘"
+          ],
+          "heading": "동의 창 없이\n바로 연결",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "스타벅스 와이파이(KT_starbucks)의 인증 페이지에서 \"무료 인터넷 사용하기\" 버튼을 대신 눌러 주는 macOS 전용 도구 freepass-wifi가 공개됐다. Homebrew로 설치하고 freepass-wifi on으로 켜면 된다.",
+      "images": [
+        {
+          "id": "img1",
+          "url": "https://repository-images.githubusercontent.com/1478526403/082fa275-857b-473f-9838-950a6445adbe",
+          "alt": "원문 대표 이미지",
+          "source": "repository-images.githubusercontent.com",
+          "width": 1080,
+          "height": 540
+        }
+      ]
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
