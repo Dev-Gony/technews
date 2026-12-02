@@ -250,36 +250,99 @@ def build_script(battle, answers, times, extra=None):
     return script, {"truth": truth, "result": result, "all_wrong": all_wrong}
 
 
-TTS_WAITS = [10, 30, 60]
+TTS_WAITS = [30, 60, 90]
+AI_STYLE = ("아래는 두 AI 챗봇의 대화다. Claude는 자신만만한 AI처럼 또박또박 살짝 잘난 척하며, "
+            "Gemini는 엉뚱하고 해맑은 AI처럼 밝고 통통 튀게 읽어 줘:\n")
 
 
-def tts_clip(text, path, speaker):
-    """대사 한 줄을 그 사람 목소리로. 앞뒤 무음은 잘라서 대화가 빠르게 이어지게 한다."""
-    voice, style = VOICES[speaker]
-    raw = path + ".raw.mp3"
+def gemini_speech(text, path, voice=None, speakers=None):
+    """Gemini TTS 한 번 호출 → mp3. speakers가 있으면 두 사람 대화 음성(multiSpeaker, "이름: 대사" 줄)으로 만든다.
+    무료 등급은 호출 수 한도가 작아서(12/02 줄마다 따로 부르다 429) 영상 하나에 두 번만 부른다: 두 AI 대화, 진행자."""
+    import base64
+    import json
+    import urllib.parse
+    import urllib.request
+
+    if speakers:
+        speech = {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [
+            {"speaker": name, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}} for name, voice_name in speakers.items()]}}
+    else:
+        speech = {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}
+
+    body = {"contents": [{"parts": [{"text": text}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": speech}}
+    request = urllib.request.Request(
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{shorts.GEMINI_TTS_MODEL}:generateContent?key={urllib.parse.quote(shorts.GEMINI_API_KEY)}",
+        data=json.dumps(body).encode("utf-8"), headers={"Content-Type": "application/json"}, method="POST")
 
     for attempt in range(len(TTS_WAITS) + 1):
         try:
-            shorts.gemini_tts(text, raw, voice, style=style)
+            with urllib.request.urlopen(request, timeout=300) as response:
+                data = json.loads(response.read().decode("utf-8"))
+            inline = data["candidates"][0]["content"]["parts"][0]["inlineData"]
             break
         except (urllib.error.URLError, TimeoutError, KeyError) as error:
             if attempt == len(TTS_WAITS):
                 raise
-            print(f"TTS 실패({error}), {TTS_WAITS[attempt]}초 뒤 다시 ({speaker})")
+            print(f"TTS 실패({error}), {TTS_WAITS[attempt]}초 뒤 다시")
             time.sleep(TTS_WAITS[attempt])
 
-    trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-    subprocess.run([shorts.ffmpeg_exe(), "-v", "error", "-y", "-i", raw, "-af", trim, "-b:a", "160k", path], check=True, timeout=120)
-    os.remove(raw)
+    rate = re.search(r"rate=(\d+)", inline["mimeType"])
+    pcm = path + ".pcm"
+
+    with open(pcm, "wb") as file:
+        file.write(base64.b64decode(inline["data"]))
+
+    shorts.run_ffmpeg(["-f", "s16le", "-ar", rate.group(1) if rate else "24000", "-ac", "1", "-i", pcm, "-b:a", "160k", path])
+    os.remove(pcm)
+    return path
+
+
+def line_spans(path, lines):
+    """한 음성 파일 안에서 줄마다 (시작 초, 끝 초). 받아쓰기(Whisper) 단어 시점을 대사 어절에 맞춰 나눈다."""
+    text = " ".join(line["text"] for line in lines)
+    duration_ms = shorts.audio_duration(path) * 1000
+    words = shorts.align_to_script(text, shorts.transcribe_words(path), duration_ms)
+    spans, index = [], 0
+
+    for line in lines:
+        count = len(line["text"].split())
+        chunk = words[index:index + count]
+        index += count
+        spans.append((chunk[0]["startMs"] / 1000, chunk[-1]["endMs"] / 1000))
+
+    return spans
+
+
+def cut_clip(source, start, end, path):
+    """한 줄 구간만 잘라 낸다 (앞뒤 살짝 여유)."""
+    subprocess.run([shorts.ffmpeg_exe(), "-v", "error", "-y", "-i", source, "-ss", f"{max(start - 0.06, 0):.3f}", "-to", f"{end + 0.18:.3f}",
+                    "-b:a", "160k", path], check=True, timeout=120)
     return path, shorts.audio_duration(path)
 
 
 def synthesize(script, work_dir):
-    """줄마다 목소리 파일을 만들고 시간표를 짠다. 돌려주는 값: [{line, file, from(초), seconds}], 전체 길이(초)."""
+    """목소리 셋을 Gemini TTS 두 번으로: 두 AI 대화(Claude=Kore, Gemini=Zephyr) 한 번, 진행자(Leda) 한 번.
+    받아쓰기로 줄마다 잘라 시간표를 짠다. 돌려주는 값: [{line, file, from(초), seconds}], 전체 길이(초)."""
+    lines = script["lines"]
+    ai = [line for line in lines if line["speaker"] in NAMES]
+    host = [line for line in lines if line["speaker"] == "narrator"]
+    ai_path = gemini_speech(AI_STYLE + "\n".join(f"{line['speaker']}: {line['text']}" for line in ai),
+                            os.path.join(work_dir, "ai.mp3"), speakers={name: VOICES[name][0] for name in NAMES})
+    host_path = gemini_speech(VOICES["narrator"][1] + "\n".join(line["text"] for line in host),
+                              os.path.join(work_dir, "host.mp3"), voice=VOICES["narrator"][0])
+    spans = {}
+
+    for source, group in ((ai_path, ai), (host_path, host)):
+        for line, span in zip(group, line_spans(source, group)):
+            spans[id(line)] = (source, span)
+
     timeline, at = [], 0.35
 
-    for index, line in enumerate(script["lines"]):
-        path, seconds = tts_clip(line["text"], os.path.join(work_dir, f"line{index:02d}.mp3"), line["speaker"])
+    for index, line in enumerate(lines):
+        source, (start, end) = spans[id(line)]
+        path, seconds = cut_clip(source, start, end, os.path.join(work_dir, f"line{index:02d}.mp3"))
         timeline.append({"line": line, "file": path, "from": at, "seconds": seconds})
         at += seconds + line.get("pause", 0.35)
 
