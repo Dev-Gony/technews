@@ -55,6 +55,24 @@ class BattleTest(unittest.TestCase):
         self.assertEqual([cut["role"] for cut in script["cuts"]], ["hook", "question", "Claude", "Gemini", "verdict"])
         self.assertEqual(script["series"], "AI 아재개그 대결")
 
+    def test_follow_up_turns_in_script(self):
+        joke = {"id": "dadjoke-phone", "kind": "dadjoke", "hook": "스마트폰 아재개그를", "cover": "스마트폰 아재개그\nAI 대결",
+                "title": "AI 아재개그", "prompt": "스마트폰으로 아재개그 하나만 해 줘."}
+        answers = {"Claude": "나 진동모드야, 부르르르!", "Gemini": "스마트폰이 화가 나면 스마트폰이 된다."}
+        extra = {"explain": {"Claude": "진동처럼 떠는 거예요.", "Gemini": "스마트하게 화를 낸다는 뜻이에요."},
+                 "rating": {"Claude": {"score": 2, "comment": "무슨 말인지 모르겠어요."}, "Gemini": {"score": 7, "comment": "귀엽네요."}}}
+        script, _ = battle.build_script(joke, answers, {"Claude": 1.3, "Gemini": 0.6}, extra)
+        roles = [cut["role"] for cut in script["cuts"]]
+        self.assertEqual(roles, ["hook", "question", "Claude", "Gemini", "ask-explain", "Claude-explain", "Gemini-explain",
+                                 "ask-rate", "Claude-rate", "Gemini-rate", "verdict"])
+        # 해명·점수도 실제로 한 말 그대로 말풍선에
+        self.assertEqual(script["cuts"][6]["message"]["text"], "스마트하게 화를 낸다는 뜻이에요.")
+        self.assertEqual(script["cuts"][8]["message"]["text"], "Gemini 2점. 무슨 말인지 모르겠어요.")
+        self.assertEqual(script["cuts"][8]["reaction"]["text"], "(팩폭)")
+        # 받은 점수: Claude 7점(제미나이가 매김) vs Gemini 2점 → 클로드 승
+        self.assertTrue(script["sticker"].startswith("Claude 승!"))
+        self.assertIn("7점 vs 2점", script["sticker"])
+
     def test_pick_unused_battle(self):
         items = [{"id": "a"}, {"id": "b"}]
         self.assertEqual(battle.pick_battle(items, [{"link": "battle:a"}])["id"], "b")

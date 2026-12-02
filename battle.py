@@ -111,12 +111,72 @@ def speak_seconds(value):
     return f"{value:g}초"
 
 
-def verdict_of(truth, result, times):
-    """(말할 문장, 화면 스티커 글씨, 둘 다 틀렸나)."""
-    spoken = {CLAUDE_LABEL: "클로드", GEMINI_LABEL: "제미나이"}
+RATING_SCHEMA = {
+    "type": "object",
+    "properties": {"score": {"type": "integer"}, "comment": {"type": "string"}},
+    "required": ["score", "comment"],
+    "additionalProperties": False,
+}
+NAMES = (CLAUDE_LABEL, GEMINI_LABEL)
+SPOKEN = {CLAUDE_LABEL: "클로드", GEMINI_LABEL: "제미나이"}
 
+
+def other(name):
+    return GEMINI_LABEL if name == CLAUDE_LABEL else CLAUDE_LABEL
+
+
+def ask(name, prompt, schema=ANSWER_SCHEMA):
+    """한 AI에게 한 번 묻는다. 돌려주는 값: (JSON 답, 걸린 초)."""
+    meta = {}
+
+    if name == CLAUDE_LABEL:
+        result = shorts.claude_json(ANSWER_SYSTEM, prompt, schema, model=shorts.CANDIDATE_MODEL, meta=meta)
+    else:
+        result = shorts.gemini_json(ANSWER_SYSTEM, prompt, schema, timeout=60, meta=meta)
+
+    return result, round(meta.get("seconds", 0), 1)
+
+
+def follow_ups(battle, answers, grading):
+    """2·3번째 턴 (12/02 사용자: "화가 나면 왜 스마트폰이야? 이해가 안 돼"):
+    해명 — 자기 답이 무슨 뜻인지(퀴즈를 틀렸으면 변명, 맞혔으면 자랑), 점수 — 상대 답을 10점 만점으로 평가.
+    모두 두 AI가 실제로 한 말 그대로다."""
+    truth, result = grading["truth"], grading["result"]
+    question = battle["cover"].replace("\n", " ")
+    explain, rating = {}, {}
+
+    for name in NAMES:
+        if truth is not None and not result.get(name):
+            prompt = f"퀴즈 '{question}'의 정답은 '{truth}'였어. 너는 '{answers[name]}'라고 답했어. 틀린 이유를 한두 문장으로 변명해 봐."
+        elif truth is not None:
+            prompt = f"퀴즈 '{question}'의 정답 '{truth}'를 맞혔어! 어떻게 알았는지 한 문장으로 자랑해 봐."
+        else:
+            prompt = f"너는 '{battle['prompt']}'라는 부탁에 '{answers[name]}'라고 답했어. 이게 무슨 뜻이고 왜 웃긴지 한두 문장으로 설명해 줘."
+
+        explain[name] = clean_answer(ask(name, prompt)[0]["answer"])
+
+    for name in NAMES:
+        prompt = (f"'{battle['prompt']}'라는 부탁에 상대 AI가 '{answers[other(name)]}'라고 답했어. "
+                  "10점 만점에 몇 점인지 매기고, 한 줄로 솔직하게 평가해 줘.")
+        rated = ask(name, prompt, RATING_SCHEMA)[0]
+        rating[name] = {"score": max(0, min(10, int(rated["score"]))), "comment": clean_answer(rated["comment"])}
+
+    return {"explain": explain, "rating": rating}
+
+
+def verdict_of(truth, result, times, rating=None):
+    """(말할 문장, 화면 스티커 글씨, 둘 다 틀렸나)."""
     if truth is None:
-        return "누가 더 웃겨요? / 댓글로 골라 주세요.", "누가 더 웃겨요?\n댓글로 투표!", False
+        if rating:
+            # 받은 점수 = 상대가 매긴 점수
+            got = {name: rating[other(name)]["score"] for name in NAMES}
+
+            if got[CLAUDE_LABEL] != got[GEMINI_LABEL]:
+                winner = max(NAMES, key=lambda name: got[name])
+                return (f"서로 매긴 점수로는 / {SPOKEN[winner]} 승! / 근데 여러분 생각은? / 댓글로 골라 주세요.",
+                        f"{winner} 승!\n{got[CLAUDE_LABEL]}점 vs {got[GEMINI_LABEL]}점", False)
+
+        return "누가 더 웃겨요? / 댓글로 골라 주세요.", f"누가 더 웃겨요?\n댓글로 투표!", False
 
     winners = [name for name, ok in result.items() if ok]
 
@@ -128,52 +188,83 @@ def verdict_of(truth, result, times):
         if gap <= 0:
             return f"정답은 {truth}. / 둘 다 정답!", f"둘 다 정답!\n정답: {truth}", False
 
-        return (f"정답은 {truth}. / 둘 다 맞혔는데 / {spoken[fast]}가 {speak_seconds(gap)} 더 빨랐어요.",
+        return (f"정답은 {truth}. / 둘 다 맞혔는데 / {SPOKEN[fast]}가 {speak_seconds(gap)} 더 빨랐어요.",
                 f"{fast} 승!\n{speak_seconds(gap)} 더 빠름", False)
 
     if winners:
-        return f"정답은 {truth}. / {spoken[winners[0]]}만 맞혔어요!", f"{winners[0]} 승!\n정답: {truth}", False
+        return f"정답은 {truth}. / {SPOKEN[winners[0]]}만 맞혔어요!", f"{winners[0]} 승!\n정답: {truth}", False
 
     return f"정답은 {truth}. / 둘 다 땡!", f"둘 다 땡!\n정답: {truth}", True
 
 
-def build_script(battle, answers, times):
-    """채팅형 쇼츠 대본. 돌려주는 값: (script, grading). cut마다 role이 있다 (hook/question/Claude/Gemini/verdict/cta)."""
+def build_script(battle, answers, times, extra=None):
+    """채팅형 쇼츠 대본. 컷마다 role과 (있으면) 채팅 말풍선 message·반응 reaction이 붙는다.
+    extra는 follow_ups() 결과(해명·서로 점수). 없으면 첫 답까지만."""
     truth, result = grade(battle.get("check"), answers)
-    say, sticker, all_wrong = verdict_of(truth, result, times)
+    say, sticker, all_wrong = verdict_of(truth, result, times, (extra or {}).get("rating"))
     kind = battle.get("kind") or ("nonsense" if (battle.get("check") or {}).get("type") == "nonsense" else "mission")
-    verb = "내 봤어요." if kind in ("nonsense", "quiz") else "시켜 봤어요."
+    quiz = kind in ("nonsense", "quiz")
+    verb = "내 봤어요." if quiz else "시켜 봤어요."
     question = battle["cover"].replace("\n", " ")
+    funny = sum(ord(ch) for ch in battle["id"])
 
-    def cut(role, line, emphasis=()):
+    def cut(role, line, emphasis=(), message=None, reaction=None):
         return {"role": role, "line": shorts.speakable_numbers(line), "emphasis": list(emphasis), "heading": "", "section": "",
-                "visual": {"type": "none"}}
+                "visual": {"type": "none"}, **({"message": message} if message else {}), **({"reaction": reaction} if reaction else {})}
 
     cuts = [
         cut("hook", f"AI 두 개한테 / {battle['hook']} / {verb}"),
         cut("question", chunk_line(question)),
-        cut(CLAUDE_LABEL, f"클로드는요, / {chunk_line(answers[CLAUDE_LABEL])}"),
-        cut(GEMINI_LABEL, f"제미나이는요, / {chunk_line(answers[GEMINI_LABEL])}"),
-        cut("verdict", say, [truth] if truth else []),
     ]
+
+    for number, name in enumerate(NAMES):
+        stamp = None if truth is None else ("right" if result.get(name) else "wrong")
+        reaction = ({"text": "(??????)", "color": "#FF4D4D", "sfx": "impact"} if stamp == "wrong"
+                    else {"text": "(오… 맞힘)", "color": "#3DDC84", "sfx": "chime"} if stamp == "right"
+                    else {"text": FUNNY_REACTIONS[(funny + number) % len(FUNNY_REACTIONS)]})
+        meta = f"{shorts.CANDIDATE_MODEL.title() if name == CLAUDE_LABEL else shorts.GEMINI_SCRIPT_MODEL} · {speak_seconds(times[name])}"
+        cuts.append(cut(name, f"{SPOKEN[name]}는요, / {chunk_line(answers[name])}",
+                        message={"who": name, "text": answers[name], "meta": meta, **({"stamp": stamp} if stamp else {})},
+                        reaction=reaction))
+
+    if extra:
+        ask_text = f"정답은 {truth}! 왜 그렇게 답했어?" if quiz and truth else "근데 그게 무슨 뜻이야?"
+        cuts.append(cut("ask-explain", "근데 / 그게 무슨 / 뜻이에요?" if not quiz else f"정답은 / {truth}. / 왜 그렇게 답했냐고 / 물어봤어요.",
+                        message={"who": "me", "text": ask_text}))
+
+        for number, name in enumerate(NAMES):
+            text = extra["explain"][name]
+            cuts.append(cut(f"{name}-explain", f"{SPOKEN[name]}의 해명, / {chunk_line(text)}", message={"who": name, "text": text},
+                            reaction={"text": ["(변명 시작)", "(진지하게 해명 중)", "(설명하면 더 썰렁)"][(funny + number) % 3]}))
+
+        cuts.append(cut("ask-rate", "이번엔 / 서로 점수를 / 매겨 보라고 했어요.", message={"who": "me", "text": "서로 상대 답에 점수 매겨 봐. 10점 만점!"}))
+
+        for name in NAMES:
+            score, comment = extra["rating"][name]["score"], extra["rating"][name]["comment"]
+            text = f"{other(name)} {score}점. {comment}"
+            reaction = ({"text": "(팩폭)", "color": "#FF4D4D", "sfx": "impact"} if score <= 3
+                        else {"text": "(후하네)", "color": "#3DDC84"} if score >= 8 else {"text": "(애매)"})
+            cuts.append(cut(f"{name}-rate", f"{SPOKEN[name]}가 본 / {SPOKEN[other(name)]}는 / {score}점. / {chunk_line(comment)}",
+                            [f"{score}점"], message={"who": name, "text": text}, reaction=reaction))
+
+    cuts.append(cut("verdict", say, [truth] if truth else []))
 
     if truth is not None:
         cuts.append(cut("cta", "AI 솔직히 / 좀 멍청하죠? / 정답 알면 댓글로!" if all_wrong else "여러분은 / 바로 맞히셨나요? / 댓글로 알려 주세요."))
 
-    series = SERIES_BY_KIND.get(kind, "AI 대결")
     script = {
         "title": battle["title"],
         "cover": battle["cover"],
-        "series": series,
-        "hashtags": ["AI개멍청", "넌센스퀴즈" if kind in ("nonsense", "quiz") else "아재개그" if kind == "dadjoke" else "AI병맛", "Claude", "Gemini", "AI"],
+        "series": SERIES_BY_KIND.get(kind, "AI 대결"),
+        "hashtags": ["AI개멍청", "넌센스퀴즈" if quiz else "아재개그" if kind == "dadjoke" else "AI병맛", "Claude", "Gemini", "AI"],
         "sticker": sticker,
         "cuts": cuts,
     }
     return script, {"truth": truth, "result": result, "all_wrong": all_wrong}
 
 
-def build_chat_props(script, battle, answers, times, grading, narration_path, cut_words, run_name):
-    """ChatShort(video/src/chat/ChatShort.tsx) props. 말풍선·반응·자막 타이밍은 내레이션 단어 시각에 맞춘다."""
+def build_chat_props(script, battle, narration_path, cut_words, run_name):
+    """ChatShort(video/src/chat/ChatShort.tsx) props. 말풍선은 그 말을 읽기 시작할 때 나타나고, 반응·자막은 내레이션 단어 시각에 맞춘다."""
     public_dir = os.path.join(shorts.VIDEO_PROJECT_DIR, "public", run_name)
     os.makedirs(public_dir, exist_ok=True)
     shutil.copyfile(narration_path, os.path.join(public_dir, "narration.mp3"))
@@ -182,8 +273,10 @@ def build_chat_props(script, battle, answers, times, grading, narration_path, cu
     cuts = script["cuts"]
     starts = [0] + [shorts.ms_to_frame(words[0]["startMs"]) if words else 0 for words in cut_words[1:]]
     ends = starts[1:] + [total]
-    role_at = {cut["role"]: index for index, cut in enumerate(cuts)}
-    messages, reactions, sfx, captions = [], [], [{"src": "sfx/impact.wav", "from": 0, "volume": 0.45}], []
+    # 첫 화면부터 채팅방이 비어 있지 않게, 두 AI에게 준 문제 문장 그대로를 시작 직후에 보낸다
+    messages = [{"who": "me", "text": battle["prompt"], "from": 8}]
+    reactions, captions = [], []
+    sfx = [{"src": "sfx/impact.wav", "from": 0, "volume": 0.45}, {"src": "sfx/pop.wav", "from": 8, "volume": 0.4}]
 
     for index, (cut, words) in enumerate(zip(cuts, cut_words)):
         chunks = shorts.caption_chunks(words, cut["emphasis"], shorts.caption_segments(cut))
@@ -193,34 +286,26 @@ def build_chat_props(script, battle, answers, times, grading, narration_path, cu
             to = froms[number + 1] if number + 1 < len(froms) else ends[index]
             captions.append({"text": chunk["text"], "from": froms[number], "to": max(to, froms[number] + 1), "emphasis": chunk["emphasis"]})
 
-    # 두 AI에게 준 문제 문장 그대로 (넌센스 퀴즈라는 말까지)
-    # 첫 화면부터 채팅방이 비어 있지 않게 질문은 영상 시작 직후에 보낸다 (대사로 읽는 건 question 컷)
-    messages.append({"who": "me", "text": battle["prompt"], "from": 8})
-    sfx.append({"src": "sfx/pop.wav", "from": 8, "volume": 0.4})
-    model = {CLAUDE_LABEL: f"{shorts.CANDIDATE_MODEL.title()} · {speak_seconds(times[CLAUDE_LABEL])}",
-             GEMINI_LABEL: f"{shorts.GEMINI_SCRIPT_MODEL} · {speak_seconds(times[GEMINI_LABEL])}"}
-    funny = sum(ord(ch) for ch in battle["id"])
+        message = cut.get("message")
 
-    for number, name in enumerate((CLAUDE_LABEL, GEMINI_LABEL)):
-        at = starts[role_at[name]]
-        length = max(ends[role_at[name]] - at, 20)
-        type_frames = max(int(length * 0.5), 8)
-        stamp = None if grading["truth"] is None else ("right" if grading["result"].get(name) else "wrong")
-        messages.append({"who": name, "text": answers[name], "from": at, "typeFrames": type_frames, "meta": model[name],
-                         **({"stamp": stamp} if stamp else {})})
+        if not message:
+            continue
+
+        at = starts[index]
+        ai = message["who"] != "me"
+        type_frames = max(int((ends[index] - at) * 0.5), 8) if ai else 0
+        messages.append({**message, "from": at, **({"typeFrames": type_frames} if ai else {})})
         sfx.append({"src": "sfx/pop.wav", "from": at, "volume": 0.35})
-        done = at + 10 + type_frames + 6
 
-        if stamp == "wrong":
-            reactions.append({"text": "(??????)", "from": done, "color": "#FF4D4D"})
-            sfx.append({"src": "sfx/impact.wav", "from": done, "volume": 0.6})
-        elif stamp == "right":
-            reactions.append({"text": "(오… 맞힘)", "from": done, "color": "#3DDC84"})
-            sfx.append({"src": "sfx/chime.wav", "from": done, "volume": 0.5})
-        else:
-            reactions.append({"text": FUNNY_REACTIONS[(funny + number) % len(FUNNY_REACTIONS)], "from": done})
+        if cut.get("reaction"):
+            reaction = cut["reaction"]
+            done = at + (10 + type_frames + 6 if ai else 12)
+            reactions.append({"text": reaction["text"], "from": done, **({"color": reaction["color"]} if reaction.get("color") else {})})
 
-    verdict_at = starts[role_at["verdict"]]
+            if reaction.get("sfx"):
+                sfx.append({"src": f"sfx/{reaction['sfx']}.wav", "from": done, "volume": 0.55})
+
+    verdict_at = starts[[cut["role"] for cut in cuts].index("verdict")]
     sfx.append({"src": "sfx/whoosh1.wav", "from": max(verdict_at - 3, 0), "volume": 0.35})
 
     return {
@@ -252,20 +337,19 @@ def render_chat(props, work_dir, output_path, run_name):
     return shorts.add_bgm(rendered, work_dir, output_path) if shorts.BGM_VOLUME > 0 else rendered
 
 
-def build_description(script, battle, answers, grading, times):
-    lines = [
-        f"문제: {battle['prompt']}",
-        "",
-        f"Claude ({shorts.CANDIDATE_MODEL}, {speak_seconds(times[CLAUDE_LABEL])}): {answers[CLAUDE_LABEL]}",
-        f"Gemini ({shorts.GEMINI_SCRIPT_MODEL}, {speak_seconds(times[GEMINI_LABEL])}): {answers[GEMINI_LABEL]}",
-    ]
+def build_description(script, battle):
+    """설명란: 채팅 내용 전부 (두 AI가 실제로 한 말 그대로)."""
+    lines = [f"나: {battle['prompt']}"]
 
-    if grading["truth"] is not None:
-        lines += ["", f"정답: {grading['truth']}"]
+    for cut in script["cuts"]:
+        message = cut.get("message")
 
-    lines += ["", "두 AI에게 같은 문제를 그대로 주고, 받은 답을 고치지 않고 보여 줍니다.",
-              "걸린 시간은 답을 받기까지의 API 시간입니다 (Claude는 Claude Code가 잰 시간, Gemini는 요청 왕복 시간).", "누가 이겼는지 댓글로 알려 주세요!", "",
-              "이 영상의 음성은 AI로 생성되었습니다.", "#shorts #AI대결 #Claude #Gemini #AI"]
+        if message:
+            lines.append(f"{'나' if message['who'] == 'me' else message['who']}: {message['text']}")
+
+    lines += ["", "두 AI(Claude " + shorts.CANDIDATE_MODEL + ", " + shorts.GEMINI_SCRIPT_MODEL + ")에게 같은 말을 그대로 보내고, 받은 답을 고치지 않고 보여 줍니다.",
+              "걸린 시간은 첫 답을 받기까지의 API 시간입니다.", "누가 이겼는지 댓글로 알려 주세요!", "",
+              "이 영상의 음성은 AI로 생성되었습니다.", "#shorts #AI개멍청 #Claude #Gemini #AI"]
     return shorts.youtube_safe("\n".join(lines))
 
 
@@ -301,16 +385,20 @@ def main():
 
     answers, times = ask_both(battle["prompt"])
     print(f"Claude ({times[CLAUDE_LABEL]}초): {answers[CLAUDE_LABEL]}\nGemini ({times[GEMINI_LABEL]}초): {answers[GEMINI_LABEL]}")
-    script, grading = build_script(battle, answers, times)
-    shorts.save_json(os.path.join(work_dir, "answers.json"), {"battle": battle, "answers": answers, "times": times, "grading": grading})
+    truth, result = grade(battle.get("check"), answers)
+    extra = follow_ups(battle, answers, {"truth": truth, "result": result})
+    print(f"해명: {extra['explain']}\n점수: {extra['rating']}")
+    script, grading = build_script(battle, answers, times, extra)
+    shorts.save_json(os.path.join(work_dir, "answers.json"),
+                     {"battle": battle, "answers": answers, "times": times, "grading": grading, "follow_ups": extra})
     shorts.save_json(os.path.join(work_dir, "script.json"), script)
 
     voice = shorts.GEMINI_TTS_VOICES[0]
     narration, cut_words, voice = shorts.synthesize_narration(script["cuts"], work_dir, voice)
     run_name = f"run-battle-{battle['id']}"
-    props = build_chat_props(script, battle, answers, times, grading, narration, cut_words, run_name)
+    props = build_chat_props(script, battle, narration, cut_words, run_name)
     video = render_chat(props, work_dir, os.path.join(work_dir, "short.mp4"), run_name)
-    description = build_description(script, battle, answers, grading, times)
+    description = build_description(script, battle)
     report = shorts.probe_video(video)
     problems = shorts.find_video_problems(report, [("제목", script["title"]), ("설명란", description),
                                                    ("자막", " ".join(cut["line"] for cut in script["cuts"]))])
