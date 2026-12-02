@@ -193,10 +193,10 @@ def build_chat_props(script, battle, answers, times, grading, narration_path, cu
             to = froms[number + 1] if number + 1 < len(froms) else ends[index]
             captions.append({"text": chunk["text"], "from": froms[number], "to": max(to, froms[number] + 1), "emphasis": chunk["emphasis"]})
 
-    question_at = starts[role_at["question"]]
     # 두 AI에게 준 문제 문장 그대로 (넌센스 퀴즈라는 말까지)
-    messages.append({"who": "me", "text": battle["prompt"], "from": question_at})
-    sfx.append({"src": "sfx/pop.wav", "from": question_at, "volume": 0.4})
+    # 첫 화면부터 채팅방이 비어 있지 않게 질문은 영상 시작 직후에 보낸다 (대사로 읽는 건 question 컷)
+    messages.append({"who": "me", "text": battle["prompt"], "from": 8})
+    sfx.append({"src": "sfx/pop.wav", "from": 8, "volume": 0.4})
     model = {CLAUDE_LABEL: f"{shorts.CANDIDATE_MODEL.title()} · {speak_seconds(times[CLAUDE_LABEL])}",
              GEMINI_LABEL: f"{shorts.GEMINI_SCRIPT_MODEL} · {speak_seconds(times[GEMINI_LABEL])}"}
     funny = sum(ord(ch) for ch in battle["id"])

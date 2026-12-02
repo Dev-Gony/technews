@@ -222,7 +222,23 @@ const Chat: React.FC<{ room: string; messages: z.infer<typeof messageSchema>[] }
         <span style={{ color: "#6D7180", fontSize: 28 }}>3</span>
       </div>
       {/* 새 말풍선이 아래에 생기고 위 말풍선은 밀려 올라간다 (실제 채팅처럼) */}
-      <div style={{ position: "absolute", left: 34, right: 34, bottom: 36, display: "flex", flexDirection: "column", gap: 34 }}>
+      <div
+        style={{
+          position: "absolute",
+          left: 34,
+          right: 34,
+          top: 92,
+          bottom: 36,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "flex-end",
+          gap: 34,
+          overflow: "hidden",
+          // 위로 밀려난 말풍선은 방 이름 아래에서 부드럽게 사라진다
+          maskImage: "linear-gradient(to bottom, transparent 0px, black 60px)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0px, black 60px)",
+        }}
+      >
         {shown.map((message, index) => (
           <Bubble key={index} message={message} />
         ))}
