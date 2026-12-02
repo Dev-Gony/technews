@@ -2191,12 +2191,12 @@ GEMINI_TTS_STYLE = (
 )
 
 
-def gemini_tts(text, path, voice):
+def gemini_tts(text, path, voice, style=None):
     """Gemini TTS로 내레이션 mp3를 만든다. 말투는 GEMINI_TTS_STYLE 지시로 조절한다."""
     import base64
 
     body = {
-        "contents": [{"parts": [{"text": GEMINI_TTS_STYLE + text}]}],
+        "contents": [{"parts": [{"text": (GEMINI_TTS_STYLE if style is None else style) + text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},

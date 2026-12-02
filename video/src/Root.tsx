@@ -227,7 +227,6 @@ export const RemotionRoot: React.FC = () => {
           ],
           captions: [{ text: "AI 두 개한테", from: 0, to: 40, emphasis: false }],
           verdict: { text: "Gemini 승!\n정답: 열바다", from: 200 },
-          audio: "sample/silence.mp3",
           sfx: [],
           durationInFrames: 240,
         }}

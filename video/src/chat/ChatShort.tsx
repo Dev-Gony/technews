@@ -43,7 +43,7 @@ export const chatShortSchema = z.object({
   reactions: z.array(reactionSchema),
   captions: z.array(chunkSchema),
   verdict: z.object({ text: z.string(), from: z.number().int() }).nullable(),
-  audio: z.string(),
+  audio: z.string().optional(),
   sfx: z.array(sfxSchema),
   durationInFrames: z.number().int().positive(),
 });
@@ -154,7 +154,12 @@ const Bubble: React.FC<{ message: z.infer<typeof messageSchema> }> = ({ message 
     : message.text.length;
   const me = message.who === "me";
   const body = thinking ? "• • •" : message.text.slice(0, typed);
-  const size = message.text.length > 40 ? 44 : message.text.length > 22 ? 50 : 56;
+  const size = message.text.length > 40 ? 52 : message.text.length > 24 ? 60 : 70;
+  // 다 써지면 말풍선이 한 번 톡 커졌다 돌아온다 (펀치라인 강조)
+  const doneAt = 10 + typeFrames;
+  const punch = message.who !== "me" && typeFrames > 0
+    ? interpolate(local, [doneAt, doneAt + 5, doneAt + 12], [1, 1.09, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+    : 1;
 
   return (
     <div
@@ -165,12 +170,14 @@ const Bubble: React.FC<{ message: z.infer<typeof messageSchema> }> = ({ message 
         gap: 18,
         opacity: pop,
         translate: `0px ${interpolate(pop, [0, 1], [30, 0])}px`,
+        scale: String(punch),
+        transformOrigin: me ? "right center" : "left center",
       }}
     >
       {me ? null : <Avatar who={message.who} />}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: me ? "flex-end" : "flex-start", maxWidth: message.stamp ? 560 : 720 }}>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: me ? "flex-end" : "flex-start", maxWidth: message.stamp ? 640 : 820 }}>
         {me ? null : (
-          <div style={{ fontFamily, fontSize: 30, fontWeight: 800, color: "#C9CCD6", marginBottom: 8 }}>
+          <div style={{ fontFamily, fontSize: 34, fontWeight: 800, color: "#C9CCD6", marginBottom: 8 }}>
             {message.who}
             {message.meta ? <span style={{ fontWeight: 600, color: "#7D8190", marginLeft: 12, fontSize: 24 }}>{message.meta}</span> : null}
           </div>
@@ -178,7 +185,7 @@ const Bubble: React.FC<{ message: z.infer<typeof messageSchema> }> = ({ message 
         <div
           style={{
             position: "relative",
-            padding: "22px 30px",
+            padding: "24px 34px",
             borderRadius: 30,
             borderTopLeftRadius: me ? 30 : 8,
             borderTopRightRadius: me ? 8 : 30,
@@ -207,10 +214,10 @@ const Chat: React.FC<{ room: string; messages: z.infer<typeof messageSchema>[] }
     <div
       style={{
         position: "absolute",
-        top: 470,
-        left: 44,
-        right: 44,
-        height: 860,
+        top: 420,
+        left: 30,
+        right: 30,
+        height: 1140,
         borderRadius: 40,
         background: PANEL,
         overflow: "hidden",
@@ -268,7 +275,7 @@ const Reaction: React.FC<{ text: string; from: number; color?: string; index: nu
         rotate: index % 2 ? "6deg" : "-6deg",
         fontFamily,
         fontWeight: 900,
-        fontSize: 64,
+        fontSize: 80,
         color: color ?? "#FFE14D",
         textShadow: "0 0 18px rgba(0,0,0,0.9), 0 4px 0 #000",
         scale: String(interpolate(pop, [0, 1], [0.4, 1])),
@@ -289,7 +296,7 @@ const Caption: React.FC<{ chunks: z.infer<typeof chunkSchema>[] }> = ({ chunks }
   }
 
   return (
-    <div style={{ position: "absolute", top: 1400, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+    <div style={{ position: "absolute", top: 1600, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
       <div
         style={{
           padding: "16px 34px",
@@ -297,7 +304,7 @@ const Caption: React.FC<{ chunks: z.infer<typeof chunkSchema>[] }> = ({ chunks }
           background: "rgba(255,255,255,0.10)",
           fontFamily,
           fontWeight: 900,
-          fontSize: 54,
+          fontSize: 50,
           color: chunk.emphasis ? "#FFE14D" : "#FFFFFF",
           maxWidth: 940,
           textAlign: "center",
@@ -352,12 +359,12 @@ export const ChatShort: React.FC<ChatShortProps> = ({ tag, title, room, messages
   const shakeAt = reactions.filter((reaction) => reaction.color === "#FF4D4D").map((reaction) => reaction.from);
   const shake = shakeAt.reduce((sum, at) => {
     const local = frame - at;
-    return local >= 0 && local < 10 ? sum + Math.sin(local * 2.4) * (10 - local) * 1.6 : sum;
+    return local >= 0 && local < 12 ? sum + Math.sin(local * 2.4) * (12 - local) * 2.6 : sum;
   }, 0);
 
   return (
     <AbsoluteFill style={{ backgroundColor: BG }}>
-      <Audio src={staticFile(audio)} />
+      {audio ? <Audio src={staticFile(audio)} /> : null}
       {sfx.map((effect, index) => (
         <Sequence key={index} from={effect.from}>
           <Audio src={staticFile(effect.src)} volume={effect.volume} />
