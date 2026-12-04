@@ -33,12 +33,12 @@ on:
         description: "이미 올린 영상들에 썸네일 일괄 적용 ([{video_id, title, script}] 파일 경로, 영상은 안 만듦)"
         required: false
 
-  # 하루 1편 (11/23 채널 방향 재설정: 6편 자동 업로드는 성과가 없어 1편을 제대로 고른다).
+  # 하루 1편 (11/23 채널 방향 재설정. 12/04부터 뉴스 08시 + AI 대결 12·18시).
   # 실행할 때마다 최근 이슈에서 "개발자가 아닌 친구에게 보내고 싶은 소식"을 골라 1편을 만든다(기준 미달이면 쉼).
   schedule:
-    # 공개는 18시(shorts.py PUBLISH_SLOTS, YouTube 예약 공개).
+    # 공개는 08시(shorts.py PUBLISH_SLOTS, YouTube 예약 공개). 12·18시는 AI 대결(battle.yml).
     # GitHub 예약 실행은 정각에 몰리면 몇 시간씩 늦어지므로, 약 3시간 앞서 정각을 피해 만든다.
-    - cron: "47 14 * * *"
+    - cron: "47 4 * * *"
       timezone: "Asia/Seoul"
 
 permissions:

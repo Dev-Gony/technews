@@ -551,7 +551,7 @@ const ExplainOutro: React.FC<{ channel: string }> = ({ channel }) => {
       >
         AI·IT 소식,
         <br />
-        매일 저녁 6시 <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
+        매일 아침 8시 <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
       </div>
     </AbsoluteFill>
   );
@@ -589,7 +589,7 @@ const NewsOutro: React.FC<{ channel: string }> = ({ channel }) => {
         {channel.toUpperCase()} · AI NEWS
       </div>
       <div style={{ marginTop: 18, fontFamily, fontWeight: 700, fontSize: 36, color: colors.muted, opacity: line }}>
-        AI·IT 소식, 매일 저녁 6시
+        AI·IT 소식, 매일 아침 8시
       </div>
     </AbsoluteFill>
   );

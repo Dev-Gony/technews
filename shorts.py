@@ -56,7 +56,7 @@ UPLOAD_PRIVACY = os.environ.get("SHORTS_PRIVACY", "public")
 # 공개 시각 (KST, 시). GitHub 예약 실행은 몇 시간씩 늦게 시작되기도 해서, 영상은 미리 만들어
 # 비공개로 올리고 YouTube 예약 공개(publishAt)로 이 시각에 정확히 공개한다. 비우면 올리자마자 공개.
 PUBLISH_SLOTS = [
-    int(hour) for hour in os.environ.get("SHORTS_PUBLISH_SLOTS", "18").split(",") if hour.strip()
+    int(hour) for hour in os.environ.get("SHORTS_PUBLISH_SLOTS", "8").split(",") if hour.strip()
 ]
 # 업로드·처리 시간을 감안해 지금부터 최소 이만큼 뒤의 시각에만 예약한다 (분).
 PUBLISH_LEAD_MINUTES = 20
