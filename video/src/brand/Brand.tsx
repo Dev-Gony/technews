@@ -148,7 +148,7 @@ export const Banner: React.FC = () => {
               letterSpacing: 1,
             }}
           >
-            매일 저녁 6시
+            IT 소식 8시 · AI 대결 12·18시
           </div>
         </div>
       </div>

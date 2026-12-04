@@ -121,7 +121,7 @@ export const Weekly: React.FC<WeeklyProps> = ({ mode, heading, range, items, cur
         </div>
       </div>
       <div style={{ position: "absolute", left, right: 80, bottom: 50, fontFamily, fontWeight: 800, fontSize: 28, color: MUTED }}>
-        매일 저녁 6시 쇼츠 · 일요일 오전 11시 주간 정리
+        IT 소식 8시 · AI 대결 12·18시 · 일요일 11시 주간 정리
       </div>
     </AbsoluteFill>
   );

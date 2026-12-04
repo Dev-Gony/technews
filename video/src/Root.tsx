@@ -7,6 +7,7 @@ import { shortSchema } from "./schema";
 import { calculateShortMetadata, Short } from "./Short";
 import { SAMPLE_EXPLAIN, SAMPLE_NEWS } from "./editorial/samples";
 import { Weekly, weeklySchema } from "./weekly/Weekly";
+import { calculateChatMetadata, ChatShort, chatShortSchema } from "./chat/ChatShort";
 
 // 실제 렌더링은 shorts.py / cards.py가 --props로 내용을 넘겨준다.
 // defaultProps는 Studio 미리보기용 샘플이다. (효과음은 shorts.py 실행 시 public/sfx에 생성됨)
@@ -201,6 +202,35 @@ export const RemotionRoot: React.FC = () => {
           }}
         />
       ))}
+      {/* AI 대결 채팅형 쇼츠 (battle.py). defaultProps는 Studio 미리보기용 */}
+      <Composition
+        id="ChatShort"
+        component={ChatShort}
+        schema={chatShortSchema}
+        calculateMetadata={calculateChatMetadata}
+        durationInFrames={240}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          tag: "ITGONY · AI 개멍청 테스트",
+          title: ["세상에서 가장", "뜨거운 바다는?"],
+          room: "AI 단톡방",
+          messages: [
+            { who: "me", text: "세상에서 가장 뜨거운 바다는? 정답만 짧게 답해 줘.", from: 40 },
+            { who: "Claude", text: "용암이 흐르는 바다", from: 80, typeFrames: 20, meta: "Sonnet · 1.8초", stamp: "wrong" as const },
+            { who: "Gemini", text: "열바다", from: 140, typeFrames: 10, meta: "gemini-3.1-flash-lite · 0.7초", stamp: "right" as const },
+          ],
+          reactions: [
+            { text: "(??????)", from: 116, color: "#FF4D4D" },
+            { text: "(오… 맞힘)", from: 166, color: "#3DDC84" },
+          ],
+          captions: [{ text: "AI 두 개한테", from: 0, to: 40, emphasis: false }],
+          verdict: { text: "Gemini 승!\n정답: 열바다", from: 200 },
+          sfx: [],
+          durationInFrames: 240,
+        }}
+      />
       <Still id="ProfilePaper" component={Profile} width={800} height={800} defaultProps={{ variant: "paper" as const }} />
       <Still id="ProfileInk" component={Profile} width={800} height={800} defaultProps={{ variant: "ink" as const }} />
       <Still id="Banner" component={Banner} width={2560} height={1440} />

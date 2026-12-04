@@ -244,7 +244,7 @@ const Outro: React.FC<{ channel: string }> = ({ channel }) => {
           translate: `0px ${interpolate(line, [0, 1], [16, 0])}px`,
         }}
       >
-        AI·IT 소식, 매일 저녁 6시
+        AI·IT 소식, 매일 아침 8시
       </div>
     </AbsoluteFill>
   );

@@ -56,7 +56,7 @@ UPLOAD_PRIVACY = os.environ.get("SHORTS_PRIVACY", "public")
 # 공개 시각 (KST, 시). GitHub 예약 실행은 몇 시간씩 늦게 시작되기도 해서, 영상은 미리 만들어
 # 비공개로 올리고 YouTube 예약 공개(publishAt)로 이 시각에 정확히 공개한다. 비우면 올리자마자 공개.
 PUBLISH_SLOTS = [
-    int(hour) for hour in os.environ.get("SHORTS_PUBLISH_SLOTS", "18").split(",") if hour.strip()
+    int(hour) for hour in os.environ.get("SHORTS_PUBLISH_SLOTS", "8").split(",") if hour.strip()
 ]
 # 업로드·처리 시간을 감안해 지금부터 최소 이만큼 뒤의 시각에만 예약한다 (분).
 PUBLISH_LEAD_MINUTES = 20
@@ -2191,12 +2191,12 @@ GEMINI_TTS_STYLE = (
 )
 
 
-def gemini_tts(text, path, voice):
+def gemini_tts(text, path, voice, style=None):
     """Gemini TTS로 내레이션 mp3를 만든다. 말투는 GEMINI_TTS_STYLE 지시로 조절한다."""
     import base64
 
     body = {
-        "contents": [{"parts": [{"text": GEMINI_TTS_STYLE + text}]}],
+        "contents": [{"parts": [{"text": (GEMINI_TTS_STYLE if style is None else style) + text}]}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
             "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}},
@@ -2796,7 +2796,7 @@ def render_attempts(props):
     return attempts
 
 
-def render_with_remotion(props, work_dir, output_path):
+def render_with_remotion(props, work_dir, output_path, composition="Short"):
     npx = shutil.which("npx")
 
     if not npx:
@@ -2808,7 +2808,7 @@ def render_with_remotion(props, work_dir, output_path):
     for attempt, (name, extra, attempt_props) in enumerate(render_attempts(props), start=1):
         save_json(props_path, attempt_props)
         command = [
-            npx, "remotion", "render", "src/index.ts", "Short",
+            npx, "remotion", "render", "src/index.ts", composition,
             os.path.abspath(output_path),
             f"--props={props_path}",
             # YouTube가 다시 압축해도 글자·3D 경계가 뭉개지지 않게 원본 화질을 높게 (기본 crf 18)

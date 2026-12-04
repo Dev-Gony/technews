@@ -78,7 +78,7 @@ def build_description(heading, items, chapter_lines):
     for item in sorted(items, key=lambda item: item["rank"]):
         lines.append(f"{item['rank']}위 {item['link']}")
 
-    lines += ["", "매일 저녁 6시 쇼츠, 일요일 오전 11시 주간 정리.", "이 영상의 대본과 음성은 AI로 생성되었습니다.", "#IT뉴스 #AI뉴스 #주간IT"]
+    lines += ["", "매일 8시 IT 소식, 12시·18시 AI 대결, 일요일 오전 11시 주간 정리.", "이 영상의 대본과 음성은 AI로 생성되었습니다.", "#IT뉴스 #AI뉴스 #주간IT"]
     return "\n".join(lines)
 
 
