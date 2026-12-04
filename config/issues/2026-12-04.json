@@ -2,70 +2,37 @@
   "schema_version": 1,
   "issue_number": 75,
   "issue_date": "2026-12-04",
-  "generated_at": "2026-12-04T05:52:53.522152+09:00",
+  "generated_at": "2026-12-04T19:31:28.027331+09:00",
   "profile_name": "default",
-  "editorial": "[오늘의 기술 키워드]\n\nAgentic Aggregation, eBPF, xDS, Post-Quantum Cryptography, AI Agent Workflow\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 코드 생성을 넘어 코드 리뷰, 보안 정책 제어, 인프라 최적화의 핵심 주체로 진화하고 있습니다.\n\n[오늘 왜 중요한가]\n\nAI 에이전트의 도입이 가속화되면서 이제는 에이전트의 결과물을 어떻게 검증하고, 안전하게 실행하며, 기존 인프라와 효율적으로 통합할 것인지가 실무의 핵심 과제가 되었습니다. 기술적 완성도와 보안성을 동시에 확보해야 하는 엔지니어에게 오늘 소식들은 필수적인 가이드라인을 제공합니다.\n\n[왜 이 글들을 골랐나]\n\n• 10번: 여러 AI 모델을 조합한 코드 리뷰 에이전트의 성능 최적화 전략은 에이전트 워크플로의 실무적 핵심을 담고 있습니다.\n• 19번: AI 에이전트의 안전한 실행을 위해 eBPF를 활용하는 방식은 차세대 에이전트 보안 아키텍처의 중요한 방향성을 제시합니다.\n• 3번: 쿠버네티스 환경에서 Istio xDS 지연으로 인한 503 에러 해결 과정은 백엔드 아키텍처 운영 실무에 매우 유익한 사례입니다.\n\n[오늘 공부해볼 것]\n\n• Agentic Aggregation 전략: 단일 모델의 한계를 극복하기 위해 여러 모델을 병렬로 실행하고 결과를 집계하는 방식의 장단점을 파악합니다.\n• eBPF 기반의 에이전트 보안 정책: 에이전트가 시스템 자원에 접근하거나 코드를 수정할 때 eBPF를 통해 어떻게 안전하게 제어할 수 있는지 학습합니다.\n• Istio xDS 전파 최적화: 서비스 메시 환경에서 불필요한 Full Push를 줄이고 설정 전파를 효율화하는 방법을 통해 네트워크 성능 이슈를 예방합니다.",
+  "editorial": "[오늘의 기술 키워드]\n\nAgent Anomaly Detection, Cloud Cost Optimization, Declarative UI, Post-Quantum Cryptography, LLM Inference\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 실무 도입이 가속화됨에 따라 운영 효율화, 비용 최적화, 그리고 인간과의 협업을 위한 아키텍처 설계가 핵심 과제로 떠오르고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 AI 모델 활용을 넘어, 에이전트 기반의 워크플로를 안정적이고 경제적으로 운영하는 것이 실무의 핵심 역량이 되고 있습니다. 인프라 비용 절감과 보안, 그리고 AI와 인간이 상호작용하는 인터페이스 설계는 지금 바로 준비해야 할 기술적 과제입니다.\n\n[왜 이 글들을 골랐나]\n\n• 상세 글 2: AI 에이전트 운영 시 발생하는 토큰 오남용과 이상 패턴을 탐지하는 기술은 비용 관리와 보안 측면에서 실무자에게 가장 시급한 통찰을 제공합니다.\n• 상세 글 9: AWS 가용 영역 간 데이터 전송 비용을 93% 절감하는 구체적인 네트워크 아키텍처 사례는 클라우드 비용 최적화의 실질적인 해법을 제시합니다.\n• 상세 글 4: AI 에이전트가 UI를 직접 생성하고 수정하기 용이한 선언형 언어 도입은 향후 AI-Native 개발 환경의 표준이 될 가능성이 높습니다.\n\n[오늘 공부해볼 것]\n\n• Agent Anomaly Detection 파이프라인 설계: 에이전트의 토큰 사용량 급증이나 무한 루프를 감지하기 위한 통계적 분석 로직을 어떻게 구축할지 고민해봅니다.\n• AWS S3를 활용한 네트워크 비용 절감 아키텍처: 현재 운영 중인 서비스의 가용 영역 간 데이터 전송 비용을 확인하고, S3 Wormhole과 같은 우회 경로 적용 가능성을 검토합니다.\n• 선언형 UI와 AI 에이전트의 상호작용: AI가 코드를 수정하기 쉬운 구조(Declare 등)의 특징을 파악하고, 현재 프론트엔드 코드베이스에 적용할 수 있는 개선점을 찾아봅니다.",
   "stats": {
-    "candidate_count": 41,
-    "detailed_count": 20,
+    "candidate_count": 24,
+    "detailed_count": 12,
     "brief_count": 5,
-    "excluded_count": 16,
+    "excluded_count": 7,
     "unresolved_count": 0
   },
   "top_stories": [
     {
-      "company": "GitHub Blog",
-      "title": "More agents, fewer blind spots: Inside GitHub Copilot code review",
-      "link": "https://blog.github.com/ai-and-ml/github-copilot/more-agents-fewer-blind-spots-inside-github-copilot-code-review",
-      "published_at": "Mon, 30 Nov 2026 17:30:00 +0000",
+      "company": "Google Developers",
+      "title": "Catch token misuse with Agent Anomaly Detection",
+      "link": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection",
+      "published_at": "",
       "selection_score": 15,
-      "selection_reason": "AI 에이전트를 활용한 코드 리뷰 최적화 전략을 다루며, 에이전트 워크플로의 실무적 핵심을 담고 있습니다.",
+      "selection_reason": "AI Agent의 토큰 낭비와 이상 탐지는 Agentic Workflow를 운영하는 실무자에게 필수적인 기술적 통찰입니다.",
       "feedback_bias": 0,
-      "one_line": "여러 AI 모델을 조합한 코드 리뷰 에이전트의 성능 최적화 전략",
+      "one_line": "AI 에이전트의 토큰 오남용을 탐지하는 이상 탐지(Anomaly Detection) 기술 도입",
       "key_points": [
-        "단일 고성능 모델보다 여러 독립적인 소형 모델을 병렬로 실행하고 결과를 집계하는 것이 버그 탐지율과 비용 효율성 면에서 우수합니다.",
-        "결과 집계 시 '투표(Voting)' 방식은 속도와 비용 효율을, '에이전트 집계(Agentic Aggregation)' 방식은 높은 정확도와 오탐 제거에 유리합니다.",
-        "코드 리뷰 티어(Lite, Balanced, Max)를 구분하여 개발 단계에 맞는 적절한 리뷰 강도와 비용을 선택할 수 있습니다."
+        "토큰 급증, 재귀적 요약, 무한 루프 등 AI 에이전트의 3가지 주요 오남용 패턴을 식별함.",
+        "통계적 분석과 LLM 기반 분석을 결합한 2단계 파이프라인으로 의도적인 악용과 정상적인 고부하 작업을 구분함.",
+        "시뮬레이션 결과 재현율(Recall) 76%, 정밀도(Precision) 98%를 달성하여 오탐을 최소화함."
       ],
       "topics": [
-        "Agentic Aggregation",
-        "Code Review Tiers",
-        "ReviewBench"
+        "Agent Anomaly Detection",
+        "Token Misuse",
+        "LLM 비용 최적화"
       ],
-      "recommended_for": "코드 리뷰 자동화 도입을 고려하거나 AI 에이전트 워크플로의 성능을 개선하려는 개발 팀",
-      "actionability": 4,
-      "action": {
-        "type": "adoption_review",
-        "title": "현재 프로젝트의 코드 리뷰 티어 전략 수립",
-        "steps": [
-          "현재 프로젝트의 PR 규모와 중요도를 분석하여 Lite(반복 개발용)와 Max(최종 머지용) 티어의 적용 범위를 결정합니다.",
-          "코드 리뷰 에이전트의 오탐(False Positive) 비율을 모니터링하고, 팀 내 코드 컨벤션을 에이전트 프롬프트에 반영합니다.",
-          "에이전트가 제안한 리뷰 결과 중 '무시됨(Ignored)' 항목을 분석하여 에이전트의 리뷰 품질을 지속적으로 튜닝합니다."
-        ],
-        "effort": "30~60분"
-      },
-      "editorial_rank": 1
-    },
-    {
-      "company": "GeekNews",
-      "title": "에이전트 하네스에도 eBPF가 필요하다",
-      "link": "https://news.hada.io/topic?id=38308",
-      "published_at": "2026-12-03T22:36:32+09:00",
-      "selection_score": 15,
-      "selection_reason": "AI 에이전트의 안전한 실행을 위한 eBPF 활용은 최신 에이전트 워크플로 및 보안 아키텍처 관점에서 매우 가치 있는 정보입니다.",
-      "feedback_bias": 0,
-      "one_line": "eBPF를 활용하여 AI 에이전트의 실행 정책을 안전하게 제어하는 실험적 시스템",
-      "key_points": [
-        "에이전트가 하네스 코드를 직접 수정하지 못하게 제한하고, 검증된 정책만 적용하는 보호 모델을 채택함.",
-        "Z3 검증기를 통해 정책 적용 전 모든 입력값이 운영 규칙을 준수하는지 사전에 확인함.",
-        "토큰 집계, 비용 제한 등 핵심 메커니즘을 하네스가 통제하여 에이전트의 오작동을 방지함."
-      ],
-      "topics": [
-        "eBPF",
-        "Z3 Solver",
-        "AI Safety"
-      ],
-      "recommended_for": "AI 에이전트의 보안 아키텍처와 안전한 실행 환경 구축에 관심 있는 백엔드 및 보안 엔지니어",
+      "recommended_for": "LLM 기반 에이전트 서비스를 운영하며 토큰 비용 관리와 보안을 고민하는 개발자",
       "actionability": 3,
       "action": {
         "type": "none",
@@ -73,367 +40,124 @@
         "steps": [],
         "effort": ""
       },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "S3 Wormhole 출시, S3를 경유해 AWS 가용 영역 간 전송 비용을 줄이는 네트워킹 기술",
+      "link": "https://news.hada.io/topic?id=38353",
+      "published_at": "2026-12-04T13:33:28+09:00",
+      "selection_score": 14,
+      "selection_reason": "클라우드 비용 절감과 백엔드 네트워크 아키텍처 최적화에 직접적인 해결책을 제시하는 실무 중심의 기술입니다.",
+      "feedback_bias": 0,
+      "one_line": "S3를 경유하여 AWS 가용 영역 간 데이터 전송 비용을 93% 절감하는 S3 Wormhole 기술",
+      "key_points": [
+        "같은 리전 내 EC2-S3 간 무료 전송 정책을 활용해 가용 영역 간 통신 비용을 회피함.",
+        "EC2 엔드포인트가 S3 객체로 데이터를 기록하고 읽는 방식으로 네트워크 트래픽을 우회함.",
+        "실험 결과 10Gbps 처리량에서 기존 대비 비용을 90달러에서 5.92달러로 대폭 절감함."
+      ],
+      "topics": [
+        "Cloud Cost Optimization",
+        "AWS Networking",
+        "Data Transfer Cost"
+      ],
+      "recommended_for": "AWS 클라우드 인프라 비용 절감과 네트워크 아키텍처 최적화가 필요한 백엔드 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "S3 Wormhole 도입을 위한 비용/성능 분석",
+        "steps": [
+          "현재 가용 영역 간 데이터 전송 비용(Inter-AZ Data Transfer) 분석",
+          "S3 Wormhole의 아키텍처를 검토하여 현재 워크로드에 적용 가능한지 확인",
+          "테스트 환경에서 처리량 및 지연 시간(Latency) 측정"
+        ],
+        "effort": "30~60분"
+      },
       "editorial_rank": 2
     },
     {
-      "company": "당근",
-      "title": "배포 중 503에서 시작한 Istio xDS 전파 지연 개선기",
-      "link": "https://medium.com/daangn/%EB%B0%B0%ED%8F%AC-%EC%A4%91-503%EC%97%90%EC%84%9C-%EC%8B%9C%EC%9E%91%ED%95%9C-istio-xds-%EC%A0%84%ED%8C%8C-%EC%A7%80%EC%97%B0-%EA%B0%9C%EC%84%A0%EA%B8%B0-b134d4a80b01",
-      "published_at": "Thu, 03 Dec 2026 07:16:35 GMT",
+      "company": "GeekNews",
+      "title": "Declare - 사람과 AI 에이전트를 위한 선언형 UI 언어",
+      "link": "https://news.hada.io/topic?id=38335",
+      "published_at": "2026-12-04T09:30:02+09:00",
       "selection_score": 14,
-      "selection_reason": "쿠버네티스 환경에서 Istio xDS 지연으로 인한 503 에러 해결 과정은 백엔드 아키텍처 및 운영 실무에 매우 유익합니다.",
+      "selection_reason": "AI 에이전트와 인간이 상호작용하기 위한 선언형 UI 언어는 최신 개발 도구 및 워크플로 트렌드와 직결됩니다.",
       "feedback_bias": 0,
-      "one_line": "Istio xDS 전파 지연으로 인한 503 에러 해결 및 설정 최적화 사례",
+      "one_line": "인간과 AI 에이전트가 협업하기 최적화된 선언형 UI 언어 'Declare' 소개",
       "key_points": [
-        "배포 시 발생하는 503 에러는 Istio의 xDS 설정 전파 지연과 불필요한 full push로 인해 발생함.",
-        "사이드카 컨트롤러의 맵 순서 불일치로 인한 불필요한 설정 변경과 메트릭 수집용 서비스의 과도한 전파가 원인이었음.",
-        "exportTo 설정을 통해 불필요한 서비스 전파를 차단하여 istiod 부하를 획기적으로 줄임."
+        "화면 구조, 상태, 레이아웃을 한 파일에 선언하며, 로직은 TypeScript로 분리하여 관리함.",
+        "데이터 변화에 따라 UI가 자동으로 갱신되는 반응형 구조를 채택함.",
+        "언어 명세가 간결하고 컴파일러가 오류 수정 가이드를 제공하여 AI 에이전트가 코드를 수정하기 용이함."
       ],
       "topics": [
-        "Istio xDS",
-        "Full Push",
-        "Headless Service"
+        "선언형 UI",
+        "AI-Native 개발 도구",
+        "TypeScript"
       ],
-      "recommended_for": "쿠버네티스 환경에서 Istio 서비스 메시를 운영하며 네트워크 성능 이슈를 겪는 SRE 및 백엔드 엔지니어",
-      "actionability": 4,
+      "recommended_for": "AI 에이전트가 UI를 직접 생성하거나 수정하는 워크플로를 구축하려는 프론트엔드 개발자",
+      "actionability": 3,
       "action": {
-        "type": "code_improvement",
-        "title": "Istio 서비스 메시 설정 최적화 및 불필요한 푸시 제거",
-        "steps": [
-          "istiod의 pilot_push_triggers 지표를 확인하여 full push가 빈번한 리소스 식별",
-          "메시 내부 통신이 필요 없는 메트릭 수집용 서비스에 exportTo: \"~\" 설정 적용",
-          "사이드카 컨트롤러의 설정 생성 로직에서 순서 보장(정렬) 로직 추가"
-        ],
-        "effort": "1~2시간"
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
       },
       "editorial_rank": 3
     }
   ],
   "more_detailed": [
     {
-      "company": "네이버 D2",
-      "title": "FE News 26년 12월 소식을 전해드립니다.",
-      "link": "https://d2.naver.com/news/4996935",
-      "published_at": "2026-12-02T05:47:55Z",
+      "company": "요기요",
+      "title": "놓치지 않고, 먼저 확인하고, 미리 대응한다 — 요기요 DBA의 DB 성능관리 자동화",
+      "link": "https://techblog.yogiyo.co.kr/%EB%86%93%EC%B9%98%EC%A7%80-%EC%95%8A%EA%B3%A0-%EB%A8%BC%EC%A0%80-%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0-%EB%AF%B8%EB%A6%AC-%EB%8C%80%EC%9D%91%ED%95%9C%EB%8B%A4-%EC%9A%94%EA%B8%B0%EC%9A%94-dba%EC%9D%98-db-%EC%84%B1%EB%8A%A5%EA%B4%80%EB%A6%AC-%EC%9E%90%EB%8F%99%ED%99%94-d75d8a74c9f8",
+      "published_at": "Fri, 04 Dec 2026 02:43:30 GMT",
       "selection_score": 13,
-      "selection_reason": "웹뷰 성능 최적화 전략과 React Server Components의 치명적 보안 취약점 정보는 실무자에게 즉각적으로 매우 중요합니다.",
+      "selection_reason": "DB 성능 관리 자동화는 백엔드 아키텍처와 운영 효율화 측면에서 실무적 가치가 매우 높습니다.",
       "feedback_bias": 0,
-      "one_line": "웹뷰 성능 최적화 전략과 React Server Components의 보안 취약점 및 최신 도구 소식",
+      "one_line": "요기요 DBA 팀의 DB 성능 관리 자동화 및 AI 기반 원인 분석 시스템 구축 사례",
       "key_points": [
-        "critical-script 플러그인을 통해 웹뷰 로딩 시 번들보다 API를 먼저 요청하여 LCP를 약 30% 개선함.",
-        "React Server Components의 원격 코드 실행 취약점(CVE-2026-126187)이 발견되어 즉각적인 패치 및 업데이트가 필요함.",
-        "TypeScript 7 베타 버전은 Go 기반 재작성으로 빌드 속도와 메모리 효율이 크게 향상됨."
+        "DB 성능 지표와 쿼리 실행 계획을 매일 수집하고, AI 에이전트를 활용해 운영 지식과 결합된 원인 분석을 자동화함.",
+        "단순한 수치 변화가 아닌, 실제 부하와 실행 계획 구조 변화를 기준으로 유의미한 문제만 선별하여 리포트함.",
+        "과거 튜닝 사례를 벡터 DB에 저장하여 위험 쿼리를 사전에 탐지하고, 검증된 개선안을 제시하는 시스템을 운영함."
       ],
       "topics": [
-        "LCP(Largest Contentful Paint)",
-        "React Server Components",
-        "CVE(Common Vulnerabilities and Exposures)"
+        "DBA 자동화",
+        "실행 계획(EXPLAIN) 분석",
+        "RAG 기반 원인 분석"
       ],
-      "recommended_for": "React 기반 웹 서비스 개발자 및 웹뷰 성능 최적화에 관심 있는 프론트엔드 엔지니어",
-      "actionability": 5,
-      "action": {
-        "type": "adoption_review",
-        "title": "React 및 Next.js 보안 업데이트 적용 및 critical-script 도입 검토",
-        "steps": [
-          "현재 프로젝트의 React 및 Next.js 버전을 확인하고 보안 취약점(CVE-2026-126187) 대상인지 확인",
-          "필요 시 즉시 최신 보안 릴리스로 업데이트",
-          "웹뷰 성능 개선이 필요한 페이지에 critical-script 플러그인 적용 가능성 검토"
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "네이버 D2",
-      "title": "JuiceFS P2P 워밍업 - GPU 노드들이 캐시를 서로 나눠 채우게 하기",
-      "link": "https://d2.naver.com/helloworld/9583491",
-      "published_at": "2026-12-03T07:45:58Z",
-      "selection_score": 13,
-      "selection_reason": "AI 학습 인프라의 성능 개선과 비용 절감을 위한 P2P 캐싱 설계는 대규모 데이터 처리 아키텍처의 핵심 사례입니다.",
-      "feedback_bias": 0,
-      "one_line": "JuiceFS의 P2P 워밍업을 통한 AI 학습 인프라의 대역폭 최적화 및 비용 절감",
-      "key_points": [
-        "여러 GPU 노드가 동시에 데이터를 읽을 때 발생하는 중복 다운로드 문제를 P2P 방식으로 해결함.",
-        "랑데부 해싱 기반의 큐 정렬을 통해 오브젝트 스토리지 부하를 줄이고 노드 간 LAN 대역폭을 효율적으로 활용함.",
-        "Kubernetes PVC 설정만으로 P2P 워밍업을 활성화할 수 있어 운영 편의성을 높임."
-      ],
-      "topics": [
-        "P2P(Peer-to-Peer) 워밍업",
-        "오브젝트 스토리지",
-        "랑데부 해싱(Rendezvous Hashing)"
-      ],
-      "recommended_for": "대규모 AI 모델 학습 인프라를 운영하거나 분산 파일 시스템 성능 최적화가 필요한 백엔드/인프라 엔지니어",
+      "recommended_for": "대규모 DB 클러스터를 운영하며 성능 모니터링 효율화를 고민하는 백엔드 및 DBA 엔지니어",
       "actionability": 4,
       "action": {
         "type": "experiment",
-        "title": "JuiceFS p2p-warmup 기능 테스트 및 적용 검토",
+        "title": "주요 쿼리의 실행 계획 변화를 추적하는 스크립트 작성",
         "steps": [
-          "현재 사용 중인 JuiceFS 버전이 p2p-warmup을 지원하는지 확인",
-          "테스트 클러스터에서 PVC에 p2p-warmup 관련 레이블과 애너테이션을 추가하여 동작 확인",
-          "기존 대비 오브젝트 스토리지 트래픽 감소율 측정"
+          "현재 운영 중인 DB의 상위 쿼리 목록을 추출하여 실행 계획(EXPLAIN)을 JSON 형태로 저장하는 스크립트를 작성합니다.",
+          "매일 수집된 실행 계획의 구조를 비교하여 이전과 다른 구조를 가진 쿼리를 식별하는 로직을 구현합니다.",
+          "변화가 감지된 쿼리에 대해 Slack 알림을 보내는 간단한 파이프라인을 구축합니다."
         ],
         "effort": "1~2시간"
       }
     },
     {
-      "company": "Google Developers",
-      "title": "Benchmarking MoE Training on Ironwood, Part 2: Pursuing peak performance",
-      "link": "https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance",
-      "published_at": "",
-      "selection_score": 12,
-      "selection_reason": "초대형 모델(MoE) 학습을 위한 클라우드 인프라 최적화 및 성능 개선 사례로 기술적 가치가 높습니다.",
-      "feedback_bias": 0,
-      "one_line": "Google Cloud의 Ironwood(TPU7x) 기반 MoE 모델 학습 성능 최적화",
-      "key_points": [
-        "DeepSeek-V3 671B 모델을 최대 8,192개의 TPU7x 칩에서 벤치마킹함.",
-        "배치 분할 스케줄링(batch-split scheduling)을 도입하여 연산 중 통신을 숨기는 방식으로 성능을 극대화함.",
-        "HBM 용량 및 대역폭, TensorCore 효율성을 최적화하여 초대형 모델 학습의 병목을 해결함."
-      ],
-      "topics": [
-        "MoE(Mixture of Experts)",
-        "TPU(Tensor Processing Unit)",
-        "HBM(High Bandwidth Memory)"
-      ],
-      "recommended_for": "초대형 언어 모델(LLM) 학습 인프라 설계 및 클라우드 고성능 컴퓨팅에 관심 있는 AI 엔지니어",
-      "actionability": 2,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "Google Developers",
-      "title": "Bringing Google Antigravity to Your Eclipse IDE!",
-      "link": "https://developers.googleblog.com/bringing-google-antigravity-to-your-eclipse-ide",
-      "published_at": "",
-      "selection_score": 12,
-      "selection_reason": "Eclipse IDE 환경에서의 AI Agent 통합은 개발 생산성 도구 측면에서 주목할 만한 변화입니다.",
-      "feedback_bias": 0,
-      "one_line": "Eclipse IDE에 통합된 Gemini 기반 AI 에이전트 'Google Antigravity' 출시",
-      "key_points": [
-        "Eclipse Marketplace를 통해 Gemini 기반의 자율형 AI 에이전트를 IDE 내에서 직접 사용할 수 있음.",
-        "Compare 에디터 및 터미널 버퍼와 연동되어 Java, C/C++ 및 클라우드 백엔드 워크플로를 지원함.",
-        "워크스페이스 보안 제어 기능을 통해 커밋되지 않은 변경 사항을 보호하며 에이전트 오케스트레이션을 수행함."
-      ],
-      "topics": [
-        "AI Agent",
-        "IDE Integration",
-        "Developer Tools"
-      ],
-      "recommended_for": "Eclipse IDE를 주력으로 사용하는 Java/C++ 백엔드 개발자",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GitHub Blog",
-      "title": "Building the Agent Host Protocol for sessions that continue across devices",
-      "link": "https://blog.github.com/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices",
-      "published_at": "Tue, 17 Nov 2026 18:20:40 +0000",
-      "selection_score": 14,
-      "selection_reason": "AI Agent의 세션 연속성을 보장하는 프로토콜(AHP)은 Agentic Workflow를 구축하려는 개발자에게 매우 중요한 기술입니다.",
-      "feedback_bias": 0,
-      "one_line": "GitHub Copilot의 세션 연속성을 보장하는 Agent Host Protocol(AHP) 공개",
-      "key_points": [
-        "AHP는 다양한 클라이언트(VS Code, 모바일, 웹 등) 간에 에이전트 세션을 공유하고 유지할 수 있게 해주는 오픈 표준 프로토콜입니다.",
-        "상태 기반(reducer-based) 설계를 통해 네트워크 중단 시에도 세션 복구와 동기화가 용이하며, 특정 에이전트 동작에 종속되지 않는 범용성을 가집니다.",
-        "Rust, TypeScript 등 다양한 언어 라이브러리를 지원하며, 개발자가 직접 에이전트 호스트를 구현하거나 기존 워크플로에 통합할 수 있습니다."
-      ],
-      "topics": [
-        "Agent Host Protocol (AHP)",
-        "Session Continuity",
-        "Reducer-based State"
-      ],
-      "recommended_for": "여러 기기에서 에이전트 워크플로를 연동하거나 자체 에이전트 서비스를 구축하려는 백엔드 및 플랫폼 개발자",
-      "actionability": 4,
-      "action": {
-        "type": "experiment",
-        "title": "로컬 환경에서 AHP 호스트 실행 및 연결 테스트",
-        "steps": [
-          "터미널에서 'code agent host' 명령어를 실행하여 로컬 에이전트 호스트를 구동합니다.",
-          "VS Code의 Agents 창에서 'Add Remote Agent Host'를 통해 로컬 호스트 엔드포인트를 연결합니다.",
-          "제공된 샘플 코드를 활용해 간단한 에이전트 채널을 생성하고 상태 변경이 동기화되는지 확인합니다."
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "GitHub Blog",
-      "title": "Maintainers don’t need more AI bug reports. They need fixes.",
-      "link": "https://blog.github.com/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes",
-      "published_at": "Tue, 17 Nov 2026 18:29:29 +0000",
-      "selection_score": 12,
-      "selection_reason": "AI를 활용한 보안 취약점 대응의 올바른 방향성과 유지보수 생태계에 대한 통찰을 제공합니다.",
-      "feedback_bias": 0,
-      "one_line": "AI 보안 취약점 탐지 시 '단순 보고'가 아닌 '수정 제안' 중심의 대응 전략 필요",
-      "key_points": [
-        "유지보수 담당자들은 AI가 생성한 중복되거나 부정확한 취약점 보고서 홍수로 고통받고 있으므로, 검증된 수정안(Fix)을 함께 제공해야 합니다.",
-        "GitHub와 Microsoft의 Codename MDASH 파일럿 결과, AI가 탐지하고 연구원이 검증한 뒤 수정안을 포함해 보고했을 때 유지보수 효율이 극대화되었습니다.",
-        "오픈소스 보안의 핵심은 단순 스캔이 아니라, 유지보수 담당자가 즉시 적용 가능한 고품질의 프라이빗 취약점 보고(PVR)를 제공하는 것입니다."
-      ],
-      "topics": [
-        "Private Vulnerability Reporting (PVR)",
-        "Agentic Autofix",
-        "Security Maintainability"
-      ],
-      "recommended_for": "오픈소스 프로젝트 유지보수 담당자 및 보안 도구를 개발하는 엔지니어",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GitHub Blog",
-      "title": "How to choose the next safe step in application modernization",
-      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-choose-the-next-safe-step-in-application-modernization",
-      "published_at": "Wed, 25 Nov 2026 15:00:00 +0000",
-      "selection_score": 14,
-      "selection_reason": "애플리케이션 현대화 방법론과 Copilot 에이전트 활용법을 다루어 실무 적용 가치가 매우 높습니다.",
-      "feedback_bias": 0,
-      "one_line": "애플리케이션 현대화를 위한 증거 기반의 단계적 접근법과 에이전트 활용",
-      "key_points": [
-        "현대화는 추측이 아닌 매니페스트, 런타임, 외부 계약 등 구체적인 '증거 인벤토리'를 수집한 뒤 시작해야 합니다.",
-        "가장 적은 비용으로 변경 가능한 '최소 파괴적 처리(Keep, Upgrade, Swap, Wrap, Rewrite)' 순서로 의사결정을 내립니다.",
-        "현대화 절차를 GitHub Copilot 에이전트 스킬로 인코딩하여, 팀 내에서 반복 가능한 표준 프로세스로 정착시킬 수 있습니다."
-      ],
-      "topics": [
-        "Evidence-first Modernization",
-        "Agent Skills",
-        "Regression Net"
-      ],
-      "recommended_for": "레거시 시스템 현대화 프로젝트를 주도하는 백엔드 아키텍트 및 팀 리드",
-      "actionability": 5,
-      "action": {
-        "type": "code_improvement",
-        "title": "현대화 대상 프로젝트의 증거 인벤토리 작성 및 에이전트 스킬 구성",
-        "steps": [
-          "대상 프로젝트의 의존성, 런타임, 테스트 실행 여부를 기록한 '증거 인벤토리' 문서를 작성합니다.",
-          "doc-and-modernize 스킬 가이드를 참고하여 프로젝트 내 .github/skills/ 폴더에 현대화 체크리스트를 YAML로 정의합니다.",
-          "Copilot 에이전트를 호출하여 정의된 스킬을 기반으로 현재 코드의 현대화 우선순위를 분석하게 합니다."
-        ],
-        "effort": "1~2시간"
-      }
-    },
-    {
-      "company": "GitHub Blog",
-      "title": "Private vulnerability reporting is reshaping open source security on GitHub",
-      "link": "https://blog.github.com/security/vulnerability-research/private-vulnerability-reporting-is-reshaping-open-source-security-on-github",
-      "published_at": "Mon, 30 Nov 2026 16:00:00 +0000",
+      "company": "Stripe",
+      "title": "Securing internet commerce with post-quantum cryptography (PQC)",
+      "link": "https://stripe.com/blog/pqc",
+      "published_at": "Thu, 03 Dec 2026 00:00:00 +0000",
       "selection_score": 11,
-      "selection_reason": "오픈소스 보안 취약점 관리 트렌드를 보여주며, 보안 워크플로 개선에 참고할 가치가 있습니다.",
+      "selection_reason": "포스트 양자 암호(PQC) 도입은 보안 및 클라우드 인프라 아키텍처의 중요한 미래 변화입니다.",
       "feedback_bias": 0,
-      "one_line": "GitHub의 프라이빗 취약점 보고(PVR) 급증과 보안 워크플로의 변화",
+      "one_line": "Stripe의 2026년 말까지 포스트 양자 암호(PQC) 도입 계획 발표",
       "key_points": [
-        "2026년 PVR 제출 건수가 전년 대비 8배 이상 급증하며 오픈소스 보안의 핵심 채널로 자리 잡았습니다.",
-        "보고서 양이 늘어남에 따라 유지보수 담당자의 트리아지(Triage) 부담이 커졌으며, 이를 해결하기 위한 자동화된 보안 워크플로가 필수적입니다.",
-        "PVR은 임시 프라이빗 포크를 통한 협업을 지원하여, 취약점 공개 전 안전한 수정과 검증을 가능하게 합니다."
-      ],
-      "topics": [
-        "Private Vulnerability Reporting (PVR)",
-        "Triage",
-        "Security Advisory"
-      ],
-      "recommended_for": "오픈소스 프로젝트를 운영하거나 보안 정책을 수립하는 개발자",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GitHub Blog",
-      "title": "How do you build securely when AI is writing more of the code?",
-      "link": "https://blog.github.com/security/application-security/how-do-you-build-securely-when-ai-is-writing-more-of-the-code",
-      "published_at": "Wed, 02 Dec 2026 18:30:34 +0000",
-      "selection_score": 13,
-      "selection_reason": "AI가 생성한 코드의 보안 취약점 관리라는 시의적절하고 중요한 주제를 다루고 있습니다.",
-      "feedback_bias": 0,
-      "one_line": "AI가 생성한 코드의 보안 취약점을 예방하기 위해 GitHub의 다층 보안 스캔 도구 활용을 권장합니다.",
-      "key_points": [
-        "AI 에이전트가 작성한 코드는 테스트를 통과해도 SQL 인젝션 등 보안 취약점이 포함될 수 있어 검증이 필수적입니다.",
-        "GitHub는 로컬 변경 사항을 검토하는 /security-review부터 PR 단계의 AI 스캔, 전체 리포지토리 대상의 Standard/Deep Scan까지 단계별 보안 기능을 제공합니다.",
-        "CodeQL과 AI 기반 스캐닝을 결합하여 기존 코드와 신규 코드 모두의 잠재적 위험을 지속적으로 관리해야 합니다."
-      ],
-      "topics": [
-        "AI-powered Scanning",
-        "CodeQL",
-        "Agentic Autofix"
-      ],
-      "recommended_for": "AI 코딩 도구를 적극적으로 활용하며 보안 사고를 예방하고자 하는 백엔드 및 풀스택 개발자",
-      "actionability": 5,
-      "action": {
-        "type": "experiment",
-        "title": "현재 작업 중인 프로젝트에 /security-review 적용하기",
-        "steps": [
-          "VS Code에서 Copilot Chat을 열고 /security-review 명령어를 입력하여 현재 변경 사항의 보안 취약점 확인",
-          "제안된 수정 사항(예: 파라미터화된 쿼리)을 검토하고 적용",
-          "GitHub 리포지토리 설정에서 CodeQL 및 AI Scanning 활성화 상태 확인"
-        ],
-        "effort": "15~30분"
-      }
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Varlock is joining Cloudflare",
-      "link": "https://blog.cloudflare.com/varlock-joins-cloudflare",
-      "published_at": "Wed, 02 Dec 2026 14:00:00 GMT",
-      "selection_score": 12,
-      "selection_reason": "환경 변수 및 시크릿 관리 도구의 인수와 표준화 방향은 백엔드 아키텍처 및 보안 관점에서 매우 중요합니다.",
-      "feedback_bias": 0,
-      "one_line": "환경 변수 및 시크릿 관리 도구 'Varlock'이 Cloudflare에 합류하며 오픈 표준 기반의 보안 설정을 강화합니다.",
-      "key_points": [
-        "Varlock은 .env.schema 파일을 통해 환경 변수의 타입 안전성과 검증을 강제하여 시크릿 누출을 방지합니다.",
-        "Cloudflare는 Varlock을 통해 Secrets Store를 고도화하고, AI 에이전트가 안전하게 환경 변수에 접근할 수 있는 표준을 구축할 예정입니다.",
-        "기존의 파편화된 .env 관리 방식에서 벗어나 선언적이고 중앙 집중화된 시크릿 관리 체계로 전환을 지향합니다."
-      ],
-      "topics": [
-        "Secrets Management",
-        "Environment Schema",
-        "Agentic Security"
-      ],
-      "recommended_for": "환경 변수 관리의 복잡성을 겪고 있거나 보안 표준을 도입하려는 백엔드 및 인프라 엔지니어",
-      "actionability": 4,
-      "action": {
-        "type": "adoption_review",
-        "title": "프로젝트에 .env.schema 도입 검토하기",
-        "steps": [
-          "Varlock 공식 문서를 통해 .env.schema 문법 확인",
-          "현재 프로젝트의 .env.example 파일을 .env.schema로 변환하여 타입 및 필수값 정의",
-          "CI/CD 파이프라인에 환경 변수 검증 단계 추가 고려"
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Project Quantum Leap: Cloudflare will be fully post-quantum in 2027",
-      "link": "https://blog.cloudflare.com/project-quantum-leap",
-      "published_at": "Thu, 03 Dec 2026 12:13:29 GMT",
-      "selection_score": 11,
-      "selection_reason": "클라우드 인프라 보안의 핵심인 양자내성 암호화 전환은 백엔드 및 보안 아키텍처 관점에서 매우 중요한 업계 변화입니다.",
-      "feedback_bias": 0,
-      "one_line": "Cloudflare가 양자내성 암호화 전환을 2027년까지 완료하기 위해 로드맵을 가속화합니다.",
-      "key_points": [
-        "AI 기반 연구로 인해 양자 컴퓨터의 위협이 앞당겨짐에 따라, Cloudflare는 2029년 목표를 2027년으로 2년 단축했습니다.",
-        "현재 트래픽의 73%가 양자내성 암호화를 사용 중이며, 향후 인증(인증서 및 토큰) 영역까지 전면 전환할 계획입니다.",
-        "고객은 Cloudflare Tunnel 등을 통해 서버 직접 수정 없이도 양자내성 암호화 보호를 즉시 적용할 수 있습니다."
+        "Stripe는 보안 강화를 위해 포스트 양자 암호(PQC) 키 교환 알고리즘 지원을 가속화함.",
+        "2026년 12월 31일까지 고객 대면 대시보드와 API 전반에 PQC 지원을 적용할 예정임.",
+        "보안의 시급성과 서비스 안정성 사이의 균형을 맞추며 점진적으로 롤아웃함."
       ],
       "topics": [
         "Post-Quantum Cryptography (PQC)",
-        "Merkle Tree Certificates",
-        "WebPKI"
+        "키 교환 알고리즘",
+        "보안 인프라"
       ],
-      "recommended_for": "클라우드 보안 아키텍처를 설계하거나 미래의 암호화 위협에 대비하려는 인프라 엔지니어",
+      "recommended_for": "금융 및 보안 관련 인프라 아키텍처를 설계하는 백엔드 엔지니어",
       "actionability": 2,
       "action": {
         "type": "none",
@@ -444,229 +168,264 @@
     },
     {
       "company": "GeekNews",
-      "title": "OpenSSH의 양자내성 암호화",
-      "link": "https://news.hada.io/topic?id=38286",
-      "published_at": "2026-12-03T11:40:37+09:00",
-      "selection_score": 13,
-      "selection_reason": "OpenSSH의 양자내성 암호화 도입은 실무 서버 관리자에게 즉각적인 설정 확인과 대응이 필요한 기술적 변화입니다.",
+      "title": "수정하지 않은 7,480억 파라미터 DeepSeek-V4.1-Flash를 RTX 4090 한 장에서 실행",
+      "link": "https://news.hada.io/topic?id=38342",
+      "published_at": "2026-12-04T10:32:58+09:00",
+      "selection_score": 12,
+      "selection_reason": "초거대 모델을 일반 소비자용 하드웨어에서 구동하는 기술은 LLM 최적화 및 비용 절감 측면에서 매우 중요합니다.",
       "feedback_bias": 0,
-      "one_line": "OpenSSH 10.1부터 양자내성 암호화가 기본 권장 사항이 되며, 기존 연결 방식에 대한 경고가 강화됩니다.",
+      "one_line": "RTX 4090 한 장으로 DeepSeek-V4.1-Flash 모델을 실행하는 최적화 기술",
       "key_points": [
-        "OpenSSH는 양자 컴퓨터 공격에 대비해 mlkem768x25519-sha256을 기본 키 합의 알고리즘으로 채택했습니다.",
-        "과거 트래픽을 저장했다가 나중에 해독하는 공격을 방지하기 위해 현재 연결부터 양자내성 알고리즘 사용이 필수적입니다.",
-        "서버 관리자는 KexAlgorithms 설정을 확인하고 양자내성 알고리즘을 지원하도록 환경을 업그레이드해야 합니다."
+        "Axel Engine을 사용하여 재양자화 없이 7,480억 파라미터 모델을 소비자용 GPU에서 구동함.",
+        "468.1GiB의 호스트 메모리를 활용하여 초당 약 75토큰의 추론 속도를 기록함.",
+        "하드웨어 제약 내에서 대규모 모델을 실행함으로써 LLM 운영 비용 절감 가능성을 제시함."
       ],
       "topics": [
-        "Post-Quantum Key Agreement",
-        "OpenSSH",
-        "Harvest Now, Decrypt Later"
+        "LLM 추론 최적화",
+        "메모리 매핑",
+        "온프레미스 LLM"
       ],
-      "recommended_for": "서버 인프라를 관리하고 보안 설정을 최신화해야 하는 백엔드 및 시스템 엔지니어",
-      "actionability": 4,
+      "recommended_for": "고성능 LLM을 저비용 하드웨어에서 구동하고자 하는 AI 엔지니어",
+      "actionability": 3,
       "action": {
-        "type": "code_improvement",
-        "title": "서버 SSH 설정의 키 합의 알고리즘 확인 및 업데이트",
-        "steps": [
-          "현재 서버의 sshd_config 파일에서 KexAlgorithms 설정 확인",
-          "양자내성 알고리즘(mlkem768x25519-sha256 등) 지원 여부 확인 및 설정 업데이트",
-          "SSH 클라이언트 및 서버 버전 업그레이드 수행"
-        ],
-        "effort": "30~60분"
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
       }
     },
     {
       "company": "GeekNews",
-      "title": "Laravel, Rust와 Go 기반 풀스택 웹 프레임워크 공개",
-      "link": "https://news.hada.io/topic?id=38289",
-      "published_at": "2026-12-03T12:16:01+09:00",
-      "selection_score": 14,
-      "selection_reason": "Laravel의 Rust/Go 확장 및 풀스택 프레임워크화는 백엔드 아키텍처와 개발 생산성 측면에서 매우 주목할 만한 소식입니다.",
+      "title": "Show GN: 쇼츠 속 그 목소리를 쓸 수 있는 타입캐스트 공식 ChatGPT 플러그인",
+      "link": "https://news.hada.io/topic?id=38346",
+      "published_at": "2026-12-04T11:47:03+09:00",
+      "selection_score": 12,
+      "selection_reason": "업무 자동화 및 콘텐츠 제작 효율을 높일 수 있는 실용적인 도구로, AI 에이전트 워크플로에 즉시 통합 가능합니다.",
       "feedback_bias": 0,
-      "one_line": "Laravel이 Rust와 Go 기반의 풀스택 프레임워크를 공개하며 언어 선택의 폭과 성능을 확장합니다.",
+      "one_line": "타입캐스트 TTS를 ChatGPT 플러그인으로 연동하여 콘텐츠 제작 및 에이전트 음성 생성 효율화",
       "key_points": [
-        "Laravel의 생산성과 설계 철학을 유지하면서 Rust와 Go의 강력한 타입 시스템과 실행 모델을 결합한 베타 버전이 공개되었습니다.",
-        "ORM, 인증, 마이그레이션 등 기존 Laravel의 풀스택 기능을 그대로 제공하며 Inertia를 통한 프런트엔드 통합을 지원합니다.",
-        "laravel CLI를 통해 PHP, Rust, Go 중 프로젝트 언어를 선택할 수 있어 개발 생산성 향상이 기대됩니다."
+        "타입캐스트 TTS 서비스를 ChatGPT 플러그인으로 연동하여 모바일과 웹에서 즉시 사용 가능.",
+        "쇼츠 영상 제작이나 사내 기술 공유 영상의 내레이션 생성에 활용 가능.",
+        "대화형 AI 에이전트 구축 시 특색 있는 목소리를 부여하는 용도로 적합."
       ],
       "topics": [
-        "Full-stack Framework",
-        "Type Safety",
-        "Developer Productivity"
+        "TTS (Text-to-Speech)",
+        "ChatGPT Plugin"
       ],
-      "recommended_for": "Laravel의 생산성을 선호하면서도 Rust나 Go의 성능과 타입 안정성을 원하는 풀스택 개발자",
+      "recommended_for": "콘텐츠 자동화나 음성 인터페이스를 갖춘 AI 에이전트를 개발하는 개발자",
       "actionability": 4,
       "action": {
         "type": "experiment",
-        "title": "Laravel Rust/Go 베타 버전 설치 및 기본 프로젝트 생성",
+        "title": "ChatGPT 플러그인을 활용한 자동화 워크플로 구축",
         "steps": [
-          "Laravel 공식 문서에서 Rust/Go 버전 설치 가이드 확인",
-          "laravel new 명령어로 Rust 또는 Go 기반의 새 프로젝트 생성",
-          "기본 라우팅 및 DB 마이그레이션 기능 테스트"
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "Laravel Go - Go용 풀스택 웹 프레임워크",
-      "link": "https://news.hada.io/topic?id=38292",
-      "published_at": "2026-12-03T13:31:30+09:00",
-      "selection_score": 13,
-      "selection_reason": "Go 기반의 풀스택 프레임워크는 백엔드 개발 생산성 향상을 위한 실질적인 도구로서 높은 활용 가치를 가집니다.",
-      "feedback_bias": 0,
-      "one_line": "Go 언어 기반의 풀스택 웹 개발을 지원하는 Laravel 스타일의 프레임워크",
-      "key_points": [
-        "라우팅, 요청 검증, 세션 및 캐시 관리 등 현대적인 웹 개발 필수 기능을 기본 제공함.",
-        "데이터베이스 ORM과 스키마 마이그레이션을 지원하며, 백그라운드 작업 및 동시성 처리에 최적화됨.",
-        "Inertia를 활용한 프런트엔드 통합과 실시간 이벤트 브로드캐스팅 기능을 갖춘 MIT 라이선스 프로젝트임."
-      ],
-      "topics": [
-        "Full-stack Framework",
-        "ORM",
-        "Inertia.js"
-      ],
-      "recommended_for": "Go 언어를 사용하여 생산성 높은 풀스택 웹 애플리케이션을 구축하고자 하는 백엔드 개발자",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "1년간 시행착오 끝에 내 소프트웨어 공장이 마침내 순조롭게 돌아간다",
-      "link": "https://news.hada.io/topic?id=38300",
-      "published_at": "2026-12-03T18:35:14+09:00",
-      "selection_score": 14,
-      "selection_reason": "AI 에이전트와 워크플로 자동화를 활용한 실제 소프트웨어 공장 구축 사례는 현재 가장 우선순위가 높은 주제입니다.",
-      "feedback_bias": 0,
-      "one_line": "AI 에이전트 팀을 활용한 소프트웨어 공장 구축과 인간의 역할 변화",
-      "key_points": [
-        "AI 에이전트의 성능 향상으로 동일한 인프라에서 더 적은 계정으로 더 많은 업무 처리가 가능해짐.",
-        "개발 생명주기 도구 직접 조작보다 에이전트 팀과의 커뮤니케이션을 통한 방향 설정이 중요해짐.",
-        "자동화가 고도화될수록 시스템의 병목은 에이전트의 구현 속도가 아닌 인간의 판단 및 승인 단계로 이동함."
-      ],
-      "topics": [
-        "AI Agent",
-        "Agentic Workflow",
-        "Developer Productivity"
-      ],
-      "recommended_for": "AI 에이전트를 활용한 개발 자동화 워크플로를 구축 중인 테크 리드 및 엔지니어링 매니저",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "Show GN: session-hub - OpenCode·Codex·Claude Code 세션을 한곳에서 찾아 이어서 실행",
-      "link": "https://news.hada.io/topic?id=38303",
-      "published_at": "2026-12-03T19:24:13+09:00",
-      "selection_score": 13,
-      "selection_reason": "다양한 AI 코딩 에이전트 세션을 관리하는 도구는 개발 생산성 향상과 에이전트 워크플로 최적화에 즉시 활용 가능합니다.",
-      "feedback_bias": 0,
-      "one_line": "다양한 AI 코딩 에이전트 세션을 통합 관리하는 터미널 도구",
-      "key_points": [
-        "OpenCode, Codex, Claude Code 등 여러 에이전트의 세션을 한곳에서 검색하고 이어서 실행할 수 있음.",
-        "파이썬 표준 라이브러리만 사용하여 가볍고, 로컬 세션 기록을 읽기 전용으로 안전하게 참조함.",
-        "tmux 환경과 연동하여 작업 중이던 디렉터리에서 즉시 세션을 복구하는 기능을 제공함."
-      ],
-      "topics": [
-        "Developer Tools",
-        "CLI",
-        "Session Management"
-      ],
-      "recommended_for": "여러 AI 코딩 에이전트를 동시에 사용하며 세션 파편화로 불편을 겪는 개발자",
-      "actionability": 4,
-      "action": {
-        "type": "adoption_review",
-        "title": "session-hub를 활용한 에이전트 세션 통합 관리",
-        "steps": [
-          "GitHub 저장소에서 코드를 클론하고 로컬 환경에 설치함.",
-          "현재 사용 중인 AI 에이전트의 세션 저장 경로를 확인하고 도구와 연동함.",
-          "터미널에서 세션 검색 및 복구 기능을 테스트하여 워크플로에 적용함."
+          "타입캐스트 플러그인을 ChatGPT에 설치 및 계정 연동",
+          "기술 문서나 스크립트를 입력하여 TTS 음성 파일 생성 테스트",
+          "생성된 음성을 활용한 간단한 영상 자동화 파이프라인 구성"
         ],
         "effort": "15~30분"
       }
     },
     {
       "company": "GeekNews",
-      "title": "AI 도입은 조직 설계의 문제다",
-      "link": "https://news.hada.io/topic?id=38312",
-      "published_at": "2026-12-04T00:35:16+09:00",
+      "title": "AI로 제품을 만들기 위해 빅테크를 그만두다",
+      "link": "https://news.hada.io/topic?id=38349",
+      "published_at": "2026-12-04T12:37:01+09:00",
       "selection_score": 14,
-      "selection_reason": "AI 도입을 단순 기술 적용이 아닌 조직 설계와 워크플로의 문제로 접근하는 방식은 실무자에게 매우 실질적인 가이드를 제공합니다.",
+      "selection_reason": "AI 코딩 도구와 에이전트를 실무 제품 개발에 적용할 때 겪는 현실적인 제약과 아키텍처 설계의 중요성을 다룬 매우 가치 있는 글입니다.",
       "feedback_bias": 0,
-      "one_line": "AI 도입의 성공을 위해 기술보다 조직 구조와 성과 지표의 변화가 선행되어야 함",
+      "one_line": "AI 코딩 도구 활용 시 반복 작업은 효율적이나, 핵심 로직 설계에는 엄격한 제약과 기록 체계가 필수적임",
       "key_points": [
-        "기존 업무 방식과 책임 배분을 유지한 채 AI만 도입하면 병목 현상과 자율성 충돌이 발생함.",
-        "토큰 사용량 같은 단순 지표가 아닌 납품 속도, 품질 등 실제 사업 성과에 보상을 연결해야 함.",
-        "클라우드 전환 사례처럼 기술과 조직 구조가 함께 진화하는 체계적인 접근이 필요함."
+        "AI 코딩 도구는 웹/결제 등 반복적인 구현에는 강하지만, 새로운 핵심 로직 설계 시 복잡성을 가중시킬 수 있음.",
+        "에이전트는 쉬운 일을 자동화하여 개발자가 어려운 판단에 집중하게 하지만, 일관성 유지를 위한 제약 조건이 필요함.",
+        "장기적인 프로젝트에서는 설계 결정을 기록하고 강제하는 체계적인 아키텍처 관리가 필수적임."
       ],
       "topics": [
-        "Organizational Design",
-        "DevEx",
-        "Performance Metrics"
+        "AI Agentic Workflow",
+        "Software Architecture",
+        "Constraint-based Development"
       ],
-      "recommended_for": "조직 내 AI 도입을 주도하거나 개발 생산성 향상을 고민하는 팀장 및 CTO",
+      "recommended_for": "AI 코딩 도구를 실무에 도입하여 제품을 개발 중인 엔지니어",
       "actionability": 3,
       "action": {
         "type": "none",
         "title": "",
         "steps": [],
         "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Qwen4-35B-A3B - 100만 토큰 컨텍스트를 지원하는 멀티모달 MoE 모델",
+      "link": "https://news.hada.io/topic?id=38350",
+      "published_at": "2026-12-04T12:40:01+09:00",
+      "selection_score": 14,
+      "selection_reason": "장기 에이전트 작업에 최적화된 최신 고성능 모델의 등장으로, LLM 활용 및 성능 개선 측면에서 매우 중요합니다.",
+      "feedback_bias": 0,
+      "one_line": "100만 토큰 컨텍스트와 멀티모달 MoE 구조를 갖춘 Qwen4-35B-A3B 모델 공개",
+      "key_points": [
+        "350억 파라미터 중 30억 개를 활성화하는 MoE 구조로 추론 속도와 캐시 효율을 최적화함.",
+        "100만 토큰의 긴 컨텍스트를 지원하여 장기 에이전트 작업 및 복잡한 코딩 작업에 유리함.",
+        "비전 인코더를 포함하여 프런트엔드 개발 및 시각적 결과물 생성 작업에 특화됨."
+      ],
+      "topics": [
+        "MoE (Mixture of Experts)",
+        "Long Context LLM",
+        "Multimodal Model"
+      ],
+      "recommended_for": "장기 기억이 필요한 에이전트나 대규모 코드베이스 분석을 수행하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Qwen4-35B-A3B 모델의 긴 컨텍스트 성능 테스트",
+        "steps": [
+          "Hugging Face에서 모델 가중치 확인 및 로컬 환경(llama.cpp 등) 설정",
+          "대규모 코드베이스나 긴 문서를 입력하여 컨텍스트 유지력 테스트",
+          "기존 모델 대비 추론 속도 및 정확도 비교"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "link": "https://news.hada.io/topic?id=38356",
+      "published_at": "2026-12-04T14:28:25+09:00",
+      "selection_score": 14,
+      "selection_reason": "Qwen 4 모델의 상세 사양과 생태계 지원 현황을 다루며, 최신 LLM 트렌드 파악에 필수적입니다.",
+      "feedback_bias": 0,
+      "one_line": "온디바이스 AI를 겨냥한 차세대 멀티모달 모델 Qwen 4 시리즈의 생태계 지원 시작",
+      "key_points": [
+        "텍스트, 이미지, 영상을 처리하는 멀티모달 MoE 모델로 1M 토큰 컨텍스트를 지원함.",
+        "Apache-2.0 라이선스로 배포되며 vLLM, SGLang 등 주요 추론 엔진에서 즉시 지원됨.",
+        "온디바이스 환경을 고려한 효율적인 파라미터 설계(활성 파라미터 3.8B)가 특징임."
+      ],
+      "topics": [
+        "On-device AI",
+        "Multimodal LLM",
+        "Inference Optimization"
+      ],
+      "recommended_for": "최신 LLM을 온디바이스 환경이나 고성능 추론 서버에 적용하려는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "Qwen 4 모델의 추론 엔진 연동 및 벤치마크",
+        "steps": [
+          "vLLM 또는 SGLang을 사용하여 Qwen4-35B-A3B 모델 로드",
+          "온디바이스 환경에서의 추론 속도 및 리소스 점유율 측정",
+          "기존 모델 대비 멀티모달 처리 성능 비교"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: tokenfire - Claude Code·Codex 토큰 사용량을 GitHub 프로필용 픽셀 배지로 만드는 CLI",
+      "link": "https://news.hada.io/topic?id=38361",
+      "published_at": "2026-12-04T16:34:25+09:00",
+      "selection_score": 11,
+      "selection_reason": "Claude Code와 같은 AI 도구의 사용량을 시각화하는 실용적인 CLI 도구로, 개발 생산성 및 워크플로 관리에 관심 있는 사용자에게 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "Claude Code와 Codex의 토큰 사용량을 분석해 GitHub 프로필용 픽셀 아트 배지로 시각화해주는 CLI 도구",
+      "key_points": [
+        "tokenfire는 로컬에 저장된 Claude Code와 Codex의 대화 로그를 분석하여 누적 토큰 사용량과 연속 사용일을 계산합니다.",
+        "사용량에 따라 11단계로 성장하는 모닥불 마스코트와 시간대별로 배경이 변하는 픽셀 아트 배지를 생성합니다.",
+        "라이트/다크 모드를 지원하며, GitHub 프로필에 삽입 가능한 동적 이미지 형태로 제공됩니다."
+      ],
+      "topics": [
+        "CLI Tool",
+        "Data Visualization",
+        "GitHub Profile Badge"
+      ],
+      "recommended_for": "Claude Code나 Codex를 활발히 사용하며 자신의 AI 개발 생산성을 시각화하고 싶은 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "tokenfire를 설치하여 내 AI 개발 토큰 사용량 배지 생성하기",
+        "steps": [
+          "GitHub에서 tokenfire 저장소를 확인하고 로컬 환경에 설치합니다.",
+          "Claude Code/Codex 로그 경로를 설정하여 토큰 사용량 데이터를 추출합니다.",
+          "생성된 픽셀 아트 배지 URL을 GitHub 프로필 README에 추가합니다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Chrome에서 HTTPS 연결을 안전하게 유지하기",
+      "link": "https://news.hada.io/topic?id=38363",
+      "published_at": "2026-12-04T18:35:16+09:00",
+      "selection_score": 14,
+      "selection_reason": "Chrome의 주요 보안 정책 변경으로, 서버 및 웹 서비스를 운영하는 실무자라면 반드시 대응해야 할 중요한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "Chrome의 2027년 3월 ECDSA P-256 CA 키 신뢰 중단에 따른 웹사이트 인증서 교체 가이드",
+      "key_points": [
+        "Chrome은 2027년 3월 15일부터 ECDSA P-256 키를 사용하는 CA(인증기관)의 신뢰를 중단할 예정입니다.",
+        "해당 CA 체인을 사용하는 사이트는 기한 내 인증서를 교체하지 않으면 접속 시 전체 페이지 경고가 발생합니다.",
+        "운영자는 인증서 체인 전체의 CA 키를 점검하고, 필요시 호스팅 업체와 협력하여 대체 인증서를 설치해야 합니다."
+      ],
+      "topics": [
+        "TLS Certificate",
+        "ECDSA P-256",
+        "Certificate Authority (CA)"
+      ],
+      "recommended_for": "웹 서비스 운영자, 백엔드 엔지니어 및 인프라 보안 담당자",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "운영 중인 서비스의 인증서 체인 내 ECDSA P-256 키 사용 여부 점검",
+        "steps": [
+          "현재 서비스 중인 도메인의 SSL/TLS 인증서 체인을 확인합니다.",
+          "인증서 체인에 포함된 CA의 키 알고리즘이 ECDSA P-256인지 검사합니다.",
+          "해당되는 경우 인프라 팀 또는 호스팅 업체에 문의하여 교체 로드맵을 수립합니다."
+        ],
+        "effort": "30~60분"
       }
     }
   ],
   "brief_articles": [
     {
-      "company": "Meta Engineering",
-      "title": "Using AI to Expand the Cryptanalytic Frontiers of AEGIS-128L",
-      "link": "https://engineering.fb.com/2026/12/02/security/using-ai-to-expand-the-cryptanalytic-frontiers-of-aegis-128l",
-      "published_at": "Wed, 02 Dec 2026 18:00:15 +0000",
+      "company": "GeekNews",
+      "title": "모든 소프트웨어는 형편없다 (2007)",
+      "link": "https://news.hada.io/topic?id=38333",
+      "published_at": "2026-12-04T08:38:28+09:00",
       "selection_score": 10,
-      "selection_reason": "암호학 분야에 AI를 적용한 사례로, 기술적 도전과 방법론 측면에서 흥미로운 인사이트를 제공합니다.",
+      "selection_reason": "소프트웨어 복잡성 관리에 대한 고전적 철학은 개발 생산성을 고민하는 실무자에게 여전히 유효한 가치를 줍니다.",
       "feedback_bias": 0
     },
     {
       "company": "GeekNews",
-      "title": "Zig, 개선된 부동소수점 파서와 포매터 도입",
-      "link": "https://news.hada.io/topic?id=38290",
-      "published_at": "2026-12-03T12:32:36+09:00",
+      "title": "1.1.1.1은 회문이다",
+      "link": "https://news.hada.io/topic?id=38334",
+      "published_at": "2026-12-04T09:02:23+09:00",
       "selection_score": 10,
-      "selection_reason": "Zig 언어의 성능 개선 사례로, 저수준 최적화와 성능 개선에 관심 있는 개발자에게 유용한 기술적 인사이트를 제공합니다.",
+      "selection_reason": "네트워크 바이트 순서와 같은 저수준 버그 해결 과정은 백엔드 및 시스템 프로그래밍 실무에 좋은 학습 사례입니다.",
       "feedback_bias": 0
     },
     {
       "company": "GeekNews",
-      "title": "양자내성암호 전환에 관한 공동 성명",
-      "link": "https://news.hada.io/topic?id=38297",
-      "published_at": "2026-12-03T15:31:21+09:00",
+      "title": "한 남성이 자신의 1994년형 Jeep Cherokee를 ChatGPT에 연결함",
+      "link": "https://news.hada.io/topic?id=38345",
+      "published_at": "2026-12-04T11:31:44+09:00",
       "selection_score": 10,
-      "selection_reason": "주요 빅테크 기업들의 양자내성암호 전환 공동 성명은 업계 전체의 보안 표준 변화를 예고하는 중요한 신호입니다.",
+      "selection_reason": "AI 에이전트를 하드웨어 제어에 활용하는 흥미로운 사례로, 에이전트의 실무적 확장 가능성을 보여줍니다.",
       "feedback_bias": 0
     },
     {
       "company": "GeekNews",
-      "title": "AI 킬 체인의 해부",
-      "link": "https://news.hada.io/topic?id=38306",
-      "published_at": "2026-12-03T21:34:59+09:00",
-      "selection_score": 10,
-      "selection_reason": "AI 자동화의 윤리적 문제와 시스템 오류 가능성을 다루어 AI 에이전트 설계 시 고려할 중요한 통찰을 제공합니다.",
+      "title": "중기적 관점에서 AI에 ‘대비하기’",
+      "link": "https://news.hada.io/topic?id=38357",
+      "published_at": "2026-12-04T14:34:14+09:00",
+      "selection_score": 9,
+      "selection_reason": "AI 시대의 데이터 통제권과 에이전트 활용에 대한 철학적 접근으로, 향후 아키텍처 설계 시 고려할 가치가 있습니다.",
       "feedback_bias": 0
     },
     {
       "company": "GeekNews",
-      "title": "Cloudflare, 양자내성암호 전면 전환 목표를 2027년으로 앞당겨",
-      "link": "https://news.hada.io/topic?id=38311",
-      "published_at": "2026-12-03T23:39:17+09:00",
+      "title": "OpenAI, 약 26조원 규모 자금 조달에 난항: “거품에서 바람이 빠졌다”",
+      "link": "https://news.hada.io/topic?id=38364",
+      "published_at": "2026-12-04T18:38:16+09:00",
       "selection_score": 10,
-      "selection_reason": "클라우드 인프라 보안의 중요한 변화이며, 향후 백엔드 아키텍처 설계 시 필수적으로 고려해야 할 보안 표준입니다.",
+      "selection_reason": "AI 산업의 거시적 흐름과 OpenAI의 재무적 상황을 다루고 있어 업계 동향 파악 측면에서 가치가 있습니다.",
       "feedback_bias": 0
     }
   ],

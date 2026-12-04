@@ -1,6 +1,197 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "요기요",
+      "title": "놓치지 않고, 먼저 확인하고, 미리 대응한다 — 요기요 DBA의 DB 성능관리 자동화",
+      "link": "https://techblog.yogiyo.co.kr/%EB%86%93%EC%B9%98%EC%A7%80-%EC%95%8A%EA%B3%A0-%EB%A8%BC%EC%A0%80-%ED%99%95%EC%9D%B8%ED%95%98%EA%B3%A0-%EB%AF%B8%EB%A6%AC-%EB%8C%80%EC%9D%91%ED%95%9C%EB%8B%A4-%EC%9A%94%EA%B8%B0%EC%9A%94-dba%EC%9D%98-db-%EC%84%B1%EB%8A%A5%EA%B4%80%EB%A6%AC-%EC%9E%90%EB%8F%99%ED%99%94-d75d8a74c9f8",
+      "published_at": "Fri, 04 Dec 2026 02:43:30 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "DBA 자동화",
+        "실행 계획(EXPLAIN) 분석",
+        "RAG 기반 원인 분석"
+      ],
+      "one_line": "요기요 DBA 팀의 DB 성능 관리 자동화 및 AI 기반 원인 분석 시스템 구축 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "Google Developers",
+      "title": "Catch token misuse with Agent Anomaly Detection",
+      "link": "https://developers.googleblog.com/catch-token-misuse-with-agent-anomaly-detection",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agent Anomaly Detection",
+        "Token Misuse",
+        "LLM 비용 최적화"
+      ],
+      "one_line": "AI 에이전트의 토큰 오남용을 탐지하는 이상 탐지(Anomaly Detection) 기술 도입",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "Stripe",
+      "title": "Securing internet commerce with post-quantum cryptography (PQC)",
+      "link": "https://stripe.com/blog/pqc",
+      "published_at": "Thu, 03 Dec 2026 00:00:00 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Post-Quantum Cryptography (PQC)",
+        "키 교환 알고리즘",
+        "보안 인프라"
+      ],
+      "one_line": "Stripe의 2026년 말까지 포스트 양자 암호(PQC) 도입 계획 발표",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Declare - 사람과 AI 에이전트를 위한 선언형 UI 언어",
+      "link": "https://news.hada.io/topic?id=38335",
+      "published_at": "2026-12-04T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "선언형 UI",
+        "AI-Native 개발 도구",
+        "TypeScript"
+      ],
+      "one_line": "인간과 AI 에이전트가 협업하기 최적화된 선언형 UI 언어 'Declare' 소개",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "수정하지 않은 7,480억 파라미터 DeepSeek-V4.1-Flash를 RTX 4090 한 장에서 실행",
+      "link": "https://news.hada.io/topic?id=38342",
+      "published_at": "2026-12-04T10:32:58+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 추론 최적화",
+        "메모리 매핑",
+        "온프레미스 LLM"
+      ],
+      "one_line": "RTX 4090 한 장으로 DeepSeek-V4.1-Flash 모델을 실행하는 최적화 기술",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 쇼츠 속 그 목소리를 쓸 수 있는 타입캐스트 공식 ChatGPT 플러그인",
+      "link": "https://news.hada.io/topic?id=38346",
+      "published_at": "2026-12-04T11:47:03+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "TTS (Text-to-Speech)",
+        "ChatGPT Plugin"
+      ],
+      "one_line": "타입캐스트 TTS를 ChatGPT 플러그인으로 연동하여 콘텐츠 제작 및 에이전트 음성 생성 효율화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "AI로 제품을 만들기 위해 빅테크를 그만두다",
+      "link": "https://news.hada.io/topic?id=38349",
+      "published_at": "2026-12-04T12:37:01+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agentic Workflow",
+        "Software Architecture",
+        "Constraint-based Development"
+      ],
+      "one_line": "AI 코딩 도구 활용 시 반복 작업은 효율적이나, 핵심 로직 설계에는 엄격한 제약과 기록 체계가 필수적임",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Qwen4-35B-A3B - 100만 토큰 컨텍스트를 지원하는 멀티모달 MoE 모델",
+      "link": "https://news.hada.io/topic?id=38350",
+      "published_at": "2026-12-04T12:40:01+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "MoE (Mixture of Experts)",
+        "Long Context LLM",
+        "Multimodal Model"
+      ],
+      "one_line": "100만 토큰 컨텍스트와 멀티모달 MoE 구조를 갖춘 Qwen4-35B-A3B 모델 공개",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "S3 Wormhole 출시, S3를 경유해 AWS 가용 영역 간 전송 비용을 줄이는 네트워킹 기술",
+      "link": "https://news.hada.io/topic?id=38353",
+      "published_at": "2026-12-04T13:33:28+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Cloud Cost Optimization",
+        "AWS Networking",
+        "Data Transfer Cost"
+      ],
+      "one_line": "S3를 경유하여 AWS 가용 영역 간 데이터 전송 비용을 93% 절감하는 S3 Wormhole 기술",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "link": "https://news.hada.io/topic?id=38356",
+      "published_at": "2026-12-04T14:28:25+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "On-device AI",
+        "Multimodal LLM",
+        "Inference Optimization"
+      ],
+      "one_line": "온디바이스 AI를 겨냥한 차세대 멀티모달 모델 Qwen 4 시리즈의 생태계 지원 시작",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: tokenfire - Claude Code·Codex 토큰 사용량을 GitHub 프로필용 픽셀 배지로 만드는 CLI",
+      "link": "https://news.hada.io/topic?id=38361",
+      "published_at": "2026-12-04T16:34:25+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "CLI Tool",
+        "Data Visualization",
+        "GitHub Profile Badge"
+      ],
+      "one_line": "Claude Code와 Codex의 토큰 사용량을 분석해 GitHub 프로필용 픽셀 아트 배지로 시각화해주는 CLI 도구",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-04T19:31:28.148595+09:00",
+      "company": "GeekNews",
+      "title": "Chrome에서 HTTPS 연결을 안전하게 유지하기",
+      "link": "https://news.hada.io/topic?id=38363",
+      "published_at": "2026-12-04T18:35:16+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "TLS Certificate",
+        "ECDSA P-256",
+        "Certificate Authority (CA)"
+      ],
+      "one_line": "Chrome의 2027년 3월 ECDSA P-256 CA 키 신뢰 중단에 따른 웹사이트 인증서 교체 가이드",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-12-04T05:52:53.964355+09:00",
       "company": "네이버 D2",
       "title": "FE News 26년 12월 소식을 전해드립니다.",
@@ -7791,199 +7982,7 @@
       ],
       "one_line": "NVIDIA의 Nemotron 3.5 Transcribe는 40개 언어를 지원하며, 고성능 화자 구분과 자연어 지시 기반의 전사 기능을 제공하는 공개 모델임.",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-29T09:37:04.916121+09:00",
-      "company": "GeekNews",
-      "title": "Artificial Analysis Intelligence Index v5 - 비공개 평가 비중을 60%로 높인 AI 모델 역량 지수",
-      "link": "https://news.hada.io/topic?id=36197",
-      "published_at": "2026-10-29T09:10:15+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Benchmarking",
-        "Inference Cost Optimization",
-        "Agentic Reasoning"
-      ],
-      "one_line": "Artificial Analysis Intelligence Index v5는 비공개 평가 비중을 60%로 높여 모델의 실전 추론 및 코딩 역량을 더욱 엄격하게 측정함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-29T09:37:04.916121+09:00",
-      "company": "GeekNews",
-      "title": "kern - AI 생성 코드를 매번 새 컨테이너에서 실행하는 경량 루트리스 런타임",
-      "link": "https://news.hada.io/topic?id=36200",
-      "published_at": "2026-10-29T09:30:03+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Rootless Container",
-        "OCI (Open Container Initiative)",
-        "Sandboxing"
-      ],
-      "one_line": "kern은 AI 에이전트가 생성한 코드를 안전하고 빠르게 격리 실행할 수 있는 루트리스(rootless) 경량 컨테이너 런타임임.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "토스",
-      "title": "손가락 튕기기로 LLM 비용 줄이기",
-      "link": "https://toss.tech/article/snap-llm-cost-reduction",
-      "published_at": "Tue, 27 Oct 2026 07:05:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "SNAP (Selective Native AI Processing)",
-        "Task Fingerprinting",
-        "Confidence-based Fallback"
-      ],
-      "one_line": "LLM 호출 로그의 작업별 특성을 활용해 소형 모델로 전환하는 SNAP 전략으로 비용과 Latency를 최적화함",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "Google Developers",
-      "title": "Building Conversational Commerce with Multi-Agent Swarms on GCP: A Working Prototype",
-      "link": "https://developers.googleblog.com/building-conversational-commerce-with-multi-agent-swarms-on-gcp-a-working-prototype",
-      "published_at": "",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Conversational User Interface (CUI)",
-        "Multi-Agent Swarms",
-        "Technical Content Framework"
-      ],
-      "one_line": "GCP 환경에서 AI 에이전트를 활용한 대화형 커머스 구축을 위한 기술 블로그 템플릿 및 워크플로 가이드",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "Google Developers",
-      "title": "Fast, reliable A2UI, with swappable inference formats",
-      "link": "https://developers.googleblog.com/fast-reliable-a2ui",
-      "published_at": "",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Generative UI",
-        "A2UI Express",
-        "System-decision models"
-      ],
-      "one_line": "A2UI Express 도입으로 토큰 사용량 3배 절감 및 추론 성능을 개선한 생성형 UI 개발 도구 업데이트",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "Meta Engineering",
-      "title": "PrivacyLib: Privacy Controls at the Data Access Boundary",
-      "link": "https://engineering.fb.com/2026/10/27/security/privacylib",
-      "published_at": "Tue, 27 Oct 2026 16:00:12 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Privacy Aware Infrastructure (PAI)",
-        "Policy Zones",
-        "Agent Observability"
-      ],
-      "one_line": "Meta의 PrivacyLib을 활용한 데이터 접근 경계에서의 중앙 집중식 프라이버시 제어 및 에이전트 보안",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "Cloudflare",
-      "title": "Introducing the Cloudflare PHP Capture the Flag challenge",
-      "link": "https://blog.cloudflare.com/php-ctf",
-      "published_at": "Tue, 27 Oct 2026 13:00:00 GMT",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "php2shell",
-        "WAF (Web Application Firewall)",
-        "RCE (Remote Code Execution)"
-      ],
-      "one_line": "PHP 취약점(php2shell) 대응을 위한 Cloudflare의 WAF 보안 챌린지 및 실무 보안 가이드",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "AWS Architecture",
-      "title": "How Anchorage Digital and Turnkey verify code with AWS Nitro Enclaves",
-      "link": "https://aws.amazon.com/blogs/architecture/how-anchorage-digital-and-turnkey-verify-code-with-aws-nitro-enclaves",
-      "published_at": "Tue, 27 Oct 2026 17:10:35 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AWS Nitro Enclaves",
-        "Cryptographic Attestation",
-        "Reproducible Builds"
-      ],
-      "one_line": "AWS Nitro Enclaves를 활용하여 암호화된 검증 인프라를 구축하고, 신뢰할 수 있는 코드 실행을 보장하는 아키텍처",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "AWS Architecture",
-      "title": "Publishing LMS courses with a Kiro SCORM pipeline",
-      "link": "https://aws.amazon.com/blogs/architecture/publishing-lms-courses-with-a-kiro-scorm-pipeline",
-      "published_at": "Tue, 27 Oct 2026 17:23:23 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "SCORM",
-        "Automated Pipeline"
-      ],
-      "one_line": "Kiro 에이전트를 활용하여 원시 학습 자료를 SCORM 표준 패키지로 자동 변환하는 파이프라인 구축",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "AWS Compute",
-      "title": "Building document-investigation agents with Amazon Bedrock AgentCore and Amazon S3 Files",
-      "link": "https://aws.amazon.com/blogs/compute/building-document-investigation-agents-with-amazon-bedrock-agentcore-and-amazon-s3-files",
-      "published_at": "Tue, 27 Oct 2026 17:16:54 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Amazon S3 Files",
-        "Agentic RAG",
-        "Indirect Prompt Injection"
-      ],
-      "one_line": "Amazon S3 Files와 Bedrock AgentCore를 결합하여 대규모 문서 조사를 자동화하는 에이전트 아키텍처",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "GeekNews",
-      "title": "vLLM의 도구 호출 정확도 문제 해결하기",
-      "link": "https://news.hada.io/topic?id=36103",
-      "published_at": "2026-10-27T19:33:31+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Constrained Decoding",
-        "XGrammar",
-        "Tool Calling Accuracy"
-      ],
-      "one_line": "vLLM의 제약 디코딩(Constrained Decoding)을 활용하여 LLM의 도구 호출 정확도를 100%로 개선하는 방법",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-28T09:17:46.767378+09:00",
-      "company": "GeekNews",
-      "title": "AI 시대의 맨먼스 미신",
-      "link": "https://news.hada.io/topic?id=36105",
-      "published_at": "2026-10-27T20:32:28+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Brooks's Law",
-        "Agent Orchestration",
-        "Developer Productivity"
-      ],
-      "one_line": "AI 에이전트 시대에도 브룩스의 법칙은 유효하며, 관리의 초점이 사람에서 에이전트 조율로 이동함",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-04T05:52:53.964355+09:00"
+  "updated_at": "2026-12-04T19:31:28.148595+09:00"
 }
