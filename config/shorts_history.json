@@ -2314,5 +2314,169 @@
     "voice": "Leda/Kore/Zephyr",
     "series": "AI 개멍청 테스트",
     "publish_at": "2026-12-05T12:00:00+09:00"
+  },
+  {
+    "date": "2026-12-04",
+    "link": "https://news.hada.io/topic?id=38342",
+    "title": "게임용 그래픽카드 한 장으로 거대 AI를 돌렸다고?",
+    "video_id": "COhfU2pEMLI",
+    "voice": "Leda",
+    "publish_at": "2026-12-06T08:00:00+09:00",
+    "series": "이게 된다고?",
+    "pick_score": 6,
+    "script": {
+      "title": "게임용 그래픽카드 한 장으로 거대 AI를 돌렸다고?",
+      "cover": "카드 한 장으로\n거대 AI 실행",
+      "style": "news",
+      "series": "이게 된다고?",
+      "cuts": [
+        {
+          "line": "게임용 카드 한 장이 / 거대 AI를 / 돌렸대요.",
+          "emphasis": [
+            "한 장이"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "7,480억 파라미터 / AI를 / 통째로 돌렸대요.",
+          "emphasis": [
+            "7,480억"
+          ],
+          "heading": "거대 AI를\n통째로 실행",
+          "section": "무슨 일",
+          "visual": {
+            "type": "image",
+            "image": "img1",
+            "label": "DeepSeek-V4.1-Flash"
+          }
+        },
+        {
+          "line": "그래픽카드는 / AI 요리사가 일하는 / 작은 주방이에요.",
+          "emphasis": [
+            "작은",
+            "주방이에요."
+          ],
+          "heading": "그래픽카드는\n작은 주방",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "chip3d",
+            "beats": [
+              {
+                "target": "white",
+                "label": "AI 요리사"
+              },
+              {
+                "target": "chip",
+                "label": "작은 주방"
+              }
+            ]
+          }
+        },
+        {
+          "line": "재료는 대부분 / 메모리 창고에 / 뒀대요.",
+          "emphasis": [
+            "메모리",
+            "창고에"
+          ],
+          "heading": "재료는\n큰 창고에",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "server3d",
+            "beats": [
+              {
+                "target": "white",
+                "label": "재료"
+              },
+              {
+                "target": "ram",
+                "label": "메모리 창고"
+              }
+            ]
+          }
+        },
+        {
+          "line": "그래서 1초에 / 글자 조각을 / 약 75개 냈대요.",
+          "emphasis": [
+            "약",
+            "75개"
+          ],
+          "heading": "1초에\n약 75개",
+          "section": "얼마나",
+          "visual": {
+            "type": "number",
+            "value": "약 75개",
+            "label": "1초에 만든 글자 조각(토큰)"
+          }
+        },
+        {
+          "line": "대신 컴퓨터 속 / 창고가 / 엄청 커야 했대요.",
+          "emphasis": [
+            "창고가",
+            "엄청"
+          ],
+          "heading": "대신 창고가\n엄청 커야 했다",
+          "section": "나한테는",
+          "visual": {
+            "type": "scene3d",
+            "scene": "server3d",
+            "beats": [
+              {
+                "target": "racks",
+                "label": "컴퓨터 한 대"
+              },
+              {
+                "target": "ram",
+                "label": "엄청 큰 창고"
+              }
+            ]
+          }
+        },
+        {
+          "line": "다음엔 더 싼 / 컴퓨터로 / 시험해 본대요.",
+          "emphasis": [
+            "더",
+            "싼"
+          ],
+          "heading": "다음은\n더 싼 컴퓨터",
+          "section": "다음은",
+          "visual": {
+            "type": "keywords",
+            "items": [
+              "더 싼 DDR4",
+              "장비 가격"
+            ]
+          }
+        },
+        {
+          "line": "저는 / 창고부터 / 사야겠네요.",
+          "emphasis": [
+            "창고부터"
+          ],
+          "heading": "카드 한 장에\n큰 창고가 필요",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "Axel 팀이 7,480억 파라미터 DeepSeek-V4.1-Flash를 재양자화 없이 RTX 4090 한 장과 서버 CPU 하나로 실행했습니다. 가중치 대부분은 시스템 RAM(468.1GiB)에 두었고, 전체 평균 속도는 초당 74.91토큰이었습니다.",
+      "images": [
+        {
+          "id": "img1",
+          "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090/share.jpg?v=3",
+          "alt": "원문 대표 이미지",
+          "source": "axel-labs.com",
+          "width": 1080,
+          "height": 568
+        }
+      ]
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
