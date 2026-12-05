@@ -41,7 +41,14 @@ class WeeklyTest(unittest.TestCase):
     def test_next_sunday_publish(self):
         # 일요일 새벽에 만들면 그날 11시, 일요일 11시가 지났으면 다음 주
         self.assertEqual(weekly.next_sunday_publish(datetime(2026, 11, 29, 5, 47, tzinfo=KST)), datetime(2026, 11, 29, 11, 0, tzinfo=KST))
-        self.assertEqual(weekly.next_sunday_publish(datetime(2026, 11, 29, 12, 0, tzinfo=KST)), datetime(2026, 12, 6, 11, 0, tzinfo=KST))
+        # 일요일인데 늦게 시작해 11시가 지났거나 30분도 안 남았으면 그날 다음 정각 + 1시간 (다음 주로 미루지 않는다)
+        self.assertEqual(weekly.next_sunday_publish(datetime(2026, 11, 29, 12, 0, tzinfo=KST)), datetime(2026, 11, 29, 14, 0, tzinfo=KST))
+        self.assertEqual(weekly.next_sunday_publish(datetime(2026, 11, 29, 10, 40, tzinfo=KST)), datetime(2026, 11, 29, 12, 0, tzinfo=KST))
+
+    def test_pending_weekly_blocks_overlap(self):
+        history = [{"week_end": "2026-11-29", "video_id": "x", "publish_at": "2026-12-06T11:00:00+09:00"}]
+        self.assertIsNotNone(weekly.pending_weekly(history, datetime(2026, 12, 6, 5, 47, tzinfo=KST)))
+        self.assertIsNone(weekly.pending_weekly(history, datetime(2026, 12, 6, 11, 30, tzinfo=KST)))
         self.assertEqual(weekly.next_sunday_publish(datetime(2026, 11, 25, 9, 0, tzinfo=KST)), datetime(2026, 11, 29, 11, 0, tzinfo=KST))
 
 
