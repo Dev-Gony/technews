@@ -140,9 +140,23 @@ def concat(clips, output_path):
 
 
 def next_sunday_publish(now):
+    """일요일 PUBLISH_HOUR(11시) 공개. GitHub 예약 실행은 몇 시간씩 늦게 시작해서(11/29 05:47 예약이 10:40에 시작),
+    일요일인데 11시가 이미 지났거나 30분도 안 남았으면 다음 주로 미루지 않고 그날 다음 정각 + 1시간에 공개한다."""
     days = (6 - now.weekday()) % 7
     publish = (now + timedelta(days=days)).replace(hour=PUBLISH_HOUR, minute=0, second=0, microsecond=0)
-    return publish if publish > now + timedelta(minutes=30) else publish + timedelta(days=7)
+
+    if publish > now + timedelta(minutes=30):
+        return publish
+
+    if now.weekday() == 6:
+        return now.replace(minute=0, second=0, microsecond=0) + timedelta(hours=2)
+
+    return publish + timedelta(days=7)
+
+
+def pending_weekly(history, now):
+    """아직 공개 전인(예약된) 주간 영상. 있으면 이번 실행은 새로 만들지 않는다 (같은 시각에 두 편이 겹치지 않게)."""
+    return next((entry for entry in history if entry.get("publish_at") and datetime.fromisoformat(entry["publish_at"]) > now), None)
 
 
 def upload(video_path, thumbnail, heading, description, publish_at):
@@ -182,6 +196,14 @@ def main():
 
     if any(entry.get("week_end") == args.date and entry.get("video_id") for entry in weekly_history) and not args.no_upload:
         print(f"{args.date} 주간 영상은 이미 올렸습니다.")
+        return
+
+    waiting = pending_weekly(weekly_history, datetime.now(KST))
+
+    if waiting and not args.no_upload:
+        # 12/06: 11/29 주간 영상이 늦게 만들어져 12/06 11:00로 밀렸다 → 이번 주 영상까지 만들면 같은 시각에 두 편이 겹친다
+        print(f"아직 공개 전인 주간 영상이 있어({waiting['publish_at']} 공개 예정, {waiting['week_end']} 주) 이번 주는 만들지 않습니다.")
+        shorts.notify_slack(f"[{shorts.CHANNEL_NAME}] 주간 영상 건너뜀: 지난 주간 영상이 {waiting['publish_at'][:16]} 공개 예정이라 겹치지 않게")
         return
 
     items = choose(week_entries(shorts.load_json(args.history, []), end))
