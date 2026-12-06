@@ -2670,5 +2670,14 @@
     "voice": "Leda/Kore/Zephyr",
     "series": "AI 개멍청 테스트",
     "publish_at": "2026-12-06T18:00:00+09:00"
+  },
+  {
+    "date": "2026-12-06",
+    "link": "battle:dadjoke-banana",
+    "title": "Claude vs Gemini 바나나 아재개그",
+    "video_id": "Qu3zqEGg12k",
+    "voice": "Leda/Kore/Zephyr",
+    "series": "AI 아재개그 대결",
+    "publish_at": "2026-12-07T12:00:00+09:00"
   }
 ]
