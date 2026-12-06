@@ -2496,5 +2496,170 @@
     "voice": "Leda/Kore/Zephyr",
     "series": "AI 병맛 미션",
     "publish_at": "2026-12-06T12:00:00+09:00"
+  },
+  {
+    "date": "2026-12-05",
+    "link": "https://news.hada.io/topic?id=38386",
+    "title": "TV 광고, AI한테 맡겼더니 꺼 줌",
+    "video_id": "7jew9jpwVms",
+    "voice": "Leda",
+    "publish_at": "2026-12-07T08:00:00+09:00",
+    "series": "써먹는 AI",
+    "pick_score": 6,
+    "script": {
+      "title": "TV 광고, AI한테 맡겼더니 꺼 줌",
+      "cover": "TV 광고를\nAI가 껐대요",
+      "style": "news",
+      "series": "써먹는 AI",
+      "cuts": [
+        {
+          "line": "TV 광고를 / AI가 / 꺼 준대요.",
+          "emphasis": [
+            "AI가"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "광고 서비스를 끄고 / 홈 화면을 / 가볍게 바꾼대요.",
+          "emphasis": [
+            "광고"
+          ],
+          "heading": "광고 끄고\n홈 화면 교체",
+          "section": "무슨 일",
+          "visual": {
+            "type": "image",
+            "image": "img3",
+            "label": "Before"
+          }
+        },
+        {
+          "line": "설명서를 건네면 / AI가 TV를 / 대신 정리해요.",
+          "emphasis": [
+            "AI가"
+          ],
+          "heading": "설명서를 주면\nAI가 대신",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "desk3d",
+            "beats": [
+              {
+                "target": "yellow",
+                "label": "설명서"
+              },
+              {
+                "target": "white_typer",
+                "label": "AI가 정리"
+              },
+              {
+                "target": "laptop",
+                "label": "TV 정리"
+              }
+            ]
+          }
+        },
+        {
+          "line": "켜고 / 붙여넣고 / 승인하면 끝!",
+          "emphasis": [
+            "승인하면"
+          ],
+          "heading": "세 단계면\n끝나요",
+          "section": "따라 하기",
+          "visual": {
+            "type": "flow",
+            "items": [
+              "디버깅 켜기",
+              "설명서 붙여넣기",
+              "TV에서 승인"
+            ]
+          }
+        },
+        {
+          "line": "앱을 지우지 않고 / 꺼 두기만 하니까 / 되돌릴 수 있어요.",
+          "emphasis": [
+            "되돌릴"
+          ],
+          "heading": "지우지 않고\n꺼 두기만",
+          "section": "안전",
+          "visual": {
+            "type": "scene3d",
+            "scene": "desk3d",
+            "beats": [
+              {
+                "target": "white_code",
+                "label": "꺼 둔 앱"
+              },
+              {
+                "target": "laptop",
+                "label": "되돌리기"
+              },
+              {
+                "target": "blue",
+                "label": "나"
+              }
+            ]
+          }
+        },
+        {
+          "line": "첫 2주 동안 / 15만 명 넘게 / 받았대요.",
+          "emphasis": [
+            "15만"
+          ],
+          "heading": "2주 만에\n15만 명 다운로드",
+          "section": "얼마나",
+          "visual": {
+            "type": "number",
+            "value": "15만 명+",
+            "label": "첫 2주 다운로드"
+          }
+        },
+        {
+          "line": "안드로이드 TV만 돼요. / 삼성·LG TV는 안 돼요.",
+          "emphasis": [
+            "안드로이드"
+          ],
+          "heading": "삼성·LG TV는\n해당 안 돼요",
+          "section": "나한테는",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "저도 / 오늘 해 볼래요.",
+          "emphasis": [],
+          "heading": "TV 광고,\nAI한테 맡긴다",
+          "section": "정리",
+          "visual": {
+            "type": "image",
+            "image": "img2",
+            "label": "After"
+          }
+        }
+      ],
+      "summary": "CleanYourTV는 Android TV와 Google TV의 광고와 불필요한 앱을 비활성화하고 가벼운 홈 화면으로 바꿔 주는 오픈소스 프로젝트입니다. Claude Code 같은 코딩 어시스턴트에 PROMPT.md를 넘기면 ADB로 TV에 연결해 작업하고 스크린샷으로 결과를 확인합니다.",
+      "images": [
+        {
+          "id": "img2",
+          "url": "https://cleanyour.tv/docs/hero-after.jpg",
+          "alt": "After: the clean CleanYourTV home screen, a clock and four app tiles",
+          "source": "cleanyour.tv",
+          "width": 1080,
+          "height": 642
+        },
+        {
+          "id": "img3",
+          "url": "https://cleanyour.tv/docs/hero-before.jpg",
+          "alt": "Before: the stock home screen with a sponsored banner and rows of promoted apps",
+          "source": "cleanyour.tv",
+          "width": 1080,
+          "height": 642
+        }
+      ]
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
