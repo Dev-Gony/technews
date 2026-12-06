@@ -1,6 +1,149 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: Astra 6.2와 함께 하루 동안 《진격의 거인》 웹 게임을 만들어봤습니다",
+      "link": "https://news.hada.io/topic?id=38422",
+      "published_at": "2026-12-06T00:00:11+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 기반 프로토타이핑",
+        "LLM 게임 개발"
+      ],
+      "one_line": "Astra 6.2 모델을 활용하여 하루 만에 웹 게임을 프로토타이핑한 사례 공유",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "Make Me a Million-Bench: AI가 현실에서 회사를 만드는 벤치마크",
+      "link": "https://news.hada.io/topic?id=38423",
+      "published_at": "2026-12-06T00:35:15+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "AI 비즈니스 자동화",
+        "MMM-Bench"
+      ],
+      "one_line": "AI 에이전트의 실제 비즈니스 수행 능력을 평가한 MMM-Bench 실험 결과",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "FreeHand - 셸과 메모리를 제공하고 작업 판단을 모델에 맡기는 에이전트 하네스",
+      "link": "https://news.hada.io/topic?id=38425",
+      "published_at": "2026-12-06T01:32:51+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agent Harness",
+        "LLM 비용 최적화",
+        "에이전트 워크플로"
+      ],
+      "one_line": "모델이 직접 작업과 메모리를 제어하여 성능을 높인 에이전트 하네스 'Freehand'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "OpenSSH: 기본 생성 키 유형을 ECDSA NISTP384로 변경",
+      "link": "https://news.hada.io/topic?id=38426",
+      "published_at": "2026-12-06T02:34:43+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "OpenSSH",
+        "ECDSA",
+        "서버 보안"
+      ],
+      "one_line": "OpenSSH의 기본 키 생성 유형이 Ed25519에서 ECDSA NISTP384로 변경",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: thrift-mode – Claude Code 서브에이전트 잔일을 Haiku·Sonnet에 자동으로 넘기는 플러그인",
+      "link": "https://news.hada.io/topic?id=38428",
+      "published_at": "2026-12-06T02:41:20+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 비용 절감",
+        "서브 에이전트",
+        "워크플로 최적화"
+      ],
+      "one_line": "Claude Code의 잔업을 하위 모델로 분산하여 비용을 절감하는 thrift-mode",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "Git과 SSH에 양자내성암호(PQC)를 활성화했을 때 발생한 문제들",
+      "link": "https://news.hada.io/topic?id=38429",
+      "published_at": "2026-12-06T03:31:20+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "양자내성암호(PQC)",
+        "하이브리드 키 교환",
+        "X25519MLKEM768"
+      ],
+      "one_line": "Git과 SSH에 양자내성암호(PQC) 적용 시 발생하는 라이브러리 및 버전 호환성 문제와 해결책",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "Mistral Vibe: 대규모 코드베이스를 위한 코딩 에이전트",
+      "link": "https://news.hada.io/topic?id=38433",
+      "published_at": "2026-12-06T05:32:55+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Agentic Workflow",
+        "비동기 코드 생성"
+      ],
+      "one_line": "Mistral Vibe: 코딩 에이전트와 업무용 AI 채팅을 통합하여 자동화된 개발 워크플로를 제공하는 도구",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "ESLint를 Rust로 다시 작성하지 않는 이유는?",
+      "link": "https://news.hada.io/topic?id=38435",
+      "published_at": "2026-12-06T07:32:32+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "오픈소스 유지보수",
+        "기술 부채",
+        "점진적 성능 개선"
+      ],
+      "one_line": "ESLint 유지관리자가 밝힌 Rust 전면 재작성 대신 기존 JS 성능 개선을 선택한 이유",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-06T11:04:23.081952+09:00",
+      "company": "GeekNews",
+      "title": "왜 모든 것이 Rust로 옮겨가고 있을까?",
+      "link": "https://news.hada.io/topic?id=38440",
+      "published_at": "2026-12-06T09:50:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Rust 생태계",
+        "빌드 도구 최적화",
+        "기술 스택 분리"
+      ],
+      "one_line": "웹 개발 도구 생태계가 애플리케이션 언어와 무관하게 Rust로 전환되는 이유와 이점",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-05T11:46:49.321865+09:00",
       "company": "Meta Engineering",
       "title": "Meta Long Memory Search Modeling: How Meta Is Scaling Extended History Context for Ads Recommendation Modeling",
@@ -7837,151 +7980,7 @@
       ],
       "one_line": "미국 국토안보부(DHS) 직원 4만 명 정보 유출 사고 발생",
       "actionability": 2
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "PHP2Shell 연쇄 공격으로 미국 정부 관련 서버 포함 25대의 루트 권한 탈취",
-      "link": "https://news.hada.io/topic?id=36240",
-      "published_at": "2026-10-30T02:40:37+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Remote Code Execution(RCE)",
-        "Privilege Escalation",
-        "Threat Hunting"
-      ],
-      "one_line": "PHP2Shell 취약점 연쇄 공격으로 미국 정부 서버 등 25대 루트 권한 탈취",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "LLM 문체가 만드는 글의 불쾌한 골짜기",
-      "link": "https://news.hada.io/topic?id=36244",
-      "published_at": "2026-10-30T04:36:51+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Uncanny Valley",
-        "AI-Generated Content",
-        "Critical Thinking"
-      ],
-      "one_line": "LLM 특유의 문체가 만드는 글쓰기의 불쾌한 골짜기와 직접 쓰기의 가치",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: DevFit - 채용공고와 내 GitHub 커밋으로 기술면접 예상 질문을 만들어 주는 서비스",
-      "link": "https://news.hada.io/topic?id=36252",
-      "published_at": "2026-10-30T07:39:43+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Technical Interview",
-        "GitHub Workflow",
-        "AI-Assisted Career Development"
-      ],
-      "one_line": "GitHub 커밋 기반 기술면접 예상 질문 생성 서비스 'DevFit'",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "9비트 AES 키 사건",
-      "link": "https://news.hada.io/topic?id=36253",
-      "published_at": "2026-10-30T07:41:46+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "선형 합동 생성기(LCG)",
-        "엔트로피 부족",
-        "암호학적 난수 생성기(CSPRNG)"
-      ],
-      "one_line": "PDF 구현체의 취약한 난수 생성기로 인해 AES-256 암호화 문서가 비밀번호 없이 복호화되는 보안 사고 발생",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "좀비 통계: AI가 인용하는 숫자는 어디에서 오는가",
-      "link": "https://news.hada.io/topic?id=36254",
-      "published_at": "2026-10-30T07:44:46+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "좀비 통계(Zombie Statistics)",
-        "환각(Hallucination)",
-        "순환 인용"
-      ],
-      "one_line": "AI가 인용하는 통계의 60%가 원연구와 불일치하며, AI 답변을 검증 없이 신뢰하는 것은 위험함",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: 데드라인 렌즈 - 고지서 사진에서 납부기한을 찾아 알림을 거는 온디바이스 Android 앱",
-      "link": "https://news.hada.io/topic?id=36256",
-      "published_at": "2026-10-30T08:26:41+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "온디바이스 AI",
-        "OCR(광학 문자 인식)",
-        "에지 컴퓨팅"
-      ],
-      "one_line": "온디바이스 AI(ML Kit)를 활용해 종이 고지서에서 납부기한을 추출하고 관리하는 Android 앱 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-29T09:37:04.916121+09:00",
-      "company": "Google Developers",
-      "title": "Smaller apps and faster GPU inference with LiteRT in Google Play services",
-      "link": "https://developers.googleblog.com/smaller-apps-and-faster-gpu-inference-with-litert-in-google-play-services",
-      "published_at": "",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "LiteRT",
-        "GPU Inference",
-        "CompiledModel API"
-      ],
-      "one_line": "LiteRT in Google Play services가 GPU 가속과 CompiledModel API를 통해 모바일 앱 성능을 1.4배 향상합니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-29T09:37:04.916121+09:00",
-      "company": "Google Developers",
-      "title": "Hill-Climbing Agent Quality with Agents CLI Evaluation",
-      "link": "https://developers.googleblog.com/hill-climbing-agent-quality-with-agents-cli-evaluation",
-      "published_at": "",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agents CLI",
-        "Prompt Regression",
-        "Evaluation Loop"
-      ],
-      "one_line": "Agents CLI를 활용하여 AI 에이전트의 성능을 지속적으로 평가하고 개선하는 루프를 구축합니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-29T09:37:04.916121+09:00",
-      "company": "GitHub Blog",
-      "title": "GitHub Universe 2026: Evolving every layer of the stack",
-      "link": "https://github.blog/news-insights/company-news/github-universe-2026-evolving-every-layer-of-the-stack",
-      "published_at": "Wed, 28 Oct 2026 16:09:28 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Software Delivery",
-        "Copilot Fusion",
-        "Session Continuity"
-      ],
-      "one_line": "GitHub가 AI 에이전트 중심의 소프트웨어 전달 시스템으로 진화하며 Copilot 앱과 자동화 기능을 강화합니다.",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-05T11:46:49.321865+09:00"
+  "updated_at": "2026-12-06T11:04:23.081952+09:00"
 }

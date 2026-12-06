@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "issue_number": 77,
+  "issue_date": "2026-12-06",
+  "generated_at": "2026-12-06T11:04:22.719790+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI 에이전트, 에이전트 워크플로, LLM 비용 최적화, 양자내성암호, 개발 생산성\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 실무 도입이 가속화됨에 따라, 단순한 모델 활용을 넘어 비용 효율성과 워크플로 최적화가 핵심 경쟁력으로 떠오르고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 AI 프로토타이핑 단계를 지나, 이제는 에이전트가 실제 업무를 얼마나 효율적이고 경제적으로 수행하는지가 실무의 성패를 결정합니다. 오늘 공유된 기술들은 에이전트의 성능을 높이면서 운영 비용을 절감하는 구체적인 방법론을 제시하고 있어, 실무 엔지니어라면 반드시 검토해야 할 시점입니다.\n\n[왜 이 글들을 골랐나]\n\n• 3번: 모델이 직접 도구와 메모리를 제어하여 성능 향상과 비용 절감을 동시에 달성한 실무적 에이전트 하네스 사례이기 때문입니다.\n• 5번: 고성능 모델과 저비용 모델을 작업 난이도에 따라 분산하여 Claude Code의 운영 비용을 최적화하는 실용적인 접근법을 담고 있습니다.\n• 7번: 코드 작성부터 배포까지 자동화하는 통합형 에이전트가 팀 단위 개발 생산성에 어떤 변화를 줄 수 있는지 보여주기 때문입니다.\n\n[오늘 공부해볼 것]\n\n• 에이전트 하네스(Agent Harness)의 구조: 모델이 직접 작업 흐름을 제어하는 방식이 기존의 정형화된 워크플로와 어떻게 다른지 파악하기 위해.\n• LLM 모델 분산 전략: 작업의 복잡도에 따라 모델을 차등 적용하는 것이 실제 프로젝트 비용에 미치는 영향을 분석하기 위해.\n• 양자내성암호(PQC)의 SSH 적용: 서버 인프라의 보안 표준이 변화함에 따라, 현재 운영 중인 시스템의 암호화 알고리즘 호환성을 점검하기 위해.",
+  "stats": {
+    "candidate_count": 20,
+    "detailed_count": 9,
+    "brief_count": 3,
+    "excluded_count": 8,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "FreeHand - 셸과 메모리를 제공하고 작업 판단을 모델에 맡기는 에이전트 하네스",
+      "link": "https://news.hada.io/topic?id=38425",
+      "published_at": "2026-12-06T01:32:51+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트 하네스의 성능 개선과 비용 절감을 동시에 달성한 핵심 기술로, 현재 관심 분야와 완벽히 일치함.",
+      "feedback_bias": 0,
+      "one_line": "모델이 직접 작업과 메모리를 제어하여 성능을 높인 에이전트 하네스 'Freehand'",
+      "key_points": [
+        "Freehand는 모델이 작업 방식과 도구 사용을 직접 결정하게 하여 기존 공식 하네스 대비 성능을 개선함.",
+        "주요 벤치마크에서 기존 대비 평균 5.1점 향상과 비용 49% 절감을 달성함.",
+        "작업 실행 시간이 가장 짧아 효율적인 에이전트 워크플로 구축에 유리함."
+      ],
+      "topics": [
+        "Agent Harness",
+        "LLM 비용 최적화",
+        "에이전트 워크플로"
+      ],
+      "recommended_for": "AI 에이전트의 성능 개선과 운영 비용 절감을 고민하는 백엔드 및 AI 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Freehand 도입을 통한 에이전트 워크플로 최적화 검토",
+        "steps": [
+          "Freehand의 공식 문서와 GitHub 저장소를 확인하여 현재 사용 중인 에이전트 하네스와의 차이점 분석",
+          "기존 에이전트 워크플로의 비용 및 실행 시간 데이터와 비교 테스트 수행"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: thrift-mode – Claude Code 서브에이전트 잔일을 Haiku·Sonnet에 자동으로 넘기는 플러그인",
+      "link": "https://news.hada.io/topic?id=38428",
+      "published_at": "2026-12-06T02:41:20+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트 워크플로 최적화와 비용 절감을 위한 실무적인 도구 활용법으로 매우 가치가 높음.",
+      "feedback_bias": 0,
+      "one_line": "Claude Code의 잔업을 하위 모델로 분산하여 비용을 절감하는 thrift-mode",
+      "key_points": [
+        "thrift-mode는 단순 반복 작업을 Haiku나 Sonnet 모델로 자동 분산하여 비용을 절감함.",
+        "파일 탐색 등 단순 작업은 저렴한 모델에, 판단이 필요한 작업은 고성능 모델에 할당함.",
+        "Claude Code를 활용한 개발 워크플로에서 토큰 비용을 효율적으로 관리할 수 있음."
+      ],
+      "topics": [
+        "LLM 비용 절감",
+        "서브 에이전트",
+        "워크플로 최적화"
+      ],
+      "recommended_for": "Claude Code를 사용하여 개발 생산성을 높이고 비용을 절감하려는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "thrift-mode를 활용한 Claude Code 비용 최적화 실험",
+        "steps": [
+          "thrift-mode 플러그인을 설치하고 현재 Claude Code 워크플로에 적용",
+          "단순 작업(파일 목록 확인 등)이 하위 모델로 적절히 분산되는지 모니터링",
+          "비용 절감 효과를 측정하여 기존 워크플로와 비교"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Mistral Vibe: 대규모 코드베이스를 위한 코딩 에이전트",
+      "link": "https://news.hada.io/topic?id=38433",
+      "published_at": "2026-12-06T05:32:55+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI Agent와 Agentic Workflow를 활용한 코딩 자동화 도구는 개발 생산성 향상에 직결되는 핵심 관심 분야입니다.",
+      "feedback_bias": 0,
+      "one_line": "Mistral Vibe: 코딩 에이전트와 업무용 AI 채팅을 통합하여 자동화된 개발 워크플로를 제공하는 도구",
+      "key_points": [
+        "Mistral Vibe는 코드 작성부터 테스트, 배포까지 지원하며 팀의 지식과 도구를 활용하는 통합형 에이전트임.",
+        "여러 파일에 걸친 기능 구현과 프레임워크에 맞는 테스트 자동 생성이 가능함.",
+        "비동기 에이전트 기능을 통해 개발자가 오프라인일 때도 코드를 작성하고 PR을 생성할 수 있음."
+      ],
+      "topics": [
+        "AI Agent",
+        "Agentic Workflow",
+        "비동기 코드 생성"
+      ],
+      "recommended_for": "개발 생산성 향상을 위해 AI 코딩 에이전트 도입을 검토 중인 팀 리드 및 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Mistral Vibe의 팀 내 도입 가능성 검토",
+        "steps": [
+          "Mistral Vibe의 API 및 도구 연동 가이드를 확인하여 현재 사용 중인 코드베이스 구조와 호환되는지 검토",
+          "기존 Le Chat 환경에서 소규모 프로젝트를 대상으로 코드 생성 및 PR 자동화 기능 테스트"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "GeekNews",
+      "title": "Show GN: Astra 6.2와 함께 하루 동안 《진격의 거인》 웹 게임을 만들어봤습니다",
+      "link": "https://news.hada.io/topic?id=38422",
+      "published_at": "2026-12-06T00:00:11+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 모델을 활용한 빠른 프로토타이핑 사례로, 개발 생산성 및 AI 활용 측면에서 참고할 가치가 있음.",
+      "feedback_bias": 0,
+      "one_line": "Astra 6.2 모델을 활용하여 하루 만에 웹 게임을 프로토타이핑한 사례 공유",
+      "key_points": [
+        "Astra 6.2 모델을 사용하여 3D 모델링과 게임 로직을 포함한 웹 게임을 단 하루 만에 개발함.",
+        "AI 모델이 게임이라는 복잡한 주제를 얼마나 잘 이해하고 구현할 수 있는지 실증함.",
+        "AI를 활용한 빠른 프로토타이핑이 개발 생산성에 미치는 영향을 보여주는 사례임."
+      ],
+      "topics": [
+        "AI 기반 프로토타이핑",
+        "LLM 게임 개발"
+      ],
+      "recommended_for": "AI를 활용한 빠른 개발 생산성 향상에 관심이 많은 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Make Me a Million-Bench: AI가 현실에서 회사를 만드는 벤치마크",
+      "link": "https://news.hada.io/topic?id=38423",
+      "published_at": "2026-12-06T00:35:15+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI 에이전트의 실제 비즈니스 수행 능력을 평가한 벤치마크로, 에이전트 워크플로의 현주소를 파악하기 좋음.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 실제 비즈니스 수행 능력을 평가한 MMM-Bench 실험 결과",
+      "key_points": [
+        "Claude Fable, GPT-6.2 Astra, Gemini 4 Neon 모델이 실제 자본으로 사업을 운영하는 실험을 진행함.",
+        "15개 사업체 모두 적자를 기록했으나, Fable이 매출 발생 측면에서 가장 높은 성과를 보임.",
+        "시뮬레이션이 아닌 현실 환경에서 AI 에이전트의 비즈니스 자동화 역량의 한계를 확인함."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "AI 비즈니스 자동화",
+        "MMM-Bench"
+      ],
+      "recommended_for": "AI 에이전트의 실무 적용 가능성과 한계를 파악하고 싶은 기획자 및 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenSSH: 기본 생성 키 유형을 ECDSA NISTP384로 변경",
+      "link": "https://news.hada.io/topic?id=38426",
+      "published_at": "2026-12-06T02:34:43+09:00",
+      "selection_score": 13,
+      "selection_reason": "OpenSSH의 기본 보안 설정 변경은 서버 및 인프라 관리자에게 필수적으로 알아야 할 중요한 변화임.",
+      "feedback_bias": 0,
+      "one_line": "OpenSSH의 기본 키 생성 유형이 Ed25519에서 ECDSA NISTP384로 변경",
+      "key_points": [
+        "OpenSSH의 ssh-keygen 기본 키 유형이 Ed25519에서 ECDSA NISTP384로 변경됨.",
+        "ECDSA 기본 비트 수가 256에서 384로 상향 조정되어 보안 설정이 강화됨.",
+        "인프라 관리자는 향후 업데이트 시 기본 키 생성 방식의 변화를 인지해야 함."
+      ],
+      "topics": [
+        "OpenSSH",
+        "ECDSA",
+        "서버 보안"
+      ],
+      "recommended_for": "서버 인프라 관리 및 보안 설정을 담당하는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "OpenSSH 업데이트에 따른 보안 정책 변경 사항 확인",
+        "steps": [
+          "현재 운영 중인 서버의 OpenSSH 버전과 기본 키 생성 정책 확인",
+          "ECDSA NISTP384와 Ed25519의 보안성 및 호환성 차이점 학습"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Git과 SSH에 양자내성암호(PQC)를 활성화했을 때 발생한 문제들",
+      "link": "https://news.hada.io/topic?id=38429",
+      "published_at": "2026-12-06T03:31:20+09:00",
+      "selection_score": 12,
+      "selection_reason": "서버 관리 및 보안 통신 환경에서 양자내성암호 적용 시 발생하는 실무적 호환성 문제를 다루고 있어 기술적 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Git과 SSH에 양자내성암호(PQC) 적용 시 발생하는 라이브러리 및 버전 호환성 문제와 해결책",
+      "key_points": [
+        "macOS의 LibreSSL과 Ubuntu의 OpenSSH 패키지 간의 PQC 알고리즘 지원 격차로 인해 통신 오류가 발생함.",
+        "HTTPS Git 통신에는 하이브리드 키 교환을, SSH 관리에는 하이브리드 키 교환과 서명을 모두 적용하는 것이 목표임.",
+        "기존 시스템에서 PQC를 활성화하려면 OpenSSL 기반 Git과 최신 OpenSSH로의 환경 업데이트가 필수적임."
+      ],
+      "topics": [
+        "양자내성암호(PQC)",
+        "하이브리드 키 교환",
+        "X25519MLKEM768"
+      ],
+      "recommended_for": "보안 강화 및 서버 인프라 환경에서 최신 암호화 프로토콜을 도입하려는 백엔드 및 시스템 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "현재 서버의 SSH 및 Git 암호화 알고리즘 지원 여부 확인",
+        "steps": [
+          "ssh -Q kex 및 ssh -Q sig 명령어를 통해 현재 서버가 지원하는 알고리즘 목록 확인",
+          "사용 중인 OpenSSH 및 LibreSSL/OpenSSL 버전이 PQC 하이브리드 모드를 지원하는지 공식 문서와 대조"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "ESLint를 Rust로 다시 작성하지 않는 이유는?",
+      "link": "https://news.hada.io/topic?id=38435",
+      "published_at": "2026-12-06T07:32:32+09:00",
+      "selection_score": 11,
+      "selection_reason": "유명 개발 도구의 유지보수 철학과 성능 개선 전략을 다루고 있어 실무자에게 시사하는 바가 큽니다.",
+      "feedback_bias": 0,
+      "one_line": "ESLint 유지관리자가 밝힌 Rust 전면 재작성 대신 기존 JS 성능 개선을 선택한 이유",
+      "key_points": [
+        "ESLint 팀은 한정된 인력과 자원으로 전면 재작성과 기존 유지보수를 병행할 여력이 없다고 판단함.",
+        "Rust로의 전환은 기존 JavaScript 플러그인 생태계와의 호환성 및 기여자들의 전문성 측면에서 큰 비용이 발생함.",
+        "전면 재작성보다는 점진적인 JavaScript 코드 최적화가 현실적이고 지속 가능한 전략임."
+      ],
+      "topics": [
+        "오픈소스 유지보수",
+        "기술 부채",
+        "점진적 성능 개선"
+      ],
+      "recommended_for": "오픈소스 프로젝트 운영자나 대규모 레거시 코드베이스의 성능 개선 전략을 고민하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "왜 모든 것이 Rust로 옮겨가고 있을까?",
+      "link": "https://news.hada.io/topic?id=38440",
+      "published_at": "2026-12-06T09:50:02+09:00",
+      "selection_score": 12,
+      "selection_reason": "개발 도구 생태계가 Rust로 전환되는 흐름과 그 이유를 분석하여 향후 기술 스택 결정에 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "웹 개발 도구 생태계가 애플리케이션 언어와 무관하게 Rust로 전환되는 이유와 이점",
+      "key_points": [
+        "번들러, 린터, 포매터 등 코드 처리 도구들이 Rust로 교체되면서 개발자는 언어 학습 없이 성능 이점을 누림.",
+        "애플리케이션은 TypeScript로 작성하더라도 도구 계층에서 Rust를 도입하는 것이 현재의 주된 흐름임.",
+        "코딩 에이전트의 발전은 향후 언어 선택의 절충 관계를 변화시켜 도구 생태계의 Rust화를 가속할 가능성이 있음."
+      ],
+      "topics": [
+        "Rust 생태계",
+        "빌드 도구 최적화",
+        "기술 스택 분리"
+      ],
+      "recommended_for": "최신 웹 개발 도구 트렌드를 파악하고 빌드 파이프라인 성능을 최적화하려는 프론트엔드 및 백엔드 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "최근 암호학 발전에 관한 Anthropic과 OpenAI의 공동 성명",
+      "link": "https://news.hada.io/topic?id=38430",
+      "published_at": "2026-12-06T04:37:10+09:00",
+      "selection_score": 10,
+      "selection_reason": "주요 AI 기업들이 발견한 암호학적 취약점은 업계 전반의 보안 표준에 영향을 줄 수 있는 중대한 사안입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "중고로 산 5G 라우터에 내 이름을 딴 Tailscale 백도어가 들어 있었음",
+      "link": "https://news.hada.io/topic?id=38431",
+      "published_at": "2026-12-06T04:40:10+09:00",
+      "selection_score": 10,
+      "selection_reason": "중고 네트워크 장비의 보안 취약점과 Tailscale을 악용한 백도어 사례는 서버 및 네트워크 보안 관점에서 경각심을 줍니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "1timeio - 비밀번호와 파일을 일회용 링크로 공유하는 오픈소스 도구",
+      "link": "https://news.hada.io/topic?id=38437",
+      "published_at": "2026-12-06T09:30:02+09:00",
+      "selection_score": 9,
+      "selection_reason": "보안을 고려한 파일 공유 도구는 업무 자동화 및 협업 워크플로에서 유용하게 활용될 수 있습니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
