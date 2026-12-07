@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "issue_number": 78,
+  "issue_date": "2026-12-07",
+  "generated_at": "2026-12-07T11:16:04.571404+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nNativeAOT, 이벤트 기반 에이전트, AWS Credential Daemon, 서버리스 데이터베이스, 플랫폼 엔지니어링\n\n[오늘의 한줄 포인트]\n\n성능 최적화와 보안 강화, 그리고 이벤트 기반의 에이전트 워크플로 도입이 실무 생산성을 결정짓는 핵심 요소로 떠오르고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순히 AI를 활용하는 단계를 넘어, 실제 운영 환경에서 성능을 10배 개선하거나 보안을 강화하는 등 실질적인 아키텍처 고도화가 요구되는 시점입니다. 오늘 소개된 사례들은 대규모 시스템 운영과 에이전트 도입 과정에서 겪을 수 있는 기술적 난제들에 대한 구체적인 해결책을 제시합니다.\n\n[왜 이 글들을 골랐나]\n\n• 1번 글: Rust 게임 서버를 .NET 11과 NativeAOT로 전환하여 성능을 10배 개선한 사례는 백엔드 아키텍처 최적화의 실무적 이정표를 제시합니다.\n• 8번 글: 프롬프트 의존도를 낮추고 이벤트 기반의 코드 제어 방식을 채택하는 에이전트 워크플로 설계는 AI 시스템의 안정성을 확보하는 데 필수적입니다.\n• 7번 글: AWS Credential Daemon을 통한 로컬 자격 증명 관리는 AI 에이전트의 보안성을 높이면서도 개발 생산성을 저해하지 않는 실용적인 보안 전략입니다.\n\n[오늘 공부해볼 것]\n\n• NativeAOT의 동작 원리와 성능 이점: .NET 환경에서 런타임 오버헤드를 줄이고 실행 파일의 성능을 극대화하는 방법을 이해하기 위함입니다.\n• 이벤트 기반 에이전트 아키텍처: 폴링 방식의 비효율을 제거하고 시스템의 반응성과 안정성을 높이는 설계 패턴을 익히기 위함입니다.\n• 제로 트러스트 기반의 자격 증명 관리: 로컬 개발 환경과 에이전트 실행 시 장기 키 노출을 방지하고 보안 수준을 높이는 표준적인 접근법을 학습하기 위함입니다.",
+  "stats": {
+    "candidate_count": 20,
+    "detailed_count": 9,
+    "brief_count": 2,
+    "excluded_count": 9,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Rust(게임), C#으로 재작성 중",
+      "link": "https://news.hada.io/topic?id=38487",
+      "published_at": "2026-12-07T04:50:55+09:00",
+      "selection_score": 15,
+      "selection_reason": "대규모 시스템의 성능 개선(10배), .NET 11 및 NativeAOT 도입, 서버 아키텍처 변경 등 실무적으로 매우 가치 있는 사례입니다.",
+      "feedback_bias": 0,
+      "one_line": "Rust 게임 서버가 .NET 11과 NativeAOT 도입으로 성능을 10배 개선함",
+      "key_points": [
+        "Rust 게임 서버를 자체 엔진으로 이전하며 서버 성능을 기존 대비 약 10배 향상시킴.",
+        "Vulkan 기반의 GPU 주도 렌더러를 도입하고 .NET 11과 NativeAOT를 적극 활용함.",
+        "네트워크 계층 개선을 통해 RakNet 수용 한계를 2배로 높이는 등 대규모 아키텍처 최적화를 진행함."
+      ],
+      "topics": [
+        "NativeAOT",
+        "GPU-driven Rendering",
+        "RakNet"
+      ],
+      "recommended_for": "대규모 트래픽을 처리하는 백엔드 시스템의 성능 최적화와 .NET 환경의 고성능 아키텍처에 관심 있는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI에 전력투구하는 기업들은 어떻게 일하는가",
+      "link": "https://news.hada.io/topic?id=38506",
+      "published_at": "2026-12-07T10:20:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "에이전트 오케스트레이션과 대규모 업무 자동화 사례를 공유하여 실무적인 에이전트 워크플로 구축에 큰 영감을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "성공적인 에이전트 워크플로는 프롬프트 의존도를 낮추고, 이벤트 기반의 코드 제어 방식을 채택함",
+      "key_points": [
+        "상태를 반복 확인하는 폴링 방식 대신 이벤트 발생 시 에이전트가 동작하도록 설계함.",
+        "핵심 작업 흐름은 LLM의 프롬프트보다 견고한 코드로 제어하여 안정성을 확보함.",
+        "내부 도구 개발을 통해 기존 고비용 SaaS를 대체하고 소프트웨어 소유권을 강화함."
+      ],
+      "topics": [
+        "이벤트 기반 에이전트",
+        "에이전트 오케스트레이션",
+        "코드 기반 제어"
+      ],
+      "recommended_for": "대규모 업무 자동화 시스템을 구축하거나 에이전트 워크플로의 신뢰성을 고민하는 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "에이전트 워크플로의 이벤트 기반 전환 검토",
+        "steps": [
+          "현재 주기적으로 상태를 확인하는 루프 로직을 이벤트 트리거 방식으로 변경 가능한지 분석",
+          "프롬프트로 제어하던 핵심 비즈니스 로직을 Python 함수나 클래스로 모듈화",
+          "이벤트 큐(Queue)를 도입하여 에이전트 실행 시점 최적화"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "AWS, AI 에이전트를 위한 로컬 자격 증명 데몬 공개",
+      "link": "https://news.hada.io/topic?id=38502",
+      "published_at": "2026-12-07T10:00:03+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트의 보안과 자격 증명 관리를 위한 실무적인 도구로, 백엔드 및 인프라 보안 측면에서 매우 중요합니다.",
+      "feedback_bias": 0,
+      "one_line": "AWS Credential Daemon(credsd)을 통해 로컬 환경에서 AI 에이전트의 AWS 자격 증명을 안전하게 관리 가능",
+      "key_points": [
+        "credsd는 로컬 소켓을 통해 임시 자격 증명을 제공하여 장기 키 노출 위험을 방지함.",
+        "기존 AWS CLI 및 SDK와 호환되어 코드 수정 없이 즉시 적용 가능함.",
+        "OS 수준의 키 저장소(macOS 키체인, Linux TPM)를 활용해 보안성을 강화함."
+      ],
+      "topics": [
+        "AWS Credential Daemon",
+        "IAM Identity Center",
+        "제로 트러스트 보안"
+      ],
+      "recommended_for": "로컬에서 AWS 자원을 제어하는 AI 에이전트를 개발 중인 백엔드 및 인프라 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "로컬 개발 환경에 AWS Credential Daemon 도입하기",
+        "steps": [
+          "GitHub에서 credsd 설치 및 로컬 소켓 설정 확인",
+          "AWS CLI 프로필의 credential_process 설정을 credsd로 업데이트",
+          "기존 에이전트 스크립트가 임시 자격 증명을 정상적으로 가져오는지 테스트"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "GeekNews",
+      "title": "집중 공격받는 전자건강기록 플랫폼 OpenEMR",
+      "link": "https://news.hada.io/topic?id=38489",
+      "published_at": "2026-12-07T05:40:50+09:00",
+      "selection_score": 14,
+      "selection_reason": "실제 취약점 공격 사례와 SQL 삽입 등 백엔드 보안 이슈를 다루고 있어 실무적인 보안 대응 학습에 매우 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenEMR 플랫폼을 겨냥한 SQL 삽입 및 자격 증명 탈취 공격 사례",
+      "key_points": [
+        "OpenEMR 인스턴스가 SQL 삽입과 임의 파일 읽기/쓰기 취약점을 통해 집중 공격받음.",
+        "공격자는 자격 증명 탈취부터 웹셸 배포까지 4분 이내에 완료할 정도로 신속하게 움직임.",
+        "CVE 할당 후 24시간 이내에 악용되는 사례가 빈번하므로 보안 패치 적용의 즉각성이 중요함."
+      ],
+      "topics": [
+        "SQL Injection",
+        "Web Shell",
+        "CVE"
+      ],
+      "recommended_for": "웹 애플리케이션 보안과 취약점 대응 전략을 강화하려는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 운영 중인 서비스의 보안 취약점 스캔 및 패치 프로세스 점검",
+        "steps": [
+          "사용 중인 오픈소스 라이브러리 및 프레임워크의 최신 CVE 리스트 확인",
+          "SQL 삽입 방지를 위한 입력값 검증 로직 및 파라미터화된 쿼리 사용 여부 전수 조사",
+          "보안 패치 적용 주기를 단축하기 위한 자동화된 의존성 업데이트 도구 도입 검토"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenAI mcpfs: MCP 파일시스템 도구",
+      "link": "https://news.hada.io/topic?id=38495",
+      "published_at": "2026-12-07T08:37:11+09:00",
+      "selection_score": 14,
+      "selection_reason": "MCP를 파일시스템으로 노출하여 로컬 도구와 AI 에이전트를 통합하는 실무적이고 혁신적인 접근 방식을 다룹니다.",
+      "feedback_bias": 0,
+      "one_line": "MCP 서버를 파일시스템으로 마운트하여 AI 에이전트와 도구를 통합하는 mcpfs",
+      "key_points": [
+        "mcpfs는 MCP 서버를 읽기 전용 파일시스템으로 노출하여 일반 Unix 도구로 리소스와 스킬을 제어함.",
+        "FUSE 및 vhost-user virtio-fs를 통해 로컬 및 가상 환경에서 일관된 도구 호출 모델을 제공함.",
+        "여러 MCP 서버의 리소스를 통합 디렉터리로 관리하며 이름 충돌 시 서버별로 구분함."
+      ],
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "FUSE",
+        "AI Agentic Workflow"
+      ],
+      "recommended_for": "AI 에이전트와 로컬 개발 환경을 통합하여 워크플로를 자동화하려는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "mcpfs를 사용하여 로컬 환경에 MCP 서버 마운트해보기",
+        "steps": [
+          "mcpfs 저장소를 클론하고 로컬 환경에 설치",
+          "기존에 사용하는 MCP 서버를 mcpfs를 통해 파일시스템으로 마운트",
+          "셸 명령어를 통해 마운트된 디렉터리 내의 도구와 리소스를 호출하여 AI 에이전트 연동 테스트"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "[AI 코딩] 안티그래비티 오류 7가지, 로그인 안됨과 권한 거부 해결",
+      "link": "https://news.hada.io/topic?id=38498",
+      "published_at": "2026-12-07T09:33:01+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 코딩 도구 사용 시 발생하는 구체적인 오류 해결 사례를 다루어 실무 개발 생산성에 직접적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "안티그래비티 CLI 사용 시 발생하는 권한 및 인증 오류 해결 가이드",
+      "key_points": [
+        "파일 쓰기 권한 거부 시 종료 코드가 0으로 반환되는 등 CLI 도구의 오작동 사례를 공유함.",
+        "인증 타임아웃은 대화형 로그인을 통해 해결 가능하며, 모델 선택 오류는 모델명 확인이 필수임.",
+        "macOS 환경에서 경로 지정 시 심볼릭 링크가 아닌 실제 경로(/private/tmp 등)를 사용해야 하는 함정이 있음."
+      ],
+      "topics": [
+        "CLI Troubleshooting",
+        "Exit Code",
+        "macOS Path Resolution"
+      ],
+      "recommended_for": "AI 코딩 도구를 CLI 환경에서 활발히 사용하는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Peat - Kubernetes에서 직접 운영하는 서버리스 Postgres, Neon 포크",
+      "link": "https://news.hada.io/topic?id=38499",
+      "published_at": "2026-12-07T09:40:02+09:00",
+      "selection_score": 11,
+      "selection_reason": "쿠버네티스 환경에서 서버리스 Postgres를 직접 운영하려는 백엔드 아키텍처 및 비용 절감 관점에서 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "쿠버네티스에서 직접 운영 가능한 서버리스 Postgres 솔루션 Peat",
+      "key_points": [
+        "Neon의 오픈소스 스토리지 엔진을 기반으로 하며, 자체 쿠버네티스 클러스터에 배포 가능함.",
+        "컴퓨팅과 저장소를 분리하여 사용하지 않는 DB의 컴퓨팅 자원을 중지하고 비용을 절감함.",
+        "전체 데이터 복사 없이 DB 브랜칭 기능을 제공하여 개발 및 테스트 환경 구축에 유리함."
+      ],
+      "topics": [
+        "Serverless PostgreSQL",
+        "Database Branching",
+        "Kubernetes Storage"
+      ],
+      "recommended_for": "쿠버네티스 환경에서 데이터베이스 운영 비용을 절감하고 효율적인 브랜칭 전략을 고민하는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Peat을 활용한 개발 환경 DB 브랜칭 및 비용 절감 가능성 검토",
+        "steps": [
+          "Peat의 아키텍처와 현재 쿠버네티스 클러스터 환경의 호환성 확인",
+          "테스트 환경에서 DB 브랜칭 기능을 사용하여 데이터 복제 시간 단축 효과 측정",
+          "컴퓨팅 자동 중지 기능을 통한 클라우드 비용 절감 예상치 산출"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "B2A 경제에 오신 것을 환영합니다: 에이전트는 어떻게 구매하는가",
+      "link": "https://news.hada.io/topic?id=38501",
+      "published_at": "2026-12-07T09:50:02+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI 에이전트가 실제 경제 활동(구매)을 수행할 때의 패턴과 고려 사항을 분석하여 에이전트 워크플로 설계에 통찰을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 구매 결정은 단순 가격 비교를 넘어 사용 맥락, 신뢰도, 결제 편의성에 크게 좌우됨",
+      "key_points": [
+        "에이전트는 제품의 사용 목적(단기 vs 장기)에 따라 추천 기준을 유연하게 변경함.",
+        "가격보다 판매자의 신뢰도와 반품 조건이 구매 결정에 더 큰 영향을 미침.",
+        "비회원 결제 지원 여부가 에이전트의 작업 완수율에 결정적인 차이를 만듦."
+      ],
+      "topics": [
+        "B2A(Business-to-Agent) 경제",
+        "에이전트 의사결정 모델"
+      ],
+      "recommended_for": "AI 에이전트 기반의 커머스 서비스나 구매 자동화 워크플로를 설계하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "회사의 모든 구성원이 코드를 배포할 수 있게 되면 무슨 일이 일어날까?",
+      "link": "https://news.hada.io/topic?id=38507",
+      "published_at": "2026-12-07T10:30:02+09:00",
+      "selection_score": 12,
+      "selection_reason": "개발 생산성 향상을 위한 조직적 변화와 이를 뒷받침하는 보안/자동화 아키텍처에 대한 중요한 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "조직 전체의 배포 권한 확대는 엔지니어의 역할을 '직접 배포'에서 '안전한 배포 환경 구축'으로 변화시킴",
+      "key_points": [
+        "비개발 직군이 직접 배포하게 함으로써 업무 해석 과정의 손실을 줄이고 생산성을 극대화함.",
+        "엔지니어는 에이전트와 자동화된 테스트를 통해 안전장치를 마련하는 플랫폼 엔지니어링에 집중함.",
+        "권한 확대에 따른 보안 위험은 제로 트러스트 아키텍처와 보안 에이전트로 대응함."
+      ],
+      "topics": [
+        "제로 트러스트",
+        "플랫폼 엔지니어링",
+        "데브옵스 문화"
+      ],
+      "recommended_for": "개발 생산성 향상과 조직적 배포 자동화를 고민하는 백엔드 및 아키텍트",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "타원곡선을 얼마나 빨리 깰 수 있을까?",
+      "link": "https://news.hada.io/topic?id=38490",
+      "published_at": "2026-12-07T06:35:00+09:00",
+      "selection_score": 10,
+      "selection_reason": "암호학적 보안 이슈와 연산 성능을 다루는 흥미로운 주제로, 보안 및 성능 최적화에 관심 있는 실무자에게 유익합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 난 수묵화(묵란도)를 그리는 프로그램을 만들었습니다",
+      "link": "https://news.hada.io/topic?id=38493",
+      "published_at": "2026-12-07T08:27:24+09:00",
+      "selection_score": 10,
+      "selection_reason": "개인 프로젝트로서 알고리즘 구현과 브라우저 기반 렌더링 기술을 엿볼 수 있어 개발자에게 영감을 줍니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}

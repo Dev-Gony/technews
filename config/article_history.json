@@ -1,6 +1,149 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "Rust(게임), C#으로 재작성 중",
+      "link": "https://news.hada.io/topic?id=38487",
+      "published_at": "2026-12-07T04:50:55+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "NativeAOT",
+        "GPU-driven Rendering",
+        "RakNet"
+      ],
+      "one_line": "Rust 게임 서버가 .NET 11과 NativeAOT 도입으로 성능을 10배 개선함",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "집중 공격받는 전자건강기록 플랫폼 OpenEMR",
+      "link": "https://news.hada.io/topic?id=38489",
+      "published_at": "2026-12-07T05:40:50+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "SQL Injection",
+        "Web Shell",
+        "CVE"
+      ],
+      "one_line": "OpenEMR 플랫폼을 겨냥한 SQL 삽입 및 자격 증명 탈취 공격 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "OpenAI mcpfs: MCP 파일시스템 도구",
+      "link": "https://news.hada.io/topic?id=38495",
+      "published_at": "2026-12-07T08:37:11+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "FUSE",
+        "AI Agentic Workflow"
+      ],
+      "one_line": "MCP 서버를 파일시스템으로 마운트하여 AI 에이전트와 도구를 통합하는 mcpfs",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "[AI 코딩] 안티그래비티 오류 7가지, 로그인 안됨과 권한 거부 해결",
+      "link": "https://news.hada.io/topic?id=38498",
+      "published_at": "2026-12-07T09:33:01+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "CLI Troubleshooting",
+        "Exit Code",
+        "macOS Path Resolution"
+      ],
+      "one_line": "안티그래비티 CLI 사용 시 발생하는 권한 및 인증 오류 해결 가이드",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "Peat - Kubernetes에서 직접 운영하는 서버리스 Postgres, Neon 포크",
+      "link": "https://news.hada.io/topic?id=38499",
+      "published_at": "2026-12-07T09:40:02+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Serverless PostgreSQL",
+        "Database Branching",
+        "Kubernetes Storage"
+      ],
+      "one_line": "쿠버네티스에서 직접 운영 가능한 서버리스 Postgres 솔루션 Peat",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "B2A 경제에 오신 것을 환영합니다: 에이전트는 어떻게 구매하는가",
+      "link": "https://news.hada.io/topic?id=38501",
+      "published_at": "2026-12-07T09:50:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "B2A(Business-to-Agent) 경제",
+        "에이전트 의사결정 모델"
+      ],
+      "one_line": "AI 에이전트의 구매 결정은 단순 가격 비교를 넘어 사용 맥락, 신뢰도, 결제 편의성에 크게 좌우됨",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "AWS, AI 에이전트를 위한 로컬 자격 증명 데몬 공개",
+      "link": "https://news.hada.io/topic?id=38502",
+      "published_at": "2026-12-07T10:00:03+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AWS Credential Daemon",
+        "IAM Identity Center",
+        "제로 트러스트 보안"
+      ],
+      "one_line": "AWS Credential Daemon(credsd)을 통해 로컬 환경에서 AI 에이전트의 AWS 자격 증명을 안전하게 관리 가능",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "AI에 전력투구하는 기업들은 어떻게 일하는가",
+      "link": "https://news.hada.io/topic?id=38506",
+      "published_at": "2026-12-07T10:20:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "이벤트 기반 에이전트",
+        "에이전트 오케스트레이션",
+        "코드 기반 제어"
+      ],
+      "one_line": "성공적인 에이전트 워크플로는 프롬프트 의존도를 낮추고, 이벤트 기반의 코드 제어 방식을 채택함",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-07T11:16:05.126323+09:00",
+      "company": "GeekNews",
+      "title": "회사의 모든 구성원이 코드를 배포할 수 있게 되면 무슨 일이 일어날까?",
+      "link": "https://news.hada.io/topic?id=38507",
+      "published_at": "2026-12-07T10:30:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "제로 트러스트",
+        "플랫폼 엔지니어링",
+        "데브옵스 문화"
+      ],
+      "one_line": "조직 전체의 배포 권한 확대는 엔지니어의 역할을 '직접 배포'에서 '안전한 배포 환경 구축'으로 변화시킴",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-06T11:04:23.081952+09:00",
       "company": "GeekNews",
       "title": "Show GN: Astra 6.2와 함께 하루 동안 《진격의 거인》 웹 게임을 만들어봤습니다",
@@ -7836,151 +7979,7 @@
       ],
       "one_line": "A2UI와 CopilotKit을 활용하여 LLM이 런타임에 동적으로 UI를 생성하는 Generative UI 구현",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "Meta Engineering",
-      "title": "Catching Bugs Before They Land: JiTTesting’s Human-on-the-Loop Approach at Full Scale",
-      "link": "https://engineering.fb.com/2026/10/29/security/catching-bugs-before-they-land-jittestings-human-on-the-loop-approach-at-full-scale",
-      "published_at": "Thu, 29 Oct 2026 16:00:12 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "JiTTesting",
-        "LLM-as-Judge",
-        "Human-on-the-loop"
-      ],
-      "one_line": "Meta의 LLM 기반 자동 테스트(JiTTesting)를 통한 배포 전 버그 탐지 및 엔지니어링 효율화",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "AWS Architecture",
-      "title": "How boAt delivers personalized fitness coaching with Amazon Bedrock",
-      "link": "https://aws.amazon.com/blogs/architecture/how-boat-delivers-personalized-fitness-coaching-with-amazon-bedrock",
-      "published_at": "Thu, 29 Oct 2026 18:16:38 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Amazon Bedrock",
-        "Serverless Architecture",
-        "Prompt Engineering"
-      ],
-      "one_line": "Amazon Bedrock과 Lambda를 활용한 비용 효율적이고 확장 가능한 AI 피트니스 코칭 서비스 아키텍처",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "AWS Architecture",
-      "title": "How BMW Group accelerated connected vehicle workloads on AWS Graviton",
-      "link": "https://aws.amazon.com/blogs/architecture/how-bmw-group-accelerated-connected-vehicle-workloads-on-aws-graviton",
-      "published_at": "Thu, 29 Oct 2026 20:11:14 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AWS Graviton",
-        "Karpenter",
-        "Multi-architecture Container Build"
-      ],
-      "one_line": "BMW 그룹이 커넥티드 차량 플랫폼을 AWS Graviton으로 전환하여 비용 절감과 성능 향상을 달성한 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: oh-my-ouroboros - 피드백과 점검으로 스스로 다듬어지는 Claude Code 하네스",
-      "link": "https://news.hada.io/topic?id=36227",
-      "published_at": "2026-10-29T22:29:10+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "Claude Code",
-        "Agentic Workflow"
-      ],
-      "one_line": "Claude Code의 규칙과 스킬을 피드백 루프를 통해 스스로 개선하는 하네스 도구 공개",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "스파이 활동 의혹을 받는 이스라엘 기업, Starlink 사용자를 표적으로 삼아",
-      "link": "https://news.hada.io/topic?id=36228",
-      "published_at": "2026-10-29T22:33:20+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AdTech",
-        "Network Surveillance",
-        "Starlink"
-      ],
-      "one_line": "이스라엘 광고 기술 기업이 Starlink 트래픽을 악용하여 사용자 위치 추적 및 감시를 시도한 정황 포착",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "Gemini 4 Carbon, Artificial Analysis Intelligence Index v5에서 새로운 1위 기록",
-      "link": "https://news.hada.io/topic?id=36229",
-      "published_at": "2026-10-29T23:40:01+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM",
-        "AI Benchmarking",
-        "Cost-Performance Optimization"
-      ],
-      "one_line": "Google의 Gemini 4 Carbon이 최신 AI 벤치마크에서 1위를 기록하며 성능과 비용 효율성을 입증",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "논리 버그만으로 Microsoft Edge 전체 익스플로잇 체인 구축하기",
-      "link": "https://news.hada.io/topic?id=36230",
-      "published_at": "2026-10-29T23:43:01+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "UXSS",
-        "Exploit Chain",
-        "Browser Security"
-      ],
-      "one_line": "메모리 손상 없이 논리 버그 5개만을 조합하여 Microsoft Edge에서 임의 코드 실행(RCE)을 성공시킨 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "Mistral Large 4(Le Chonk), 가중치 공개",
-      "link": "https://news.hada.io/topic?id=36233",
-      "published_at": "2026-10-30T00:41:45+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Open-Weight Model",
-        "Reinforcement Learning",
-        "Sovereign AI"
-      ],
-      "one_line": "Mistral Large 4(Le Chonk) 가중치 공개 및 코딩·보안 성능 강화",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-10-30T09:38:19.494207+09:00",
-      "company": "GeekNews",
-      "title": "해커들, 미국 국토안보부 직원 4만 명 이상의 신원 공개",
-      "link": "https://news.hada.io/topic?id=36237",
-      "published_at": "2026-10-30T01:36:47+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "SSO(Single Sign-On)",
-        "Data Breach",
-        "Identity Security"
-      ],
-      "one_line": "미국 국토안보부(DHS) 직원 4만 명 정보 유출 사고 발생",
-      "actionability": 2
     }
   ],
-  "updated_at": "2026-12-06T11:04:23.081952+09:00"
+  "updated_at": "2026-12-07T11:16:05.126323+09:00"
 }
