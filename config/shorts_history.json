@@ -2679,5 +2679,143 @@
     "voice": "Leda/Kore/Zephyr",
     "series": "AI 아재개그 대결",
     "publish_at": "2026-12-07T12:00:00+09:00"
+  },
+  {
+    "date": "2026-12-06",
+    "link": "https://news.hada.io/topic?id=38423",
+    "title": "AI가 가만히 있어서 1등 한 이유",
+    "video_id": "bhjemYQIlCc",
+    "voice": "Leda",
+    "publish_at": "2026-12-08T08:00:00+09:00",
+    "series": "이게 된다고?",
+    "pick_score": 8,
+    "script": {
+      "title": "AI가 가만히 있어서 1등 한 이유",
+      "cover": "가만히 있어서\n1등 했대요",
+      "style": "explain",
+      "series": "이게 된다고?",
+      "cuts": [
+        {
+          "line": "AI가 / 가만히 있어서 / 1등 했대요.",
+          "emphasis": [
+            "1등"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "AI 셋한테 / 진짜 돈을 주고 / 장사시켰대요.",
+          "emphasis": [
+            "진짜"
+          ],
+          "heading": "AI가 진짜\n장사를 했다",
+          "section": "무슨 일",
+          "visual": {
+            "type": "image",
+            "image": "img1",
+            "label": "MMM-Bench"
+          }
+        },
+        {
+          "line": "세 AI가 / 각자 진짜 손님한테 / 팔아 보게 했대요.",
+          "emphasis": [
+            "손님한테"
+          ],
+          "heading": "세 AI가\n손님 상대로 장사",
+          "section": "무슨 일",
+          "visual": {
+            "type": "scene3d",
+            "scene": "lab3d",
+            "beats": [
+              {
+                "target": "yellow",
+                "label": "Fable"
+              },
+              {
+                "target": "white_second",
+                "label": "Neon"
+              },
+              {
+                "target": "red",
+                "label": "Astra"
+              }
+            ]
+          }
+        },
+        {
+          "line": "결과는 / 15개 사업 / 모두 적자였대요.",
+          "emphasis": [
+            "15개",
+            "적자였대요."
+          ],
+          "heading": "15개 사업\n모두 적자",
+          "section": "결과",
+          "visual": {
+            "type": "number",
+            "value": "15개",
+            "label": "적자 난 사업"
+          }
+        },
+        {
+          "line": "손해가 제일 적은 건 / 거의 안 한 AI래요.",
+          "emphasis": [
+            "거의"
+          ],
+          "heading": "가만히 있던 AI가\n제일 덜 잃었다",
+          "section": "반전",
+          "visual": {
+            "type": "scene3d",
+            "scene": "lab3d",
+            "beats": [
+              {
+                "target": "yellow",
+                "label": "Astra"
+              },
+              {
+                "target": "podium",
+                "label": "손해 제일 적음"
+              }
+            ]
+          }
+        },
+        {
+          "line": "그나마 / Fable은 / 11번 팔았대요.",
+          "emphasis": [
+            "11번"
+          ],
+          "heading": "Fable만\n꾸준히 팔았다",
+          "section": "얼마나",
+          "visual": {
+            "type": "number",
+            "value": "11건",
+            "label": "Fable이 판 횟수"
+          }
+        },
+        {
+          "line": "저라도 / 가만히 있을래요.",
+          "emphasis": [],
+          "heading": "가만히 있던 AI가\n제일 덜 잃었다",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "Andon Labs가 AI 모델 3종에게 사업 5개씩을 맡기고, 사업당 1,000달러로 77시간 동안 실제 고객에게 팔게 했습니다. 15개 사업이 모두 적자였고, 거의 활동하지 않은 GPT-6.2 Astra가 손실이 가장 적었으며 Claude Fable 5.2는 11건을 팔았습니다.",
+      "images": [
+        {
+          "id": "img1",
+          "url": "https://andonlabs.com/mmm_bench_og.webp",
+          "alt": "원문 대표 이미지",
+          "source": "andonlabs.com",
+          "width": 1080,
+          "height": 568
+        }
+      ]
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
