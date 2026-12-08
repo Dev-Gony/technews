@@ -260,12 +260,41 @@ def split_words(words, lines):
     return per_line
 
 
+def speech_check(text, heard):
+    """받아쓴 말이 대본과 얼마나 맞는지: (대본 글자 중 들린 비율, 들린 글자 수 / 대본 글자 수)."""
+    import difflib
+
+    script = shorts._letters(text)
+    spoken_letters = [char for word in heard for char in shorts._letters(word["text"])]
+    matcher = difflib.SequenceMatcher(None, script, spoken_letters, autojunk=False)
+    matched = sum(block.size for block in matcher.get_matching_blocks())
+    return matched / max(len(script), 1), len(spoken_letters) / max(len(script), 1)
+
+
+TTS_TRIES = 3
+MIN_MATCH = 0.8  # 대본 글자 중 이만큼은 들려야 한다
+MAX_EXTRA = 1.25  # 들린 글자가 대본보다 이만큼 넘게 많으면 TTS가 덧붙이거나 반복한 것
+
+
 def narrate(lines, work_dir):
-    """대사 전체를 TTS 한 번으로 읽고, 받아쓰기 시점을 어절에 맞춘다. → (mp3 경로, 줄마다 [어절 시점])."""
-    path = shorts.gemini_tts("\n".join(lines), os.path.join(work_dir, "voice.mp3"), VOICE, style=TTS_STYLE)
+    """대사 전체를 TTS 한 번으로 읽고, 받아쓰기 시점을 어절에 맞춘다. → (mp3 경로, 줄마다 [어절 시점]).
+    12/08 시안: 40초 분량 대본이 73초 음성으로 나와 자막·차트가 25초 넘게 멈췄다 → 받아쓴 말이 대본과 다르면 다시 읽힌다."""
     text = " ".join(lines)
-    words = shorts.align_to_script(text, shorts.transcribe_words(path), shorts.audio_duration(path) * 1000)
-    return path, split_words(words, lines)
+    path = os.path.join(work_dir, "voice.mp3")
+
+    for attempt in range(1, TTS_TRIES + 1):
+        shorts.gemini_tts("\n".join(lines), path, VOICE, style=TTS_STYLE)
+        heard = shorts.transcribe_words(path)
+        match, extra = speech_check(text, heard)
+        print(f"TTS {attempt}회: {shorts.audio_duration(path):.1f}초, 대본 일치 {match:.0%}, 글자 수 {extra:.0%}")
+
+        if match >= MIN_MATCH and extra <= MAX_EXTRA:
+            words = shorts.align_to_script(text, heard, shorts.audio_duration(path) * 1000)
+            return path, split_words(words, lines)
+
+        print("받아쓴 말: " + " ".join(word["text"] for word in heard)[:600])
+
+    raise RuntimeError("TTS가 대본대로 읽지 않았습니다 (덧붙이거나 빠뜨림). 영상을 만들지 않습니다.")
 
 
 def caption_chunks(words, limit=16):

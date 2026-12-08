@@ -63,6 +63,15 @@ class RankingTest(unittest.TestCase):
         self.assertTrue({"93", "93.4", "2010", "3", "12", "50.6", "51"} <= allowed)
         self.assertNotIn("33", allowed)  # 93-60 같은 새로 계산한 숫자는 안 된다
 
+    def test_speech_check_catches_extra_or_missing_speech(self):
+        heard = lambda text: [{"text": w, "startMs": 0, "endMs": 1} for w in text.split()]  # noqa: E731
+        text = "2010년 1월 인터넷 익스플로러가 97%였어요"
+        self.assertEqual(ranking.speech_check(text, heard(text)), (1.0, 1.0))
+        match, extra = ranking.speech_check(text, heard(text + " " + text))  # 반복
+        self.assertGreater(extra, ranking.MAX_EXTRA)
+        match, extra = ranking.speech_check(text, heard("2010년 1월"))  # 빠뜨림
+        self.assertLess(match, ranking.MIN_MATCH)
+
     def test_pct_keeps_small_values(self):
         self.assertEqual((ranking.pct(0.22), ranking.pct(0), ranking.pct(57.4)), ("0.2%", "0%", "57%"))
 
