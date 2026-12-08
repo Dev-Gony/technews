@@ -47,6 +47,13 @@ class RankingTest(unittest.TestCase):
     def test_shown_items_are_those_ever_in_top(self):
         self.assertEqual(ranking.shown_items(self.series, 2), ["IE", "Chrome"])
 
+    def test_shown_items_keeps_everything_that_was_ever_in_top(self):
+        many = {"periods": ["2026-10", "2026-11"], "items": {f"B{i}": [float(20 - i), float(20 - i)] for i in range(10)}}
+        many["items"]["Edge"] = [0.1, 15.0]  # 마지막 달에만 상위권 → 반드시 보여야 한다
+        shown = ranking.shown_items(many, 10)
+        self.assertIn("Edge", shown)
+        self.assertEqual(len(shown), 11)
+
     def test_facts_and_allowed_numbers(self):
         facts, allowed = ranking.build_facts(self.series, TOPIC)
         self.assertIn("2010년 1월: 1위 인터넷 익스플로러 93%, 2위 크롬 2%", facts)  # 매년 1월

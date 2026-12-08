@@ -28,11 +28,11 @@ LEAD_IN = 0.3  # 음성 시작 전 여백(초)
 TAIL = 1.6  # 마지막 말 뒤 여백(초)
 ARRIVE = 0.6  # 문단 시작 뒤 그 달에 도착하기까지(초)
 HOLD = 1.0  # 그 달에서 잠깐 멈추는 시간(초). 나머지는 계속 흘러간다
-MAX_ITEMS = 8  # 화면에 한 번이라도 나오는 항목 수 상한 (색 구분이 되는 만큼)
 VOICE = "Leda"
 TTS_STYLE = ("유튜브 정보 쇼츠 내레이터처럼 읽어 줘. 차분하지만 빠르게, 숫자는 또렷하게, "
              "문장 끝을 늘이지 말고 다음 문장으로 바로 넘어가. 대사:\n")
-COLORS = ["#4C8DFF", "#3DDC84", "#FFB020", "#FF5C7A", "#B38CFF", "#2ED3C6", "#FF8A3D", "#C7CBD6"]
+COLORS = ["#4C8DFF", "#3DDC84", "#FFB020", "#FF5C7A", "#B38CFF", "#2ED3C6", "#FF8A3D", "#C7CBD6",
+          "#F06BD0", "#9BD94C", "#5AC8FA", "#E8C547", "#A1887F", "#7986CB"]
 
 
 # ---------- 기간 ----------
@@ -110,17 +110,9 @@ def ranks_at(series, index):
 
 
 def shown_items(series, top):
-    """한 달이라도 상위 top 안에 든 항목 (원래 열 순서). 많으면 최고 순위·최고 값 순으로 자른다."""
-    best = {}
-
-    for index in range(len(series["periods"])):
-        for rank, (name, value) in enumerate(ranks_at(series, index)[:top]):
-            if value <= 0:
-                continue
-            previous = best.get(name)
-            best[name] = (min(previous[0], rank), max(previous[1], value)) if previous else (rank, value)
-
-    chosen = sorted(best, key=lambda name: (best[name][0], -best[name][1]))[:MAX_ITEMS]
+    """한 달이라도 상위 top 안에 든 항목 전부 (원래 열 순서).
+    개수를 자르면 안 된다: 12/08 시안에서 8개로 잘랐더니 2026년 11월 실제 4위 엣지(7.7%)가 빠지고 0.7%가 4위처럼 보였다."""
+    chosen = {name for index in range(len(series["periods"])) for name, value in ranks_at(series, index)[:top] if value > 0}
     return [name for name in series["items"] if name in chosen]
 
 
@@ -200,6 +192,8 @@ SCRIPT_SYSTEM = """너는 한국어 IT 정보 쇼츠 작가다. 막대 레이스
 - hook: 첫 3초. 가장 놀라운 숫자 하나로 시작하는 한 문장 (25자 안팎).
 - segments: 차트가 그 달에 도착할 때 읽는 말. 4~6개, period는 "YYYY-MM"(사실 목록에 나온 달), 시간 순서, 각 30~60자, ~요/~니다 말투.
   문장 안에서도 그 달을 "2016년 5월"처럼 말한다. focus는 그 문장에서 강조할 항목의 원래 이름(목록의 영어 이름 그대로).
+- 순위가 "올랐다/바뀌었다/제쳤다"는 말은 사실 목록에 그 변화가 적혀 있을 때만 쓴다.
+- segments의 period는 마지막 달보다 앞이어야 한다 (마지막 달은 outro가 말한다).
 - outro: 마지막 달 결과를 한 문장으로 정리 (30자 안팎). 구독 요청·질문 금지.
 - title: 유튜브 제목 (40자 이내, 숫자 하나 포함, 낚시·과장 금지).
 - 전체 낭독 길이 40~55초."""
@@ -232,7 +226,9 @@ def write_script(topic, series, facts, allowed):
 
     for _ in range(2):
         script = shorts.claude_json(SCRIPT_SYSTEM, prompt, SCRIPT_SCHEMA)
-        script["segments"] = sorted((s for s in script["segments"] if s["period"] in periods), key=lambda s: s["period"])
+        # 마지막 달 문단은 뺀다: 마무리 문장과 겹쳐 끝에서 차트가 10초 가까이 멈췄다 (12/08 시안)
+        script["segments"] = sorted((s for s in script["segments"] if s["period"] in periods and s["period"] < series["periods"][-1]),
+                                    key=lambda s: s["period"])
         stray = stray_numbers(script, allowed)
 
         if not stray and script["segments"]:
