@@ -25,6 +25,7 @@ SOURCE_LABEL = "출처: StatCounter Global Stats · CC BY-SA 3.0"
 FPS = 30
 LEAD_IN = 0.3  # 음성 시작 전 여백(초)
 TAIL = 1.6  # 마지막 말 뒤 여백(초)
+ARRIVE = 0.8  # 문단 시작 뒤 그 해에 도착하기까지(초)
 MAX_ITEMS = 8  # 화면에 한 번이라도 나오는 항목 수 상한 (색 구분이 되는 만큼)
 VOICE = "Leda"
 TTS_STYLE = ("유튜브 정보 쇼츠 내레이터처럼 읽어 줘. 차분하지만 빠르게, 숫자는 또렷하게, "
@@ -104,7 +105,8 @@ def shown_items(series, top):
 # ---------- 사실 목록 (코드가 계산, 대본은 이 안에서만) ----------
 
 def pct(value):
-    return f"{round(value)}%"
+    """1% 미만은 소수 한 자리 (0.22%를 "0%"라고 말하지 않게)."""
+    return f"{value:.1f}%" if 0 < value < 1 else f"{round(value)}%"
 
 
 def build_facts(series, topic):
@@ -278,9 +280,12 @@ def build_props(topic, series, script, voice_src, per_line, total_seconds):
     segments = script["segments"]
     hook_words, segment_words, outro_words = per_line[0], per_line[1:-1], per_line[-1]
 
-    # 훅이 끝나면 첫 해에서 출발, 각 문단 시작 0.4초 뒤 그 해에 도착, 마무리 문장 시작 때 마지막 해에 도착
+    # 훅이 끝나면 첫 해에서 출발. 각 문단은 시작 ARRIVE초 뒤 그 해에 도착해 문단이 끝날 때까지 머문다
+    # (12/08 시안: 도착하자마자 다음 해로 떠나서 "2010년 93%"를 말할 때 화면은 2011년이었다).
     anchors = [(frame(hook_words[-1]["endMs"] / 1000), years[0])]
-    anchors += [(frame(words[0]["startMs"] / 1000 + 0.4), segment["year"]) for segment, words in zip(segments, segment_words)]
+    for segment, words in zip(segments, segment_words):
+        start, end = words[0]["startMs"] / 1000, words[-1]["endMs"] / 1000
+        anchors += [(frame(min(start + ARRIVE, end)), segment["year"]), (frame(end), segment["year"])]
     keyframes = race_keyframes(years, anchors, frame(outro_words[0]["startMs"] / 1000))
 
     focus = [{"name": segment["focus"], "from": frame(words[0]["startMs"] / 1000), "to": frame(words[-1]["endMs"] / 1000)}

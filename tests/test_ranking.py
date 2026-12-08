@@ -39,6 +39,9 @@ class RankingTest(unittest.TestCase):
         self.assertTrue({"93", "93.4", "2010", "60", "30.5", "2", "3"} <= allowed)
         self.assertNotIn("33", allowed)  # 93-60 같은 새로 계산한 숫자는 안 된다
 
+    def test_pct_keeps_small_values(self):
+        self.assertEqual((ranking.pct(0.22), ranking.pct(0), ranking.pct(57.4)), ("0.2%", "0%", "57%"))
+
     def test_stray_numbers_catches_numbers_not_in_data(self):
         _, allowed = ranking.build_facts(self.series, TOPIC)
         script = {"hook": "2010년 93%가 IE", "segments": [{"year": 2011, "text": "33%p 떨어져 60%", "focus": "IE"}], "outro": "끝"}
@@ -70,6 +73,9 @@ class RankingTest(unittest.TestCase):
         props = ranking.build_props(TOPIC, self.series, script, "run/voice.mp3", per_line, 4.2)
         self.assertEqual(props["keyframes"][0], {"frame": 36, "t": 0.0})  # 훅 끝(0.9초+0.3초 여백)에 첫 해에서 출발
         self.assertEqual(props["keyframes"][-1]["t"], 2.0)
+        # 첫 문단(2010): 시작 1.0초 + 0.8초에 도착해 끝(2.0초)까지 머문다
+        self.assertIn({"frame": 63, "t": 1.0}, props["keyframes"])
+        self.assertIn({"frame": 69, "t": 1.0}, props["keyframes"])
         self.assertEqual([f["name"] for f in props["focus"]], ["IE"])  # 없는 항목 강조는 버린다
         self.assertEqual([item["name"] for item in props["items"]], ["IE", "Chrome"])
         self.assertEqual(props["durationInFrames"], round((4.2 + ranking.LEAD_IN + ranking.TAIL) * 30))
