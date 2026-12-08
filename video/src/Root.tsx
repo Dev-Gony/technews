@@ -8,6 +8,7 @@ import { calculateShortMetadata, Short } from "./Short";
 import { SAMPLE_EXPLAIN, SAMPLE_NEWS } from "./editorial/samples";
 import { Weekly, weeklySchema } from "./weekly/Weekly";
 import { calculateChatMetadata, ChatShort, chatShortSchema } from "./chat/ChatShort";
+import { calculateRaceMetadata, RaceShort, raceShortSchema } from "./race/RaceShort";
 
 // 실제 렌더링은 shorts.py / cards.py가 --props로 내용을 넘겨준다.
 // defaultProps는 Studio 미리보기용 샘플이다. (효과음은 shorts.py 실행 시 public/sfx에 생성됨)
@@ -229,6 +230,35 @@ export const RemotionRoot: React.FC = () => {
           verdict: { text: "Gemini 승!\n정답: 열바다", from: 200 },
           sfx: [],
           durationInFrames: 240,
+        }}
+      />
+      {/* 데이터 레이스 차트 쇼츠 (ranking.py). defaultProps는 Studio 미리보기용 샘플 */}
+      <Composition
+        id="RaceShort"
+        component={RaceShort}
+        schema={raceShortSchema}
+        calculateMetadata={calculateRaceMetadata}
+        durationInFrames={180}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{
+          tag: "ITGONY · 데이터로 보는 IT",
+          title: ["샘플 데이터", "순위 변화"],
+          source: "샘플",
+          unit: "%",
+          top: 3,
+          years: [2020, 2021, 2022],
+          items: [
+            { name: "A", label: "A", color: "#4C8DFF", values: [60, 40, 20] },
+            { name: "B", label: "B", color: "#3DDC84", values: [30, 45, 60] },
+            { name: "C", label: "C", color: "#FFB020", values: [10, 15, 20] },
+          ],
+          keyframes: [{ frame: 20, t: 0 }, { frame: 150, t: 2 }],
+          focus: [],
+          captions: [{ text: "샘플 자막", from: 0, to: 60 }],
+          sfx: [],
+          durationInFrames: 180,
         }}
       />
       <Still id="ProfilePaper" component={Profile} width={800} height={800} defaultProps={{ variant: "paper" as const }} />

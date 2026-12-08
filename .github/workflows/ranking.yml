@@ -1,0 +1,78 @@
+name: Ranking Shorts (draft)
+
+# 데이터 랭킹 쇼츠 시안 (ranking.py). 업로드 기능이 없다: 영상은 실행 결과(artifact)로만 남는다.
+# 예약 실행 없음. 시안 확인이 끝나면 push 트리거는 지운다.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "주제 (config/rankings.json의 id, 비우면 첫 주제)"
+        required: false
+  push:
+    branches: [claude/ranking-shorts]
+    paths: [ranking.py, config/rankings.json, video/src/race/**, .github/workflows/ranking.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  ranking:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ github.event.inputs.id && fromJSON(format('["{0}"]', github.event.inputs.id)) || fromJSON('["kr-browser","kr-search"]') }}
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Install video renderer (Remotion)
+        working-directory: video
+        run: |
+          npm ci
+          npx remotion browser ensure
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Cache speech recognition model
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+
+      - name: Make ranking short (no upload)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python ranking.py --id "${{ matrix.id }}" --out runtime/ranking
+
+      - name: Keep video as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ranking-${{ matrix.id }}
+          path: |
+            runtime/ranking/*/final.mp4
+            runtime/ranking/*/script.json
+          if-no-files-found: ignore
+          retention-days: 14
