@@ -120,6 +120,15 @@ class RankingTest(unittest.TestCase):
         self.assertEqual(props["endCard"], round((5.2 + ranking.LEAD_IN + ranking.TAIL) * 30))
         self.assertEqual(props["durationInFrames"], round((5.2 + ranking.LEAD_IN + ranking.TAIL + ranking.END_CARD) * 30))
 
+    def test_upload_metadata_is_public_with_readable_data_link(self):
+        topic = dict(TOPIC, page="https://gs.statcounter.com/browser-market-share/all/south-korea", tags=["IT"])
+        saved = {"title": "제목", "description": "훅\n데이터: https://gs.statcounter.com/chart.php?csv=1\n#IT"}
+        meta = ranking.upload_metadata(topic, saved)
+        self.assertEqual(meta["status"]["privacyStatus"], "public")
+        self.assertNotIn("publishAt", meta["status"])
+        self.assertEqual(meta["snippet"]["description"], "훅\n데이터: https://gs.statcounter.com/browser-market-share/all/south-korea\n#IT")
+        self.assertEqual(meta["snippet"]["tags"], ["IT"])
+
 
 if __name__ == "__main__":
     unittest.main()

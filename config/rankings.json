@@ -29,6 +29,15 @@
     "exclude": [
       "Other",
       "Unknown"
+    ],
+    "page": "https://gs.statcounter.com/browser-market-share/all/south-korea",
+    "tags": [
+      "IT",
+      "데이터",
+      "브라우저",
+      "크롬",
+      "인터넷익스플로러",
+      "점유율"
     ]
   },
   {
@@ -60,6 +69,15 @@
     "exclude": [
       "Other",
       "Unknown"
+    ],
+    "page": "https://gs.statcounter.com/search-engine-market-share/all/south-korea",
+    "tags": [
+      "IT",
+      "데이터",
+      "검색엔진",
+      "구글",
+      "네이버",
+      "점유율"
     ]
   }
 ]

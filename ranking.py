@@ -404,7 +404,7 @@ def build_description(topic, series, script):
         "",
         f"{topic['subject']}, {period_spoken(periods[0])}~{period_spoken(periods[-1])} 월별.",
         "숫자는 모두 StatCounter Global Stats 공개 데이터 그대로입니다 (StatCounter 추적 코드가 설치된 사이트 기준).",
-        f"데이터: {statcounter_url(topic, periods[-1])}",
+        f"데이터: {topic.get('page') or statcounter_url(topic, periods[-1])}",
         "라이선스: CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
         "",
         "#IT #데이터 #shorts",
@@ -431,15 +431,44 @@ def render(props, work_dir, output_path, run_name):
     return shorts.add_bgm(rendered, work_dir, output_path) if shorts.BGM_VOLUME > 0 else rendered
 
 
+def upload_metadata(topic, saved):
+    """이미 확인한 시안(script.json)으로 YouTube 메타데이터. 지금 바로 공개.
+    설명란 데이터 링크는 CSV 주소 대신 사람이 보는 StatCounter 페이지(topic["page"])로 바꾼다."""
+    lines = [f"데이터: {topic['page']}" if line.startswith("데이터: ") and topic.get("page") else line
+             for line in saved["description"].split("\n")]
+    return {
+        "snippet": {"title": shorts.youtube_safe(saved["title"])[:100], "description": shorts.cut_bytes("\n".join(lines), 5000),
+                    "tags": topic.get("tags", []), "categoryId": "28", "defaultLanguage": "ko", "defaultAudioLanguage": "ko"},
+        "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True},
+    }
+
+
+def upload_saved(run_dir):
+    """사람이 보고 고른 시안 폴더(final.mp4 + script.json)를 다시 만들지 않고 그대로 올린다.
+    12/08: 사용자가 검색엔진 56초 시안을 보고 "이걸로 가자", 지금 바로 공개를 골랐다."""
+    saved = shorts.load_json(os.path.join(run_dir, "script.json"), None)
+    topic = pick_topic(shorts.load_json(RANKINGS_FILE, []), saved["topic"])
+    video_id, privacy = shorts.youtube_upload_file(os.path.join(run_dir, "final.mp4"), upload_metadata(topic, saved))
+    print(f"업로드 완료 ({privacy}): https://youtu.be/{video_id}")
+    shorts.notify_slack(f"[{shorts.CHANNEL_NAME}] 데이터 랭킹 쇼츠 ({privacy})\n*{saved['title']}*\nhttps://youtu.be/{video_id}")
+    return video_id
+
+
 def parse_args():
-    parser = argparse.ArgumentParser(description="데이터 랭킹 쇼츠 (시안: 업로드 없음)")
+    parser = argparse.ArgumentParser(description="데이터 랭킹 쇼츠")
     parser.add_argument("--id", help="config/rankings.json의 주제 id")
     parser.add_argument("--out", default="output", help="결과 폴더")
+    parser.add_argument("--upload", metavar="RUN_DIR", help="이미 만든 시안 폴더를 그대로 YouTube에 올린다 (새로 만들지 않음)")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
+
+    if args.upload:
+        upload_saved(args.upload)
+        return
+
     topic = pick_topic(shorts.load_json(RANKINGS_FILE, []), args.id)
 
     if not topic:
