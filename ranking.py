@@ -14,6 +14,7 @@ import io
 import os
 import re
 import shutil
+import time
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta
@@ -296,7 +297,14 @@ def narrate(lines, work_dir):
     path = os.path.join(work_dir, "voice.mp3")
 
     for attempt in range(1, TTS_TRIES + 1):
-        shorts.gemini_tts("\n".join(lines), path, VOICE, style=TTS_STYLE)
+        try:
+            shorts.gemini_tts("\n".join(lines), path, VOICE, style=TTS_STYLE)
+        except (KeyError, IndexError, OSError) as error:
+            # 12/08: 음성 없이 빈 응답(KeyError 'content')이 온 적 있다 → 다시 읽기
+            print(f"TTS {attempt}회 실패: {error!r}")
+            time.sleep(10)
+            continue
+
         heard = shorts.transcribe_words(path)
         match, extra = speech_check(text, heard)
         print(f"TTS {attempt}회: {shorts.audio_duration(path):.1f}초, 대본 일치 {match:.0%}, 글자 수 {extra:.0%}")
