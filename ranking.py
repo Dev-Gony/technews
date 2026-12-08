@@ -25,12 +25,15 @@ STATCOUNTER_URL = "https://gs.statcounter.com/chart.php"
 SOURCE_LABEL = "출처: StatCounter Global Stats · CC BY-SA 3.0"
 FPS = 30
 LEAD_IN = 0.3  # 음성 시작 전 여백(초)
-TAIL = 1.6  # 마지막 말 뒤 여백(초)
+TAIL = 0.6  # 마지막 말 뒤 여백(초)
+END_CARD = 2.8  # 맨 끝 ITGONY 엔딩 카드(초)
 ARRIVE = 0.6  # 문단 시작 뒤 그 달에 도착하기까지(초)
+CLOSE_GAP = 3.0  # 1·2위 차이가 이만큼(%p) 이하면 접전 (캐스터가 "따라붙습니다!"를 외칠 수 있는 달)
 HOLD = 1.0  # 그 달에서 잠깐 멈추는 시간(초). 나머지는 계속 흘러간다
 VOICE = "Leda"
-TTS_STYLE = ("유튜브 정보 쇼츠 내레이터처럼 읽어 줘. 차분하지만 빠르게, 숫자는 또렷하게, "
-             "문장 끝을 늘이지 말고 다음 문장으로 바로 넘어가. 대사:\n")
+# 12/08 사용자 의견: 아나운서 목소리는 좋다, 경마 중계 캐스터처럼 "따라잡나요!! 가나요!!" 하면 재밌겠다.
+TTS_STYLE = ("경마 중계 캐스터처럼 읽어 줘. 아나운서처럼 또렷한 발음은 유지하되, 레이스를 생중계하듯 흥분해서 빠르게, "
+             "추격·역전 장면에선 목소리를 확 높여 외치듯, 숫자는 또박또박. 문장 사이를 끌지 말고 바로 이어 가. 대사:\n")
 COLORS = ["#4C8DFF", "#3DDC84", "#FFB020", "#FF5C7A", "#B38CFF", "#2ED3C6", "#FF8A3D", "#C7CBD6",
           "#F06BD0", "#9BD94C", "#5AC8FA", "#E8C547", "#A1887F", "#7986CB"]
 
@@ -153,6 +156,14 @@ def build_facts(series, topic):
                 entered.add(name)
                 facts.append(f"{period_spoken(periods[index])}: {label(name)} 처음 상위 {top} 안에 들어옴 ({pct(value)})")
 
+    close = False
+    for index, period in enumerate(periods):
+        (first, first_value), (second, second_value) = ranks_at(series, index)[:2]
+        now_close = first_value - second_value <= CLOSE_GAP
+        if now_close and not close and index > 0:
+            facts.append(f"{period_spoken(period)}: 1·2위 접전 시작 ({label(first)} {pct(first_value)}, {label(second)} {pct(second_value)})")
+        close = now_close
+
     for name in shown_items(series, top):
         values = series["items"][name]
         peak = max(range(len(values)), key=lambda i: values[i])
@@ -184,17 +195,19 @@ def stray_numbers(script, allowed):
 # ---------- 대본 ----------
 
 SCRIPT_SYSTEM = """너는 한국어 IT 정보 쇼츠 작가다. 막대 레이스 차트(달마다 순위가 쉬지 않고 움직이는 그래프) 위에 깔 내레이션을 쓴다.
+말투는 경마 중계 캐스터·해설위원이다: "자, 출발합니다!", "아, 따라붙습니다!", "역전! 역전입니다!", "1위 자리를 지켜 냅니다!" 처럼
+생중계하듯 흥분한 짧은 외침을 섞는다. 단, 외침도 사실 목록과 맞아야 한다 (역전은 1위가 바뀐 달, 추격·접전은 접전으로 적힌 달).
 
 규칙:
 - 숫자와 사실은 반드시 아래 '사실 목록'에 있는 것만 쓴다. 차이·배수·합계처럼 새로 계산한 숫자, 목록에 없는 이유·배경·회사 사정은 절대 쓰지 않는다.
   (예: "IE가 무너진 이유는 액티브X 때문" 같은 해석은 목록에 없으니 쓰면 안 된다.)
 - 숫자는 아라비아 숫자와 %로 쓴다 (예: 93%, 2016년 5월).
-- hook: 첫 3초. 가장 놀라운 숫자 하나로 시작하는 한 문장 (25자 안팎).
+- hook: 첫 3초. 가장 놀라운 숫자 하나가 든 캐스터의 오프닝 외침 한 문장 (25자 안팎).
 - segments: 차트가 그 달에 도착할 때 읽는 말. 4~6개, period는 "YYYY-MM"(사실 목록에 나온 달), 시간 순서, 각 30~60자, ~요/~니다 말투.
   문장 안에서도 그 달을 "2016년 5월"처럼 말한다. focus는 그 문장에서 강조할 항목의 원래 이름(목록의 영어 이름 그대로).
 - 순위가 "올랐다/바뀌었다/제쳤다"는 말은 사실 목록에 그 변화가 적혀 있을 때만 쓴다.
 - segments의 period는 마지막 달보다 앞이어야 한다 (마지막 달은 outro가 말한다).
-- outro: 마지막 달 결과를 한 문장으로 정리 (30자 안팎). 구독 요청·질문 금지.
+- outro: 결승선 통과처럼 마지막 달 1·2위를 한 문장으로 외친다 (30자 안팎). 구독 요청·질문 금지.
 - title: 유튜브 제목 (40자 이내, 숫자 하나 포함, 낚시·과장 금지).
 - 전체 낭독 길이 40~55초."""
 
@@ -356,7 +369,7 @@ def build_props(topic, series, script, voice_src, per_line, total_seconds):
     names = shown_items(series, topic["top"])
 
     return {
-        "tag": "ITGONY · 데이터로 보는 IT",
+        "tag": "데이터로 보는 IT",
         "title": topic["title"],
         "source": SOURCE_LABEL,
         "unit": "%",
@@ -369,8 +382,10 @@ def build_props(topic, series, script, voice_src, per_line, total_seconds):
         "focus": focus,
         "captions": captions,
         "audio": voice_src,
-        "sfx": [{"src": "sfx/impact.wav", "from": 0, "volume": 0.35}],
-        "durationInFrames": round((total_seconds + LEAD_IN + TAIL) * FPS),
+        "sfx": [{"src": "sfx/impact.wav", "from": 0, "volume": 0.35},
+                {"src": "sfx/whoosh1.wav", "from": round((total_seconds + LEAD_IN + TAIL) * FPS) - 4, "volume": 0.4}],
+        "endCard": round((total_seconds + LEAD_IN + TAIL) * FPS),
+        "durationInFrames": round((total_seconds + LEAD_IN + TAIL + END_CARD) * FPS),
     }
 
 

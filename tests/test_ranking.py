@@ -62,6 +62,11 @@ class RankingTest(unittest.TestCase):
         self.assertNotIn("2010년 2월: 1위 인터넷 익스플로러 60%, 2위 크롬 30%", facts)  # 1월·마지막 달이 아닌 달은 순위표 없음
         self.assertTrue({"93", "93.4", "2010", "3", "12", "50.6", "51"} <= allowed)
         self.assertNotIn("33", allowed)  # 93-60 같은 새로 계산한 숫자는 안 된다
+        # 1·2위 차이 3%p 이하가 처음 된 달 = 캐스터가 "따라붙습니다!"를 외칠 수 있는 달 (2010-04: 크롬 51 vs IE 39 → 아님)
+        self.assertFalse(any("접전" in fact for fact in facts))
+        close = ranking.parse_csv(CSV.replace("2010-04,39.0,51.0", "2010-04,49.0,51.0"), TOPIC["exclude"])
+        facts, _ = ranking.build_facts(close, TOPIC)
+        self.assertIn("2010년 4월: 1·2위 접전 시작 (크롬 51%, 인터넷 익스플로러 49%)", facts)
 
     def test_speech_check_catches_extra_or_missing_speech(self):
         heard = lambda text: [{"text": w, "startMs": 0, "endMs": 1} for w in text.split()]  # noqa: E731
@@ -111,6 +116,9 @@ class RankingTest(unittest.TestCase):
         self.assertEqual(props["holds"][0], {"from": 57, "to": 87})
         self.assertEqual(props["keyframes"][-1]["t"], 4.0)
         self.assertEqual([f["name"] for f in props["focus"]], ["Chrome"])  # 없는 항목 강조는 버린다
+        # 마지막 말(5.0초) + 여백 뒤에 ITGONY 엔딩 카드
+        self.assertEqual(props["endCard"], round((5.2 + ranking.LEAD_IN + ranking.TAIL) * 30))
+        self.assertEqual(props["durationInFrames"], round((5.2 + ranking.LEAD_IN + ranking.TAIL + ranking.END_CARD) * 30))
 
 
 if __name__ == "__main__":

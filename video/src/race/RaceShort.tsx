@@ -11,7 +11,8 @@ import {
   useVideoConfig,
   type CalculateMetadataFunction,
 } from "remotion";
-import { fontFamily } from "../theme";
+import { brand } from "../brand/Brand";
+import { fontFamily, serifFamily } from "../theme";
 
 // 데이터 레이스 차트 쇼츠 (ranking.py). 12/08 레퍼런스: @data-viz(막대 차트), 이스포츠 레코드(기록 순위 레이스),
 // Solostack(시리즈마다 고정된 화면). 숫자는 전부 공개 통계 그대로이고, 내레이션이 해당 연도를 말할 때 차트가 그 해에 도착한다.
@@ -60,6 +61,7 @@ export const raceShortSchema = z.object({
   sfx: z.array(
     z.object({ src: z.string(), from: z.number().int(), volume: z.number() }),
   ),
+  endCard: z.number().int().optional(), // 이 프레임부터 ITGONY 엔딩 카드
   durationInFrames: z.number().int().positive(),
 });
 
@@ -102,6 +104,62 @@ const ranksAtYear = (
   return Object.fromEntries(order.map((item, rank) => [item.name, rank]));
 };
 
+// 채널 표시: 동그란 "it." 로고 + ITGONY (12/08 사용자: "ITGONY 어디갔냐")
+const Logo: React.FC<{ size: number }> = ({ size }) => (
+  <div
+    style={{
+      width: size,
+      height: size,
+      borderRadius: "50%",
+      background: brand.paper,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      fontFamily: serifFamily,
+      fontWeight: 900,
+      fontSize: size * 0.58,
+      lineHeight: 1,
+      letterSpacing: -size * 0.03,
+      color: brand.ink,
+    }}
+  >
+    <span style={{ marginTop: -size * 0.06 }}>
+      it<span style={{ color: brand.red }}>.</span>
+    </span>
+  </div>
+);
+
+const Badge: React.FC<{ tag: string }> = ({ tag }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
+    <Logo size={64} />
+    <div style={{ fontSize: 40, fontWeight: 900, letterSpacing: 4, color: "#FFFFFF" }}>ITGONY</div>
+    <div style={{ fontSize: 30, fontWeight: 700, color: MUTED }}>{tag}</div>
+  </div>
+);
+
+// 맨 끝 엔딩 카드: 마지막 순위 위로 어둡게 덮고 로고가 튀어나온다.
+const EndCard: React.FC<{ tag: string }> = ({ tag }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const cover = interpolate(frame, [0, 8], [0, 0.92], { extrapolateRight: "clamp" });
+  const pop = spring({ frame: frame - 4, fps, config: { damping: 11, stiffness: 150 } });
+  const line = interpolate(frame, [14, 24], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+  return (
+    <AbsoluteFill style={{ fontFamily }}>
+      <AbsoluteFill style={{ background: BG, opacity: cover }} />
+      {/* 덮개도 AbsoluteFill(위치 지정)이라, 글자는 그 뒤에 따로 AbsoluteFill로 올려야 덮개 위에 그려진다 */}
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+        <div style={{ scale: String(interpolate(pop, [0, 1], [0.6, 1])), opacity: interpolate(pop, [0, 0.3], [0, 1], { extrapolateRight: "clamp" }) }}>
+          <Logo size={300} />
+        </div>
+        <div style={{ marginTop: 44, fontSize: 96, fontWeight: 900, letterSpacing: 16, color: "#FFFFFF", opacity: line }}>ITGONY</div>
+        <div style={{ marginTop: 14, fontSize: 44, fontWeight: 700, color: ACCENT, opacity: line }}>{tag}</div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 const Title: React.FC<{ tag: string; title: string[] }> = ({ tag, title }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -117,16 +175,7 @@ const Title: React.FC<{ tag: string; title: string[] }> = ({ tag, title }) => {
         fontFamily,
       }}
     >
-      <div
-        style={{
-          fontSize: 30,
-          fontWeight: 800,
-          letterSpacing: 3,
-          color: MUTED,
-        }}
-      >
-        {tag}
-      </div>
+      <Badge tag={tag} />
       <div
         style={{
           marginTop: 18,
@@ -180,7 +229,9 @@ const Chart: React.FC<RaceShortProps> = ({
   const periodIndex = Math.round(t);
   const hold = holds.find((h) => frame >= h.from && frame <= h.to);
   const pulse = hold
-    ? interpolate(frame - hold.from, [0, 5, 12], [1, 1.12, 1], { extrapolateRight: "clamp" })
+    ? interpolate(frame - hold.from, [0, 5, 12], [1, 1.12, 1], {
+        extrapolateRight: "clamp",
+      })
     : 1;
 
   return (
@@ -355,6 +406,11 @@ export const RaceShort: React.FC<RaceShortProps> = (props) => {
       >
         {props.source}
       </div>
+      {props.endCard !== undefined ? (
+        <Sequence from={props.endCard}>
+          <EndCard tag={props.tag} />
+        </Sequence>
+      ) : null}
       {props.audio ? <Audio src={staticFile(props.audio)} /> : null}
       {props.sfx.map((effect, index) => (
         <Sequence key={index} from={effect.from}>
