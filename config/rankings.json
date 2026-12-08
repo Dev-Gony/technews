@@ -6,13 +6,30 @@
     "device": "desktop+mobile+tablet+console",
     "region": "KR",
     "region_name": "South Korea",
-    "from": 2009,
-    "to": 2025,
+    "from": "2009-01",
     "top": 6,
     "subject": "한국 인터넷 사용자가 쓰는 웹 브라우저 점유율 (PC·모바일 합계, 페이지 조회 기준)",
-    "title": ["한국인이 쓰는 브라우저", "17년 순위 변화"],
-    "names": {"IE": "인터넷 익스플로러", "Samsung Internet": "삼성 인터넷", "Whale Browser": "네이버 웨일", "Chrome": "크롬", "Safari": "사파리", "Firefox": "파이어폭스", "Android": "안드로이드 기본", "Edge": "엣지", "Edge Legacy": "구버전 엣지", "Opera": "오페라", "UC Browser": "UC 브라우저"},
-    "exclude": ["Other", "Unknown"]
+    "title": [
+      "한국인이 쓰는 브라우저",
+      "2009→지금 순위 변화"
+    ],
+    "names": {
+      "IE": "인터넷 익스플로러",
+      "Samsung Internet": "삼성 인터넷",
+      "Whale Browser": "네이버 웨일",
+      "Chrome": "크롬",
+      "Safari": "사파리",
+      "Firefox": "파이어폭스",
+      "Android": "안드로이드 기본",
+      "Edge": "엣지",
+      "Edge Legacy": "구버전 엣지",
+      "Opera": "오페라",
+      "UC Browser": "UC 브라우저"
+    },
+    "exclude": [
+      "Other",
+      "Unknown"
+    ]
   },
   {
     "id": "kr-search",
@@ -21,12 +38,28 @@
     "device": "desktop+mobile+tablet+console",
     "region": "KR",
     "region_name": "South Korea",
-    "from": 2009,
-    "to": 2025,
+    "from": "2009-01",
     "top": 5,
     "subject": "한국에서 쓰는 검색엔진 점유율 (PC·모바일 합계, StatCounter 추적 코드가 설치된 사이트로 들어온 검색 유입 기준)",
-    "title": ["한국 검색엔진", "구글 vs 네이버 17년"],
-    "names": {"Google": "구글", "Naver": "네이버", "Daum": "다음", "Yahoo!": "야후", "bing": "빙", "Bing": "빙", "Zum": "줌", "Baidu": "바이두", "DuckDuckGo": "덕덕고", "YANDEX": "얀덱스"},
-    "exclude": ["Other", "Unknown"]
+    "title": [
+      "한국 검색엔진",
+      "구글 vs 네이버 2009→지금"
+    ],
+    "names": {
+      "Google": "구글",
+      "Naver": "네이버",
+      "Daum": "다음",
+      "Yahoo!": "야후",
+      "bing": "빙",
+      "Bing": "빙",
+      "Zum": "줌",
+      "Baidu": "바이두",
+      "DuckDuckGo": "덕덕고",
+      "YANDEX": "얀덱스"
+    },
+    "exclude": [
+      "Other",
+      "Unknown"
+    ]
   }
 ]
