@@ -2835,5 +2835,152 @@
     "voice": "Leda/Kore/Zephyr",
     "series": "AI 개멍청 테스트",
     "publish_at": "2026-12-08T12:00:00+09:00"
+  },
+  {
+    "date": "2026-12-06",
+    "link": "https://news.hada.io/topic?id=38422",
+    "title": "Show GN: Astra 6.2와 함께 하루 동안 《진격의 거인》 웹 게임을 만들어봤습니다",
+    "skipped": "source"
+  },
+  {
+    "date": "2026-12-07",
+    "link": "https://news.hada.io/topic?id=38501",
+    "title": "싼 걸 고르던 AI가 비싼 걸 고른 이유",
+    "video_id": "x6_viAqgsfI",
+    "voice": "Leda",
+    "publish_at": "2026-12-09T08:00:00+09:00",
+    "series": "내 일상 IT",
+    "pick_score": 5,
+    "script": {
+      "title": "싼 걸 고르던 AI가 비싼 걸 고른 이유",
+      "cover": "싼 거 91%였다가\n비싼 거 88%",
+      "style": "news",
+      "series": "내 일상 IT",
+      "cuts": [
+        {
+          "line": "싼 걸 / 고르던 AI가 / 조건 하나에 바뀌었대요",
+          "emphasis": [
+            "AI가"
+          ],
+          "heading": "",
+          "section": "",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "a16z가 / 쇼핑 심부름 AI 4종을 / 시험해 봤대요",
+          "emphasis": [
+            "a16z가"
+          ],
+          "heading": "쇼핑 AI를\n시험해 봤다",
+          "section": "무슨 일",
+          "visual": {
+            "type": "scene3d",
+            "scene": "desk3d",
+            "beats": [
+              {
+                "target": "blue",
+                "label": "사용자"
+              },
+              {
+                "target": "white_typer",
+                "label": "쇼핑 AI"
+              }
+            ]
+          }
+        },
+        {
+          "line": "그냥 비교하면 / 싼 Shark가 / 91%였대요",
+          "emphasis": [
+            "91%였대요"
+          ],
+          "heading": "그냥 비교하면\n싼 걸 골랐다",
+          "section": "어떻게",
+          "visual": {
+            "type": "scene3d",
+            "scene": "coins3d",
+            "beats": [
+              {
+                "target": "blue",
+                "label": "싼 Shark"
+              },
+              {
+                "target": "heavy",
+                "label": "비싼 쪽"
+              }
+            ]
+          }
+        },
+        {
+          "line": "근데 매일 쓴다고 하자 / 비싼 Dyson이 / 88%였대요",
+          "emphasis": [
+            "88%였대요",
+            "매일"
+          ],
+          "heading": "매일 쓴다 하니\n비싼 걸 골랐다",
+          "section": "반전",
+          "visual": {
+            "type": "beforeafter",
+            "before": {
+              "title": "그냥 비교",
+              "value": "싼 Shark 91%",
+              "icon": "coins"
+            },
+            "after": {
+              "title": "매일 쓴다",
+              "value": "Dyson 88%",
+              "icon": "person"
+            },
+            "label": "AI가 고른 드라이어"
+          }
+        },
+        {
+          "line": "무게랑 온도, 소음이 / 비싼 값을 / 설명해 줬대요",
+          "emphasis": [
+            "비싼"
+          ],
+          "heading": "무게·온도·소음이\n값을 설명했다",
+          "section": "왜",
+          "visual": {
+            "type": "scene3d",
+            "scene": "coins3d",
+            "beats": [
+              {
+                "target": "scale",
+                "label": "무게·온도·소음"
+              },
+              {
+                "target": "heavy",
+                "label": "비싼 값"
+              }
+            ]
+          }
+        },
+        {
+          "line": "내 사정을 / 구체적으로 말하면 / 추천이 바뀐대요",
+          "emphasis": [
+            "구체적으로"
+          ],
+          "heading": "내 사정을 말하면\n추천이 바뀐다",
+          "section": "나한테는",
+          "visual": {
+            "type": "none"
+          }
+        },
+        {
+          "line": "저도 / 사정부터 / 말해야겠네요",
+          "emphasis": [],
+          "heading": "말하기에 따라\n추천이 달라진다",
+          "section": "정리",
+          "visual": {
+            "type": "none"
+          }
+        }
+      ],
+      "summary": "a16z가 쇼핑 AI 에이전트를 시험했더니, 헤어드라이어를 단순 비교하면 싼 Shark가 91% 선택됐지만 매일 쓴다는 조건이 붙자 Dyson이 88% 선택됐습니다. 가격뿐 아니라 사용 맥락이 선택을 바꿨습니다.",
+      "images": []
+    },
+    "source_label": "출처: GeekNews · news.hada.io"
   }
 ]
