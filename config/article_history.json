@@ -1,6 +1,274 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "Google Developers",
+      "title": "On-device structured decisions in Google AI Edge Gallery",
+      "link": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery",
+      "published_at": "",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "On-device AI",
+        "ML Kit",
+        "MediaPipe"
+      ],
+      "one_line": "ML Kit와 MediaPipe를 활용해 클라우드 비용 없이 온디바이스에서 실시간 구조화된 의사결정 로직을 구현하는 방법",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "Google Developers",
+      "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+      "link": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents",
+      "published_at": "",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Cloud IAM",
+        "Workload Identity Federation",
+        "Least-Privilege"
+      ],
+      "one_line": "Gemini Enterprise 에이전트 접근 시 정적 키 없이 Cloud IAM과 WIF를 활용한 보안 강화 아키텍처",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "Google Developers",
+      "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+      "link": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x",
+      "published_at": "",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "JAX",
+        "XLA",
+        "Splash Attention"
+      ],
+      "one_line": "JAX와 XLA를 활용해 TPU v7x에서 Splash Attention 연산을 최적화하여 성능을 1.15배 향상하는 기술",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "Google Developers",
+      "title": "Bringing Health AI to the Edge with MedGemma 2",
+      "link": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2",
+      "published_at": "",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "On-device RAG",
+        "MedGemma 2",
+        "Quantization"
+      ],
+      "one_line": "MedGemma 2를 활용해 오프라인 환경에서 멀티모달 헬스케어 AI와 RAG를 구현하는 방법",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GitHub Blog",
+      "title": "Secure your repository in two minutes with gh secure",
+      "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure",
+      "published_at": "Tue, 08 Dec 2026 20:06:26 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "GitHub CLI",
+        "Security Automation",
+        "Branch Protection"
+      ],
+      "one_line": "GitHub CLI 확장 프로그램 gh secure를 사용하여 2분 만에 저장소 보안 설정을 자동화하는 방법",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "Stripe",
+      "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026",
+      "link": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+      "published_at": "Tue, 08 Dec 2026 00:00:00 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Token Economy",
+        "LLM Usage Patterns"
+      ],
+      "one_line": "OpenRouter의 2026년 토큰 데이터 분석을 통해 본 AI 경제의 흐름과 모델 사용 패턴",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "로컬 LLM으로 개발할 시대가 왔나?",
+      "link": "https://news.hada.io/topic?id=38628",
+      "published_at": "2026-12-09T07:38:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Local LLM",
+        "Prompt Engineering",
+        "AI Security"
+      ],
+      "one_line": "로컬 LLM과 상용 모델(GPT Terra 6.1)의 실무 개발 생산성 및 보안성 비교",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "OpenAI, Codex에서 앱 데모를 녹화하고 PR에 첨부하는 Capture 플러그인 공개",
+      "link": "https://news.hada.io/topic?id=38633",
+      "published_at": "2026-12-09T09:15:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Developer Workflow",
+        "Automated Documentation"
+      ],
+      "one_line": "OpenAI Codex의 Capture 플러그인을 활용한 자동화된 앱 데모 및 PR 시각화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "Projections - PR이 시스템을 어떻게 바꾸는지 보여주는 코드 리뷰 도구",
+      "link": "https://news.hada.io/topic?id=38635",
+      "published_at": "2026-12-09T09:26:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Architecture Visualization",
+        "Infrastructure as Code",
+        "Dependency Analysis"
+      ],
+      "one_line": "GitHub Next의 Projections를 활용한 PR 코드 변경의 아키텍처 영향 시각화",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "디자이너를 대체하는 것은 AI가 아니라 AI를 쓰는 동료들이다",
+      "link": "https://news.hada.io/topic?id=38637",
+      "published_at": "2026-12-09T09:30:03+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI-Augmented Workflow",
+        "Product Strategy",
+        "Cross-functional Collaboration"
+      ],
+      "one_line": "AI 도구의 확산이 엔지니어와 PM의 업무 영역 및 협업 방식에 미치는 영향",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "AGI 이후 데이터 분석은 어떻게 될까?",
+      "link": "https://news.hada.io/topic?id=38639",
+      "published_at": "2026-12-09T10:00:04+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Agentic Workflow"
+      ],
+      "one_line": "AGI 시대의 데이터 분석은 AI의 실행 업무와 인간의 맥락 검증 및 의사결정으로 역할이 분담됨.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "Node.js 2026년 12월 9일 이후 보안업데이트 예정",
+      "link": "https://news.hada.io/topic?id=38640",
+      "published_at": "2026-12-09T10:08:20+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Node.js",
+        "Security Patch"
+      ],
+      "one_line": "Node.js 보안 업데이트가 2026년 12월 9일 또는 직후에 배포될 예정임.",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "OpenAI, AI로 Exchange·SharePoint 공통 취약점의 영향 범위를 분석하고 공동 대응한 사례 공개",
+      "link": "https://news.hada.io/topic?id=38645",
+      "published_at": "2026-12-09T11:02:47+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Vulnerability Analysis",
+        "AI Agent"
+      ],
+      "one_line": "OpenAI가 AI 모델을 활용해 복잡한 소프트웨어 취약점 체인을 분석하고 대응한 사례를 공개함.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "업스테이지 Solar Mini 4.5 (34B-A3B) AA 종합점수 24.45점, 150B 이하 최상위권",
+      "link": "https://news.hada.io/topic?id=38646",
+      "published_at": "2026-12-09T11:55:11+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM",
+        "MoE",
+        "Model Optimization"
+      ],
+      "one_line": "업스테이지의 Solar Mini 4.5 모델이 경량화 모델 중 최상위권 성능을 기록함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "한국어권 Vim 사용자 모임 VIMRC 2026 발표자료 공유",
+      "link": "https://news.hada.io/topic?id=38649",
+      "published_at": "2026-12-09T12:21:36+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Developer Tools",
+        "CLI",
+        "Coding Agent"
+      ],
+      "one_line": "VIMRC 2026 발표를 통해 CLI 도구와 코딩 에이전트 생태계의 최신 활용 사례가 공유됨.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "Ask GN: ai 사용하실 때(특히 코딩 특화 모델) 가이드를 어떻게, 얼마나 활용하시는지 궁금합니다.",
+      "link": "https://news.hada.io/topic?id=38651",
+      "published_at": "2026-12-09T13:09:10+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "프롬프트 엔지니어링",
+        "Agentic Workflow",
+        "토큰 비용 최적화"
+      ],
+      "one_line": "AI 코딩 모델 활용 시 제약 중심의 프롬프트와 자율성 중심의 워크플로 사이의 전략적 선택에 대한 논의",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-09T14:20:18.828061+09:00",
+      "company": "GeekNews",
+      "title": "Zig, C, Rust, Go: 어떤 작업에 어떤 언어를 쓸까",
+      "link": "https://news.hada.io/topic?id=38653",
+      "published_at": "2026-12-09T14:02:15+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "메모리 안전성",
+        "빌림 검사기(Borrow Checker)",
+        "기술 스택 선정"
+      ],
+      "one_line": "프로젝트 요구사항과 하드웨어 제약에 따른 Zig, C, Rust, Go 언어 선택 가이드",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-08T16:03:46.154328+09:00",
       "company": "네이버 D2",
       "title": "에이전트, 개념부터 같이 정리해봐요 — 워크플로와 하네스, 도구",
@@ -7708,279 +7976,7 @@
       ],
       "one_line": "이메일 보안을 위한 암호화 기술의 범위와 위협 모델별 선택 가이드",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "Proton의 방향을 바꾼 것은 AI가 아니었다",
-      "link": "https://news.hada.io/topic?id=36415",
-      "published_at": "2026-11-02T06:43:13+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "보안 문화",
-        "엔지니어링 책임",
-        "신뢰 기반 개발"
-      ],
-      "one_line": "Proton의 AI 도입 과정에서 드러난 보안 리더십과 엔지니어링 문화의 충돌",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: 커뮤니티가 직접 빌드하고 배포하는 리눅스용 .NET SDK (Core 3.0부터 .NET 10까지)",
-      "link": "https://news.hada.io/topic?id=36419",
-      "published_at": "2026-11-02T07:14:00+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        ".NET SDK",
-        "Linux 빌드 환경",
-        "오픈소스 커뮤니티 배포"
-      ],
-      "one_line": "리눅스 환경에서 커뮤니티가 직접 빌드하고 배포하는 .NET SDK 프로젝트",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "Show HN: OmniDiff - Rust로 만든 매우 빠른 콘텐츠 인식 오픈소스 Git diff 도구",
-      "link": "https://news.hada.io/topic?id=36420",
-      "published_at": "2026-11-02T07:36:59+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Git diff",
-        "tree-sitter",
-        "TUI(Terminal User Interface)"
-      ],
-      "one_line": "Rust로 구현된 고성능 콘텐츠 인식 오픈소스 Git diff 도구, OmniDiff",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "JEPA로 플라톤적 표현 가설을 증명하고 개선하기",
-      "link": "https://news.hada.io/topic?id=36423",
-      "published_at": "2026-11-02T08:35:15+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "JEPA(Joint-Embedding Predictive Architecture)",
-        "플라톤적 표현 가설(PRH)",
-        "표현 학습(Representation Learning)"
-      ],
-      "one_line": "JEPA 아키텍처를 활용한 플라톤적 표현 가설(PRH) 증명 및 모델 정렬 효율성 연구",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "AI 네이티브 엔지니어링 조직 만들기",
-      "link": "https://news.hada.io/topic?id=36328",
-      "published_at": "2026-10-31T21:38:15+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "AI-Native SDLC",
-        "Engineering Productivity"
-      ],
-      "one_line": "AI 에이전트를 활용해 개발 전 과정을 자동화하고 엔지니어의 책임 범위를 확장하여 생산성을 5배 향상한 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "GitHub Actions, Pages, Webhooks 장애 발생",
-      "link": "https://news.hada.io/topic?id=36331",
-      "published_at": "2026-10-31T22:41:28+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "CI/CD Reliability",
-        "Service Availability",
-        "Infrastructure Dependency"
-      ],
-      "one_line": "GitHub Actions, Pages, Webhooks 등 주요 서비스의 대규모 장애 발생 및 복구 완료",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: AI Usage - 여러 Claude Code·Codex 계정의 사용 한도를 보여 주는 macOS 바탕화면 위젯",
-      "link": "https://news.hada.io/topic?id=36332",
-      "published_at": "2026-10-31T22:48:08+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Usage Monitoring",
-        "MCP (Model Context Protocol)",
-        "Developer Productivity Tools"
-      ],
-      "one_line": "여러 LLM 서비스(Claude, Codex 등)의 사용 한도를 바탕화면 위젯으로 실시간 모니터링하는 도구",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "curl이 우연히 9개월 동안 튜링 완전했던 과정",
-      "link": "https://news.hada.io/topic?id=36337",
-      "published_at": "2026-11-01T00:01:26+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Turing Completeness",
-        "Weird Machines",
-        "Configuration Vulnerability"
-      ],
-      "one_line": "curl 설정 파일 기능의 설계상 허점으로 인해 9개월간 의도치 않게 튜링 완전성을 갖게 되었던 사례",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "ChatGPT 공유 링크 하나로 계정을 탈취한 방법",
-      "link": "https://news.hada.io/topic?id=36338",
-      "published_at": "2026-11-01T00:41:44+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Cross-Site Scripting (XSS)",
-        "Content Security Policy (CSP)",
-        "Bug Bounty"
-      ],
-      "one_line": "ChatGPT 공유 링크의 미리보기 기능을 악용해 사용자 계정 권한을 탈취할 수 있었던 보안 취약점",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "Sanstun: Rust로 구현한 sans-IO, 병렬 처리 친화적 WireGuard",
-      "link": "https://news.hada.io/topic?id=36341",
-      "published_at": "2026-11-01T00:50:44+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "sans-IO",
-        "WireGuard",
-        "Rust Ownership"
-      ],
-      "one_line": "Rust로 구현된 sans-IO 방식의 고성능 WireGuard 라이브러리 'sanstun' 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "Grace Blackwell에는 새 스케줄러가 필요하다: 같은 랙에서 사용 가능한 GPU 27% 확대",
-      "link": "https://news.hada.io/topic?id=36342",
-      "published_at": "2026-11-01T01:33:01+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "NVL72",
-        "Topology-Aware Scheduling",
-        "Tensor Parallelism"
-      ],
-      "one_line": "NVIDIA NVL72 환경에서 GPU 가용성을 27% 높이는 랙 인지형 스케줄링 전략",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "Prospero - 경량 설계와 원격 실행을 지원하는 새로운 코딩 하네스",
-      "link": "https://news.hada.io/topic?id=36346",
-      "published_at": "2026-11-01T02:49:44+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Headless Execution",
-        "Dear ImGui"
-      ],
-      "one_line": "저자원 설계와 원격 실행을 지원하는 C++ 기반 코딩 하네스 'Prospero'",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "악성코드, LLM으로 피해자의 금전적 가치에 따라 순위를 매김",
-      "link": "https://news.hada.io/topic?id=36347",
-      "published_at": "2026-11-01T03:36:02+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AI-Powered Malware",
-        "Victim Profiling",
-        "Credential Theft"
-      ],
-      "one_line": "LLM을 악용해 피해자의 자산 가치를 평가하고 타겟팅하는 신종 악성코드 'VOLTA-AUTODOXER'",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "TCP 해제 후 사용 취약점: CVE-2026-98432 / CVSS 9.8",
-      "link": "https://news.hada.io/topic?id=36352",
-      "published_at": "2026-11-01T06:36:38+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Use-After-Free",
-        "Linux Kernel Security",
-        "MPTCP"
-      ],
-      "one_line": "Linux 커널 IPv4 TCP 핸드셰이크 취약점(CVE-2026-98432) 주의",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "Jepsen: ParticleDB 1.1.4 - AI용 데이터베이스의 정합성 검증에서 96개 문제 발견",
-      "link": "https://news.hada.io/topic?id=36353",
-      "published_at": "2026-11-01T07:33:15+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Jepsen Testing",
-        "ACID",
-        "Linearizability"
-      ],
-      "one_line": "Jepsen 검증 결과, ParticleDB 1.1.4에서 데이터 유실 및 정합성 오류 등 96개 문제 발견",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "공백 문자인지 확인하는 일이 얼마나 어려울까?",
-      "link": "https://news.hada.io/topic?id=36354",
-      "published_at": "2026-11-01T08:01:10+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Unicode White_Space",
-        "Perfect Hashing",
-        "Character Encoding"
-      ],
-      "one_line": "공백 문자의 정의는 언어와 런타임마다 다르며, Guava는 완전 해싱을 통해 이를 효율적으로 판별함",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-01T08:57:38.878818+09:00",
-      "company": "GeekNews",
-      "title": "GPT-5.6 Sol, 평화 모드에서 Factorio 클리어 가능",
-      "link": "https://news.hada.io/topic?id=36356",
-      "published_at": "2026-11-01T08:36:58+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Autonomous Agent",
-        "Game Automation"
-      ],
-      "one_line": "GPT-5.6 Sol이 Python 라이브러리를 활용해 Factorio 평화 모드를 13.5시간 만에 클리어함",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-08T16:03:46.154328+09:00"
+  "updated_at": "2026-12-09T14:20:18.828061+09:00"
 }

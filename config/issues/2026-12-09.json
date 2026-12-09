@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "issue_number": 80,
+  "issue_date": "2026-12-09",
+  "generated_at": "2026-12-09T14:20:18.731456+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI 에이전트, 온디바이스 AI, 보안 자동화, 워크플로 최적화, 코드 리뷰\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 코드 생성을 넘어 보안 설정, 아키텍처 분석, 데모 자동화 등 개발 워크플로 전반의 생산성을 주도하고 있습니다.\n\n[오늘 왜 중요한가]\n\nAI 기술은 이제 모델 성능 경쟁을 넘어 실제 개발 환경과 보안 아키텍처에 어떻게 통합되는지가 핵심입니다. 오늘 소개된 도구들은 반복적인 보안 설정과 코드 리뷰 과정을 자동화하여 개발자가 더 높은 가치의 업무에 집중할 수 있는 실무적인 방향성을 제시합니다.\n\n[왜 이 글들을 골랐나]\n\n• 2번 글: 정적 키 없이 안전하게 AI 에이전트를 백엔드에 통합하는 아키텍처는 보안이 필수인 실무 환경에서 즉시 적용 가능한 표준 패턴입니다.\n• 5번 글: GitHub CLI 확장 프로그램을 통해 2분 만에 보안 설정을 자동화하는 것은 개발 생산성과 보안성을 동시에 확보하는 가장 효율적인 방법입니다.\n• 8번 글: AI 에이전트가 앱 데모를 자동 생성하여 PR에 첨부하는 방식은 코드 리뷰의 가독성을 획기적으로 높여 팀 전체의 협업 효율을 개선합니다.\n\n[오늘 공부해볼 것]\n\n• Workload Identity Federation(WIF): 정적 키 관리의 위험을 줄이고 클라우드 리소스에 안전하게 접근하는 인증 메커니즘을 이해하기 위해.\n• GitHub 보안 자동화 도구: gh secure와 같은 CLI 도구를 활용해 현재 프로젝트의 브랜치 보호 및 취약점 스캔 설정을 표준화하기 위해.\n• AI 에이전트 기반 코드 리뷰 워크플로: Capture나 Projections와 같은 도구를 활용해 PR 과정에서 아키텍처 영향도와 UI 변경 사항을 시각화하는 방법 연구하기 위해.",
+  "stats": {
+    "candidate_count": 27,
+    "detailed_count": 17,
+    "brief_count": 3,
+    "excluded_count": 7,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "Google Developers",
+      "title": "Securing machine-to-machine access to Gemini Enterprise agents",
+      "link": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents",
+      "published_at": "",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트 보안 및 인증 아키텍처는 백엔드 아키텍처와 보안 측면에서 매우 중요한 실무 지식입니다.",
+      "feedback_bias": 0,
+      "one_line": "Gemini Enterprise 에이전트 접근 시 정적 키 없이 Cloud IAM과 WIF를 활용한 보안 강화 아키텍처",
+      "key_points": [
+        "정적 키 대신 Google Identity, Workload Identity Federation(WIF) 등을 사용하여 머신 간 인증을 수행합니다.",
+        "2계층 Cloud IAM 아키텍처를 통해 최소 권한 원칙을 적용하고 에이전트 접근을 격리합니다.",
+        "GitHub 저장소에서 제공하는 실습 코드와 검증 스크립트를 통해 즉시 보안 패턴을 적용할 수 있습니다."
+      ],
+      "topics": [
+        "Cloud IAM",
+        "Workload Identity Federation",
+        "Least-Privilege"
+      ],
+      "recommended_for": "Gemini Enterprise 에이전트를 백엔드 시스템에 안전하게 통합하려는 아키텍트 및 보안 담당자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Gemini 에이전트 접근을 위한 WIF 인증 패턴 검토",
+        "steps": [
+          "공식 GitHub 저장소에서 제공하는 인증 패턴 샘플 코드 확인",
+          "현재 백엔드 서비스의 인증 방식과 WIF 도입 가능성 비교 분석"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "Secure your repository in two minutes with gh secure",
+      "link": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure",
+      "published_at": "Tue, 08 Dec 2026 20:06:26 +0000",
+      "selection_score": 14,
+      "selection_reason": "GitHub 워크플로 자동화 및 보안 설정 도구는 개발 생산성을 즉각적으로 높여주는 실무 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "GitHub CLI 확장 프로그램 gh secure를 사용하여 2분 만에 저장소 보안 설정을 자동화하는 방법",
+      "key_points": [
+        "gh secure는 브랜치 보호, 비밀 스캔, Dependabot 등 5가지 핵심 보안 설정을 자동으로 구성해줍니다.",
+        "소스 코드를 변경하지 않고 저장소 설정만 수정하며, --dry-run 옵션으로 변경 사항을 미리 확인할 수 있습니다.",
+        "공개 저장소의 보안 취약점을 방지하기 위한 표준화된 보안 가이드라인을 즉시 적용할 수 있습니다."
+      ],
+      "topics": [
+        "GitHub CLI",
+        "Security Automation",
+        "Branch Protection"
+      ],
+      "recommended_for": "GitHub 저장소 보안 설정을 간편하게 자동화하고 싶은 모든 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "code_improvement",
+        "title": "gh secure를 활용한 저장소 보안 설정 일괄 적용",
+        "steps": [
+          "gh extension install GitHubSecurityLab/gh-secure 명령어로 확장 설치",
+          "gh secure --dry-run으로 변경 사항 미리보기",
+          "gh secure --yes로 보안 설정 적용"
+        ],
+        "effort": "15~30분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenAI, Codex에서 앱 데모를 녹화하고 PR에 첨부하는 Capture 플러그인 공개",
+      "link": "https://news.hada.io/topic?id=38633",
+      "published_at": "2026-12-09T09:15:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트를 활용한 개발 생산성 향상 및 GitHub 워크플로 개선에 직접적인 도움을 주는 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenAI Codex의 Capture 플러그인을 활용한 자동화된 앱 데모 및 PR 시각화",
+      "key_points": [
+        "Capture는 Codex가 실행 중인 앱을 직접 조작하여 스크린샷과 데모 영상을 자동으로 생성하는 도구임.",
+        "리뷰어가 브랜치를 체크아웃하지 않고도 변경된 UI와 동작을 영상으로 즉시 확인할 수 있음.",
+        "기능 변경 시 자막이 포함된 영상이나 전후 비교 스크린샷을 생성하여 PR의 가독성을 높임."
+      ],
+      "topics": [
+        "AI Agent",
+        "Developer Workflow",
+        "Automated Documentation"
+      ],
+      "recommended_for": "GitHub 워크플로를 개선하고 코드 리뷰 효율을 높이고 싶은 팀 단위 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "팀 내 PR 프로세스에 Capture 플러그인 도입 검토",
+        "steps": [
+          "OpenAI의 Capture 출시 영상 및 공식 문서를 통해 기능 상세 확인",
+          "현재 진행 중인 프로젝트의 PR에 데모 영상이 필요한 케이스가 있는지 식별",
+          "팀원들과 함께 시범적으로 도입하여 리뷰 시간 단축 효과 측정"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "Google Developers",
+      "title": "On-device structured decisions in Google AI Edge Gallery",
+      "link": "https://developers.googleblog.com/on-device-structured-decisions-in-google-ai-edge-gallery",
+      "published_at": "",
+      "selection_score": 11,
+      "selection_reason": "온디바이스 AI 로직 구현을 위한 실무적인 도구와 비용 절감 방안을 제시하여 개발자에게 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "ML Kit와 MediaPipe를 활용해 클라우드 비용 없이 온디바이스에서 실시간 구조화된 의사결정 로직을 구현하는 방법",
+      "key_points": [
+        "ML Kit와 MediaPipe Tasks를 사용하여 Boolean, Choice, Score 등 구조화된 의사결정 로직을 밀리초 단위로 실행할 수 있습니다.",
+        "클라우드 API 호출 없이 로컬에서 처리하므로 토큰당 비용이 발생하지 않으며 오프라인 환경에서도 동작합니다.",
+        "Android, iOS, 웹, 데스크톱 등 다양한 플랫폼에서 즉시 활용 가능한 AI 로직을 구축할 수 있습니다."
+      ],
+      "topics": [
+        "On-device AI",
+        "ML Kit",
+        "MediaPipe"
+      ],
+      "recommended_for": "클라우드 비용을 절감하고 실시간 온디바이스 AI 기능을 구현하려는 모바일 및 웹 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Optimizing Splash Attention with JAX and XLA on Ironwood (TPU v7x)",
+      "link": "https://developers.googleblog.com/optimizing-splash-attention-with-jax-and-xla-on-ironwood-tpu-v7x",
+      "published_at": "",
+      "selection_score": 12,
+      "selection_reason": "성능 개선 및 최적화 기술은 고성능 백엔드 아키텍처를 설계하는 개발자에게 높은 가치를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "JAX와 XLA를 활용해 TPU v7x에서 Splash Attention 연산을 최적화하여 성능을 1.15배 향상하는 기술",
+      "key_points": [
+        "커스텀 저수준 커널 대신 JAX 기본 요소와 XLA 컴파일러의 공동 설계를 통해 연산을 최적화합니다.",
+        "선언적 레이아웃 제약 조건, 사용자 가이드 퓨전, 다중 버퍼링 기법을 적용했습니다.",
+        "주요 어텐션 워크로드에서 평균 1.15배의 성능 향상을 달성했습니다."
+      ],
+      "topics": [
+        "JAX",
+        "XLA",
+        "Splash Attention"
+      ],
+      "recommended_for": "고성능 AI 모델 학습 및 추론 인프라를 최적화하는 백엔드 및 ML 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Bringing Health AI to the Edge with MedGemma 2",
+      "link": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2",
+      "published_at": "",
+      "selection_score": 14,
+      "selection_reason": "온디바이스 RAG와 멀티모달 AI 모델 활용은 AI 에이전트 및 최신 LLM 기술 트렌드와 직결됩니다.",
+      "feedback_bias": 0,
+      "one_line": "MedGemma 2를 활용해 오프라인 환경에서 멀티모달 헬스케어 AI와 RAG를 구현하는 방법",
+      "key_points": [
+        "MedGemma 2 E4B 모델을 통해 오프라인에서 도구 사용이 가능한 멀티모달 헬스케어 AI를 실행할 수 있습니다.",
+        "INT4 양자화를 통해 4~5GB RAM 환경에서도 구동 가능하며 모바일, 데스크톱, 웹을 지원합니다.",
+        "EmbeddingGemma 2를 활용한 온디바이스 RAG로 문서 출처 확인이 가능한 시스템 구축이 가능합니다."
+      ],
+      "topics": [
+        "On-device RAG",
+        "MedGemma 2",
+        "Quantization"
+      ],
+      "recommended_for": "온디바이스 환경에서 보안이 중요한 의료 데이터 기반 AI 에이전트를 개발하려는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "LiteRT-LM을 이용한 온디바이스 RAG 프로토타입 테스트",
+        "steps": [
+          "LiteRT-LM 라이브러리 설치 및 MedGemma 2 체크포인트 다운로드",
+          "Biosafety Docs Demo를 참고하여 로컬 문서 기반 RAG 파이프라인 구성"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Stripe",
+      "title": "What 3.13 quadrillion tokens processed on OpenRouter show about the AI economy in 2026",
+      "link": "https://stripe.com/blog/analyzing-quadrillions-of-tokens-processed-on-openrouter-2026",
+      "published_at": "Tue, 08 Dec 2026 00:00:00 +0000",
+      "selection_score": 11,
+      "selection_reason": "AI 경제의 흐름과 토큰 사용 패턴 분석은 LLM 기반 서비스를 운영하는 실무자에게 중요한 인사이트를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenRouter의 2026년 토큰 데이터 분석을 통해 본 AI 경제의 흐름과 모델 사용 패턴",
+      "key_points": [
+        "2025년 12월부터 2026년 11월까지 2,090억 건의 요청과 3.13경 개의 토큰을 분석함.",
+        "사용자들이 어떤 모델을 선택하고 어떤 목적으로 활용하는지, 토큰 가격 변화 추이를 추적함.",
+        "AI 경제의 규모와 실질적인 모델 활용 트렌드를 파악할 수 있는 대규모 데이터셋임."
+      ],
+      "topics": [
+        "Token Economy",
+        "LLM Usage Patterns"
+      ],
+      "recommended_for": "LLM 기반 서비스를 운영하며 비용 효율성과 모델 선택 전략을 고민하는 백엔드 개발자 및 아키텍트",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "로컬 LLM으로 개발할 시대가 왔나?",
+      "link": "https://news.hada.io/topic?id=38628",
+      "published_at": "2026-12-09T07:38:56+09:00",
+      "selection_score": 12,
+      "selection_reason": "로컬 LLM과 상용 모델의 실무 비교 분석은 개발 생산성과 비용 효율성을 고민하는 개발자에게 매우 실질적인 참고 자료입니다.",
+      "feedback_bias": 0,
+      "one_line": "로컬 LLM과 상용 모델(GPT Terra 6.1)의 실무 개발 생산성 및 보안성 비교",
+      "key_points": [
+        "로컬 Qwen4 35B와 상용 모델의 응답 속도는 유사했으나, 코드 품질과 요구사항 준수 능력에서 상용 모델이 우세함.",
+        "로컬 모델은 명시적인 프롬프트가 더 많이 필요하며, 보안 검사에서 상용 모델보다 취약점을 더 많이 노출함.",
+        "상용 모델 사용 시 2달러의 비용으로 약 30분의 구현 시간을 절약하는 경제적 효과를 확인함."
+      ],
+      "topics": [
+        "Local LLM",
+        "Prompt Engineering",
+        "AI Security"
+      ],
+      "recommended_for": "로컬 LLM 도입을 고려 중이거나 개발 생산성 향상을 위해 AI 도구 활용을 최적화하려는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Projections - PR이 시스템을 어떻게 바꾸는지 보여주는 코드 리뷰 도구",
+      "link": "https://news.hada.io/topic?id=38635",
+      "published_at": "2026-12-09T09:26:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "백엔드 아키텍처 변경 사항을 시각화하여 코드 리뷰 효율을 높이는 도구로, 실무 활용도가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "GitHub Next의 Projections를 활용한 PR 코드 변경의 아키텍처 영향 시각화",
+      "key_points": [
+        "PR의 코드 변경이 API, DB 스키마, 서비스 의존성에 미치는 영향을 시각적으로 보여주는 도구임.",
+        "TypeScript API 변경이나 Terraform 리소스 변경 사항을 대화형 그래프로 확인 가능함.",
+        "커밋별 구조를 JSON으로 추출하여 변경 전후의 아키텍처 변화를 직관적으로 비교함."
+      ],
+      "topics": [
+        "Architecture Visualization",
+        "Infrastructure as Code",
+        "Dependency Analysis"
+      ],
+      "recommended_for": "백엔드 아키텍처 변경이 잦고, 코드 리뷰 시 시스템 영향도 파악에 어려움을 겪는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "Projections를 활용한 현재 프로젝트의 의존성 시각화 테스트",
+        "steps": [
+          "GitHub Next의 Projections 저장소에서 설치 및 설정 가이드 확인",
+          "현재 프로젝트의 특정 PR에서 API 또는 DB 스키마 변경 사항을 Projections로 시각화",
+          "시각화된 결과물이 실제 코드 리뷰 시 영향도 파악에 도움이 되는지 평가"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "디자이너를 대체하는 것은 AI가 아니라 AI를 쓰는 동료들이다",
+      "link": "https://news.hada.io/topic?id=38637",
+      "published_at": "2026-12-09T09:30:03+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI가 업무 자동화와 협업 방식을 어떻게 변화시키는지에 대한 통찰을 제공하며, 개발자의 역할 변화와도 밀접합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 도구의 확산이 엔지니어와 PM의 업무 영역 및 협업 방식에 미치는 영향",
+      "key_points": [
+        "AI를 활용하는 동료들이 디자인 업무를 일부 수행하면서 전문 디자이너의 역할이 축소될 수 있음.",
+        "제품 관리자와 엔지니어가 AI를 통해 초기 설계와 조사를 직접 수행하는 비중이 늘어남.",
+        "단순 실행 업무보다 전략적 판단과 고객 조사 등 상위 가치 창출이 중요해지는 추세임."
+      ],
+      "topics": [
+        "AI-Augmented Workflow",
+        "Product Strategy",
+        "Cross-functional Collaboration"
+      ],
+      "recommended_for": "AI 도입으로 인한 업무 자동화와 역할 변화에 관심이 많은 개발자 및 팀 리더",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "AGI 이후 데이터 분석은 어떻게 될까?",
+      "link": "https://news.hada.io/topic?id=38639",
+      "published_at": "2026-12-09T10:00:04+09:00",
+      "selection_score": 14,
+      "selection_reason": "데이터 분석과 AI 에이전트의 결합이라는 미래 지향적 주제를 다루며 실무적 시사점이 큽니다.",
+      "feedback_bias": 0,
+      "one_line": "AGI 시대의 데이터 분석은 AI의 실행 업무와 인간의 맥락 검증 및 의사결정으로 역할이 분담됨.",
+      "key_points": [
+        "AI 에이전트가 쿼리 생성, 대시보드 구축 등 분석 실행 업무를 전담함.",
+        "인간은 지표 정의, 집계 기준 검증, 데이터 맥락의 일관성 확인 등 고차원적 판단에 집중함.",
+        "에이전트가 가설과 실험을 운영하는 단계에서는 결과의 신뢰성 검증과 위험 관리 권한 설정이 핵심임."
+      ],
+      "topics": [
+        "AI Agent",
+        "Agentic Workflow"
+      ],
+      "recommended_for": "데이터 분석가 및 AI 도입을 통해 데이터 팀의 생산성을 높이려는 백엔드 엔지니어",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Node.js 2026년 12월 9일 이후 보안업데이트 예정",
+      "link": "https://news.hada.io/topic?id=38640",
+      "published_at": "2026-12-09T10:08:20+09:00",
+      "selection_score": 14,
+      "selection_reason": "서버 운영 및 보안 이슈는 실무자에게 즉각적인 대응이 필요한 매우 중요한 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Node.js 보안 업데이트가 2026년 12월 9일 또는 직후에 배포될 예정임.",
+      "key_points": [
+        "Node.js의 보안 취약점 수정 패치가 2026년 12월 9일 이후 출시 예정임.",
+        "이번 업데이트에는 'HIGH' 등급의 심각한 취약점 수정이 포함되어 있음.",
+        "운영 중인 서버의 보안을 위해 패치 출시 직후 업데이트를 준비해야 함."
+      ],
+      "topics": [
+        "Node.js",
+        "Security Patch"
+      ],
+      "recommended_for": "Node.js 기반 백엔드 서버를 운영 중인 모든 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "Node.js 보안 패치 적용 준비",
+        "steps": [
+          "현재 운영 중인 Node.js 버전 확인",
+          "Node.js 공식 블로그의 보안 릴리스 공지 구독",
+          "패치 배포 시 스테이징 환경에서 먼저 적용 후 테스트 수행"
+        ],
+        "effort": "15~30분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenAI, AI로 Exchange·SharePoint 공통 취약점의 영향 범위를 분석하고 공동 대응한 사례 공개",
+      "link": "https://news.hada.io/topic?id=38645",
+      "published_at": "2026-12-09T11:02:47+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI를 활용한 보안 취약점 분석 및 자동화 사례는 AI Agent와 보안 분야의 실무적 결합을 보여주는 중요한 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenAI가 AI 모델을 활용해 복잡한 소프트웨어 취약점 체인을 분석하고 대응한 사례를 공개함.",
+      "key_points": [
+        "Codex와 Daybreak 모델을 사용하여 Exchange와 SharePoint의 공통 .NET 코드 내 취약점을 분석함.",
+        "제품별로 다른 설정과 동작 방식을 AI가 비교 분석하여 잠재적 위험 범위를 식별함.",
+        "AI는 여러 버전의 설치 및 설정 환경을 조사하는 반복적인 보안 분석 작업에 효과적임."
+      ],
+      "topics": [
+        "Vulnerability Analysis",
+        "AI Agent"
+      ],
+      "recommended_for": "보안 엔지니어 및 AI를 활용한 코드 분석 자동화에 관심 있는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "업스테이지 Solar Mini 4.5 (34B-A3B) AA 종합점수 24.45점, 150B 이하 최상위권",
+      "link": "https://news.hada.io/topic?id=38646",
+      "published_at": "2026-12-09T11:55:11+09:00",
+      "selection_score": 12,
+      "selection_reason": "LLM의 효율적 운영과 비용 절감(경량화 모델)은 백엔드 아키텍처 및 AI 도입 실무자에게 매우 유용한 기술적 지표입니다.",
+      "feedback_bias": 0,
+      "one_line": "업스테이지의 Solar Mini 4.5 모델이 경량화 모델 중 최상위권 성능을 기록함.",
+      "key_points": [
+        "34B MoE 모델로 토큰당 3B만 활성화하여 A100 80GB 한 장으로 구동 가능한 효율성을 가짐.",
+        "Artificial Analysis Index에서 24.45점을 기록하며 동급 모델 대비 우수한 성능을 입증함.",
+        "하이브리드 어텐션 구조와 Solar Delta Attention 기술을 통해 연산 효율을 최적화함."
+      ],
+      "topics": [
+        "LLM",
+        "MoE",
+        "Model Optimization"
+      ],
+      "recommended_for": "LLM 도입 시 비용 절감과 성능 최적화를 고민하는 백엔드 및 AI 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "한국어권 Vim 사용자 모임 VIMRC 2026 발표자료 공유",
+      "link": "https://news.hada.io/topic?id=38649",
+      "published_at": "2026-12-09T12:21:36+09:00",
+      "selection_score": 11,
+      "selection_reason": "코딩 에이전트와 CLI 도구 생태계를 다루고 있어 개발 생산성 및 워크플로 최적화 측면에서 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "VIMRC 2026 발표를 통해 CLI 도구와 코딩 에이전트 생태계의 최신 활용 사례가 공유됨.",
+      "key_points": [
+        "Vim 주변 생태계와 CLI 도구, 코딩 에이전트 활용법을 주제로 한 6편의 발표 영상이 공개됨.",
+        "GitHits 도구를 통해 코딩 에이전트가 오픈소스 생태계와 상호작용하는 모범 사례를 제시함.",
+        "에이전트의 반복적인 웹 검색으로 인한 컨텍스트 소모 문제를 해결하는 방안을 다룸."
+      ],
+      "topics": [
+        "Developer Tools",
+        "CLI",
+        "Coding Agent"
+      ],
+      "recommended_for": "Vim 사용자 및 개발 생산성 향상을 위해 CLI 도구와 에이전트 워크플로를 연구하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "VIMRC 2026 발표 영상 시청 및 CLI 워크플로 개선",
+        "steps": [
+          "VIMRC 2026 재생목록 접속",
+          "관심 있는 CLI 도구 및 에이전트 관련 발표 1편 시청",
+          "본인의 개발 환경에 적용 가능한 CLI 도구 하나를 선정하여 설치"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Ask GN: ai 사용하실 때(특히 코딩 특화 모델) 가이드를 어떻게, 얼마나 활용하시는지 궁금합니다.",
+      "link": "https://news.hada.io/topic?id=38651",
+      "published_at": "2026-12-09T13:09:10+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI Agent와 LLM을 실무에 적용할 때의 프롬프트 엔지니어링 및 워크플로 전략에 대한 실질적인 고민과 논의를 담고 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 코딩 모델 활용 시 제약 중심의 프롬프트와 자율성 중심의 워크플로 사이의 전략적 선택에 대한 논의",
+      "key_points": [
+        "AI 모델의 예측 가능성을 높이기 위해 규칙을 엄격하게 제약할지, 자율성을 부여하고 결과물을 사후 수정할지에 대한 실무적 고민이 제기됨.",
+        "자율성을 높이는 방식은 생산성을 높일 수 있으나, 토큰 비용 증가라는 경제적 트레이드오프가 발생함.",
+        "개발자들은 각자의 워크플로에 맞춰 프롬프트 엔지니어링과 모델 제어 전략을 최적화하는 방안을 모색 중임."
+      ],
+      "topics": [
+        "프롬프트 엔지니어링",
+        "Agentic Workflow",
+        "토큰 비용 최적화"
+      ],
+      "recommended_for": "AI 코딩 도구를 실무에 도입하여 생산성을 높이고자 하는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Zig, C, Rust, Go: 어떤 작업에 어떤 언어를 쓸까",
+      "link": "https://news.hada.io/topic?id=38653",
+      "published_at": "2026-12-09T14:02:15+09:00",
+      "selection_score": 11,
+      "selection_reason": "백엔드 아키텍처 설계 시 언어별 특성에 따른 기술 스택 선정 기준을 제시하여 실무적 의사결정에 큰 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "프로젝트 요구사항과 하드웨어 제약에 따른 Zig, C, Rust, Go 언어 선택 가이드",
+      "key_points": [
+        "C는 기존 코드베이스와의 호환성이나 하드웨어 컴파일러 제약이 있을 때, 유지보수가 거의 필요 없는 장기 프로젝트에 적합함.",
+        "Rust는 메모리 안전성이 보안과 직결되는 환경에서 가비지 컬렉터 없이 안전한 메모리 관리를 보장받고 싶을 때 최선의 선택임.",
+        "Go는 네트워크 서비스 및 복잡한 백엔드 시스템 구축 시 생산성과 성능의 균형을 맞추기에 적합함."
+      ],
+      "topics": [
+        "메모리 안전성",
+        "빌림 검사기(Borrow Checker)",
+        "기술 스택 선정"
+      ],
+      "recommended_for": "백엔드 아키텍처 설계 및 프로젝트 언어 선정 시 고민이 많은 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "Cloudflare",
+      "title": "Making sites using Cloudflare easier to find",
+      "link": "https://blog.cloudflare.com/ai-discovery",
+      "published_at": "Tue, 08 Dec 2026 19:06:08 GMT",
+      "selection_score": 10,
+      "selection_reason": "클라우드 플랫폼의 정책 변화가 검색 및 AI 인덱싱에 미치는 영향은 웹 서비스 운영자에게 중요한 정보입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "경제성 따위는 상관없다",
+      "link": "https://news.hada.io/topic?id=38629",
+      "published_at": "2026-12-09T08:02:02+09:00",
+      "selection_score": 10,
+      "selection_reason": "코드 재작성과 기술 부채에 대한 의사결정은 백엔드 아키텍처 관리 및 팀 운영 측면에서 중요한 실무적 논의입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "버섯 껍질을 벗기듯 디자인하기",
+      "link": "https://news.hada.io/topic?id=38634",
+      "published_at": "2026-12-09T09:20:02+09:00",
+      "selection_score": 9,
+      "selection_reason": "AI 시대의 제품 기획과 디자인 철학을 다루며, 개발자에게도 제품 가치 판단 측면에서 유익한 관점을 제공합니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
