@@ -1,6 +1,357 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "네이버 D2",
+      "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+      "link": "https://d2.naver.com/helloworld/1793962",
+      "published_at": "2026-12-10T01:43:24Z",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "eBPF",
+        "Cilium",
+        "Egress Gateway"
+      ],
+      "one_line": "Cilium에서 분리하여 독립적인 eBPF datapath로 재설계한 n3r Egress Gateway 구축 사례",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "네이버 D2",
+      "title": "Kubernetes에서 HBase WAL 저장소 고르기",
+      "link": "https://d2.naver.com/helloworld/0483461",
+      "published_at": "2026-12-10T08:23:50Z",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "HBase",
+        "WAL(Write-Ahead Log)",
+        "JuiceFS"
+      ],
+      "one_line": "HBase의 WAL(Write-Ahead Log) 저장소로 HDFS를 선택하고 HFile은 JuiceFS를 활용하는 하이브리드 스토리지 전략",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "요기요",
+      "title": "낮에는 늘리고 밤에는 줄이는 Aurora: 인스턴스 그룹 오토스케일과 이벤트 시간 커넥션 풀(RDS Proxy)",
+      "link": "https://techblog.yogiyo.co.kr/%EB%82%AE%EC%97%90%EB%8A%94-%EB%8A%98%EB%A6%AC%EA%B3%A0-%EB%B0%A4%EC%97%90%EB%8A%94-%EC%A4%84%EC%9D%B4%EB%8A%94-aurora-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B7%B8%EB%A3%B9-%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EA%B3%BC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%8B%9C%EA%B0%84-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-rds-proxy-535fbe6e5a8c",
+      "published_at": "Thu, 10 Dec 2026 05:55:03 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Aurora",
+        "RDS Proxy",
+        "오토스케일링"
+      ],
+      "one_line": "인스턴스 그룹 오토스케일링과 이벤트 기반 RDS Proxy 도입을 통한 Aurora 운영 비용 절감 및 성능 최적화",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Google Developers",
+      "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+      "link": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Kotlin DSL",
+        "ADK(Agent Development Kit)"
+      ],
+      "one_line": "Kotlin 2.0 기반의 그래프형 워크플로 오케스트레이션 및 에이전트 개발 도구 ADK 발표",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Google Developers",
+      "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+      "link": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Kubernetes",
+        "Infrastructure as Code"
+      ],
+      "one_line": "로컬 환경에서 쿠버네티스까지 동일한 매니페스트로 AI 에이전트 워크로드를 배포하는 AX 도구",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Netflix TechBlog",
+      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+      "link": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+      "published_at": "Fri, 11 Dec 2026 17:01:03 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Model Serving",
+        "JNI(Java Native Interface)",
+        "Open Inference Protocol"
+      ],
+      "one_line": "Netflix의 모델 서빙 아키텍처가 JVM 내 실행에서 Triton 기반의 독립적인 서비스로 진화한 과정",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Slack Engineering",
+      "title": "Speck: We moved the agent, not the work",
+      "link": "https://slack.engineering/speck-we-moved-the-agent-not-the-work",
+      "published_at": "Wed, 09 Dec 2026 18:24:35 +0000",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "MCP(Model Context Protocol)",
+        "Developer Experience"
+      ],
+      "one_line": "Slack이 사내 코딩 에이전트 'Speck'을 통해 개발 워크플로를 Slack 채널 내로 통합한 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Stripe",
+      "title": "Launch and grow your business faster with Stripe in Claude Duet",
+      "link": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
+      "published_at": "Thu, 10 Dec 2026 00:00:00 +0000",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Business Automation"
+      ],
+      "one_line": "Stripe와 Claude Duet의 통합을 통해 비즈니스 운영 및 개발 업무 자동화 지원",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Cloudflare",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "link": "https://blog.cloudflare.com/new-security-audit-skill",
+      "published_at": "Wed, 09 Dec 2026 20:27:24 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Vulnerability Research",
+        "AI Security Audit",
+        "CI/CD Security"
+      ],
+      "one_line": "Cloudflare가 오픈소스로 공개한 AI 기반 보안 감사 도구 'security-audit-skill'의 개선판",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Cloudflare",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "link": "https://blog.cloudflare.com/introducing-cloud-workload-security",
+      "published_at": "Thu, 10 Dec 2026 14:00:00 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Cloud Security",
+        "Policy as Code",
+        "Rego"
+      ],
+      "one_line": "클라우드 API 요청 경로에서 실시간으로 보안 정책을 검증하는 Cloud Workload Security(CWS) 도입",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Cloudflare",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos",
+      "published_at": "Thu, 10 Dec 2026 14:02:57 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Durable Objects",
+        "Git Monorepo vs Multi-repo",
+        "WebAssembly/TypeScript Streaming"
+      ],
+      "one_line": "Cloudflare, 4천만 개 이상의 Git 저장소를 효율적으로 관리하기 위해 Durable Objects 기반의 Artifacts 서비스 확장",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Cloudflare",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "link": "https://blog.cloudflare.com/open-sourcing-infire",
+      "published_at": "Fri, 11 Dec 2026 14:00:00 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Disaggregated Inference",
+        "KV Cache",
+        "RDMA"
+      ],
+      "one_line": "Cloudflare, Rust 기반 고성능 추론 엔진 'Infire' 오픈소스화 및 분산 추론 아키텍처 공유",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "Cloudflare",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "link": "https://blog.cloudflare.com/pq-your-domain",
+      "published_at": "Fri, 11 Dec 2026 15:59:41 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Post-Quantum Cryptography (PQC)",
+        "TLS 1.3",
+        "BoringSSL"
+      ],
+      "one_line": "Cloudflare, 포스트 양자 암호화(PQC) 전환 가속화 및 2027년 브라우저 보안 정책 대응",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "AWS Compute",
+      "title": "Deploy Java apps from source to Elastic Beanstalk Cluster Mode",
+      "link": "https://aws.amazon.com/blogs/compute/deploy-java-apps-from-source-to-elastic-beanstalk-cluster-mode",
+      "published_at": "Thu, 10 Dec 2026 18:08:47 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Elastic Beanstalk Cluster Mode",
+        "Cloud Native Buildpacks",
+        "OpenTelemetry"
+      ],
+      "one_line": "AWS Elastic Beanstalk, Java 애플리케이션을 위한 'Cluster Mode' 배포 및 자동화 기능 강화",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "암호학 연구자들, Anthropic과 OpenAI에 최신 AI 모델 접근권 요구",
+      "link": "https://news.hada.io/topic?id=38826",
+      "published_at": "2026-12-12T05:31:42+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Safety",
+        "Security Research",
+        "Responsible AI"
+      ],
+      "one_line": "암호학 연구자들, 보안 연구를 위한 최신 AI 모델 접근권 보장 요구",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "Pi용 유료 모델 게이트웨이 Radius 정식 출시",
+      "link": "https://news.hada.io/topic?id=38830",
+      "published_at": "2026-12-12T06:42:46+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 추론 게이트웨이",
+        "모델 라우팅",
+        "비용 최적화"
+      ],
+      "one_line": "Pi에서 다중 모델 관리와 비용 최적화를 지원하는 추론 게이트웨이 'Radius' 출시",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "unslop-anything - AI 티가 나는 UI를 찾아 고치는 에이전트 스킬",
+      "link": "https://news.hada.io/topic?id=38837",
+      "published_at": "2026-12-12T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 에이전트 스킬",
+        "UI/UX 자동화",
+        "디자인 시스템 준수"
+      ],
+      "one_line": "AI 생성 UI의 부자연스러운 디자인과 동작 오류를 수정하는 에이전트 스킬 'unslop-anything'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "AI 네이티브 기업에 ‘괴짜 발명가’가 필요한 이유",
+      "link": "https://news.hada.io/topic?id=38839",
+      "published_at": "2026-12-12T10:20:02+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 네이티브 엔지니어링",
+        "에이전트 기반 워크플로",
+        "실험적 개발 문화"
+      ],
+      "one_line": "AI 에이전트 시대, 다수의 실험을 동시에 관리하고 결정하는 '괴짜 발명가'형 인재의 부상",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "GPT-6.3 Astra, AA 평가에서 Claude Fable 5.2보다 1점 낮고 과제당 비용은 약 4분의 1",
+      "link": "https://news.hada.io/topic?id=38840",
+      "published_at": "2026-12-12T10:32:27+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 벤치마크",
+        "비용 효율성",
+        "추론 성능"
+      ],
+      "one_line": "GPT-6.3 Astra, Claude Fable 5.2 대비 성능은 유사하나 비용은 4분의 1 수준으로 효율적",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "과학 논문에서 보고되지 않은 난수 생성 탐지하기",
+      "link": "https://news.hada.io/topic?id=38843",
+      "published_at": "2026-12-12T14:34:26+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "데이터 무결성",
+        "난수 생성기(RNG) 분석",
+        "연구 윤리"
+      ],
+      "one_line": "과학 논문 내 난수 생성기(RNG) 패턴을 분석하여 조작된 데이터 탐지",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "Cosmopolitan Libc 5.0 출시 - C/C++ 표준 호환성과 Windows 지원 개선",
+      "link": "https://news.hada.io/topic?id=38844",
+      "published_at": "2026-12-12T15:35:17+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Cosmopolitan Libc",
+        "Cross-platform binary",
+        "Thread scalability"
+      ],
+      "one_line": "단일 빌드로 모든 OS를 지원하는 Cosmopolitan Libc 5.0 출시",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-12T19:54:08.696966+09:00",
+      "company": "GeekNews",
+      "title": "터미널용 코딩 에이전트 Crush 1.0 출시",
+      "link": "https://news.hada.io/topic?id=38845",
+      "published_at": "2026-12-12T15:38:17+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Context Window Management",
+        "Developer Productivity"
+      ],
+      "one_line": "터미널 기반 코딩 에이전트 Crush 1.0 출시로 개발 생산성 향상",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-09T14:20:18.828061+09:00",
       "company": "Google Developers",
       "title": "On-device structured decisions in Google AI Edge Gallery",
@@ -7627,356 +7978,7 @@
       ],
       "one_line": "무신사는 개인화 문제를 '예측'에서 '결정과 발견'으로 확장하기 위해 DeciML과 NeXA 플랫폼을 구축했습니다.",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "Google Developers",
-      "title": "Cost per task: Using cheap classifiers to route across Gemini models and thinking levels",
-      "link": "https://developers.googleblog.com/cost-per-task-using-cheap-classifiers-to-route-across-gemini-models-and-thinking-levels",
-      "published_at": "",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Model Routing",
-        "Cost per successful task",
-        "Thinking Level"
-      ],
-      "one_line": "LLM 에이전트 운영 시 비용 절감을 위해 고성능 모델 대신 경량 분류기를 활용한 모델 라우팅 전략을 제안합니다.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "Meta Engineering",
-      "title": "F3 Lightning: How Meta Accelerates Ads ML Features to Production at Scale",
-      "link": "https://engineering.fb.com/2026/11/03/ml-applications/f3-lightning-how-meta-accelerates-ads-ml-features-to-production",
-      "published_at": "Tue, 03 Nov 2026 17:00:35 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Feature Serving",
-        "DAG(Directed Acyclic Graph)",
-        "Shared Execution"
-      ],
-      "one_line": "Meta는 F3 Lightning을 통해 대규모 ML 피처의 독립적 배포와 공유 실행 효율성을 동시에 달성했습니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "Cloudflare",
-      "title": "How we halved DNS build delay and cut memory use by 85%",
-      "link": "https://blog.cloudflare.com/dns-targeted-zone-builds",
-      "published_at": "Mon, 02 Nov 2026 14:00:00 GMT",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "DNS Propagation",
-        "Targeted Build",
-        "Quicksilver"
-      ],
-      "one_line": "Cloudflare는 DNS 빌드 파이프라인에 타겟팅 빌드 플래너를 도입하여 메모리 사용량을 85% 절감하고 지연 시간을 절반으로 줄였습니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "AWS Architecture",
-      "title": "Automating the full AWS DRS agent lifecycle: Install, heal, and offboard",
-      "link": "https://aws.amazon.com/blogs/architecture/automating-the-full-aws-drs-agent-lifecycle-install-heal-and-offboard",
-      "published_at": "Mon, 02 Nov 2026 17:21:29 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AWS DRS",
-        "SSM Automation",
-        "Infrastructure as Code"
-      ],
-      "one_line": "AWS DRS 에이전트 라이프사이클을 SSM Automation으로 자동화하여 운영 효율을 높이고 비용을 절감했습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "‘Astra가 가중치를 읽고 써서 Qwen을 개선한다’는 게시물은 오해를 부름",
-      "link": "https://news.hada.io/topic?id=36526",
-      "published_at": "2026-11-03T23:34:52+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Weight Manipulation",
-        "Model Analysis"
-      ],
-      "one_line": "LLM 가중치 직접 수정과 Python 기반 분석을 혼동하지 말아야 한다는 기술적 주의사항",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "NVIDIA Auto Ontology - 기업 데이터의 의미와 관계를 AI 에이전트에 연결하는 오픈소스 도구",
-      "link": "https://news.hada.io/topic?id=36528",
-      "published_at": "2026-11-03T23:37:52+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Ontology",
-        "Knowledge Graph",
-        "MCP (Model Context Protocol)"
-      ],
-      "one_line": "기업 데이터를 AI 에이전트가 이해하도록 온톨로지와 지식 그래프로 변환하는 NVIDIA Auto Ontology",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "kill 버그의 10년",
-      "link": "https://news.hada.io/topic?id=36530",
-      "published_at": "2026-11-04T00:02:40+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Process Group",
-        "getopt",
-        "Signal Handling"
-      ],
-      "one_line": "Linux kill 명령어의 음수 PID 처리 버그로 인한 시스템 전체 종료 위험성",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "Revolut, 자체 호스팅 GLM으로 전환",
-      "link": "https://news.hada.io/topic?id=36534",
-      "published_at": "2026-11-04T01:32:01+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Self-hosted LLM",
-        "Cost Optimization",
-        "Inference Infrastructure"
-      ],
-      "one_line": "Revolut의 자체 호스팅 GLM 전환을 통한 AI 비용 90% 절감 및 생산성 향상 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "Postman, AI 플러그인을 몰래 자동 설치하고 모든 API 데이터 공유 시도",
-      "link": "https://news.hada.io/topic?id=36538",
-      "published_at": "2026-11-04T03:38:04+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Supply Chain Security",
-        "MCP Security",
-        "Plugin Vulnerability"
-      ],
-      "one_line": "Postman의 무단 플러그인 설치 및 데이터 공유 시도에 따른 보안 주의보",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "OpenAI가 Codex 대화의 모델 학습 사용을 알림 없이 다시 활성화하는 것으로 보임",
-      "link": "https://news.hada.io/topic?id=36540",
-      "published_at": "2026-11-04T03:44:05+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "데이터 프라이버시",
-        "모델 학습 데이터 거버넌스"
-      ],
-      "one_line": "OpenAI의 데이터 공유 설정이 사용자 동의 없이 재활성화되는 사례가 보고되어 보안 점검이 필요함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "내 노트북의 Qwen 3.8 27B도 모델 가중치를 해석할 수 있다",
-      "link": "https://news.hada.io/topic?id=36542",
-      "published_at": "2026-11-04T04:36:38+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "신경망 가중치 해석",
-        "강화학습 정책 신경망"
-      ],
-      "one_line": "LLM의 신경망 가중치를 텍스트로 입력하여 모델이 학습한 내용을 해석하는 실험적 시도.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "어떤 규모에서도 Mac 운영하기",
-      "link": "https://news.hada.io/topic?id=36543",
-      "published_at": "2026-11-04T04:39:39+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "macOS 가상화",
-        "CI/CD 인프라",
-        "Apple Virtualization framework"
-      ],
-      "one_line": "Mac 인프라 확장 시 물리적 제약을 극복하기 위한 가상화 및 배포 자동화 전략.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "GeekNews",
-      "title": "에이전트가 일을 할 때의 비판적 사고",
-      "link": "https://news.hada.io/topic?id=36547",
-      "published_at": "2026-11-04T07:04:49+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "인지적 위임",
-        "Agentic Workflow",
-        "비판적 검증"
-      ],
-      "one_line": "AI 에이전트 활용 시 인지적 항복을 경계하고 비판적 사고를 워크플로에 통합해야 함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-03T11:50:44.890668+09:00",
-      "company": "AWS Architecture",
-      "title": "How to run a DR readiness engagement",
-      "link": "https://aws.amazon.com/blogs/architecture/how-to-run-a-dr-readiness-engagement",
-      "published_at": "Mon, 02 Nov 2026 17:26:49 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "RTO(복구 시간 목표)",
-        "RPO(복구 시점 목표)",
-        "Well-Architected Framework"
-      ],
-      "one_line": "AWS 환경에서 재해 복구(DR) 준비 상태를 체계적으로 검증하는 5단계 가이드라인",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-03T11:50:44.890668+09:00",
-      "company": "AWS Compute",
-      "title": "Introducing queue consumption mode for Apache Kafka in AWS Lambda",
-      "link": "https://aws.amazon.com/blogs/compute/introducing-queue-consumption-mode-for-apache-kafka-in-aws-lambda",
-      "published_at": "Mon, 02 Nov 2026 21:23:46 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Kafka Share Groups",
-        "Event Source Mapping",
-        "Provisioned Mode"
-      ],
-      "one_line": "AWS Lambda와 Kafka 연동 시 파티션 제약 없이 병렬 처리가 가능한 '큐 소비 모드' 도입",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-03T11:50:44.890668+09:00",
-      "company": "GeekNews",
-      "title": "GPT-6 Astra, 신경망 가중치를 직접 읽고 수정해 Qwen 성능 개선",
-      "link": "https://news.hada.io/topic?id=36478",
-      "published_at": "2026-11-03T04:36:21+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "신경망 가중치(Weights)",
-        "모델 해석 가능성(Interpretability)",
-        "LLM 최적화"
-      ],
-      "one_line": "GPT-6 Astra가 신경망 가중치를 직접 수정하여 Qwen 모델 성능을 대폭 개선한 실험",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-03T11:50:44.890668+09:00",
-      "company": "GeekNews",
-      "title": "Anthropic, 내부 AI 사용액을 고객 요금으로 환산하면 직원 보수 보다 커져",
-      "link": "https://news.hada.io/topic?id=36479",
-      "published_at": "2026-11-03T04:39:21+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agentic Workflow",
-        "Developer Productivity",
-        "AI-Assisted Coding"
-      ],
-      "one_line": "Anthropic의 내부 AI 사용량 급증과 개발 생산성 향상 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-03T11:50:44.890668+09:00",
-      "company": "GeekNews",
-      "title": "PostHog, 데이터 웨어하우스를 DuckDB에서 이전",
-      "link": "https://news.hada.io/topic?id=36484",
-      "published_at": "2026-11-03T06:39:13+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "데이터 웨어하우스",
-        "DuckDB",
-        "아키텍처 확장성"
-      ],
-      "one_line": "PostHog의 데이터 웨어하우스 아키텍처 전환 사례: DuckDB에서 대규모 워크로드 대응으로",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "JavaScript 프레임워크별 AI 개발 비용 비교",
-      "link": "https://news.hada.io/topic?id=36393",
-      "published_at": "2026-11-01T22:39:18+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Vibe Coding",
-        "MPA(Multi-Page Application)",
-        "Lighthouse 지표"
-      ],
-      "one_line": "AI 에이전트를 활용한 12개 웹 프레임워크의 개발 비용 및 성능 비교 실험",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: EBS Gurapinggala Teacher - 거짓말 에이전트",
-      "link": "https://news.hada.io/topic?id=36405",
-      "published_at": "2026-11-02T03:41:19+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 에이전트",
-        "교육용 AI",
-        "대화형 인터페이스"
-      ],
-      "one_line": "AI 거짓말 에이전트와 교사용 모니터링 대시보드 오픈소스 공개",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "Minecraft 속 AI 에이전트 군집, 문명 건설에 실패하고 관료주의에 빠지다",
-      "link": "https://news.hada.io/topic?id=36406",
-      "published_at": "2026-11-02T03:48:17+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "다중 에이전트 시스템(MAS)",
-        "군집 행동",
-        "동기화 오버헤드"
-      ],
-      "one_line": "Minecraft 내 AI 에이전트 군집 실험: 문명 건설 대신 관료주의에 빠진 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-02T09:15:41.367424+09:00",
-      "company": "GeekNews",
-      "title": "이메일 암호화 이해하기",
-      "link": "https://news.hada.io/topic?id=36411",
-      "published_at": "2026-11-02T04:39:55+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "MTA-STS",
-        "제로 액세스 암호화",
-        "위협 모델링"
-      ],
-      "one_line": "이메일 보안을 위한 암호화 기술의 범위와 위협 모델별 선택 가이드",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-09T14:20:18.828061+09:00"
+  "updated_at": "2026-12-12T19:54:08.696966+09:00"
 }

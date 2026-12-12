@@ -1,0 +1,797 @@
+{
+  "schema_version": 1,
+  "issue_number": 81,
+  "issue_date": "2026-12-12",
+  "generated_at": "2026-12-12T19:54:08.336929+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAgentic Workflow, MCP(Model Context Protocol), Kotlin 2.0, Kubernetes, AI Agent\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 챗봇을 넘어 개발 워크플로와 인프라 운영의 핵심 오케스트레이터로 진화하고 있습니다.\n\n[오늘 왜 중요한가]\n\n이제 AI 에이전트는 코드 작성뿐만 아니라 PR 리뷰, 보안 감사, 인프라 배포까지 실무의 전 과정을 자동화하는 단계에 진입했습니다. 개발자와 엔지니어는 에이전트와 협업하는 새로운 워크플로를 이해하고, 이를 프로덕션 환경에 안전하게 통합하는 역량을 갖춰야 합니다.\n\n[왜 이 글들을 골랐나]\n\n• 7번: Slack 채널 내에서 에이전트와 협업하며 PR 자동화를 구현한 사례는 개발 생산성 향상의 실질적인 모델을 제시합니다.\n• 4번: Kotlin 2.0 기반의 그래프형 워크플로 도구는 복잡한 AI 에이전트 로직을 타입 안전하게 설계할 수 있는 강력한 표준을 제공합니다.\n• 5번: 로컬 환경에서 쿠버네티스까지 동일한 매니페스트로 에이전트를 배포하는 방법론은 개발과 운영의 격차를 줄이는 핵심 기술입니다.\n\n[오늘 공부해볼 것]\n\n• MCP(Model Context Protocol) 개념 학습: 다양한 도구와 AI 모델을 연결하는 표준 프로토콜을 이해하여 에이전트 확장성을 높이기 위함입니다.\n• 그래프 기반 워크플로 설계: 선형적인 프롬프트 체인을 넘어, 조건부 분기와 루프가 포함된 복잡한 에이전트 로직을 설계하는 방법을 익히기 위함입니다.\n• Infrastructure as Code(IaC)와 에이전트 결합: 에이전트의 실행 환경(샌드박스, 네트워크)을 코드로 정의하고 관리하는 방식을 학습하여 운영 안정성을 확보하기 위함입니다.",
+  "stats": {
+    "candidate_count": 47,
+    "detailed_count": 22,
+    "brief_count": 12,
+    "excluded_count": 13,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "Slack Engineering",
+      "title": "Speck: We moved the agent, not the work",
+      "link": "https://slack.engineering/speck-we-moved-the-agent-not-the-work",
+      "published_at": "Wed, 09 Dec 2026 18:24:35 +0000",
+      "selection_score": 15,
+      "selection_reason": "AI Agent와 MCP를 활용한 실제 업무 자동화 워크플로 사례로, 현재 가장 우선순위가 높은 주제를 완벽하게 다루고 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "Slack이 사내 코딩 에이전트 'Speck'을 통해 개발 워크플로를 Slack 채널 내로 통합한 사례",
+      "key_points": [
+        "별도의 터미널 환경 대신 Slack Code 채널을 에이전트와의 상호작용 UI로 사용하여 협업 효율을 극대화함.",
+        "에이전트가 환경을 관리하고 CI/CD 이벤트에 대응하도록 하여, 인간의 개입 없이도 PR 리뷰 및 머지 프로세스를 자동화함.",
+        "에이전트를 특정 환경에 종속시키지 않고 워크플로 엔진과 결합하여, 여러 리포지토리에 걸친 복잡한 작업 수행이 가능해짐."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "MCP(Model Context Protocol)",
+        "Developer Experience"
+      ],
+      "recommended_for": "AI 에이전트를 활용한 개발 생산성 향상 및 자동화 워크플로 구축에 관심 있는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Slack 또는 협업 툴에서 에이전트 기반의 PR 리뷰 자동화 실험",
+        "steps": [
+          "현재 사용 중인 CI/CD 파이프라인에 웹훅을 설정하여 PR 이벤트 발생 시 에이전트가 알림을 받도록 구성",
+          "에이전트가 PR의 변경 사항을 분석하고 리뷰 코멘트를 작성하도록 프롬프트 엔지니어링 수행",
+          "에이전트의 리뷰 결과를 사람이 검토하고 승인하는 워크플로를 채널 내에 구축"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "Google Developers",
+      "title": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+      "link": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm",
+      "published_at": "",
+      "selection_score": 15,
+      "selection_reason": "AI Agent, Agentic Workflow, Kotlin 등 사용자의 핵심 관심사를 모두 관통하는 최신 도구 발표로 매우 중요도가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Kotlin 2.0 기반의 그래프형 워크플로 오케스트레이션 및 에이전트 개발 도구 ADK 발표",
+      "key_points": [
+        "그래프 기반의 워크플로 오케스트레이션을 지원하며, Kotlin DSL을 통해 타입 안전한 에이전트 로직 작성이 가능함.",
+        "OpenAI, Claude, Spring AI 등 주요 AI 모델 어댑터와 OpenTelemetry 추적 기능을 기본 제공함.",
+        "Human-in-the-loop 체크포인트와 Dev UI 시각화 도구를 통해 에이전트의 생산성과 디버깅 편의성을 높임."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "Kotlin DSL",
+        "ADK(Agent Development Kit)"
+      ],
+      "recommended_for": "Kotlin을 사용하여 복잡한 AI 에이전트 워크플로를 구축하고자 하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "ADK for Kotlin 2.0을 활용한 에이전트 워크플로 프로토타이핑",
+        "steps": [
+          "ADK 공식 문서에서 그래프 기반 워크플로 정의 방법 확인",
+          "간단한 ClassifierNode를 포함한 에이전트 워크플로 예제 코드 작성",
+          "Dev UI를 통해 워크플로 실행 흐름 시각화 테스트"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "Google Developers",
+      "title": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+      "link": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax",
+      "published_at": "",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트 워크로드를 로컬에서 쿠버네티스로 이식하는 방법론은 개발 생산성과 인프라 운영 측면에서 매우 핵심적인 주제입니다.",
+      "feedback_bias": 0,
+      "one_line": "로컬 환경에서 쿠버네티스까지 동일한 매니페스트로 AI 에이전트 워크로드를 배포하는 AX 도구",
+      "key_points": [
+        "AI 에이전트의 샌드박스, 네트워크, 키 관리 설정을 Workspace, Gateway, Task 단위의 매니페스트로 선언함.",
+        "로컬 쿠버네티스 환경에서 개발한 에이전트 워크로드를 GKE 등 클라우드 환경으로 코드 변경 없이 이식 가능함.",
+        "에이전트를 단순 요청 처리가 아닌 세션 기반의 워크로드로 정의하여 인프라 일관성을 확보함."
+      ],
+      "topics": [
+        "AI Agent",
+        "Kubernetes",
+        "Infrastructure as Code"
+      ],
+      "recommended_for": "AI 에이전트의 로컬 개발 환경과 프로덕션 쿠버네티스 환경 간의 격차를 줄이고 싶은 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "AX 매니페스트 기반의 에이전트 워크로드 이식성 검토",
+        "steps": [
+          "현재 개발 중인 에이전트의 샌드박스 의존성(파일, 네트워크 등)을 매니페스트로 구조화할 수 있는지 분석",
+          "로컬 쿠버네티스 환경(Minikube 등)에서 AX 매니페스트 적용 테스트",
+          "클라우드 환경으로의 배포 시 필요한 환경 변수 및 시크릿 관리 전략 수립"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "네이버 D2",
+      "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
+      "link": "https://d2.naver.com/helloworld/1793962",
+      "published_at": "2026-12-10T01:43:24Z",
+      "selection_score": 14,
+      "selection_reason": "eBPF와 Cilium을 활용한 고성능 네트워크 아키텍처 설계 경험은 백엔드 및 인프라 엔지니어에게 매우 높은 실무적 가치를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "Cilium에서 분리하여 독립적인 eBPF datapath로 재설계한 n3r Egress Gateway 구축 사례",
+      "key_points": [
+        "Cilium 포크 운영의 복잡성과 eBPF verifier 한계를 극복하기 위해 독립적인 tcx multi-prog 기반 Egress Gateway를 개발함.",
+        "NAT 엔트리 관리, eager GC, port sharding, reverse DSR 등 고성능 네트워크 처리를 위한 핵심 설계 결정을 수행함.",
+        "오픈소스 의존성을 줄이고 유지보수 효율성을 높이기 위해 커널 벤치마크 기여 및 독자적인 eBPF 스택을 구축함."
+      ],
+      "topics": [
+        "eBPF",
+        "Cilium",
+        "Egress Gateway"
+      ],
+      "recommended_for": "Kubernetes 네트워크 아키텍처를 설계하거나 eBPF를 활용한 고성능 데이터패스 구현에 관심 있는 백엔드/인프라 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "네이버 D2",
+      "title": "Kubernetes에서 HBase WAL 저장소 고르기",
+      "link": "https://d2.naver.com/helloworld/0483461",
+      "published_at": "2026-12-10T08:23:50Z",
+      "selection_score": 12,
+      "selection_reason": "Kubernetes 환경에서 데이터베이스 스토리지 전략을 수립하는 과정은 대규모 시스템 운영 및 아키텍처 설계에 실질적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "HBase의 WAL(Write-Ahead Log) 저장소로 HDFS를 선택하고 HFile은 JuiceFS를 활용하는 하이브리드 스토리지 전략",
+      "key_points": [
+        "HBase의 WAL은 낮은 sync 지연과 공유 파일 시스템 특성이 필수적이므로, JuiceFS 대신 HDFS를 WAL 전용 저장소로 유지함.",
+        "HFile은 읽기 위주의 대용량 데이터이므로 오브젝트 스토리지 기반의 JuiceFS를 사용하여 비용과 운영 효율을 최적화함.",
+        "WAL split 과정에서의 lease 회수 문제와 sync 지연이 쓰기 처리량에 미치는 영향을 분석하여 최적의 아키텍처를 도출함."
+      ],
+      "topics": [
+        "HBase",
+        "WAL(Write-Ahead Log)",
+        "JuiceFS"
+      ],
+      "recommended_for": "Kubernetes 환경에서 대규모 데이터베이스를 운영하며 스토리지 비용과 성능 사이의 균형을 고민하는 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "요기요",
+      "title": "낮에는 늘리고 밤에는 줄이는 Aurora: 인스턴스 그룹 오토스케일과 이벤트 시간 커넥션 풀(RDS Proxy)",
+      "link": "https://techblog.yogiyo.co.kr/%EB%82%AE%EC%97%90%EB%8A%94-%EB%8A%98%EB%A6%AC%EA%B3%A0-%EB%B0%A4%EC%97%90%EB%8A%94-%EC%A4%84%EC%9D%B4%EB%8A%94-aurora-%EC%9D%B8%EC%8A%A4%ED%84%B4%EC%8A%A4-%EA%B7%B8%EB%A3%B9-%EC%98%A4%ED%86%A0%EC%8A%A4%EC%BC%80%EC%9D%BC%EA%B3%BC-%EC%9D%B4%EB%B2%A4%ED%8A%B8-%EC%8B%9C%EA%B0%84-%EC%BB%A4%EB%84%A5%EC%85%98-%ED%92%80-rds-proxy-535fbe6e5a8c",
+      "published_at": "Thu, 10 Dec 2026 05:55:03 GMT",
+      "selection_score": 14,
+      "selection_reason": "비용 절감과 성능 개선을 위한 오토스케일링 및 커넥션 풀 최적화 사례는 실무에서 즉시 적용 가능한 매우 가치 있는 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "인스턴스 그룹 오토스케일링과 이벤트 기반 RDS Proxy 도입을 통한 Aurora 운영 비용 절감 및 성능 최적화",
+      "key_points": [
+        "클러스터 단위 스케줄링을 인스턴스 그룹 단위로 세분화하여 피크 타임별로 유연하게 리소스를 확장/축소함.",
+        "웜업 쿼리 실행 및 커넥션 설정 최적화를 통해 서비스 영향 없이 인스턴스를 투입하고 제거하는 프로세스를 구축함.",
+        "선착순 이벤트 등 커넥션 폭주 시에만 RDS Proxy를 일시적으로 앞단에 배치하여 DB 부하를 효과적으로 제어함."
+      ],
+      "topics": [
+        "Aurora",
+        "RDS Proxy",
+        "오토스케일링"
+      ],
+      "recommended_for": "AWS Aurora를 운영하며 트래픽 변동에 따른 비용 최적화와 DB 커넥션 관리에 어려움을 겪는 백엔드 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "code_improvement",
+        "title": "DB 커넥션 풀 설정 표준화 및 최적화",
+        "steps": [
+          "HikariCP 등 커넥션 풀 설정에서 maxLifetime과 idleTimeout을 60초 내외로 조정하여 커넥션 순환 유도",
+          "DNS TTL 설정을 60초로 변경하여 인스턴스 변경 시 빠른 반영 확인",
+          "이벤트성 트래픽 발생 시 RDS Proxy를 활용한 커넥션 병목 완화 테스트 수행"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Netflix TechBlog",
+      "title": "Inference in Netflix’s Model Serving: From Classical ML to LLMs",
+      "link": "https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1",
+      "published_at": "Fri, 11 Dec 2026 17:01:03 GMT",
+      "selection_score": 14,
+      "selection_reason": "LLM 서빙 아키텍처의 진화와 성능 개선 사례를 다루고 있어 실무적인 아키텍처 설계에 매우 높은 가치를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "Netflix의 모델 서빙 아키텍처가 JVM 내 실행에서 Triton 기반의 독립적인 서비스로 진화한 과정",
+      "key_points": [
+        "초기에는 JVM 내에서 JNI를 통해 모델을 실행했으나, 리소스 경쟁과 확장성 문제로 한계에 직면함.",
+        "독립적인 추론 서비스(MSS)를 구축하여 모델 서빙과 애플리케이션 로직을 분리하고, GPU 활용 및 개별 모델 튜닝을 가능하게 함.",
+        "Open Inference Protocol을 도입하여 다양한 모델(Classical ML, LLM 등)을 동일한 인터페이스로 서빙하는 표준화된 경로를 확보함."
+      ],
+      "topics": [
+        "Model Serving",
+        "JNI(Java Native Interface)",
+        "Open Inference Protocol"
+      ],
+      "recommended_for": "대규모 모델 서빙 아키텍처를 설계하거나 최적화하려는 백엔드 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Stripe",
+      "title": "Launch and grow your business faster with Stripe in Claude Duet",
+      "link": "https://stripe.com/blog/launch-and-grow-your-business-faster-with-stripe-in-claude-duet",
+      "published_at": "Thu, 10 Dec 2026 00:00:00 +0000",
+      "selection_score": 12,
+      "selection_reason": "AI Agent를 통한 업무 자동화 및 개발 생산성 향상 도구의 실질적인 활용 사례를 보여줍니다.",
+      "feedback_bias": 0,
+      "one_line": "Stripe와 Claude Duet의 통합을 통해 비즈니스 운영 및 개발 업무 자동화 지원",
+      "key_points": [
+        "Claude Duet을 통해 앱 빌드, 세금 ID 설정, 재무 관리 등 비즈니스 관련 작업을 자연어로 요청 가능.",
+        "사용자가 목표를 설명하면 AI가 계획 수립부터 실행까지 전 과정을 대행하여 운영 효율을 높임.",
+        "Stripe의 복잡한 금융/비즈니스 설정을 AI 에이전트가 직접 처리함으로써 개발자의 설정 부담을 경감함."
+      ],
+      "topics": [
+        "AI Agent",
+        "Business Automation"
+      ],
+      "recommended_for": "Stripe를 사용하는 서비스의 운영 자동화 및 생산성 향상을 고민하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Open-sourcing the new security-audit skill: Built from the bugs we found and the ones we missed",
+      "link": "https://blog.cloudflare.com/new-security-audit-skill",
+      "published_at": "Wed, 09 Dec 2026 20:27:24 GMT",
+      "selection_score": 14,
+      "selection_reason": "AI 기반 보안 감사 도구의 오픈소스화는 실무적인 코드 보안 강화와 AI 활용 워크플로에 직접적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare가 오픈소스로 공개한 AI 기반 보안 감사 도구 'security-audit-skill'의 개선판",
+      "key_points": [
+        "코드베이스를 작은 단위로 분할하여 AI가 보안 취약점을 정밀하게 분석하고, 취약점 체인까지 탐지함.",
+        "단순한 스킬을 넘어 코드 기반의 하네스를 도입하여 모델의 환각을 줄이고 분석의 일관성을 높임.",
+        "CI 파이프라인에 통합하여 PR 단계에서 보안 취약점을 실시간으로 검토하고 패치를 제안할 수 있음."
+      ],
+      "topics": [
+        "Vulnerability Research",
+        "AI Security Audit",
+        "CI/CD Security"
+      ],
+      "recommended_for": "코드 보안 강화 및 AI를 활용한 보안 감사 자동화를 도입하려는 보안/백엔드 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 프로젝트에 security-audit-skill 도입 및 CI 통합",
+        "steps": [
+          "GitHub에서 cloudflare/security-audit-skill 리포지토리를 클론하여 로컬 환경에서 테스트 실행",
+          "프로젝트의 주요 리포지토리에 해당 스킬을 추가하고 PR 생성 시 자동 보안 리뷰가 수행되도록 설정",
+          "탐지된 취약점 리포트를 기반으로 우선순위가 높은 보안 이슈부터 수정 계획 수립"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "link": "https://blog.cloudflare.com/introducing-cloud-workload-security",
+      "published_at": "Thu, 10 Dec 2026 14:00:00 GMT",
+      "selection_score": 14,
+      "selection_reason": "클라우드 보안 정책을 API 요청 경로에서 실시간으로 검증하는 방식은 백엔드 아키텍처 및 보안 자동화 측면에서 매우 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "클라우드 API 요청 경로에서 실시간으로 보안 정책을 검증하는 Cloud Workload Security(CWS) 도입",
+      "key_points": [
+        "배포 후 탐지하는 기존 방식과 달리, API 요청 단계에서 정책 위반을 차단하여 리스크를 원천 봉쇄함.",
+        "Open Policy Agent(OPA)의 Rego 언어를 사용하여 클라우드 리소스 생성 및 수정에 대한 세밀한 가드레일 설정 가능.",
+        "Terraform, CLI, SDK 등 다양한 배포 도구와 관계없이 일관된 보안 정책을 적용할 수 있음."
+      ],
+      "topics": [
+        "Cloud Security",
+        "Policy as Code",
+        "Rego"
+      ],
+      "recommended_for": "클라우드 인프라 보안 정책을 자동화하고 배포 단계에서 리스크를 관리하려는 DevOps 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "Rego를 활용한 클라우드 보안 정책 코드 작성 연습",
+        "steps": [
+          "Open Policy Agent(OPA) 공식 문서를 통해 Rego 언어의 기본 문법 학습",
+          "현재 사용 중인 클라우드 리소스(예: S3, RDS)에 대해 '퍼블릭 접근 차단' 정책을 Rego로 작성",
+          "작성한 정책을 시뮬레이터에서 테스트하여 의도대로 API 요청이 차단되는지 검증"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "What we learned from scaling Git to 40 million repos in 3 months",
+      "link": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos",
+      "published_at": "Thu, 10 Dec 2026 14:02:57 GMT",
+      "selection_score": 14,
+      "selection_reason": "에이전트 워크플로를 위한 대규모 Git 저장소 관리 전략은 현대적인 개발 생산성 및 인프라 설계에 핵심적인 인사이트를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare, 4천만 개 이상의 Git 저장소를 효율적으로 관리하기 위해 Durable Objects 기반의 Artifacts 서비스 확장",
+      "key_points": [
+        "수천만 개의 저장소를 개별 Durable Object로 격리하여 관리함으로써 성능 오버헤드와 리소스 경쟁을 제거함.",
+        "SQLite를 스토리지 엔진으로 활용하여 Git 객체를 저장하고, API를 통한 직접적인 파일 읽기/쓰기 성능을 최적화함.",
+        "Zig에서 TypeScript로 Git 엔진을 재작성하여 유지보수성을 높이고, 스트리밍 기반의 데이터 처리를 통해 메모리 제한 내에서 대규모 확장성을 확보함."
+      ],
+      "topics": [
+        "Durable Objects",
+        "Git Monorepo vs Multi-repo",
+        "WebAssembly/TypeScript Streaming"
+      ],
+      "recommended_for": "대규모 코드베이스 관리나 에이전트 기반의 자동화 워크플로를 구축하는 백엔드 및 인프라 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Cloudflare Artifacts를 활용한 에이전트용 격리 저장소 테스트",
+        "steps": [
+          "Cloudflare 대시보드에서 Artifacts를 활성화하고 테스트용 네임스페이스 생성",
+          "Shallow fork API를 사용하여 템플릿 저장소로부터 에이전트 세션별 독립 저장소 생성 테스트",
+          "git push 이벤트 발생 시 특정 워크플로가 트리거되는지 확인"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+      "link": "https://blog.cloudflare.com/open-sourcing-infire",
+      "published_at": "Fri, 11 Dec 2026 14:00:00 GMT",
+      "selection_score": 14,
+      "selection_reason": "Rust 기반의 고성능 추론 엔진 오픈소스화는 LLM 서비스의 비용 절감과 성능 개선을 고민하는 실무자에게 매우 유용한 사례입니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare, Rust 기반 고성능 추론 엔진 'Infire' 오픈소스화 및 분산 추론 아키텍처 공유",
+      "key_points": [
+        "Infire는 배치 처리, 메모리 관리, CUDA 커널 제어에 최적화된 Rust 기반의 고성능 추론 엔진임.",
+        "Prefill과 Decode 단계를 물리적으로 분리하는 'Disaggregated Inference' 아키텍처를 통해 GPU 자원 활용도를 극대화함.",
+        "최신 모델 아키텍처 변화가 잦은 상황에서 자체 엔진 유지보수보다는 오픈소스 생태계 기여 및 활용으로 전략을 전환함."
+      ],
+      "topics": [
+        "Disaggregated Inference",
+        "KV Cache",
+        "RDMA"
+      ],
+      "recommended_for": "LLM 추론 성능 최적화와 인프라 비용 절감을 고민하는 AI 엔지니어 및 플랫폼 팀",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Ahead of the deadline: How Cloudflare is upgrading your domain's cryptography",
+      "link": "https://blog.cloudflare.com/pq-your-domain",
+      "published_at": "Fri, 11 Dec 2026 15:59:41 GMT",
+      "selection_score": 13,
+      "selection_reason": "포스트 양자 암호화 전환은 보안 인프라의 필수적인 변화이며, 실무자가 반드시 숙지해야 할 기술적 마일스톤입니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare, 포스트 양자 암호화(PQC) 전환 가속화 및 2027년 브라우저 보안 정책 대응",
+      "key_points": [
+        "미국 정부와 브라우저 벤더의 PQC 전환 요구에 따라 2027년 2월까지 P-256 인증서를 P-384로 전면 교체함.",
+        "TLS 1.3과 X25519MLKEM768 키 교환을 통해 양자 컴퓨터 공격에 대비한 암호화 통신을 기본값으로 제공함.",
+        "BoringSSL 최적화를 통해 P-384 서명 성능을 14배 향상시켜 암호화 업그레이드에 따른 지연 시간을 최소화함."
+      ],
+      "topics": [
+        "Post-Quantum Cryptography (PQC)",
+        "TLS 1.3",
+        "BoringSSL"
+      ],
+      "recommended_for": "웹 보안 인프라를 관리하고 최신 브라우저 보안 정책을 준수해야 하는 백엔드 및 보안 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 서비스의 TLS 설정 및 인증서 암호화 방식 점검",
+        "steps": [
+          "Cloudflare 대시보드에서 TLS 1.3 활성화 여부 확인",
+          "Logpush를 통해 TLS 1.2 이하를 사용하는 클라이언트 비중 측정",
+          "인증서 체인이 P-256을 사용하는지 확인하고 필요 시 Cloudflare 관리 인증서로 전환"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "AWS Compute",
+      "title": "Deploy Java apps from source to Elastic Beanstalk Cluster Mode",
+      "link": "https://aws.amazon.com/blogs/compute/deploy-java-apps-from-source-to-elastic-beanstalk-cluster-mode",
+      "published_at": "Thu, 10 Dec 2026 18:08:47 +0000",
+      "selection_score": 11,
+      "selection_reason": "클라우드 환경에서 애플리케이션 배포 및 운영 자동화를 최적화하는 방법론으로 실무 활용도가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "AWS Elastic Beanstalk, Java 애플리케이션을 위한 'Cluster Mode' 배포 및 자동화 기능 강화",
+      "key_points": [
+        "Cluster Mode를 통해 여러 애플리케이션을 공유 인프라에서 운영하여 운영 오버헤드와 비용을 절감함.",
+        "Cloud Native Buildpacks를 사용하여 소스 코드에서 직접 컨테이너 이미지를 빌드하고 배포함.",
+        "OpenTelemetry 통합으로 코드 수정 없이 CloudWatch를 통한 로그, 메트릭, 트레이스 수집이 가능함."
+      ],
+      "topics": [
+        "Elastic Beanstalk Cluster Mode",
+        "Cloud Native Buildpacks",
+        "OpenTelemetry"
+      ],
+      "recommended_for": "운영 인력이 부족한 소규모 팀이나 레거시 Java 애플리케이션의 클라우드 현대화를 추진하는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "Java 애플리케이션의 Cluster Mode 배포 테스트",
+        "steps": [
+          "샘플 Java 프로젝트를 ZIP으로 패키징하여 Elastic Beanstalk Cluster 환경 생성",
+          "Auto-instrumentation 설정을 활성화하여 CloudWatch 대시보드에서 메트릭 확인",
+          "새 버전 배포 시 롤백 기능이 정상 작동하는지 테스트"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "암호학 연구자들, Anthropic과 OpenAI에 최신 AI 모델 접근권 요구",
+      "link": "https://news.hada.io/topic?id=38826",
+      "published_at": "2026-12-12T05:31:42+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 모델의 보안 연구 제한과 관련된 업계의 중대한 논쟁으로, 향후 AI 활용 범위에 영향을 미칠 수 있는 중요한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "암호학 연구자들, 보안 연구를 위한 최신 AI 모델 접근권 보장 요구",
+      "key_points": [
+        "Anthropic과 OpenAI가 보안 취약점 발견을 이유로 모델 접근을 제한하자 연구자들이 반발함.",
+        "연구자들은 취약점 탐색이 안전한 암호 기술 설계에 필수적이며, 현재의 제한이 보안 발전을 저해한다고 주장함.",
+        "공격자는 다른 모델을 통해 동일한 취약점을 찾을 수 있으므로, 보안 연구자에게만 접근을 차단하는 것은 실효성이 낮음."
+      ],
+      "topics": [
+        "AI Safety",
+        "Security Research",
+        "Responsible AI"
+      ],
+      "recommended_for": "AI 모델의 보안성과 윤리적 활용 범위에 관심이 많은 개발자 및 보안 연구자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Pi용 유료 모델 게이트웨이 Radius 정식 출시",
+      "link": "https://news.hada.io/topic?id=38830",
+      "published_at": "2026-12-12T06:42:46+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트 및 LLM 추론 게이트웨이 서비스로, 에이전트 워크플로 구축 시 비용 및 모델 관리 측면에서 실무 활용도가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Pi에서 다중 모델 관리와 비용 최적화를 지원하는 추론 게이트웨이 'Radius' 출시",
+      "key_points": [
+        "Pi 인터페이스 내에서 여러 공급자의 모델을 통합 관리하고 라우팅 규칙 및 예산을 설정할 수 있음.",
+        "월 15달러 멤버십을 통해 매월 18달러 상당의 크레딧을 제공하며, 초과 사용 시 종량제 과금 방식을 채택함.",
+        "조직별 예산 관리와 가상 모델 기능을 통해 팀 단위의 에이전트 운영 비용을 효율적으로 제어 가능함."
+      ],
+      "topics": [
+        "LLM 추론 게이트웨이",
+        "모델 라우팅",
+        "비용 최적화"
+      ],
+      "recommended_for": "AI 에이전트 워크플로를 구축하며 모델 사용 비용을 효율적으로 관리하고 싶은 백엔드 개발자 및 팀 리더.",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 사용 중인 LLM API 비용 및 모델 라우팅 전략 검토",
+        "steps": [
+          "현재 프로젝트에서 사용하는 모델별 월간 비용과 호출량을 정리한다.",
+          "Radius의 라우팅 규칙 기능을 활용해 비용 대비 성능이 최적화된 모델로 교체 가능한지 시뮬레이션한다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "unslop-anything - AI 티가 나는 UI를 찾아 고치는 에이전트 스킬",
+      "link": "https://news.hada.io/topic?id=38837",
+      "published_at": "2026-12-12T09:30:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트를 활용해 UI/UX를 개선하는 실무 도구로, 개발 생산성 향상과 자동화 워크플로에 직접적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 생성 UI의 부자연스러운 디자인과 동작 오류를 수정하는 에이전트 스킬 'unslop-anything'",
+      "key_points": [
+        "웹 및 모바일 앱에서 AI가 생성한 티가 나는 디자인 문제와 사용성을 저해하는 UI 요소를 자동으로 탐지하고 수정함.",
+        "Claude Code, Cursor, GitHub Copilot 등 주요 개발 도구와 연동하여 코드 수준에서 직접 수정 사항을 제안함.",
+        "기존 앱의 디자인 시스템(Material 3, HIG 등)을 유지하면서 버튼 위치나 반응성 등 실질적인 UI 문제를 해결함."
+      ],
+      "topics": [
+        "AI 에이전트 스킬",
+        "UI/UX 자동화",
+        "디자인 시스템 준수"
+      ],
+      "recommended_for": "AI를 활용해 프론트엔드 개발 생산성을 높이고 UI 품질을 개선하고자 하는 개발자.",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "현재 개발 중인 프로젝트에 unslop-anything 적용 테스트",
+        "steps": [
+          "unslop-anything 도구를 설치하고 대상 프로젝트의 UI 컴포넌트를 지정한다.",
+          "AI가 제안하는 UI 수정 사항이 기존 디자인 가이드라인과 일치하는지 검토하고 코드를 반영한다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 네이티브 기업에 ‘괴짜 발명가’가 필요한 이유",
+      "link": "https://news.hada.io/topic?id=38839",
+      "published_at": "2026-12-12T10:20:02+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 에이전트 시대의 엔지니어링 역량과 워크플로 변화를 다루고 있어, 실무자로서의 성장 방향성에 큰 시사점을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트 시대, 다수의 실험을 동시에 관리하고 결정하는 '괴짜 발명가'형 인재의 부상",
+      "key_points": [
+        "AI 덕분에 엔지니어는 과거보다 훨씬 많은 아이디어와 제품을 동시에 탐색하고 실험할 수 있게 됨.",
+        "에이전트가 작업의 90%를 수행하더라도, 수많은 실험 속에서 사람이 내려야 할 작은 결정들이 쌓여 업무 스트레스가 증가함.",
+        "AI 네이티브 기업은 완벽한 결과물보다 다양한 실험을 벌이고 탐색하는 능력을 갖춘 인재를 선호함."
+      ],
+      "topics": [
+        "AI 네이티브 엔지니어링",
+        "에이전트 기반 워크플로",
+        "실험적 개발 문화"
+      ],
+      "recommended_for": "AI 도입으로 변화하는 개발 조직의 문화와 엔지니어의 역할 변화에 관심 있는 개발자.",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "GPT-6.3 Astra, AA 평가에서 Claude Fable 5.2보다 1점 낮고 과제당 비용은 약 4분의 1",
+      "link": "https://news.hada.io/topic?id=38840",
+      "published_at": "2026-12-12T10:32:27+09:00",
+      "selection_score": 14,
+      "selection_reason": "최신 LLM 모델의 성능과 비용 효율성 비교는 AI 에이전트 및 LLM 도입 전략 수립에 핵심적인 지표입니다.",
+      "feedback_bias": 0,
+      "one_line": "GPT-6.3 Astra, Claude Fable 5.2 대비 성능은 유사하나 비용은 4분의 1 수준으로 효율적",
+      "key_points": [
+        "GPT-6.3 Astra는 Artificial Analysis Intelligence Index에서 64점을 기록하며 2위를 차지함.",
+        "Claude Fable 5.2와 비교해 성능 격차는 1점에 불과하지만, 과제당 비용은 약 4분의 1 수준으로 매우 경제적임.",
+        "과학 및 지식 업무 분야에서 강점을 보이며, 특히 출력 토큰 사용량이 경쟁 모델 대비 6분의 1 수준으로 최적화됨."
+      ],
+      "topics": [
+        "LLM 벤치마크",
+        "비용 효율성",
+        "추론 성능"
+      ],
+      "recommended_for": "LLM 기반 서비스의 운영 비용 절감과 성능 최적화를 고민하는 백엔드 및 AI 엔지니어.",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "LLM 모델 교체에 따른 비용 및 성능 영향 분석",
+        "steps": [
+          "현재 사용 중인 모델과 GPT-6.3 Astra의 벤치마크 성능을 비교한다.",
+          "비용 절감 효과를 계산하여 프로덕션 환경의 일부 워크로드에 Astra 모델을 도입하는 테스트를 계획한다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "과학 논문에서 보고되지 않은 난수 생성 탐지하기",
+      "link": "https://news.hada.io/topic?id=38843",
+      "published_at": "2026-12-12T14:34:26+09:00",
+      "selection_score": 12,
+      "selection_reason": "데이터 분석 및 난수 생성 검증 기법은 데이터 신뢰성 확보와 연구 윤리 측면에서 실무적 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "과학 논문 내 난수 생성기(RNG) 패턴을 분석하여 조작된 데이터 탐지",
+      "key_points": [
+        "Blacklight와 Metascience Observatory는 논문의 표와 보충 데이터를 난수 생성기 출력과 대조하여 조작 가능성을 검사함.",
+        "NumPy의 시드 42나 MATLAB 기본 시드 등 특정 난수 생성 설정이 데이터 조작의 단서로 활용됨.",
+        "임상시험 및 바이오센서 연구 등 신뢰성이 중요한 분야의 논문에서 재현 불가능한 데이터를 선별하는 데 사용됨."
+      ],
+      "topics": [
+        "데이터 무결성",
+        "난수 생성기(RNG) 분석",
+        "연구 윤리"
+      ],
+      "recommended_for": "데이터 분석의 신뢰성을 검증하거나 연구 데이터의 무결성을 확인해야 하는 데이터 과학자.",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Cosmopolitan Libc 5.0 출시 - C/C++ 표준 호환성과 Windows 지원 개선",
+      "link": "https://news.hada.io/topic?id=38844",
+      "published_at": "2026-12-12T15:35:17+09:00",
+      "selection_score": 12,
+      "selection_reason": "백엔드 아키텍처 및 크로스 플랫폼 개발 환경에서 성능 개선과 표준 호환성을 높이는 중요한 도구 업데이트입니다.",
+      "feedback_bias": 0,
+      "one_line": "단일 빌드로 모든 OS를 지원하는 Cosmopolitan Libc 5.0 출시",
+      "key_points": [
+        "Linux, macOS, Windows, BSD 등에서 동일한 실행 파일을 구동할 수 있는 크로스 플랫폼 라이브러리입니다.",
+        "컴파일 시점 상수 지원을 강화하고 자체 컴파일러 확장을 제거하여 표준 C/C++ 호환성을 높였습니다.",
+        "malloc과 realloc의 스레드 확장성을 개선하고 Windows 환경에서의 성능을 최적화했습니다."
+      ],
+      "topics": [
+        "Cosmopolitan Libc",
+        "Cross-platform binary",
+        "Thread scalability"
+      ],
+      "recommended_for": "다양한 운영체제를 지원하는 고성능 백엔드 애플리케이션을 개발하는 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "터미널용 코딩 에이전트 Crush 1.0 출시",
+      "link": "https://news.hada.io/topic?id=38845",
+      "published_at": "2026-12-12T15:38:17+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트와 터미널 워크플로의 결합은 개발 생산성 향상에 직접적인 도움을 주는 실용적인 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "터미널 기반 코딩 에이전트 Crush 1.0 출시로 개발 생산성 향상",
+      "key_points": [
+        "사용자와 에이전트가 키보드 제어권을 주고받는 대화형 터미널 환경을 제공합니다.",
+        "긴 세션의 컨텍스트를 효율적으로 관리하기 위해 오래된 대화와 도구 출력을 선별적으로 요약합니다.",
+        "Turtle 도구를 통해 OS에 관계없이 cp, grep, sed 등 표준 명령어를 일관되게 실행할 수 있습니다."
+      ],
+      "topics": [
+        "AI Agent",
+        "Context Window Management",
+        "Developer Productivity"
+      ],
+      "recommended_for": "터미널 환경에서 AI를 활용해 코드 수정 및 명령 실행 자동화를 원하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Crush를 설치하여 로컬 터미널 워크플로에 적용해보기",
+        "steps": [
+          "Crush 공식 저장소에서 설치 가이드를 확인하고 로컬 환경에 설치합니다.",
+          "자주 사용하는 LLM API 키를 설정하고 간단한 코드 수정 작업을 수행합니다.",
+          "Turtle 명령어를 사용하여 OS별 명령어 차이 없이 작업이 수행되는지 테스트합니다."
+        ],
+        "effort": "30~60분"
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "LINE Engineering",
+      "title": "동료들의 AI 활용 문턱을 낮추는 사람들: LINE AI Evangelist를 만나다",
+      "link": "https://techblog.lycorp.co.jp/ko/line-ai-evangelists",
+      "published_at": "Fri, 11 Dec 2026 02:00:00 GMT",
+      "selection_score": 10,
+      "selection_reason": "조직 내 AI 도입과 문화 확산에 관한 내용으로, AI 에이전트 및 워크플로 도입을 고민하는 실무자에게 참고가 됩니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "Google Developers",
+      "title": "What's new in TensorFlow 2.22",
+      "link": "https://developers.googleblog.com/whats-new-in-tensorflow-222",
+      "published_at": "",
+      "selection_score": 9,
+      "selection_reason": "TensorFlow 업데이트 소식은 데이터 분석 및 AI 관련 실무자에게 기본적인 확인 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "12 years of the GitHub Security Bug Bounty program",
+      "link": "https://blog.github.com/security/2026-12-10-12-years-of-the-github-security-bug-bounty-program",
+      "published_at": "Wed, 09 Dec 2026 17:01:50 +0000",
+      "selection_score": 9,
+      "selection_reason": "GitHub 보안 프로그램의 12년 역사를 다루며, 보안 생태계의 변화를 파악하는 데 유의미한 정보를 담고 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "GitHub availability report: November 2026",
+      "link": "https://blog.github.com/news-insights/company-news/github-availability-report-november-2026",
+      "published_at": "Thu, 10 Dec 2026 01:36:41 +0000",
+      "selection_score": 10,
+      "selection_reason": "대규모 인프라 마이그레이션과 클라우드 운영의 실제 사례를 다루고 있어 백엔드 아키텍처 및 운영 관점에서 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "Update on the May 2026 GitHub security incident",
+      "link": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident",
+      "published_at": "Thu, 10 Dec 2026 22:01:44 +0000",
+      "selection_score": 9,
+      "selection_reason": "주요 플랫폼의 보안 사고 사후 보고서는 보안 모범 사례와 대응 프로세스를 이해하는 데 중요한 업계 지표가 됩니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "Stripe",
+      "title": "Inside the 100 fastest-growing AI companies on Stripe: Insights from our data",
+      "link": "https://stripe.com/blog/inside-the-100-fastest-growing-ai-companies-on-stripe-insights-from-our-data",
+      "published_at": "Thu, 10 Dec 2026 00:00:00 +0000",
+      "selection_score": 10,
+      "selection_reason": "AI 시장의 트렌드와 비즈니스 모델을 파악할 수 있는 데이터 분석 자료로 업계 동향 파악에 유용합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Bringing consent-aware real user monitoring to Cloudflare Zaraz",
+      "link": "https://blog.cloudflare.com/consent-aware-rum-zaraz",
+      "published_at": "Wed, 09 Dec 2026 14:00:00 GMT",
+      "selection_score": 10,
+      "selection_reason": "웹 성능 모니터링(RUM)과 개인정보 규제 대응을 결합한 실무적인 도구 업데이트 정보입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium",
+      "link": "https://blog.cloudflare.com/1111-withdrawal-from-belgium",
+      "published_at": "Thu, 10 Dec 2026 10:00:00 GMT",
+      "selection_score": 9,
+      "selection_reason": "클라우드 인프라 및 DNS 서비스의 정책 변화는 네트워크 아키텍처 운영 시 고려해야 할 중요한 정보입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude가 내 Kindle 책의 DRM을 제거하려는 줄 알고 작업을 중단했다",
+      "link": "https://news.hada.io/topic?id=38825",
+      "published_at": "2026-12-12T04:42:37+09:00",
+      "selection_score": 10,
+      "selection_reason": "AI 에이전트의 권한 관리와 보안 정책에 대한 실무적 경각심을 주는 사례로 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "IBM, HashiCorp 사고 관련 소통 금지",
+      "link": "https://news.hada.io/topic?id=38833",
+      "published_at": "2026-12-12T08:32:16+09:00",
+      "selection_score": 9,
+      "selection_reason": "HashiCorp 사고 대응과 관련된 기업 거버넌스 이슈로, 인프라 도구 사용 시 참고할 만한 업계 소식입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "보여주기식 정형 검증",
+      "link": "https://news.hada.io/topic?id=38835",
+      "published_at": "2026-12-12T09:02:48+09:00",
+      "selection_score": 10,
+      "selection_reason": "AI를 활용한 코드 검증의 한계와 올바른 접근법을 다루고 있어, AI 도구 도입 시 고려해야 할 중요한 통찰을 제공합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Portable Markdown - PDF의 대안",
+      "link": "https://news.hada.io/topic?id=38842",
+      "published_at": "2026-12-12T11:31:54+09:00",
+      "selection_score": 9,
+      "selection_reason": "문서화 및 데이터 관리 방식의 새로운 대안으로, 개발 생산성 측면에서 참고할 만한 기술적 시도입니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
