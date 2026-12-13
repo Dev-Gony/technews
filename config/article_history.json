@@ -1,6 +1,166 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "MediaTek AP 드라이버의 WPA2/WPA3 인증 우회, SAE 키 복구, 인증 전 서비스 거부 등 취약점",
+      "link": "https://news.hada.io/topic?id=38870",
+      "published_at": "2026-12-13T06:41:11+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "WPA3 SAE",
+        "PMF(Protected Management Frames)",
+        "WPS(Wi-Fi Protected Setup)"
+      ],
+      "one_line": "MediaTek AP 드라이버에서 WPA2/WPA3 인증 우회 및 세션 키 복구 취약점 발견",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "Show HN: P2P ‘인터넷’ 만들기",
+      "link": "https://news.hada.io/topic?id=38873",
+      "published_at": "2026-12-13T06:47:11+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "P2P 네트워크",
+        "DHT(Distributed Hash Table)",
+        "분산 시스템"
+      ],
+      "one_line": "중앙 서버 없는 분산형 웹 프로젝트 'PlainWeb' 공개",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "TensorFlow 2.22 출시 - 향후 개발은 버그 수정과 의존성 업데이트에만 집중",
+      "link": "https://news.hada.io/topic?id=38874",
+      "published_at": "2026-12-13T06:50:11+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "TensorFlow",
+        "JAX",
+        "Keras 3"
+      ],
+      "one_line": "TensorFlow 2.22 출시 및 향후 유지보수 중심의 개발 정책 발표",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "알츠하이머병 논문에서 재사용된 이미지를 발견했다",
+      "link": "https://news.hada.io/topic?id=38878",
+      "published_at": "2026-12-13T08:44:12+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "데이터 분석",
+        "이미지 대조",
+        "파이프라인 자동화"
+      ],
+      "one_line": "GPU를 활용한 논문 이미지 대조로 알츠하이머 연구 데이터 중복 사례 발견",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "Rex와 Superlogical에 대한 Zellij의 입장",
+      "link": "https://news.hada.io/topic?id=38879",
+      "published_at": "2026-12-13T09:06:07+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "터미널 멀티플렉서",
+        "오픈소스 보안",
+        "공급망 보안"
+      ],
+      "one_line": "Zellij 개발진의 폐쇄형 터미널 멀티플렉서 'Rex'에 대한 비판적 입장",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "하드웨어 비용 급등이 2027년 이후 Wikimedia 커뮤니티에 미칠 영향",
+      "link": "https://news.hada.io/topic?id=38880",
+      "published_at": "2026-12-13T09:09:06+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 인프라 비용",
+        "자체 호스팅 LLM",
+        "서버 용량 관리"
+      ],
+      "one_line": "AI 인프라 수요 급증으로 인한 하드웨어 비용 상승이 Wikimedia 재단의 운영 전략에 큰 부담을 주고 있음",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "Mason - Postgres의 집계 쿼리를 빠르게 처리하는 컬럼형 읽기 복제본",
+      "link": "https://news.hada.io/topic?id=38881",
+      "published_at": "2026-12-13T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "컬럼형 저장소",
+        "DuckDB",
+        "논리 복제"
+      ],
+      "one_line": "Postgres 데이터를 DuckDB로 복제하여 집계 쿼리 성능을 극대화하는 Mason 도구 소개",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "Home Assistant 2026.12.2 긴급 보안 업데이트",
+      "link": "https://news.hada.io/topic?id=38882",
+      "published_at": "2026-12-13T10:32:37+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "보안 취약점",
+        "직렬화(Serialization)",
+        "임의 코드 실행(RCE)"
+      ],
+      "one_line": "Home Assistant의 orjson 라이브러리 보안 취약점 해결을 위한 긴급 업데이트 권고",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "QEMU가 당신의 시간을 낭비하고 있다",
+      "link": "https://news.hada.io/topic?id=38890",
+      "published_at": "2026-12-13T12:32:26+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "결정론적 가상 머신",
+        "가상화 최적화",
+        "테스트 자동화"
+      ],
+      "one_line": "가상 머신 테스트 시 유휴 시간을 건너뛰어 실행 속도를 획기적으로 단축하는 Rewind 도구",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-13T17:59:48.860361+09:00",
+      "company": "GeekNews",
+      "title": "Show HN: No Slop UI - Claude Code와 Codex용 무료 UI 디자인 스킬",
+      "link": "https://news.hada.io/topic?id=38895",
+      "published_at": "2026-12-13T15:32:29+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "UI/UX 자동화",
+        "에이전트 스킬(Agentic Skills)"
+      ],
+      "one_line": "AI 에이전트가 UI 수정 및 설계를 효율적으로 수행하도록 돕는 No Slop UI 스킬 세트",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-12T19:54:08.696966+09:00",
       "company": "네이버 D2",
       "title": "한 몸에서 이웃으로: Cilium에서 분리해 eBPF로 다시 만든 n3r Egress Gateway",
@@ -7818,167 +7978,7 @@
       ],
       "one_line": "GitHub Actions를 활용해 매주 공모전 정보를 수집하고 이메일로 발송하는 자동화 서비스.",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-05T10:19:09.191271+09:00",
-      "company": "GeekNews",
-      "title": "sutura - AI 에이전트가 회사의 지표 정의로 데이터를 조회하게 해주는 쿼리 엔진",
-      "link": "https://news.hada.io/topic?id=36620",
-      "published_at": "2026-11-05T09:30:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP",
-        "Query Engine",
-        "Data Governance"
-      ],
-      "one_line": "AI 에이전트가 회사의 지표 정의를 기반으로 안전하게 데이터를 조회하게 해주는 쿼리 엔진 'sutura'.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-05T10:19:09.191271+09:00",
-      "company": "GeekNews",
-      "title": "OpenAI, Pierre Computer Company 인수 예정",
-      "link": "https://news.hada.io/topic?id=36621",
-      "published_at": "2026-11-05T09:31:40+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Coding Agent",
-        "Git Workflow",
-        "Code Diffing"
-      ],
-      "one_line": "OpenAI가 개발자 도구 기업 Pierre를 인수하여 AI 코딩 에이전트의 Git 워크플로 및 코드 검토 기능을 강화합니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-05T10:19:09.191271+09:00",
-      "company": "GeekNews",
-      "title": "자율 에이전트를 위한 데이터 플랫폼 구축",
-      "link": "https://news.hada.io/topic?id=36622",
-      "published_at": "2026-11-05T09:40:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Connected Observability",
-        "Data Lineage",
-        "Agentic Workflow"
-      ],
-      "one_line": "자율 에이전트의 안정적 운영을 위해 데이터의 최신성, 관측 가능성, 비즈니스 맥락을 통합한 데이터 플랫폼 구축이 필수적입니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-05T10:19:09.191271+09:00",
-      "company": "GeekNews",
-      "title": "Thoughtworks Technology Radar, Volume 35 공개",
-      "link": "https://news.hada.io/topic?id=36623",
-      "published_at": "2026-11-05T09:50:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Harness Engineering",
-        "Model Selection Strategy",
-        "AI Guardrails"
-      ],
-      "one_line": "Thoughtworks 기술 레이더 35호는 AI 에이전트의 조직적 배포와 모델 선택 전략의 중요성을 강조합니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "네이버 D2",
-      "title": "컨테이너처럼 쓰고, VM처럼 격리하기",
-      "link": "https://d2.naver.com/helloworld/2265641",
-      "published_at": "2026-11-02T06:38:32Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "kata-containers",
-        "GPU Isolation",
-        "Kubernetes Runtime"
-      ],
-      "one_line": "Kubernetes 환경에서 kata-containers를 활용해 GPU와 NIC를 VM 수준으로 안전하게 격리하고 성능을 최적화하는 방법",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "네이버 D2",
-      "title": "딸깍으로 안되는 Multi-interest 개발기",
-      "link": "https://d2.naver.com/helloworld/9639872",
-      "published_at": "2026-11-03T04:45:30Z",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Multi-interest Recommendation",
-        "Hubness Problem",
-        "Bias Decomposition"
-      ],
-      "one_line": "Multi-interest 추천 모델 적용 시 발생하는 hubness 문제를 유저 무관 성분 제거로 해결한 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "마켓컬리",
-      "title": "Argo Workflows와 SageMaker로 추천 ML 파이프라인 구축기",
-      "link": "https://helloworld.kurly.com/blog/recommend-ml-pipeline",
-      "published_at": "Tue, 03 Nov 2026 01:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Argo Workflows",
-        "SageMaker",
-        "MLOps Pipeline"
-      ],
-      "one_line": "Argo Workflows와 SageMaker를 결합하여 모델 학습부터 배포까지 세대(Generation) 단위로 자동화하는 파이프라인 구축",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "마켓컬리",
-      "title": "기획서 하나로 결함 등록까지, QA AI Hub를 만들며 배운 것",
-      "link": "https://helloworld.kurly.com/blog/ai-qa-from-spec-to-defect",
-      "published_at": "Tue, 03 Nov 2026 06:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "QA Automation",
-        "LLM Agentic Workflow",
-        "Test Case Generation"
-      ],
-      "one_line": "기획서 분석부터 결함 등록까지 자동화하는 QA AI Hub 구축을 통해 테스트 설계 공수를 획기적으로 절감한 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "당근",
-      "title": "국내 최초 광고 MCP를 출시하며, 개발자의 역할은 어디까지 넓어졌을까?",
-      "link": "https://medium.com/daangn/%EA%B5%AD%EB%82%B4-%EC%B5%9C%EC%B4%88-%EA%B4%91%EA%B3%A0-mcp%EB%A5%BC-%EC%B6%9C%EC%8B%9C%ED%95%98%EB%A9%B0-%EA%B0%9C%EB%B0%9C%EC%9E%90%EC%9D%98-%EC%97%AD%ED%95%A0%EC%9D%80-%EC%96%B4%EB%94%94%EA%B9%8C%EC%A7%80-%EB%84%93%EC%96%B4%EC%A1%8C%EC%9D%84%EA%B9%8C-8dea7fe41c07",
-      "published_at": "Tue, 03 Nov 2026 09:27:47 GMT",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP (Model Context Protocol)",
-        "AI Agentic Workflow",
-        "Product-Led Engineering"
-      ],
-      "one_line": "국내 최초 광고 MCP 출시를 통해 AI 에이전트와 내부 데이터를 표준화하여 연결한 당근의 개발 경험",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-04T10:03:32.414704+09:00",
-      "company": "무신사",
-      "title": "예측을 넘어 결정과 발견으로: DeciML과 NeXA를 만든 이유",
-      "link": "https://techblog.musinsa.com/%EC%98%88%EC%B8%A1%EC%9D%84-%EB%84%98%EC%96%B4-%EA%B2%B0%EC%A0%95%EA%B3%BC-%EB%B0%9C%EA%B2%AC%EC%9C%BC%EB%A1%9C-deciml%EA%B3%BC-nexa%EB%A5%BC-%EB%A7%8C%EB%93%A0-%EC%9D%B4%EC%9C%A0-9313debb2a4f",
-      "published_at": "Tue, 03 Nov 2026 00:20:59 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Constrained Allocation",
-        "Incrementality",
-        "AI-Native Platform"
-      ],
-      "one_line": "무신사는 개인화 문제를 '예측'에서 '결정과 발견'으로 확장하기 위해 DeciML과 NeXA 플랫폼을 구축했습니다.",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-12T19:54:08.696966+09:00"
+  "updated_at": "2026-12-13T17:59:48.860361+09:00"
 }
