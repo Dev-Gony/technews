@@ -1,0 +1,452 @@
+{
+  "schema_version": 1,
+  "issue_number": 83,
+  "issue_date": "2026-12-14",
+  "generated_at": "2026-12-14T18:22:26.568635+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI Agent, MCP(Model Context Protocol), 4-tuple 충돌, 인프라 트러블슈팅, 에이전트 보안\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 실무 도입이 가속화됨에 따라, 에이전트의 안전한 실행 환경 구축과 복잡한 인프라 아키텍처의 트러블슈팅 능력이 개발자의 핵심 역량으로 떠오르고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 AI 활용을 넘어 에이전트를 실제 서비스 운영과 개발 워크플로에 통합하는 단계로 진입하고 있습니다. 이 과정에서 발생하는 보안 위협과 인프라 병목 현상을 해결하는 기술적 통찰은 생산성을 결정짓는 중요한 요소가 될 것입니다.\n\n[왜 이 글들을 골랐나]\n\n• 8번: 코딩 에이전트의 Tool Call을 실행 전 단계에서 검증하는 보안 엔진을 다뤄, 에이전트 도입 시 가장 큰 우려 사항인 보안 문제를 즉각적으로 해결할 수 있습니다.\n• 2번: 클라우드 인프라의 복잡한 트래픽 경로에서 발생하는 4-tuple 충돌 문제를 심도 있게 분석하여, 실무적인 트러블슈팅 역량을 높여줍니다.\n• 13번: 26개의 에이전트를 활용한 1인 회사 운영 사례를 통해, AI 에이전트 기반의 자동화 파이프라인을 실무에 어떻게 적용할지 구체적인 로드맵을 제시합니다.\n\n[오늘 공부해볼 것]\n\n• MCP(Model Context Protocol)의 개념과 활용: AI 에이전트가 외부 도구 및 데이터와 상호작용하는 표준 규격을 이해하여 향후 에이전트 확장성을 확보하기 위함입니다.\n• TCP 4-tuple 충돌 원리: 네트워크 트래픽 경로에서 발생하는 커넥션 충돌 메커니즘을 학습하여 인프라 운영 중 발생하는 간헐적 타임아웃 문제에 대비하기 위함입니다.\n• AI 에이전트의 보안 및 권한 관리: 에이전트가 시스템 자원에 접근할 때 발생할 수 있는 위험을 최소화하기 위한 실행 전 검증(Pre-execution validation) 전략을 익히기 위함입니다.",
+  "stats": {
+    "candidate_count": 24,
+    "detailed_count": 14,
+    "brief_count": 0,
+    "excluded_count": 10,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Show GN: WithHuman - 코딩 에이전트의 Tool Call을 실행 전에 검증하는 오픈소스 보안 엔진",
+      "link": "https://news.hada.io/topic?id=38964",
+      "published_at": "2026-12-14T12:04:16+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트의 보안과 Tool Call 검증은 현재 가장 중요한 실무 이슈이며 즉시 활용 가능한 오픈소스 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "코딩 에이전트의 위험한 Tool Call을 실행 전 단계에서 차단하는 오픈소스 보안 엔진 WithHuman",
+      "key_points": [
+        "WithHuman은 Claude Code, Cursor 등 코딩 에이전트가 요청한 Tool Call이 허용된 범위를 벗어나는지 검증함.",
+        "실행 전 차단 방식을 통해 에이전트의 의도치 않은 파일 시스템 접근이나 명령 실행을 방지함.",
+        "macOS에서 brew로 쉽게 설치 가능하며, 웹 데모를 통해 즉시 기능 테스트가 가능함."
+      ],
+      "topics": [
+        "AI 에이전트 보안",
+        "Tool Call 검증",
+        "LLM 보안"
+      ],
+      "recommended_for": "AI 코딩 에이전트를 실무에 도입 중이며 보안 및 안전한 실행 환경을 고민하는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "WithHuman을 설치하여 현재 사용하는 코딩 에이전트의 Tool Call 보안 테스트하기",
+        "steps": [
+          "WithHuman 공식 사이트(withhuman.org/try)에서 데모 세션을 실행해본다.",
+          "macOS 환경이라면 'brew install'을 통해 로컬에 설치한다.",
+          "자주 사용하는 코딩 에이전트와 연동하여 의도적인 범위 이탈 명령을 시도하고 차단 여부를 확인한다."
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "당근",
+      "title": "당근의 Inbound Traffic 안정성 향상기: HAProxy → NLB → Istio Ingress Gateway 구간의 타임아웃 트러블슈팅",
+      "link": "https://medium.com/daangn/%EB%8B%B9%EA%B7%BC%EC%9D%98-inbound-traffic-%EC%95%88%EC%A0%95%EC%84%B1-%ED%96%A5%EC%83%81%EA%B8%B0-haproxy-nlb-istio-ingress-gateway-%EA%B5%AC%EA%B0%84%EC%9D%98-%ED%83%80%EC%9E%84%EC%95%84%EC%9B%83-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-ca60c01af1f1",
+      "published_at": "Mon, 14 Dec 2026 01:50:20 GMT",
+      "selection_score": 14,
+      "selection_reason": "클라우드 인프라의 트래픽 경로 트러블슈팅 사례로, 백엔드 아키텍처와 성능 개선 측면에서 실무 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "HAProxy와 Istio Ingress Gateway 사이의 NLB 설정으로 인한 4-tuple 충돌 및 타임아웃 해결",
+      "key_points": [
+        "NLB의 'client IP preservation' 설정이 켜져 있을 때, 서로 다른 경로의 트래픽이 동일한 pod에서 4-tuple 충돌을 일으켜 커넥션이 끊기는 현상을 발견함.",
+        "HAProxy의 max-reuse 옵션으로 증상을 완화하고, 최종적으로 특정 타겟 그룹의 client IP preservation을 비활성화하여 근본 원인을 해결함.",
+        "TCP challenge ACK 메커니즘과 커널 레벨의 커넥션 충돌 원리를 분석하여 트러블슈팅함."
+      ],
+      "topics": [
+        "4-tuple 충돌",
+        "Client IP Preservation",
+        "Challenge ACK (RFC 5961)"
+      ],
+      "recommended_for": "쿠버네티스 환경에서 복잡한 트래픽 경로를 운영하는 SRE 및 백엔드 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 인프라의 NLB 설정 및 4-tuple 충돌 가능성 점검",
+        "steps": [
+          "운영 중인 NLB 타겟 그룹의 'client IP preservation' 설정이 다중 경로에서 중복 활성화되어 있는지 확인",
+          "동일한 pod 포트를 가리키는 여러 타겟 그룹이 존재하는지 아키텍처 다이어그램 검토",
+          "트래픽 타임아웃 로그가 특정 pod에서만 발생하는지 확인하고 필요 시 max-reuse 옵션 적용 검토"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 에이전트 26개로 1인 회사를 굴리며 쓴 Claude Code 한국어 가이드 7편 (설치·권한 모드·hooks·서브에이...",
+      "link": "https://news.hada.io/topic?id=38974",
+      "published_at": "2026-12-14T16:02:44+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트와 워크플로 자동화를 실제 1인 개발 환경에 적용한 고도화된 사례로, 실무적 가치와 기술적 통찰이 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Claude Code 에이전트 26개를 활용한 1인 앱 스튜디오 운영 사례 및 실무 가이드",
+      "key_points": [
+        "기획부터 배포까지의 과정을 서브 에이전트 26개가 분담하여 1인 회사를 운영하는 고도화된 워크플로 사례임.",
+        "개인정보 보호 플러그인과 같은 보안 정책이 에이전트의 자동화 스크립트 실행을 차단할 수 있음을 인지해야 함.",
+        "공식 문서와 대조된 실무 중심의 Claude Code 설정 및 권한 관리 가이드를 제공함."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "Developer Productivity",
+        "Automation Pipeline"
+      ],
+      "recommended_for": "AI 에이전트를 활용해 개발 생산성을 극대화하고 싶은 1인 개발자 및 팀 리더",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "Claude Code 공식 문서 및 실무 가이드 학습",
+        "steps": [
+          "제공된 Claude Code 공식 문서(code.claude.com/docs)를 정독한다.",
+          "현재 자신의 개발 워크플로 중 에이전트에게 위임 가능한 반복 업무를 리스트업한다."
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "네이버 D2",
+      "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
+      "link": "https://d2.naver.com/helloworld/3951194",
+      "published_at": "2026-12-14T04:33:37Z",
+      "selection_score": 13,
+      "selection_reason": "AI Agent와 MCP를 활용한 실무적인 영상 제작 프롬프팅 기법을 다루고 있어 관심 분야와 매우 밀접합니다.",
+      "feedback_bias": 0,
+      "one_line": "실사 AI 영상 제작을 위한 MCP 기반의 시각적 프롬프팅 및 워크플로 구축 가이드",
+      "key_points": [
+        "실사 AI 인물 생성과 긴 영상 제작을 위한 프롬프트 작성 기법을 공유함.",
+        "MCP(Model Context Protocol) Registry를 활용하여 AI 모델의 시각적 프롬프팅 능력을 확장함.",
+        "K-pop 댄스 쇼츠 등 구체적인 영상 제작 사례를 통해 실무적인 활용 방안을 제시함."
+      ],
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "시각적 프롬프팅"
+      ],
+      "recommended_for": "AI를 활용한 영상 제작 워크플로를 자동화하고 싶은 개발자 및 크리에이터",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "당근",
+      "title": "Improving the Reliability of Karrot’s Inbound Traffic: Troubleshooting Timeouts Across HAProxy →…",
+      "link": "https://medium.com/daangn/improving-the-reliability-of-karrots-inbound-traffic-troubleshooting-timeouts-across-haproxy-31b360e38489",
+      "published_at": "Mon, 14 Dec 2026 01:52:14 GMT",
+      "selection_score": 14,
+      "selection_reason": "2번 기사의 영문 버전으로, 동일하게 인프라 운영 및 트러블슈팅 관점에서 높은 실무 가치를 가집니다.",
+      "feedback_bias": 0,
+      "one_line": "HAProxy와 Istio Ingress Gateway 간의 트래픽 타임아웃 트러블슈팅 (영문)",
+      "key_points": [
+        "HAProxy와 Istio Ingress Gateway 사이의 간헐적 타임아웃 문제를 NLB의 client IP preservation 설정 충돌로 규명함.",
+        "4-tuple 충돌로 인해 발생하는 TCP challenge ACK 현상을 분석하여 해결책을 도출함.",
+        "max-reuse 옵션을 통한 증상 완화와 타겟 그룹 설정 변경을 통한 근본적인 해결 과정을 상세히 설명함."
+      ],
+      "topics": [
+        "4-tuple collision",
+        "Client IP Preservation",
+        "TCP Challenge ACK"
+      ],
+      "recommended_for": "영문 기술 문서를 선호하는 클라우드 인프라 엔지니어 및 SRE",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "NLB 설정 및 4-tuple 충돌 가능성 검토",
+        "steps": [
+          "NLB 타겟 그룹의 client IP preservation 설정 확인",
+          "동일한 pod 포트로 유입되는 다중 경로 트래픽 구조 분석",
+          "타임아웃 발생 시 HAProxy 로그와 Istio access log 교차 검증"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "무신사",
+      "title": "ML 서빙, 모델만 완성하면 될까요?: 모델을 서비스하기 위해 DeciML이 풀어 온 문제들",
+      "link": "https://techblog.musinsa.com/ml-%EC%84%9C%EB%B9%99-%EB%AA%A8%EB%8D%B8%EB%A7%8C-%EC%99%84%EC%84%B1%ED%95%98%EB%A9%B4-%EB%90%A0%EA%B9%8C%EC%9A%94-%EB%AA%A8%EB%8D%B8%EC%9D%84-%EC%84%9C%EB%B9%84%EC%8A%A4%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%B4-deciml%EC%9D%B4-%ED%92%80%EC%96%B4-%EC%98%A8-%EB%AC%B8%EC%A0%9C%EB%93%A4-506638f94e6f",
+      "published_at": "Sun, 13 Dec 2026 22:01:01 GMT",
+      "selection_score": 11,
+      "selection_reason": "ML 서빙 환경에서의 성능 최적화와 운영 제약 해결 과정을 다루고 있어 데이터 분석 및 시스템 아키텍처 관점에서 유익합니다.",
+      "feedback_bias": 0,
+      "one_line": "ML 서빙 플랫폼 DeciML의 실시간 API, 배치, 비동기 워커 운영 및 최적화 전략",
+      "key_points": [
+        "실시간 API, 배치 잡, 비동기 워커를 유닛 단위로 정의하여 독립적인 실행 환경을 구축함.",
+        "Spark 대신 DuckDB를 활용하여 단일 노드 배치 처리 비용을 78% 절감함.",
+        "부하 테스트를 통해 이용률, 대기 비율, 실패율을 기반으로 한 공통 스케일아웃 기준을 수립함."
+      ],
+      "topics": [
+        "비동기 추론",
+        "DuckDB",
+        "오토스케일링 지표 (Utilization, Saturation)"
+      ],
+      "recommended_for": "ML 모델 서빙 아키텍처를 설계하거나 운영 효율화를 고민하는 ML 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "단일 노드 배치 처리를 위한 DuckDB 도입 테스트",
+        "steps": [
+          "기존 Spark로 처리 중인 짧은 배치 작업 중 단일 노드 메모리 내 처리가 가능한 작업 식별",
+          "DuckDB를 사용하여 동일한 전처리 로직 구현 및 실행 시간/비용 비교",
+          "디스크 스필(disk spill) 설정 및 EBS 용량 최적화 테스트"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "모든 에이전트 하네스에 빠져 있는 것 - 모든 것을 플러그인으로",
+      "link": "https://news.hada.io/topic?id=38952",
+      "published_at": "2026-12-14T10:10:02+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI Agent 아키텍처를 플러그인 기반으로 설계하는 전략은 현재 에이전트 워크플로 개발의 핵심적인 기술적 화두입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트 하네스의 유연성을 극대화하기 위한 플러그인 기반 아키텍처 설계",
+      "key_points": [
+        "에이전트 하네스의 모든 구성 요소를 플러그인화하여 모델 발전 속도에 대응하는 유연한 아키텍처를 제안함.",
+        "하네스는 상태 유지, 도구 실행, 컨텍스트 관리만 담당하는 헤드리스 런타임으로 설계해야 함.",
+        "설계 변경 비용을 낮추어 특정 기술(예: 컨텍스트 압축 로직)이 모델 발전으로 무용지물이 되어도 쉽게 교체할 수 있어야 함."
+      ],
+      "topics": [
+        "헤드리스 런타임",
+        "플러그인 아키텍처",
+        "에이전트 하네스"
+      ],
+      "recommended_for": "AI 에이전트 프레임워크를 직접 개발하거나 확장성 있는 아키텍처를 고민하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "에이전트 하네스 구조의 플러그인화 설계 검토",
+        "steps": [
+          "현재 개발 중인 에이전트 시스템에서 하드코딩된 로직을 인터페이스 기반의 플러그인으로 분리할 지점 식별",
+          "헤드리스 런타임과 플러그인 간의 통신 규격(Protocol) 정의",
+          "모델 발전 시 교체해야 할 모듈(컨텍스트 관리 등)을 플러그인으로 추출하는 프로토타입 작성"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "데이터로 작성하는 테스트 - AI가 생성한 코드가 의도대로 동작하는지 검증하는 방법",
+      "link": "https://news.hada.io/topic?id=38955",
+      "published_at": "2026-12-14T10:30:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 코딩 에이전트 활용 시의 검증 문제를 다루며, 개발 생산성과 워크플로 개선에 실질적인 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 코딩 에이전트 시대, 신뢰할 수 있는 검증을 위해 인수 테스트를 사람과 AI 간의 핵심 계약으로 활용해야 함",
+      "key_points": [
+        "AI가 코드를 수정할 때 기존 테스트의 유효성을 확신하기 어려워 개발자들이 테스트를 불신하는 경향이 있음.",
+        "AI 에이전트가 구현을 담당할수록 개발자는 고객의 요구사항을 정의하는 역할에 집중해야 함.",
+        "초기 상태, 입력, 기대 결과를 표나 DSL로 작성해 실행 코드와 분리하면 사람이 검토하기 훨씬 수월해짐."
+      ],
+      "topics": [
+        "인수 테스트(Acceptance Testing)",
+        "도메인 특화 언어(DSL)",
+        "AI 코딩 워크플로"
+      ],
+      "recommended_for": "AI 코딩 에이전트를 실무에 도입하여 생산성을 높이고자 하는 백엔드 및 풀스택 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "좋은 개발 도구에는 만든 사람의 개성이 묻어난다",
+      "link": "https://news.hada.io/topic?id=38958",
+      "published_at": "2026-12-14T10:40:02+09:00",
+      "selection_score": 11,
+      "selection_reason": "개발 생산성 향상을 위한 도구 철학과 실무적인 워크플로 개선 사례를 다루고 있어 개발자에게 유익합니다.",
+      "feedback_bias": 0,
+      "one_line": "개발자의 안목과 개성이 담긴 도구는 복잡한 멀티 디바이스 환경에서 작업 연속성을 보장함",
+      "key_points": [
+        "Ghostty와 Rex 같은 도구는 사용자의 작업 방식을 깊이 이해하고 이를 뒷받침하는 기능을 제공함.",
+        "AI와 함께 작업하는 환경이 늘면서 터미널 세션 관리와 기기 간 작업 동기화의 중요성이 커짐.",
+        "성공적인 1인 개발 도구는 사용자가 도구를 쓸수록 개발자의 철학이 사용자 경험에 녹아있음을 느끼게 함."
+      ],
+      "topics": [
+        "개발자 경험(DX)",
+        "터미널 세션 관리",
+        "워크플로 최적화"
+      ],
+      "recommended_for": "개발 생산성 도구에 관심이 많고 자신만의 효율적인 개발 환경을 구축하려는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "CVE-2026-146431: Dropbear SSH의 타이밍 정보 유출로 ECDSA 개인 키 추출 가능",
+      "link": "https://news.hada.io/topic?id=38966",
+      "published_at": "2026-12-14T12:34:59+09:00",
+      "selection_score": 12,
+      "selection_reason": "서버 보안과 관련된 치명적인 취약점 정보로, 인프라 운영자라면 반드시 확인해야 할 중요 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "Dropbear SSH의 타이밍 정보 유출 취약점(CVE-2026-146431)으로 ECDSA 개인 키 탈취 가능성 제기",
+      "key_points": [
+        "연결 응답 시간 차이를 관찰하여 호스트 개인 키나 사용자 인증 키를 추출할 수 있는 치명적인 취약점이 발견됨.",
+        "임베디드 기기나 공유기 등 업데이트가 어려운 환경에서 Dropbear를 사용하는 경우 보안 위험이 큼.",
+        "상수 시간(Constant-time) 구현이 되지 않은 구형 암호화 라이브러리 사용 시 타이밍 공격에 취약함."
+      ],
+      "topics": [
+        "타이밍 공격(Timing Attack)",
+        "ECDSA",
+        "상수 시간 구현(Constant-time implementation)"
+      ],
+      "recommended_for": "임베디드 시스템을 운영하거나 SSH 서버 보안을 관리하는 인프라 및 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "운영 중인 서버 및 임베디드 기기의 Dropbear 버전 확인 및 보안 점검",
+        "steps": [
+          "현재 관리 중인 서버나 네트워크 장비에서 Dropbear 사용 여부를 확인한다.",
+          "사용 중이라면 최신 패치 버전으로 업데이트하거나, 외부 노출을 차단(WireGuard 등 사용)한다.",
+          "보안이 중요한 환경이라면 OpenSSH 등 상수 시간 구현이 보장된 솔루션으로 교체를 검토한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: ocr-rs – Rust로 만든 로컬 AI OCR, 수식·표·차트 인식 및 MCP 지원",
+      "link": "https://news.hada.io/topic?id=38968",
+      "published_at": "2026-12-14T13:28:12+09:00",
+      "selection_score": 14,
+      "selection_reason": "Rust 기반의 로컬 AI OCR 도구이며 MCP를 지원하여 AI 에이전트 워크플로에 즉시 통합 가능한 고가치 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Rust 기반의 로컬 AI OCR 도구 ocr-rs, 수식·표 인식 및 MCP 지원으로 에이전트 워크플로 통합 용이",
+      "key_points": [
+        "Python 환경 없이 독립적으로 실행되는 Rust 기반의 로컬 OCR 도구로, 문서 인식 및 레이아웃 분석을 지원함.",
+        "수식을 LaTeX로, 표를 Markdown으로 변환하여 데이터 추출 및 분석 워크플로에 최적화됨.",
+        "MCP(Model Context Protocol)를 지원하여 AI 에이전트가 로컬 문서를 직접 읽고 처리하는 파이프라인 구축이 가능함."
+      ],
+      "topics": [
+        "OCR(광학 문자 인식)",
+        "MCP(Model Context Protocol)",
+        "로컬 AI 추론"
+      ],
+      "recommended_for": "문서 기반의 데이터 분석 자동화를 구축하거나 AI 에이전트에 로컬 문서 처리 기능을 추가하려는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "ocr-rs를 활용하여 로컬 문서 데이터를 AI 에이전트의 컨텍스트로 주입하기",
+        "steps": [
+          "ocr-rs를 설치하고 로컬의 복잡한 표나 수식이 포함된 문서를 Markdown으로 변환해본다.",
+          "MCP 서버 설정을 통해 AI 에이전트가 해당 OCR 도구를 도구로 호출할 수 있도록 연결한다.",
+          "에이전트가 변환된 데이터를 바탕으로 SQL 쿼리를 생성하거나 분석을 수행하는지 테스트한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Opus와 Sonnet, 스킬에 명시된 규칙을 반복해서 위반",
+      "link": "https://news.hada.io/topic?id=38970",
+      "published_at": "2026-12-14T13:37:44+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트의 신뢰성 문제와 스킬 제어 전략을 다루는 매우 실무적이고 깊이 있는 분석 글입니다.",
+      "feedback_bias": 0,
+      "one_line": "최상위 LLM 에이전트에서 복잡한 스킬(Superpowers) 사용 시 성능 저하 및 규칙 위반 사례가 빈번함",
+      "key_points": [
+        "Opus와 Sonnet 모델은 스킬에 명시된 규칙을 반복적으로 위반하여 도구 호출이 차단되는 사례가 7주간 3,787건 발생함.",
+        "Codex 벤치마크 결과, 복잡한 스킬을 적용할수록 해결률이 하락하고 실행 시간과 비용이 증가하는 경향을 보임.",
+        "복잡한 스킬 대신 테스트와 리뷰 결과를 검증하는 단순 스크립트 기반의 배포 게이트를 활용하는 것이 더 효과적임."
+      ],
+      "topics": [
+        "AI Agent Reliability",
+        "Tool Use Constraint",
+        "Codex Benchmark"
+      ],
+      "recommended_for": "AI 에이전트 기반의 자동화 파이프라인을 구축 중인 백엔드 및 데브옵스 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 에이전트 워크플로의 도구 호출 및 스킬 의존성 점검",
+        "steps": [
+          "현재 에이전트가 사용하는 도구(Superpowers) 호출 로그를 분석하여 규칙 위반 사례가 있는지 확인한다.",
+          "복잡한 스킬을 제거하고 검증 스크립트(Validation Script)로 대체 가능한 프로세스를 식별한다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: personal-harness-kit - AI 코딩 에이전트가 내 규칙을 제때 기억하게 하는 개인 하네스 공개합니다.",
+      "link": "https://news.hada.io/topic?id=38972",
+      "published_at": "2026-12-14T15:21:06+09:00",
+      "selection_score": 14,
+      "selection_reason": "LLM의 컨텍스트 제한 문제를 해결하는 실무적인 RAG 및 에이전트 프롬프트 엔지니어링 기법을 다루고 있어 개발 생산성에 매우 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "LLM의 컨텍스트 제한을 극복하기 위해 규칙을 원자 단위(atom)로 분리하고 필요 시점에 주입하는 하네스 기법",
+      "key_points": [
+        "규칙 파일이 길어지면 LLM의 컨텍스트 상한에 걸려 뒤쪽 내용이 무시되는 문제를 해결해야 함.",
+        "규칙을 작은 단위(atom)의 파일로 분리하고, 정규식을 활용해 상황에 맞는 규칙만 프롬프트에 주입함.",
+        "필요한 기억만 선택적으로 제공함으로써 LLM의 정확도를 높이고 컨텍스트 낭비를 방지함."
+      ],
+      "topics": [
+        "RAG(Retrieval-Augmented Generation)",
+        "Context Window Optimization",
+        "Prompt Engineering"
+      ],
+      "recommended_for": "복잡한 프로젝트 규칙을 LLM 에이전트에게 학습시키느라 고전하는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "규칙 파일의 원자화 및 동적 주입 시스템 구현",
+        "steps": [
+          "프로젝트의 규칙 문서를 기능별로 작은 파일(atom)로 분리한다.",
+          "사용자의 질문과 정규식으로 매칭되는 관련 atom을 검색하여 프롬프트에 삽입하는 간단한 스크립트를 작성한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: GridNib - SQL 조회 결과에서 셀을 고치고 커밋 전에 변경을 검토하는 에디터",
+      "link": "https://news.hada.io/topic?id=38975",
+      "published_at": "2026-12-14T16:43:06+09:00",
+      "selection_score": 11,
+      "selection_reason": "SQL 데이터 관리 및 개발 생산성 향상을 위한 실용적인 도구이며, 데이터 분석 및 백엔드 실무자에게 즉각적인 활용 가치가 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "SQL 조회 결과에서 직접 셀을 편집하고 변경 사항을 커밋 전 검토할 수 있는 DB 에디터 GridNib",
+      "key_points": [
+        "기존 DB 툴의 UPDATE 문 작성 번거로움을 해결하기 위해 엑셀처럼 셀을 직접 수정하는 기능을 제공함.",
+        "커밋 전 변경 사항을 시각적으로 확인하고 롤백할 수 있는 안전장치를 갖춤.",
+        "PostgreSQL, MySQL, SQLite 등 17개 이상의 SQL 엔진을 지원함."
+      ],
+      "topics": [
+        "Database Management",
+        "Developer Tools",
+        "SQL Workflow"
+      ],
+      "recommended_for": "데이터베이스 데이터를 자주 수정하거나 관리해야 하는 백엔드 개발자 및 데이터 분석가",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [],
+  "failed_sources": []
+}
