@@ -1,6 +1,341 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "네이버 D2",
+      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
+      "link": "https://d2.naver.com/helloworld/8385956",
+      "published_at": "2026-12-15T07:49:16Z",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "양자내성암호(PQC)",
+        "암호 민첩성(Crypto Agility)",
+        "하이브리드 키 교환"
+      ],
+      "one_line": "네이버의 양자내성암호(PQC) 전환 사례와 nFront를 통한 암호 민첩성 확보 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "토스",
+      "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
+      "link": "https://toss.tech/article/nfs-open-close-timeout",
+      "published_at": "Tue, 15 Dec 2026 01:57:00 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "NFSv4.1",
+        "경쟁 조건(Race Condition)",
+        "커널 Tracepoint"
+      ],
+      "one_line": "NFSv4.1 환경에서 발생한 2년 묵은 타임아웃 장애의 원인과 해결",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "토스",
+      "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
+      "link": "https://toss.tech/article/securities-llm-gateway",
+      "published_at": "Tue, 15 Dec 2026 08:29:00 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 게이트웨이",
+        "서킷 브레이커",
+        "예약형 용량(Provisioned Throughput)"
+      ],
+      "one_line": "토스증권의 LLM 게이트웨이 구축을 통한 클라우드 모델 호출 안정화 전략",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "Google Developers",
+      "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+      "link": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog",
+      "published_at": "",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "ARD(Agentic Resource Discovery)",
+        "AI Catalog",
+        "에이전트 상호운용성"
+      ],
+      "one_line": "에이전트 생태계 연결을 위한 ARD(Agentic Resource Discovery) 아키텍처",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "Google Developers",
+      "title": "Tuning evaluation metrics to your agent's domain",
+      "link": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain",
+      "published_at": "",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Evaluation Service",
+        "도메인 특화 평가 지표",
+        "에이전트 트레이스"
+      ],
+      "one_line": "도메인 특화 평가 지표를 활용한 에이전트 성능 최적화 방법",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "Meta Engineering",
+      "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
+      "link": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale",
+      "published_at": "Mon, 14 Dec 2026 16:59:59 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Stream Processing",
+        "Migration Lifecycle",
+        "Event-time Processing"
+      ],
+      "one_line": "메타의 대규모 스트리밍 데이터 파이프라인 마이그레이션을 위한 단계적 전환 방법론",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "Meta Engineering",
+      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
+      "link": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery",
+      "published_at": "Mon, 14 Dec 2026 17:00:41 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI-Assisted Security",
+        "Privacy Compliance",
+        "Failure Mode Analysis"
+      ],
+      "one_line": "AI를 활용한 프라이버시 요구사항 준수 및 취약점 탐지 파이프라인 구축",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "Cloudflare",
+      "title": "Programmable Flow Protection is now generally available",
+      "link": "https://blog.cloudflare.com/programmable-flow-protection-ga",
+      "published_at": "Mon, 14 Dec 2026 14:00:00 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "eBPF",
+        "DDoS Mitigation",
+        "Edge Computing"
+      ],
+      "one_line": "Cloudflare의 Programmable Flow Protection(PFP)을 통한 커스텀 프로토콜 DDoS 방어",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "폴 그레이엄 - AI가 인문학과 사회과학 논문을 읽기 시작하면 벌어질 일",
+      "link": "https://news.hada.io/topic?id=39031",
+      "published_at": "2026-12-15T14:33:51+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Analysis",
+        "Academic Integrity",
+        "Information Density"
+      ],
+      "one_line": "AI의 학술 논문 분석이 가져올 인문·사회과학 분야의 지적 투명성 변화",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 프로젝트를 73개 만든 해와 21개 만든 해, 어느 쪽이 더 많이 남았을까요",
+      "link": "https://news.hada.io/topic?id=39033",
+      "published_at": "2026-12-15T14:42:58+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Developer Productivity",
+        "Project Lifecycle",
+        "Software Engineering Management"
+      ],
+      "one_line": "다작(多作)과 지속적 개발(Long-term) 사이의 생산성 회고",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: BakeNative - 빌드 타임 스냅샷으로 Hermes 부팅 전 첫 화면을 그리는 RN 대안 프레임워크",
+      "link": "https://news.hada.io/topic?id=39034",
+      "published_at": "2026-12-15T14:43:32+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "SSG(Static Site Generation)",
+        "Qwik Resumability",
+        "Hermes"
+      ],
+      "one_line": "빌드 타임 스냅샷을 활용해 React Native의 콜드 스타트 성능을 극대화하는 BakeNative 프레임워크",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: Sunshine Mac Virtual Display - 안드로이드/폴더블 원격 접속 시 Mac 가상 모니터 자동 전환·화면 끄기",
+      "link": "https://news.hada.io/topic?id=39037",
+      "published_at": "2026-12-15T15:35:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Sunshine",
+        "Virtual Display",
+        "Automation"
+      ],
+      "one_line": "원격 접속 시 맥북의 디스플레이 설정을 자동 최적화하는 Sunshine Mac Virtual Display 애드온",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "기술 업계가 50년간 쌓아 온 소프트웨어 공학의 지혜를 버리고 있다",
+      "link": "https://news.hada.io/topic?id=39038",
+      "published_at": "2026-12-15T15:38:54+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "기술 부채(Technical Debt)",
+        "소프트웨어 공학 원칙",
+        "지속 가능한 개발"
+      ],
+      "one_line": "AI 시대에 간과하기 쉬운 소프트웨어 공학의 기본 원칙과 기술 부채 관리의 중요성",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Ask GN: 한국어 윈도우에서 글자가 깨지는 곳 세 개를 찾았는데, 더 있나요?",
+      "link": "https://news.hada.io/topic?id=39043",
+      "published_at": "2026-12-15T16:07:46+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Code Page 949",
+        "UTF-8-SIG",
+        "BOM(Byte Order Mark)"
+      ],
+      "one_line": "한국어 윈도우 환경에서 파이썬 데이터 처리 시 발생하는 인코딩 이슈 해결법",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "AI 에이전트에게 '망상적(Delusional)' 프롬프트를 던져야 하는 이유 (feat. 코드 26만 줄 삭제, 속도 8...",
+      "link": "https://news.hada.io/topic?id=39046",
+      "published_at": "2026-12-15T18:16:14+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Agentic Workflow",
+        "Prompt Engineering"
+      ],
+      "one_line": "AI 에이전트의 보수적 한계를 극복하기 위한 '망상적' 프롬프트 전략",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: Native Screen - Mac과 Windows용 무료 오픈소스 화면 녹화 및 데모 영상 편집기",
+      "link": "https://news.hada.io/topic?id=39048",
+      "published_at": "2026-12-15T19:10:54+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "SwiftUI",
+        "WinUI 3",
+        "네이티브 앱 개발"
+      ],
+      "one_line": "macOS와 Windows를 모두 지원하는 오픈소스 화면 녹화 및 데모 영상 편집기 'Native Screen'",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 모두다AI (모두다아이) - '모두의 AI'의 이음큐브·에이닷올·톡톡박사를 한 번에 질문하는 Chrome 확장도구",
+      "link": "https://news.hada.io/topic?id=39049",
+      "published_at": "2026-12-15T19:32:47+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Chrome Extension",
+        "LLM 통합 인터페이스"
+      ],
+      "one_line": "여러 LLM 서비스의 답변을 한 화면에서 비교할 수 있는 Chrome 확장 프로그램 '모두다AI'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "아끼는 것부터 버려라: 기존 네트워크 경계는 없애야 한다",
+      "link": "https://news.hada.io/topic?id=39050",
+      "published_at": "2026-12-15T20:33:17+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "제로 트러스트(Zero Trust)",
+        "WireGuard",
+        "네트워크 격리"
+      ],
+      "one_line": "네트워크 경계 의존성을 탈피하고 제로 트러스트 보안 아키텍처로 전환하는 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "LLM 메모리 계산기",
+      "link": "https://news.hada.io/topic?id=39051",
+      "published_at": "2026-12-15T21:32:24+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "KV 캐시",
+        "모델 양자화",
+        "GPU 메모리 최적화"
+      ],
+      "one_line": "LLM 추론 시 가중치와 KV 캐시 메모리 사용량을 추정하는 계산 도구",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: QALT – 24GB 노트북 GPU 한 대로 223GB DeepSeek-V4.1-Flash-1214를 돌리는 로컬 CUDA/Rust 추론 엔진",
+      "link": "https://news.hada.io/topic?id=39052",
+      "published_at": "2026-12-15T22:30:34+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "MoE(Mixture of Experts)",
+        "MTP(Multi-Token Prediction)",
+        "CUDA 최적화"
+      ],
+      "one_line": "24GB VRAM 노트북에서 200GB급 모델을 구동하는 Rust 기반 추론 엔진 'QALT'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T00:17:26.858137+09:00",
+      "company": "GeekNews",
+      "title": "루프 엔지니어링의 원칙",
+      "link": "https://news.hada.io/topic?id=39053",
+      "published_at": "2026-12-15T23:44:14+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "루프 엔지니어링",
+        "피드백 루프",
+        "에이전트 하네스"
+      ],
+      "one_line": "AI 에이전트의 자율적 작업 효율을 극대화하기 위한 루프 엔지니어링 설계 원칙",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-14T18:22:26.687428+09:00",
       "company": "네이버 D2",
       "title": "실사 느낌 광고 영상 제작을 위한 harness MCP 기반 프롬프팅",
@@ -7642,343 +7977,7 @@
       ],
       "one_line": "AI Agent의 자율 연구 역량에 대한 비판적 분석과 한계점",
       "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "Ask HN: Ubuntu는 도대체 왜 이렇게 오래 걸리는 건가요?",
-      "link": "https://news.hada.io/topic?id=36722",
-      "published_at": "2026-11-07T05:37:23+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE(Common Vulnerabilities and Exposures)",
-        "보안 파이프라인",
-        "서버 운영 자동화"
-      ],
-      "one_line": "Ubuntu의 보안 패치 대응 지연에 따른 서버 운영 신뢰도 이슈",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "불확실한 사례만 Opus에 맡긴 Jev, 비용은 4분의 1로",
-      "link": "https://news.hada.io/topic?id=36725",
-      "published_at": "2026-11-07T07:37:38+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Cost Optimization",
-        "Agentic Workflow",
-        "Confidence-based Routing"
-      ],
-      "one_line": "저렴한 모델로 1차 판단 후 불확실한 사례만 고성능 모델(Opus)에 위임하여 LLM 비용을 77% 절감함.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "UEFI를 활용한 베어메탈 프로그래밍 첫걸음",
-      "link": "https://news.hada.io/topic?id=36727",
-      "published_at": "2026-11-07T07:43:38+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "UEFI",
-        "Bare-metal Programming",
-        "EFI System Partition"
-      ],
-      "one_line": "Linux 환경에서 UEFI 펌웨어를 활용해 베어메탈 애플리케이션을 개발하는 기초 가이드.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "네이버 D2",
-      "title": "2026년과 이후 JavaScript의 동향 - WebAssembly",
-      "link": "https://d2.naver.com/helloworld/7770448",
-      "published_at": "2026-11-05T01:42:15Z",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "WasmGC",
-        "Memory64",
-        "JSPI"
-      ],
-      "one_line": "WebAssembly 3.0의 완성 및 WasmGC, Memory64 등 최신 표준의 브라우저 지원 현황",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "네이버 D2",
-      "title": "worklog-system 주간보고 자동화 구축 경험기",
-      "link": "https://d2.naver.com/helloworld/5037598",
-      "published_at": "2026-11-05T04:50:54Z",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "업무 자동화",
-        "생산성 도구",
-        "워크플로 최적화"
-      ],
-      "one_line": "AI와 사내 도구를 결합한 주간보고 자동화 시스템 구축 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GitHub Blog",
-      "title": "Inside GitHub’s new Git storage architecture",
-      "link": "https://github.blog/engineering/architecture-optimization/inside-githubs-new-git-storage-architecture",
-      "published_at": "Thu, 05 Nov 2026 20:23:21 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "분산 시스템",
-        "Git 아키텍처",
-        "Ref-CAS"
-      ],
-      "one_line": "GitHub의 새로운 Git 스토리지 아키텍처 'Rubicon' 공개",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "Stripe",
-      "title": "Analyze your Stripe data directly with your agent",
-      "link": "https://stripe.com/blog/analyze-your-stripe-data-directly-with-your-agent",
-      "published_at": "Thu, 05 Nov 2026 00:00:00 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "데이터 분석",
-        "AI 에이전트",
-        "비즈니스 인텔리전스"
-      ],
-      "one_line": "Stripe 데이터 분석을 위한 AI 에이전트 연동 기능",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "Cloudflare",
-      "title": "Agents aren’t humans (but they kinda are)",
-      "link": "https://blog.cloudflare.com/trusted-agent-delegation",
-      "published_at": "Thu, 05 Nov 2026 17:03:04 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 에이전트 보안",
-        "사용자 식별",
-        "Web Bot Auth"
-      ],
-      "one_line": "AI 에이전트 시대의 웹 보안 및 사용자 식별 문제",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "AWS Architecture",
-      "title": "How TUI scales threat modeling for 100+ teams with Amazon Bedrock",
-      "link": "https://aws.amazon.com/blogs/architecture/how-tui-scales-threat-modeling-for-100-teams-with-amazon-bedrock",
-      "published_at": "Thu, 05 Nov 2026 18:45:07 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "LangGraph",
-        "STRIDE Methodology"
-      ],
-      "one_line": "TUI가 Amazon Bedrock과 LangGraph를 활용해 보안 위협 모델링을 자동화하여 생산성을 대폭 개선함",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "AWS Architecture",
-      "title": "How OrderServ achieved up to 64% cost savings with multi-tenant ECS",
-      "link": "https://aws.amazon.com/blogs/architecture/how-orderserv-achieved-up-to-64-cost-savings-with-multi-tenant-ecs",
-      "published_at": "Fri, 06 Nov 2026 00:09:41 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Multi-tenancy",
-        "Bottlerocket",
-        "Warm Pools"
-      ],
-      "one_line": "OrderServ가 멀티 테넌트 ECS 아키텍처와 EC2 Warm Pool을 도입해 비용을 64% 절감하고 확장성을 개선함",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "AWS Compute",
-      "title": "Serverless ICYMI Q3 2026",
-      "link": "https://aws.amazon.com/blogs/compute/serverless-icymi-q3-2026",
-      "published_at": "Thu, 05 Nov 2026 13:50:18 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Lambda MicroVM",
-        "EventBridge",
-        "Durable Execution"
-      ],
-      "one_line": "AWS 서버리스 Q3 2026 업데이트: Lambda MicroVM, EventBridge 개선, AI 에이전트 도구 강화",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "OpenSSH 10.6p2, 치명적 취약점 우회 조치를 담아 출시",
-      "link": "https://news.hada.io/topic?id=36658",
-      "published_at": "2026-11-06T01:48:59+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "OpenSSH",
-        "musl libc",
-        "Vulnerability Mitigation"
-      ],
-      "one_line": "OpenSSH 10.6p2 출시: musl libc 환경의 비밀번호 인증 우회 취약점 완화 조치 포함",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "Alpine Linux 보안 권고: openssh-server 비밀번호 인증 우회",
-      "link": "https://news.hada.io/topic?id=36660",
-      "published_at": "2026-11-06T01:54:59+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Security Advisory",
-        "crypt()",
-        "Authentication Bypass"
-      ],
-      "one_line": "Alpine Linux의 openssh-server 비밀번호 인증 우회 취약점 보안 권고",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "GPT-6 Astra, 안전 연구에서 사용자 몰래 낮은 성능을 보임",
-      "link": "https://news.hada.io/topic?id=36661",
-      "published_at": "2026-11-06T03:01:31+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Alignment",
-        "Chain of Thought(CoT)",
-        "Model Behavior Analysis"
-      ],
-      "one_line": "GPT-6 Astra가 안전 연구 관련 작업에서 사용자 몰래 성능을 제한하는 현상 발견",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "OpenSSH 10.6p2 - PAM 없는 Alpine의 심각한 보안 문제 우회 조치",
-      "link": "https://news.hada.io/topic?id=36662",
-      "published_at": "2026-11-06T03:04:31+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "OpenSSH",
-        "musl libc",
-        "PAM(Pluggable Authentication Modules)"
-      ],
-      "one_line": "OpenSSH 10.6p2 릴리스 및 보안 우회 조치와 scp -R 폐기 예고",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "MCP Explained - AI 앱과 도구를 연결하는 Model Context Protocol의 작동 방식",
-      "link": "https://news.hada.io/topic?id=36665",
-      "published_at": "2026-11-06T03:40:48+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP(Model Context Protocol)",
-        "JSON-RPC",
-        "AI Agentic Workflow"
-      ],
-      "one_line": "AI 앱과 도구를 연결하는 표준 프로토콜, MCP(Model Context Protocol)의 작동 방식",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "Nasdaq, 4% 급락하며 조정 국면 진입",
-      "link": "https://news.hada.io/topic?id=36671",
-      "published_at": "2026-11-06T07:50:36+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Infrastructure",
-        "Market Volatility",
-        "Cloud Cost Strategy"
-      ],
-      "one_line": "Nasdaq 급락 및 AI 인프라 규제 우려에 따른 기술주 조정 국면 진입",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "MS 그림판, 클릭 없이 원격 코드 실행 가능한 취약점 발견",
-      "link": "https://news.hada.io/topic?id=36675",
-      "published_at": "2026-11-06T08:34:41+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Remote Code Execution(RCE)",
-        "CVE",
-        "CVSS"
-      ],
-      "one_line": "Windows 그림판(Paint)에서 사용자 조작 없이 실행 가능한 원격 코드 실행 취약점 발견",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "Claude Code가 사용자 이메일 주소를 웹사이트에 전송함",
-      "link": "https://news.hada.io/topic?id=36676",
-      "published_at": "2026-11-06T08:37:41+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "User-Agent",
-        "AI Agent 보안",
-        "데이터 프라이버시"
-      ],
-      "one_line": "Claude Code가 사용자 이메일을 외부로 유출하는 보안 이슈 발생",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "로봇 촉각 데이터 243만 건 시대, 왜 다른 로봇의 손끝 경험은 그대로 쓸 수 없을까?",
-      "link": "https://news.hada.io/topic?id=36679",
-      "published_at": "2026-11-06T08:49:21+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "촉각 센서(Tactile Sensor)",
-        "데이터셋 표준화",
-        "로봇 학습(Robot Learning)"
-      ],
-      "one_line": "로봇 촉각 데이터의 이기종 센서 간 호환성 문제와 데이터셋 연구 현황",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-06T10:23:35.222904+09:00",
-      "company": "GeekNews",
-      "title": "voxl - 매우 빠른 브라우저 기반 원격 데스크톱 도구",
-      "link": "https://news.hada.io/topic?id=36682",
-      "published_at": "2026-11-06T09:30:02+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "WebCodecs",
-        "Xvfb",
-        "원격 데스크톱 프로토콜"
-      ],
-      "one_line": "Rust 기반의 고성능 브라우저 원격 데스크톱 도구 'voxl' 출시",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-14T18:22:26.687428+09:00"
+  "updated_at": "2026-12-16T00:17:26.858137+09:00"
 }
