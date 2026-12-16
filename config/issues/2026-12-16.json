@@ -2,203 +2,201 @@
   "schema_version": 1,
   "issue_number": 84,
   "issue_date": "2026-12-16",
-  "generated_at": "2026-12-16T00:17:26.143136+09:00",
+  "generated_at": "2026-12-16T18:29:22.726725+09:00",
   "profile_name": "default",
-  "editorial": "[오늘의 기술 키워드]\n\n루프 엔지니어링, MoE(Mixture of Experts), LLM 게이트웨이, 에이전트 하네스, 추론 엔진 최적화\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 자율성을 실무 수준으로 끌어올리기 위해 시스템 아키텍처와 루프 엔지니어링의 정교한 설계가 요구되는 시점입니다.\n\n[오늘 왜 중요한가]\n\n단순한 LLM 호출을 넘어 에이전트가 복잡한 작업을 자율적으로 수행하는 단계로 진입하면서, 성능 최적화와 신뢰성 확보가 핵심 과제가 되었습니다. 오늘 소개된 기술들은 리소스 제약을 극복하고 에이전트의 작업 루프를 안정적으로 운영하기 위한 실무적인 가이드라인을 제시합니다.\n\n[왜 이 글들을 골랐나]\n\n• 20번: 24GB VRAM 환경에서 200GB급 모델을 구동하는 기술은 로컬 AI 인프라의 한계를 돌파하는 매우 높은 수준의 최적화 사례입니다.\n• 21번: AI 에이전트의 자율적 작업이 실패하지 않도록 제어하는 루프 엔지니어링 원칙은 에이전트 서비스 운영의 필수 지침입니다.\n• 3번: LLM 게이트웨이를 통한 중앙 집중식 관리와 장애 대응 전략은 대규모 AI 서비스를 운영하는 엔지니어에게 즉각적인 아키텍처 해답을 줍니다.\n\n[오늘 공부해볼 것]\n\n• 루프 엔지니어링과 에이전트 하네스: 에이전트가 반복 작업을 수행할 때 발생하는 오류를 방지하고 신뢰성을 높이는 구조적 설계를 이해하기 위함입니다.\n• MTP(Multi-Token Prediction)와 추론 최적화: 제한된 GPU 자원에서 모델의 추론 속도와 효율을 극대화하는 최신 기법을 학습하기 위함입니다.\n• LLM 게이트웨이의 서킷 브레이커 패턴: 모델 호출 실패 시 시스템 전체의 안정성을 유지하기 위한 폴백 및 타임아웃 전략을 익히기 위함입니다.",
+  "editorial": "[오늘의 기술 키워드]\n\nMCP(Model Context Protocol), Observability, AI Agent, LLM 워크플로 최적화\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 실무 도입이 가속화됨에 따라, 서비스 연동 표준(MCP)과 운영 가시성(Observability) 확보가 기술적 핵심 과제로 부상하고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 LLM 프로토타이핑 단계를 넘어, AI 에이전트가 실제 금융 서비스나 복잡한 시스템과 상호작용하는 단계로 진입하고 있습니다. 이제 개발자는 에이전트의 동작을 제어하고, 보안을 유지하며, 운영 중 발생하는 병목을 관측할 수 있는 아키텍처 설계 능력을 갖춰야 합니다.\n\n[왜 이 글들을 골랐나]\n\n• 19번: 금융 서비스와 AI 에이전트를 연결하는 MCP 표준의 실무 적용 사례를 통해 에이전트 생태계의 표준화 방향을 확인할 수 있습니다.\n• 6번: Envoy 프록시를 활용해 애플리케이션 수정 없이 LLM 요청을 관측하는 아키텍처는 운영 효율성과 데이터 가시성 확보의 모범 사례입니다.\n• 12번: 화면 녹화와 음성 데이터를 AI가 이해 가능한 맥락으로 자동 변환하는 도구는 에이전트 기반 개발 생산성을 극대화할 수 있는 실용적인 접근입니다.\n\n[오늘 공부해볼 것]\n\n• MCP(Model Context Protocol) 서버 구현: AI 에이전트가 내부 API와 안전하게 통신하는 표준 규격을 이해하고 간단한 서버를 구축해 봅니다.\n• LLM Observability 아키텍처: 프록시 기반의 로깅이나 OpenTelemetry를 활용해 LLM 호출의 페이로드와 응답을 추적하는 방법을 학습합니다.\n• AI 에이전트 샌드박싱: 넷플릭스 사례처럼 에이전트의 리소스 접근을 제한하고 보안을 강화하는 격리 환경 구성 전략을 검토합니다.",
   "stats": {
-    "candidate_count": 32,
+    "candidate_count": 28,
     "detailed_count": 21,
     "brief_count": 2,
-    "excluded_count": 9,
+    "excluded_count": 5,
     "unresolved_count": 0
   },
   "top_stories": [
     {
       "company": "GeekNews",
-      "title": "Show GN: QALT – 24GB 노트북 GPU 한 대로 223GB DeepSeek-V4.1-Flash-1214를 돌리는 로컬 CUDA/Rust 추론 엔진",
-      "link": "https://news.hada.io/topic?id=39052",
-      "published_at": "2026-12-15T22:30:34+09:00",
+      "title": "브라질 Nubank, AI 에이전트용 MCP 서버 제공 예정",
+      "link": "https://news.hada.io/topic?id=39095",
+      "published_at": "2026-12-16T12:32:52+09:00",
       "selection_score": 15,
-      "selection_reason": "초대형 모델을 로컬에서 구동하는 고난도 최적화 기술을 다루며, AI 에이전트 환경 구축에 있어 매우 중요한 기술적 성과입니다.",
+      "selection_reason": "MCP 표준을 활용한 실제 금융 서비스 연동 사례로, 에이전트 워크플로 구현의 실무적 가치가 매우 높습니다.",
       "feedback_bias": 0,
-      "one_line": "24GB VRAM 노트북에서 200GB급 모델을 구동하는 Rust 기반 추론 엔진 'QALT'",
+      "one_line": "브라질 Nubank가 MCP 표준을 도입하여 AI 에이전트가 금융 정보를 조회하고 결제를 요청할 수 있는 환경 구축",
       "key_points": [
-        "초대형 MoE 모델을 로컬 환경에서 구동하기 위해 설계된 독립적인 CUDA/Rust 추론 엔진입니다.",
-        "MTP(Multi-Token Prediction) 드래프트 헤드를 활용하여 제한된 VRAM 환경에서도 효율적인 추론을 지원합니다.",
-        "개인용 노트북(RTX 5090 Laptop) 환경에서 223GB 모델을 실사용 가능한 수준으로 구동하는 성능을 입증했습니다."
+        "MCP(Model Context Protocol)를 통해 ChatGPT, Claude 등 AI 에이전트와 금융 서비스를 직접 연동함.",
+        "AI는 결제 요청을 준비할 뿐, 최종 승인은 반드시 Nubank 앱에서 사용자가 직접 수행하는 보안 구조를 채택함.",
+        "초기에는 온라인 쇼핑몰 Pix 결제에 한정하여 기능을 제공함."
       ],
       "topics": [
-        "MoE(Mixture of Experts)",
-        "MTP(Multi-Token Prediction)",
-        "CUDA 최적화"
+        "MCP (Model Context Protocol)",
+        "Agentic Workflow",
+        "Secure Integration"
       ],
-      "recommended_for": "로컬 환경에서 초대형 AI 모델을 구동하고 싶은 AI 연구원 및 개발자",
+      "recommended_for": "에이전트 워크플로와 외부 서비스 연동 표준에 관심 있는 백엔드 개발자",
       "actionability": 4,
       "action": {
-        "type": "experiment",
-        "title": "QALT를 활용한 로컬 대형 모델 추론 테스트",
+        "type": "adoption_review",
+        "title": "MCP 서버 구축을 위한 기술 검토",
         "steps": [
-          "GitHub에서 QALT 저장소를 클론하고 빌드 환경을 설정합니다.",
-          "제공된 가이드를 따라 지원되는 대형 모델을 로컬에 다운로드합니다.",
-          "노트북 환경에서 추론 속도와 메모리 점유율을 측정합니다."
+          "MCP 공식 문서에서 서버 구현 가이드를 확인함",
+          "현재 운영 중인 내부 API 중 에이전트가 활용할 수 있는 조회 기능 리스트업",
+          "MCP 서버를 통해 로컬 에이전트와 내부 API를 연결하는 PoC 계획 수립"
         ],
         "effort": "1~2시간"
       },
       "editorial_rank": 1
     },
     {
-      "company": "GeekNews",
-      "title": "루프 엔지니어링의 원칙",
-      "link": "https://news.hada.io/topic?id=39053",
-      "published_at": "2026-12-15T23:44:14+09:00",
+      "company": "Netflix TechBlog",
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "link": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a",
+      "published_at": "Tue, 15 Dec 2026 18:05:43 GMT",
       "selection_score": 15,
-      "selection_reason": "AI Agent와 Agentic Workflow를 실무에 적용하기 위한 구체적인 엔지니어링 원칙과 하네스 구축 방법을 다루고 있어 개발 생산성 향상에 매우 유용합니다.",
+      "selection_reason": "GenAI 요청에 대한 관측 가능성(Observability) 확보는 AI Agent 및 LLM 서비스 운영의 핵심 과제로 실무적 가치가 매우 큽니다.",
       "feedback_bias": 0,
-      "one_line": "AI 에이전트의 자율적 작업 효율을 극대화하기 위한 루프 엔지니어링 설계 원칙",
+      "one_line": "Netflix의 GenAI 요청 관측을 위한 프록시 기반 데이터 수집 아키텍처",
       "key_points": [
-        "AI 에이전트가 자율적으로 작업을 반복할 때 측정 가능한 목표와 허용 가능한 회귀 범위를 사전에 명확히 정의해야 한다.",
-        "각 루프는 하나의 목적만을 수행하도록 설계하고, 리뷰 대기열 관리 등을 통해 시스템 과부하를 방지해야 한다.",
-        "배포 후 실제 사용량과 버그 데이터를 즉시 피드백 루프에 반영하여 변경 사항이 누적되는 것을 방지해야 한다."
+        "Envoy 프록시의 외부 처리 필터를 활용해 애플리케이션 수정 없이 GenAI 요청과 응답을 중앙에서 수집함.",
+        "서버 부하를 최소화하기 위해 페이로드 처리와 데이터 정규화 작업을 별도의 로깅 클러스터로 분리함.",
+        "스트리밍 응답을 하나의 분석 가능한 레코드(OpenTelemetry 규격)로 재조합하여 데이터 품질을 확보함."
       ],
       "topics": [
-        "루프 엔지니어링",
-        "피드백 루프",
-        "에이전트 하네스"
+        "Observability",
+        "Service Mesh",
+        "OpenTelemetry"
       ],
-      "recommended_for": "AI Agent를 활용한 자동화 워크플로를 구축하거나 에이전트의 신뢰성을 높이고 싶은 백엔드 및 AI 엔지니어",
+      "recommended_for": "LLM 기반 서비스의 운영 효율성과 데이터 가시성을 고민하는 백엔드 엔지니어",
       "actionability": 4,
       "action": {
-        "type": "adoption_review",
-        "title": "현재 운영 중인 AI 에이전트 워크플로의 루프 설계 검토",
+        "type": "experiment",
+        "title": "Envoy 외부 처리 필터를 이용한 LLM 요청 로깅 프로토타입 구현",
         "steps": [
-          "현재 에이전트가 수행하는 작업 중 루프 구조를 가진 프로세스를 식별한다.",
-          "각 루프별로 측정 가능한 성공 지표(Metric)와 허용 가능한 회귀 범위를 정의한다.",
-          "에이전트의 지침과 도구 설정을 제품 코드 저장소 내 하네스로 통합할 수 있는지 검토한다."
+          "Envoy의 external_processing 필터 설정을 확인하고 gRPC 기반의 간단한 로깅 프로세서 서버를 구축한다.",
+          "LLM API 호출 시 헤더와 바디 데이터를 로깅 프로세서로 전달하여 데이터가 정상적으로 캡처되는지 확인한다."
         ],
         "effort": "1~2시간"
       },
       "editorial_rank": 2
     },
     {
-      "company": "토스",
-      "title": "폭발하는 수요를 감당하는 토스증권 LLM 게이트웨이 구축기",
-      "link": "https://toss.tech/article/securities-llm-gateway",
-      "published_at": "Tue, 15 Dec 2026 08:29:00 GMT",
-      "selection_score": 14,
-      "selection_reason": "LLM 게이트웨이 구축과 장애 대응 전략은 AI 에이전트 및 LLM 서비스를 운영하는 실무자에게 필수적인 아키텍처 지침입니다.",
+      "company": "GeekNews",
+      "title": "Clipy - 버그를 화면 녹화로 보여주면 AI 코딩 에이전트가 이해하는 도구",
+      "link": "https://news.hada.io/topic?id=39079",
+      "published_at": "2026-12-16T09:30:02+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트, MCP, 업무 자동화 등 사용자의 핵심 관심사를 모두 관통하는 매우 실용적인 도구입니다.",
       "feedback_bias": 0,
-      "one_line": "토스증권의 LLM 게이트웨이 구축을 통한 클라우드 모델 호출 안정화 전략",
+      "one_line": "버그 재현 과정을 AI 에이전트가 이해하도록 변환하는 도구 Clipy",
       "key_points": [
-        "모든 LLM 호출을 게이트웨이로 단일화하여 보안 검사, 비용 집계, 가드레일을 중앙 집중식으로 관리함.",
-        "실패를 원인별로 세분화하여 모델 쪽, 게이트웨이 쪽, 클라이언트 쪽 문제를 구분하고 우선순위를 정함.",
-        "오류 없이 느려지는 요청을 잡기 위해 시도별 타임아웃을 설정하고 서킷 브레이커를 최적화함."
+        "화면 녹화와 음성 설명을 AI가 분석 가능한 데이터(텍스트, 스크린샷 등)로 자동 변환함.",
+        "로컬에서 음성 전사와 주요 장면을 추출하며, MCP 서버를 통해 다양한 AI 클라이언트와 연동됨.",
+        "생성된 공유 링크를 Claude Code나 Cursor 등에 전달하여 즉각적인 버그 분석 및 수정 요청이 가능함."
       ],
       "topics": [
-        "LLM 게이트웨이",
-        "서킷 브레이커",
-        "예약형 용량(Provisioned Throughput)"
+        "AI 에이전트",
+        "MCP(Model Context Protocol)",
+        "음성 인식(Speech-to-Text)"
       ],
-      "recommended_for": "LLM 기반 서비스를 운영하며 모델 호출 안정성과 비용 관리를 고민하는 엔지니어",
+      "recommended_for": "AI 에이전트를 활용해 개발 생산성을 높이고 싶은 개발자",
       "actionability": 5,
       "action": {
-        "type": "experiment",
-        "title": "LLM 호출 실패 원인 분류 및 시도별 타임아웃 적용",
+        "type": "adoption_review",
+        "title": "Clipy를 활용한 버그 리포팅 워크플로 도입",
         "steps": [
-          "현재 LLM 호출 로그를 원인별(모델/게이트웨이/클라이언트)로 분류하는 대시보드 구성",
-          "응답 없는 요청을 방지하기 위해 모델 호출 시 시도별 타임아웃(Timeout) 설정",
-          "일부 배포 실패 시 자동으로 다른 리전으로 폴백하는 로직 테스트"
+          "Clipy를 설치하고 로컬 환경에서 버그 재현 과정을 녹화함.",
+          "생성된 데이터를 Cursor나 Claude Code에 전달하여 버그 원인 분석을 요청함."
         ],
-        "effort": "1~2시간"
+        "effort": "30~60분"
       },
       "editorial_rank": 3
     }
   ],
   "more_detailed": [
     {
-      "company": "네이버 D2",
-      "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
-      "link": "https://d2.naver.com/helloworld/8385956",
-      "published_at": "2026-12-15T07:49:16Z",
-      "selection_score": 13,
-      "selection_reason": "양자내성암호 전환은 보안 인프라의 핵심 변화이며, 네이버의 대규모 서비스 적용 사례는 백엔드 아키텍처 설계에 큰 통찰을 줍니다.",
+      "company": "토스",
+      "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+      "link": "https://toss.tech/article/webrtc-video-verification",
+      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
+      "selection_score": 15,
+      "selection_reason": "은행 망이라는 특수 환경에서 WebRTC를 활용한 영상 인증 시스템 구축 경험은 백엔드 아키텍처 및 보안 설계 측면에서 매우 실무적인 가치가 높습니다.",
       "feedback_bias": 0,
-      "one_line": "네이버의 양자내성암호(PQC) 전환 사례와 nFront를 통한 암호 민첩성 확보 전략",
+      "one_line": "은행 망 환경에서 WebRTC를 활용한 안정적인 영상 인증 시스템 '헬프밋' 구축 사례",
       "key_points": [
-        "네이버는 nFront 플랫폼을 통해 서비스 코드 수정 없이 HTTPS 연결에 양자내성암호(X25519MLKEM768)를 적용함.",
-        "양자컴퓨터의 위협(Q-day)과 HNDL 공격에 대비해 하이브리드 암호 방식을 도입하여 보안성을 강화함.",
-        "운영 환경 적용 결과, 신규 연결 지연 1ms 미만 및 장애 0건으로 성능과 안정성을 모두 확보함."
+        "보안이 엄격한 은행 망 내에서 WebRTC를 활용해 고객 영상 인증 시스템을 직접 구축하고 운영함.",
+        "SFU(Selective Forwarding Unit) 미디어 서버를 도입하여 서버 측 녹화 기능을 구현하고, 구간별 보안 검토를 거쳐 서비스 구간과 내부망에 적절히 배치함.",
+        "녹화 실패 시 즉시 재시도 정책, 상태 관리 단순화, 종료 유예 배포 등을 통해 운영 안정성을 확보함."
       ],
       "topics": [
-        "양자내성암호(PQC)",
-        "암호 민첩성(Crypto Agility)",
-        "하이브리드 키 교환"
+        "WebRTC",
+        "SFU(Selective Forwarding Unit)",
+        "TURN(Traversal Using Relays around NAT)"
       ],
-      "recommended_for": "대규모 서비스의 보안 인프라를 설계하거나 암호화 전환을 고민하는 백엔드 개발자",
+      "recommended_for": "폐쇄망 환경에서 실시간 영상 통신이나 미디어 스트리밍 서비스를 구축해야 하는 백엔드 및 인프라 엔지니어",
       "actionability": 4,
       "action": {
         "type": "adoption_review",
-        "title": "현재 서비스의 암호화 라이브러리 및 TLS 설정 점검",
+        "title": "WebRTC 서비스의 구간별 보안 및 네트워크 구성 검토",
         "steps": [
-          "현재 사용 중인 TLS 버전과 키 교환 알고리즘 확인",
-          "OpenSSL 등 사용 중인 라이브러리가 PQC 표준(ML-KEM 등)을 지원하는지 조사",
-          "nFront와 같은 통합 게이트웨이 구조를 통해 암호 알고리즘 교체 가능성 검토"
+          "현재 운영 중인 서비스의 네트워크 구간(외부, 서비스, 내부)을 도식화하고 보안 정책과 충돌하는 지점 확인",
+          "미디어 서버(SFU) 도입 시 내부망과 외부망 간의 방화벽 정책 및 TURN 서버 배치 전략 수립",
+          "녹화 실패 시의 비즈니스 연속성 정책(재시도, 알림, 차단)을 정의하고 시스템에 반영"
         ],
         "effort": "1~2시간"
       }
     },
     {
       "company": "토스",
-      "title": "같은 파일을 몇 ms 차이로 열고 닫았을 뿐인데: 2년 묵은 NFS 타임아웃 추적기",
-      "link": "https://toss.tech/article/nfs-open-close-timeout",
-      "published_at": "Tue, 15 Dec 2026 01:57:00 GMT",
-      "selection_score": 14,
-      "selection_reason": "NFS 타임아웃과 같은 저수준 경쟁 조건 추적기는 서버 개발자에게 매우 실무적이고 가치 있는 트러블슈팅 사례입니다.",
+      "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+      "link": "https://toss.tech/article/securities-ml-platform",
+      "published_at": "Wed, 16 Dec 2026 05:07:00 GMT",
+      "selection_score": 15,
+      "selection_reason": "사내 ML 플랫폼 구축을 통해 GPU 자원 관리와 개발 생산성 문제를 해결한 사례로, 데이터 분석 및 인프라 운영 관점에서 매우 유익합니다.",
       "feedback_bias": 0,
-      "one_line": "NFSv4.1 환경에서 발생한 2년 묵은 타임아웃 장애의 원인과 해결",
+      "one_line": "사용자 자율성을 보장하면서도 안전장치를 갖춘 토스증권의 MLHub 구축기",
       "key_points": [
-        "같은 파일을 ms 단위로 열고 닫는 패턴에서 커널의 열림 상태와 NAS의 상태가 엇갈리는 경쟁 조건이 발생함.",
-        "NAS가 낡은 CLOSE 요청을 거절하지 않고, 커널이 5초 대기 시간을 매번 리셋하는 버그가 겹쳐 수십 초 멈춤이 발생함.",
-        "경로별 락(Lock)을 도입하여 동일 파일에 대한 OPEN/CLOSE 요청을 직렬화함으로써 문제를 해결함."
+        "Kubeflow를 기반으로 사용자별 격리 환경(Profile)을 제공하여 플랫폼 엔지니어의 개입 없이도 모델 배포가 가능하도록 함.",
+        "기본값 프리셋, 사전 검증, 소유자 추적, 조건부 GPU 회수 등 3가지 안전장치를 통해 자원 낭비와 설정 실수를 방지함.",
+        "사용자 직접 배포 비율을 높여 플랫폼팀의 운영 부담을 줄이고, 실제 GPU 사용률을 획기적으로 개선함."
       ],
       "topics": [
-        "NFSv4.1",
-        "경쟁 조건(Race Condition)",
-        "커널 Tracepoint"
+        "Kubeflow",
+        "KServe",
+        "GPU 가상화 및 자원 관리"
       ],
-      "recommended_for": "분산 파일 시스템을 사용하며 간헐적인 성능 저하를 겪고 있는 서버 개발자",
+      "recommended_for": "사내 ML 플랫폼을 구축하거나 GPU 자원 효율화 및 개발 생산성 향상을 고민하는 플랫폼 엔지니어",
       "actionability": 5,
       "action": {
-        "type": "code_improvement",
-        "title": "동시성 이슈가 의심되는 파일 I/O 구간에 경로별 락 적용",
+        "type": "experiment",
+        "title": "ML 워크플로의 리소스 사용 패턴 분석 및 자동 회수 정책 실험",
         "steps": [
-          "APM 및 로그를 통해 파일 I/O에서 발생하는 지연 구간 식별",
-          "ReentrantLock 배열을 활용하여 동일 경로에 대한 접근을 직렬화하는 로직 구현",
-          "부하 테스트를 통해 락 도입 전후의 지연 시간 변화 측정"
+          "현재 사용 중인 GPU/CPU 리소스의 할당량 대비 실제 사용률을 모니터링하여 유휴 자원 식별",
+          "사용자에게 알림을 보내는 방식부터 시작하여, 일정 기간 미사용 시 자동으로 리소스를 중지(Stop)하는 정책 수립",
+          "사용자가 직접 리소스 상태를 확인하고 연장할 수 있는 대시보드 인터페이스 마련"
         ],
         "effort": "1~2시간"
       }
     },
     {
       "company": "Google Developers",
-      "title": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
-      "link": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog",
+      "title": "Google AI Studio: Publish more, see your data, track usage",
+      "link": "https://developers.googleblog.com/publish-more-apps-google-ai-studio",
       "published_at": "",
-      "selection_score": 12,
-      "selection_reason": "AI 에이전트 간의 상호운용성과 리소스 발견(ARD)은 에이전트 생태계의 미래를 보여주는 중요한 기술적 흐름입니다.",
+      "selection_score": 15,
+      "selection_reason": "Google AI Studio의 업데이트는 LLM 기반 애플리케이션 개발 및 배포 워크플로에 직접적인 영향을 주는 중요한 도구 변화입니다.",
       "feedback_bias": 0,
-      "one_line": "에이전트 생태계 연결을 위한 ARD(Agentic Resource Discovery) 아키텍처",
+      "one_line": "Google AI Studio 업데이트: 앱 배포 확대, 데이터 뷰어 및 트래픽 분석 기능 추가",
       "key_points": [
-        "MIT, Cisco, Google이 협력하여 기업용 AI 카탈로그와 에이전트를 연결하는 아키텍처를 발표함.",
-        "ARD(Agentic Resource Discovery)를 통해 에이전트 간 리소스 발견 및 상호운용성을 확보함.",
-        "검증 가능한 거버넌스를 통해 엔터프라이즈 환경에서의 안전한 에이전트 연동을 지향함."
+        "최대 10개의 앱을 무료로 배포할 수 있는 기능이 추가됨.",
+        "내장된 Firestore 데이터베이스 뷰어를 통해 실시간 데이터를 직접 확인하고 수정할 수 있음.",
+        "배포된 앱의 트래픽을 자동으로 모니터링할 수 있는 분석 도구가 제공됨."
       ],
       "topics": [
-        "ARD(Agentic Resource Discovery)",
-        "AI Catalog",
-        "에이전트 상호운용성"
+        "Google AI Studio",
+        "Firestore",
+        "LLM 애플리케이션 배포"
       ],
-      "recommended_for": "AI 에이전트 아키텍처와 에이전트 간 통신 표준에 관심 있는 개발자",
-      "actionability": 2,
+      "recommended_for": "Google AI Studio를 활용해 LLM 기반 프로토타입을 빠르게 개발하고 배포하려는 개발자",
+      "actionability": 3,
       "action": {
         "type": "none",
         "title": "",
@@ -207,149 +205,25 @@
       }
     },
     {
-      "company": "Google Developers",
-      "title": "Tuning evaluation metrics to your agent's domain",
-      "link": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain",
-      "published_at": "",
+      "company": "Apple Developer",
+      "title": "Get ready with the latest beta releases",
+      "link": "https://developer.apple.com/news/get-ready-with-latest-beta-27-4",
+      "published_at": "Tue, 15 Dec 2026 10:00:13 PST",
       "selection_score": 13,
-      "selection_reason": "에이전트 도메인에 맞춘 평가 지표 튜닝은 에이전트 워크플로의 성능 개선과 신뢰성 확보를 위해 반드시 필요한 실무 기술입니다.",
+      "selection_reason": "애플 OS 베타 릴리스 소식으로, 모바일 앱 개발자에게는 중요하나 일반적인 백엔드/AI 개발자에게는 우선순위가 낮습니다.",
       "feedback_bias": 0,
-      "one_line": "도메인 특화 평가 지표를 활용한 에이전트 성능 최적화 방법",
+      "one_line": "Apple OS 베타 릴리스(27.4) 배포 및 Xcode 테스트 권장",
       "key_points": [
-        "기본 AutoRater 외에 도메인 규칙에 맞춘 평가 지표 튜닝이 에이전트 성능 향상에 필수적임.",
-        "Gemini 플랫폼 Evaluation Service를 활용하여 결정론적 트레이스 체크 및 다단계 판단 구현 가능.",
-        "사람의 라벨링 데이터와 비교하여 평가 지표를 보정하고 리소스를 등록하는 과정이 포함됨."
+        "iOS, iPadOS, macOS 등 주요 Apple OS의 27.4 베타 버전이 공개됨.",
+        "최신 SDK를 활용하기 위해 최신 Xcode 버전에서의 빌드 및 테스트가 필요함.",
+        "앱이 베타 환경에서 정상적으로 동작하는지 확인하고 피드백을 제출할 것을 권장함."
       ],
       "topics": [
-        "Evaluation Service",
-        "도메인 특화 평가 지표",
-        "에이전트 트레이스"
+        "Apple SDK",
+        "Beta Testing",
+        "Xcode"
       ],
-      "recommended_for": "에이전트 워크플로의 품질을 정량적으로 평가하고 개선하려는 AI 엔지니어",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "Meta Engineering",
-      "title": "From Batch to Streaming: Reusing a Migration Methodology at Meta Scale",
-      "link": "https://engineering.fb.com/2026/12/14/data-infrastructure/from-batch-to-streaming-reusing-a-migration-methodology-at-meta-scale",
-      "published_at": "Mon, 14 Dec 2026 16:59:59 +0000",
-      "selection_score": 11,
-      "selection_reason": "대규모 데이터 파이프라인 마이그레이션 방법론은 복잡한 백엔드 시스템을 운영하는 엔지니어에게 실질적인 가이드를 제공합니다.",
-      "feedback_bias": 0,
-      "one_line": "메타의 대규모 스트리밍 데이터 파이프라인 마이그레이션을 위한 단계적 전환 방법론",
-      "key_points": [
-        "기존 배치 처리 마이그레이션 방법론을 스트리밍 파이프라인에 맞게 조정하여 무중단 전환을 달성함.",
-        "Shadow, Reverse Shadow, Cleanup의 3단계 라이프사이클을 통해 안전한 롤백 경로를 확보함.",
-        "이벤트 발생 시간(Event time)을 기준으로 파이프라인 간의 데이터 소유권을 분리하여 데이터 유실 없는 전환을 구현함."
-      ],
-      "topics": [
-        "Stream Processing",
-        "Migration Lifecycle",
-        "Event-time Processing"
-      ],
-      "recommended_for": "대규모 데이터 파이프라인을 운영하거나 무중단 시스템 마이그레이션을 계획 중인 백엔드 엔지니어",
-      "actionability": 4,
-      "action": {
-        "type": "adoption_review",
-        "title": "현재 운영 중인 파이프라인의 마이그레이션 단계 설계",
-        "steps": [
-          "현재 파이프라인의 상태(State) 저장 방식과 마이그레이션 시 발생할 수 있는 데이터 불일치 지점 식별",
-          "Shadow 모드 도입을 위한 데이터 비교 로직(이벤트 시간 기준) 설계",
-          "전환 실패 시 즉시 롤백 가능한 'Reverse Shadow' 전략 수립"
-        ],
-        "effort": "1~2시간"
-      }
-    },
-    {
-      "company": "Meta Engineering",
-      "title": "Exploring AI-Assisted Privacy Vulnerability Discovery",
-      "link": "https://engineering.fb.com/2026/12/14/security/exploring-ai-assisted-privacy-vulnerability-discovery",
-      "published_at": "Mon, 14 Dec 2026 17:00:41 +0000",
-      "selection_score": 14,
-      "selection_reason": "AI를 활용한 보안 및 프라이버시 취약점 탐지는 최신 개발 생산성 도구와 자동화 워크플로의 핵심 트렌드입니다.",
-      "feedback_bias": 0,
-      "one_line": "AI를 활용한 프라이버시 요구사항 준수 및 취약점 탐지 파이프라인 구축",
-      "key_points": [
-        "프라이버시 요구사항을 테스트 가능한 엔지니어링 언어로 변환하여 코드베이스와 대조함.",
-        "AI 에이전트를 활용해 코드 내 잠재적 실패 모드(Failure Modes)를 탐색하고 검증함.",
-        "독립적인 '회의적 에이전트(Skeptic Agent)'를 통해 오탐(False Positive)을 필터링하여 정확도를 높임."
-      ],
-      "topics": [
-        "AI-Assisted Security",
-        "Privacy Compliance",
-        "Failure Mode Analysis"
-      ],
-      "recommended_for": "보안 및 프라이버시 자동화 테스트 도입을 고민하는 개발자 및 보안 엔지니어",
-      "actionability": 4,
-      "action": {
-        "type": "experiment",
-        "title": "특정 프라이버시 요구사항에 대한 AI 기반 코드 분석 실험",
-        "steps": [
-          "데이터 삭제 정책 등 구체적인 프라이버시 요구사항을 테스트 가능한 체크리스트로 정의",
-          "LLM을 사용하여 해당 정책이 코드베이스 내에서 어떻게 구현되었는지 분석하는 프롬프트 작성",
-          "탐지된 잠재적 취약점을 수동 검증하여 AI의 오탐률 확인"
-        ],
-        "effort": "1~2시간"
-      }
-    },
-    {
-      "company": "Cloudflare",
-      "title": "Programmable Flow Protection is now generally available",
-      "link": "https://blog.cloudflare.com/programmable-flow-protection-ga",
-      "published_at": "Mon, 14 Dec 2026 14:00:00 GMT",
-      "selection_score": 12,
-      "selection_reason": "클라우드 인프라 및 네트워크 보안 영역에서 커스텀 프로토콜을 다루는 실무자에게 매우 유용한 기술적 업데이트입니다.",
-      "feedback_bias": 0,
-      "one_line": "Cloudflare의 Programmable Flow Protection(PFP)을 통한 커스텀 프로토콜 DDoS 방어",
-      "key_points": [
-        "eBPF 기반의 C 코드를 네트워크 엣지에서 실행하여 커스텀 UDP 프로토콜의 패킷을 실시간으로 검증함.",
-        "pfp-verifier를 통해 업로드된 코드가 안전한지 정적으로 검증하고 런타임 격리를 보장함.",
-        "PCAP 디버그 엔드포인트를 통해 실제 트래픽 데이터로 방어 로직을 사전에 테스트할 수 있음."
-      ],
-      "topics": [
-        "eBPF",
-        "DDoS Mitigation",
-        "Edge Computing"
-      ],
-      "recommended_for": "게임, 미디어 스트리밍 등 커스텀 UDP 프로토콜을 사용하는 백엔드 및 네트워크 엔지니어",
-      "actionability": 4,
-      "action": {
-        "type": "experiment",
-        "title": "pfp-tools를 활용한 커스텀 프로토콜 필터링 로직 작성",
-        "steps": [
-          "pfp-tools 저장소를 클론하고 예제 C 코드를 분석",
-          "자사 서비스의 프로토콜 구조에 맞는 패킷 검증 로직(헤더 확인 등) 작성",
-          "pfp-verifier를 사용하여 로직의 안전성 및 컴파일 검증 수행"
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "폴 그레이엄 - AI가 인문학과 사회과학 논문을 읽기 시작하면 벌어질 일",
-      "link": "https://news.hada.io/topic?id=39031",
-      "published_at": "2026-12-15T14:33:51+09:00",
-      "selection_score": 11,
-      "selection_reason": "AI가 학술적 텍스트를 분석하고 검증하는 시대의 변화를 통찰하는 글로, AI 활용의 미래를 고민하는 개발자에게 시사점이 큽니다.",
-      "feedback_bias": 0,
-      "one_line": "AI의 학술 논문 분석이 가져올 인문·사회과학 분야의 지적 투명성 변화",
-      "key_points": [
-        "AI가 난해한 논문의 내용을 분석하여 실질적인 정보가 없는 '상투적 문구'를 걸러낼 수 있게 됨.",
-        "지금까지 학술적 권위로 보호받던 논문들이 AI의 디컴파일 수준 분석에 직면할 것임.",
-        "논문의 복잡성이 더 이상 지적 깊이를 보장하지 않는 시대가 도래함."
-      ],
-      "topics": [
-        "AI Analysis",
-        "Academic Integrity",
-        "Information Density"
-      ],
-      "recommended_for": "AI의 분석 능력을 활용해 방대한 기술 문서나 논문을 효율적으로 검증하고 싶은 개발자",
+      "recommended_for": "Apple 플랫폼용 모바일 앱을 개발하는 개발자",
       "actionability": 2,
       "action": {
         "type": "none",
@@ -359,202 +233,114 @@
       }
     },
     {
-      "company": "GeekNews",
-      "title": "Show GN: 프로젝트를 73개 만든 해와 21개 만든 해, 어느 쪽이 더 많이 남았을까요",
-      "link": "https://news.hada.io/topic?id=39033",
-      "published_at": "2026-12-15T14:42:58+09:00",
-      "selection_score": 11,
-      "selection_reason": "개발 생산성과 프로젝트 관리 방식에 대한 실질적인 회고로, 개인 개발자나 실무자에게 큰 인사이트를 줍니다.",
+      "company": "GitHub Blog",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 +0000",
+      "selection_score": 15,
+      "selection_reason": "AI Agent의 에너지 효율과 비용 절감에 대한 분석은 최신 LLM 워크플로 최적화 측면에서 매우 중요한 인사이트를 제공합니다.",
       "feedback_bias": 0,
-      "one_line": "다작(多作)과 지속적 개발(Long-term) 사이의 생산성 회고",
+      "one_line": "GitHub Copilot Fusion을 통한 AI 에이전트의 에너지 효율 및 비용 최적화 분석",
       "key_points": [
-        "단기 실험 위주의 다작은 빠른 학습을 돕지만, 프로젝트의 지속적인 성장은 제한적일 수 있음.",
-        "소수의 프로젝트를 깊게 키우는 방식이 장기적인 개발 생산성과 결과물 축적에 유리할 수 있음.",
-        "개발자의 성향과 목표에 따라 프로젝트 관리 전략(실험 vs 성장)을 다르게 가져가야 함."
-      ],
-      "topics": [
-        "Developer Productivity",
-        "Project Lifecycle",
-        "Software Engineering Management"
-      ],
-      "recommended_for": "개인 프로젝트를 운영하며 생산성 향상을 고민하는 개발자",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "Show GN: BakeNative - 빌드 타임 스냅샷으로 Hermes 부팅 전 첫 화면을 그리는 RN 대안 프레임워크",
-      "link": "https://news.hada.io/topic?id=39034",
-      "published_at": "2026-12-15T14:43:32+09:00",
-      "selection_score": 14,
-      "selection_reason": "성능 개선(콜드 스타트)과 아키텍처 최적화(SSG+Qwik 방식)를 다루는 매우 수준 높은 기술적 시도로 실무 가치가 매우 높습니다.",
-      "feedback_bias": 0,
-      "one_line": "빌드 타임 스냅샷을 활용해 React Native의 콜드 스타트 성능을 극대화하는 BakeNative 프레임워크",
-      "key_points": [
-        "웹의 SSG와 Qwik의 Resumability 개념을 차용하여 네이티브 UI를 빌드 시점에 스냅샷으로 생성함.",
-        "Hermes 엔진이 구동되기 전 네이티브 뷰를 즉시 렌더링하여 초기 입력 데드존과 로딩 속도를 획기적으로 개선함.",
-        "픽셀 좌표가 아닌 구조와 CSS를 저장하는 방식으로 다양한 해상도와 다크 모드 등에 자동 대응함."
-      ],
-      "topics": [
-        "SSG(Static Site Generation)",
-        "Qwik Resumability",
-        "Hermes"
-      ],
-      "recommended_for": "React Native 앱의 초기 구동 속도와 성능 최적화에 고민이 많은 모바일 개발자",
-      "actionability": 4,
-      "action": {
-        "type": "adoption_review",
-        "title": "BakeNative의 네이티브 SSG 방식이 현재 프로젝트의 초기 로딩 성능 개선에 적합한지 검토",
-        "steps": [
-          "BakeNative 공식 문서에서 지원하는 플랫폼과 현재 프로젝트의 기술 스택 호환성 확인",
-          "기존 앱의 콜드 스타트 지연 구간을 프로파일링하여 BakeNative 적용 시 기대 성능 향상 폭 산출"
-        ],
-        "effort": "30~60분"
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "Show GN: Sunshine Mac Virtual Display - 안드로이드/폴더블 원격 접속 시 Mac 가상 모니터 자동 전환·화면 끄기",
-      "link": "https://news.hada.io/topic?id=39037",
-      "published_at": "2026-12-15T15:35:56+09:00",
-      "selection_score": 12,
-      "selection_reason": "원격 접속 및 자동화 워크플로를 개선하는 실용적인 도구로, 개발 생산성 향상 측면에서 매우 가치가 높습니다.",
-      "feedback_bias": 0,
-      "one_line": "원격 접속 시 맥북의 디스플레이 설정을 자동 최적화하는 Sunshine Mac Virtual Display 애드온",
-      "key_points": [
-        "원격 접속 시 발생하는 해상도 불일치와 검은 여백 문제를 가상 디스플레이 전환으로 해결함.",
-        "Sunshine 본체 수정 없이 연결 및 종료 이벤트에 맞춰 화면 전환과 잠금 기능을 자동화함.",
-        "모바일 기기(폴더블 등)에서 원격 데스크톱 사용 시의 사용자 경험을 크게 개선함."
-      ],
-      "topics": [
-        "Sunshine",
-        "Virtual Display",
-        "Automation"
-      ],
-      "recommended_for": "원격 근무 환경에서 맥북을 자주 원격 제어하는 개발자",
-      "actionability": 3,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "기술 업계가 50년간 쌓아 온 소프트웨어 공학의 지혜를 버리고 있다",
-      "link": "https://news.hada.io/topic?id=39038",
-      "published_at": "2026-12-15T15:38:54+09:00",
-      "selection_score": 12,
-      "selection_reason": "AI 에이전트 도입기에서 간과하기 쉬운 소프트웨어 공학적 원칙과 기술 부채 문제를 다루어 실무자에게 깊은 통찰을 제공합니다.",
-      "feedback_bias": 0,
-      "one_line": "AI 시대에 간과하기 쉬운 소프트웨어 공학의 기본 원칙과 기술 부채 관리의 중요성",
-      "key_points": [
-        "LLM으로 코드 작성 비용이 낮아졌으나, 오히려 저품질 코드가 양산되는 기술 부채 문제가 심화됨.",
-        "자동화된 코드 리뷰와 에이전트 군단에 의존하기보다 사람이 시스템의 방향성을 책임지는 것이 필수적임.",
-        "지속 가능한 개발을 위해 속도보다 코드의 질을 중시하는 전통적인 공학 원칙으로 회귀해야 함."
-      ],
-      "topics": [
-        "기술 부채(Technical Debt)",
-        "소프트웨어 공학 원칙",
-        "지속 가능한 개발"
-      ],
-      "recommended_for": "AI 도구를 활용한 개발 생산성 향상과 코드 품질 유지 사이에서 고민하는 팀 리드 및 개발자",
-      "actionability": 2,
-      "action": {
-        "type": "none",
-        "title": "",
-        "steps": [],
-        "effort": ""
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "Ask GN: 한국어 윈도우에서 글자가 깨지는 곳 세 개를 찾았는데, 더 있나요?",
-      "link": "https://news.hada.io/topic?id=39043",
-      "published_at": "2026-12-15T16:07:46+09:00",
-      "selection_score": 11,
-      "selection_reason": "파이썬 개발 시 흔히 겪는 인코딩 이슈를 구체적으로 다루고 있어 실무적인 문제 해결에 즉각적인 도움이 됩니다.",
-      "feedback_bias": 0,
-      "one_line": "한국어 윈도우 환경에서 파이썬 데이터 처리 시 발생하는 인코딩 이슈 해결법",
-      "key_points": [
-        "윈도우 코드페이지 949 환경에서 UTF-8 CSV 파일을 읽을 때 인코딩 불일치로 글자가 깨지는 현상이 발생함.",
-        "파이썬의 csv 모듈 사용 시 utf-8-sig 인코딩을 활용하여 BOM 문제를 방지할 수 있음.",
-        "기본 입출력 인코딩 설정이 시스템 환경에 따라 달라질 수 있음을 인지해야 함."
-      ],
-      "topics": [
-        "Code Page 949",
-        "UTF-8-SIG",
-        "BOM(Byte Order Mark)"
-      ],
-      "recommended_for": "파이썬으로 데이터 분석이나 파일 입출력 자동화를 수행하는 개발자",
-      "actionability": 4,
-      "action": {
-        "type": "code_improvement",
-        "title": "파이썬 파일 입출력 코드의 인코딩 명시적 처리 적용",
-        "steps": [
-          "현재 프로젝트 내 csv 파일 읽기/쓰기 코드에서 인코딩 옵션이 누락된 곳 확인",
-          "utf-8-sig 인코딩을 적용하여 윈도우 환경에서의 호환성 테스트 수행"
-        ],
-        "effort": "15~30분"
-      }
-    },
-    {
-      "company": "GeekNews",
-      "title": "AI 에이전트에게 '망상적(Delusional)' 프롬프트를 던져야 하는 이유 (feat. 코드 26만 줄 삭제, 속도 8...",
-      "link": "https://news.hada.io/topic?id=39046",
-      "published_at": "2026-12-15T18:16:14+09:00",
-      "selection_score": 14,
-      "selection_reason": "AI 에이전트와 Agentic Workflow를 활용한 생산성 극대화 전략을 다루고 있어 사용자의 핵심 관심사와 매우 일치합니다.",
-      "feedback_bias": 0,
-      "one_line": "AI 에이전트의 보수적 한계를 극복하기 위한 '망상적' 프롬프트 전략",
-      "key_points": [
-        "LLM은 학습 데이터의 영향으로 대규모 리팩토링이나 극단적 최적화를 피하려는 경향이 있음.",
-        "에이전트에게 '대담하게' 혹은 '바다를 끓여라'와 같은 도전적인 목표를 부여하여 탐색적 시도를 유도해야 함.",
-        "자율적인 검증 루프가 갖춰진 환경에서는 과감한 목표 설정이 오히려 더 나은 성능 개선 결과를 가져옴."
+        "Copilot Fusion은 작업에 따라 적절한 모델을 선택하고 오케스트레이션하여 기존 대비 에너지 사용량을 41% 절감함.",
+        "캐싱된 토큰 활용과 효율적인 모델 라우팅을 통해 토큰 사용량을 56% 줄이면서도 높은 성능을 유지함.",
+        "에이전트 워크플로에서 모델 선택 전략이 비용과 에너지 효율에 미치는 영향이 큼을 입증함."
       ],
       "topics": [
         "AI Agent",
-        "Agentic Workflow",
-        "Prompt Engineering"
+        "Model Routing",
+        "LLM 에너지 효율"
       ],
-      "recommended_for": "AI 에이전트를 활용해 코드 리팩토링이나 성능 최적화를 시도하는 개발자",
-      "actionability": 5,
+      "recommended_for": "AI 에이전트 워크플로를 설계하거나 LLM 호출 비용 및 에너지 효율 최적화에 관심 있는 개발자",
+      "actionability": 4,
       "action": {
-        "type": "experiment",
-        "title": "AI 에이전트에게 도전적인 최적화 목표 프롬프트 적용",
+        "type": "study",
+        "title": "AI 에이전트 워크플로의 모델 라우팅 전략 학습 및 적용",
         "steps": [
-          "현재 성능 개선이 필요한 모듈을 선정하고 기존 프롬프트와 비교할 '망상적' 프롬프트 작성",
-          "에이전트가 제안한 코드의 성능을 벤치마크하여 보수적 프롬프트 대비 개선율 측정"
+          "현재 사용 중인 LLM 호출 패턴에서 캐싱 가능한 입력 토큰과 고성능 모델이 필요한 작업 분리",
+          "작업 난이도에 따라 모델을 선택하는 'Cascade' 패턴(효율적 모델 초안 작성 -> 고성능 모델 검토)을 워크플로에 적용",
+          "모델 호출 시 비용과 성능의 균형을 맞추기 위한 라우팅 로직 구현"
         ],
         "effort": "30~60분"
       }
     },
     {
-      "company": "GeekNews",
-      "title": "Show GN: Native Screen - Mac과 Windows용 무료 오픈소스 화면 녹화 및 데모 영상 편집기",
-      "link": "https://news.hada.io/topic?id=39048",
-      "published_at": "2026-12-15T19:10:54+09:00",
-      "selection_score": 11,
-      "selection_reason": "네이티브 개발 도구의 오픈소스 사례로서 개발 생산성 향상과 도구 제작 측면에서 참고할 가치가 높습니다.",
+      "company": "Netflix TechBlog",
+      "title": "Isolating, observing and controlling AI agents",
+      "link": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "published_at": "Tue, 15 Dec 2026 18:05:53 GMT",
+      "selection_score": 15,
+      "selection_reason": "AI Agent의 보안과 샌드박싱은 Agentic Workflow 도입 시 가장 중요한 아키텍처적 고민이며, 넷플릭스의 사례는 업계 표준이 될 가치가 있습니다.",
       "feedback_bias": 0,
-      "one_line": "macOS와 Windows를 모두 지원하는 오픈소스 화면 녹화 및 데모 영상 편집기 'Native Screen'",
+      "one_line": "Netflix의 AI Agent 보안을 위한 샌드박싱 및 정책 관리 전략",
       "key_points": [
-        "SwiftUI와 WinUI 3를 사용하여 macOS와 Windows에서 네이티브 성능으로 동작하는 화면 녹화 도구입니다.",
-        "자동 줌, 부드러운 커서 이동, 모션 블러 등 데모 영상 제작에 최적화된 기능을 제공합니다.",
-        "가입 절차 없이 GitHub 등을 통해 즉시 설치하여 사용할 수 있는 무료 대안입니다."
+        "bubblewrap과 seatbelt를 활용해 기존 런타임 환경을 유지하면서도 Agent의 리소스 접근을 제한하는 샌드박스 계층을 구축함.",
+        "개별 팀의 정책 설정 부담을 줄이기 위해 플랫폼 차원에서 중앙 집중식 관측 및 정책 제어를 수행함.",
+        "Deny-by-default 정책의 생산성 저하 문제를 해결하기 위해 'Zone' 기반의 권한 에스컬레이션 방식을 도입함."
       ],
       "topics": [
-        "SwiftUI",
-        "WinUI 3",
-        "네이티브 앱 개발"
+        "Agentic Workflow",
+        "Sandboxing",
+        "Least Privilege"
       ],
-      "recommended_for": "개발 데모 영상을 자주 제작하며 Windows와 Mac 환경을 모두 사용하는 개발자",
+      "recommended_for": "AI Agent를 사내 시스템에 도입하려는 보안 및 인프라 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "사내 AI Agent 실행 환경의 샌드박스 적용 가능성 검토",
+        "steps": [
+          "현재 운영 중인 Agent의 실행 환경(VM, Pod, 로컬)을 파악하고 bubblewrap을 활용한 격리 가능성을 테스트한다.",
+          "중앙 집중식 로깅을 통해 Agent의 네트워크 및 파일 시스템 접근 패턴을 분석하여 정책 초안을 설계한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Stripe",
+      "title": "Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027",
+      "link": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027",
+      "published_at": "Tue, 15 Dec 2026 00:00:00 +0000",
+      "selection_score": 13,
+      "selection_reason": "비영리 단체를 위한 기능 업데이트로, 일반적인 IT 실무자나 개발자에게는 관련성이 다소 낮습니다.",
+      "feedback_bias": 0,
+      "one_line": "Stripe의 비영리 단체 지원 기능 업데이트",
+      "key_points": [
+        "Giving Tuesday 기간 동안 350만 명 이상의 기부자가 Stripe를 통해 기부함.",
+        "비영리 단체가 Agentic 기부 방식을 수용하고 글로벌 자금 분배를 원활하게 할 수 있는 신규 기능을 추가함.",
+        "비영리 단체의 영향력을 확장하기 위한 인프라 지원을 강화함."
+      ],
+      "topics": [
+        "Payment Infrastructure",
+        "Nonprofit Tech"
+      ],
+      "recommended_for": "결제 시스템을 활용한 비영리 서비스 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "ChatGPT, Chat과 Work를 통합하고 Codex와 사용량 한도 공유",
+      "link": "https://news.hada.io/topic?id=39073",
+      "published_at": "2026-12-16T08:20:34+09:00",
+      "selection_score": 15,
+      "selection_reason": "ChatGPT와 Codex의 통합 및 사용량 정책 변화는 AI 도구 활용 및 개발 생산성에 직접적인 영향을 미치는 중요한 소식입니다.",
+      "feedback_bias": 0,
+      "one_line": "ChatGPT와 Codex의 통합 및 사용량 정책 변경",
+      "key_points": [
+        "Chat과 Work 탭이 통합되어 하나의 대화 흐름에서 질문과 프로젝트 작업을 모두 처리할 수 있게 됨.",
+        "ChatGPT와 Codex가 사용량 한도를 공유하며, 한도 소진 시에도 Instant 텍스트 채팅은 무제한 이용 가능함.",
+        "복잡한 작업 시 추론 수준을 자동으로 조절하며, Medium 이상 설정 시 클라우드 파일 편집 및 웹 브라우징을 지원함."
+      ],
+      "topics": [
+        "LLM Inference",
+        "Developer Productivity"
+      ],
+      "recommended_for": "ChatGPT를 업무 자동화 및 코딩 보조 도구로 활용하는 개발자",
       "actionability": 3,
       "action": {
         "type": "none",
@@ -565,95 +351,296 @@
     },
     {
       "company": "GeekNews",
-      "title": "Show GN: 모두다AI (모두다아이) - '모두의 AI'의 이음큐브·에이닷올·톡톡박사를 한 번에 질문하는 Chrome 확장도구",
-      "link": "https://news.hada.io/topic?id=39049",
-      "published_at": "2026-12-15T19:32:47+09:00",
-      "selection_score": 11,
-      "selection_reason": "여러 LLM 서비스를 통합 활용하는 실용적인 도구이며, 오픈소스 코드를 통해 개발 워크플로를 학습할 수 있습니다.",
+      "title": "CVS가 사용을 의무화한 처방전 앱, 이용자 건강 정보로 AI를 학습시키고 광고 판매",
+      "link": "https://news.hada.io/topic?id=39074",
+      "published_at": "2026-12-16T08:23:35+09:00",
+      "selection_score": 12,
+      "selection_reason": "의료 데이터의 AI 학습 및 개인정보 이슈에 관한 소식으로, 보안/윤리적 측면에서는 의미가 있으나 기술적 실무와는 거리가 있습니다.",
       "feedback_bias": 0,
-      "one_line": "여러 LLM 서비스의 답변을 한 화면에서 비교할 수 있는 Chrome 확장 프로그램 '모두다AI'",
+      "one_line": "의료 앱의 개인정보 활용 및 AI 학습 이슈",
       "key_points": [
-        "KT 이음큐브, SKT 에이닷올, 카카오 톡톡박사에 동일한 질문을 동시에 보내 답변을 비교합니다.",
-        "별도의 API 키나 가입 없이 기존 로그인 상태를 활용하여 즉시 사용 가능합니다.",
-        "오픈소스 프로젝트로 제공되어 Chrome 개발자 모드를 통해 직접 설치할 수 있습니다."
+        "Health100 서비스가 이용자의 의료 기록을 AI 학습 및 타깃 광고에 활용할 수 있도록 함.",
+        "이용자가 동의할 경우 민감한 건강 정보가 마케팅 목적으로 사용될 수 있는 구조임.",
+        "의료 데이터의 보안과 개인정보 보호에 대한 윤리적 논란이 제기됨."
       ],
       "topics": [
-        "Chrome Extension",
-        "LLM 통합 인터페이스"
+        "Data Privacy",
+        "AI Ethics",
+        "PHR(Personal Health Record)"
       ],
-      "recommended_for": "다양한 국내 LLM 서비스의 답변 품질을 실시간으로 비교하고 싶은 개발자",
-      "actionability": 4,
+      "recommended_for": "의료 데이터 처리 및 AI 윤리에 관심 있는 개발자",
+      "actionability": 2,
       "action": {
-        "type": "experiment",
-        "title": "모두다AI를 설치하여 LLM 답변 비교 워크플로 구축하기",
-        "steps": [
-          "GitHub에서 소스 코드를 다운로드하고 압축을 풉니다.",
-          "Chrome 확장 프로그램 페이지에서 개발자 모드를 활성화합니다.",
-          "압축을 푼 폴더를 로드하여 설치하고 각 서비스에 로그인하여 테스트합니다."
-        ],
-        "effort": "15~30분"
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
       }
     },
     {
       "company": "GeekNews",
-      "title": "아끼는 것부터 버려라: 기존 네트워크 경계는 없애야 한다",
-      "link": "https://news.hada.io/topic?id=39050",
-      "published_at": "2026-12-15T20:33:17+09:00",
-      "selection_score": 11,
-      "selection_reason": "제로 트러스트 보안 아키텍처로의 전환은 현대 백엔드 및 서버 운영에서 매우 중요한 변화입니다.",
+      "title": "Fibmalloc, 새롭게 등장한 가장 빠른 범용 메모리 할당기",
+      "link": "https://news.hada.io/topic?id=39076",
+      "published_at": "2026-12-16T08:38:05+09:00",
+      "selection_score": 13,
+      "selection_reason": "성능 개선과 백엔드 아키텍처 최적화에 직접적인 도움을 줄 수 있는 고성능 메모리 할당기 정보입니다.",
       "feedback_bias": 0,
-      "one_line": "네트워크 경계 의존성을 탈피하고 제로 트러스트 보안 아키텍처로 전환하는 전략",
+      "one_line": "C++23 기반의 고성능 메모리 할당기 Fibmalloc 소개",
       "key_points": [
-        "기존의 네트워크 경계 보안을 지양하고, 외부 노출 서비스와 VPN 포털을 최소화해야 합니다.",
-        "고객용 서비스는 사내망과 완전히 분리된 인프라에 구축하여 내부 자산 접근을 원천 차단합니다.",
-        "VLAN 대신 검증된 사용자 신원 기반의 접근 제어를 도입하고, 필요 시 WireGuard 기반 VPN을 활용합니다."
+        "Fibmalloc은 메모리 수요 예측이 가능한 서버 및 연산 워커를 위한 저지연 메모리 할당기임.",
+        "작은 객체는 워커별 캐시를 사용하고, 페이지 단위 할당에는 피보나치 버디 할당기를 적용함.",
+        "사전 프로비저닝 기능을 통해 실행 중 페이지 폴트 부담을 줄여 성능을 최적화함."
       ],
       "topics": [
-        "제로 트러스트(Zero Trust)",
-        "WireGuard",
-        "네트워크 격리"
+        "메모리 할당기(Memory Allocator)",
+        "피보나치 버디 할당기(Fibonacci Buddy Allocator)",
+        "사전 프로비저닝(Pre-provisioning)"
       ],
-      "recommended_for": "백엔드 인프라 보안을 강화하고 네트워크 아키텍처를 현대화하려는 엔지니어",
+      "recommended_for": "C++ 기반의 고성능 서버나 연산 워커를 개발하는 백엔드 엔지니어",
       "actionability": 4,
       "action": {
-        "type": "adoption_review",
-        "title": "현재 인프라의 네트워크 경계 및 VPN 구성 검토",
+        "type": "experiment",
+        "title": "기존 프로젝트의 메모리 할당 성능 벤치마크 수행",
         "steps": [
-          "현재 외부로 노출된 서비스와 VPN 포털의 목록을 작성합니다.",
-          "사내망과 고객 서비스망이 논리적/물리적으로 분리되어 있는지 확인합니다.",
-          "WireGuard 도입을 통한 VPN 단순화 가능성을 검토합니다."
+          "현재 프로젝트에서 사용하는 메모리 할당기(jemalloc 등)의 성능 지표를 측정함.",
+          "Fibmalloc을 프로젝트에 통합하여 동일한 워크로드에서 메모리 할당 지연 시간을 비교함."
         ],
         "effort": "1~2시간"
       }
     },
     {
       "company": "GeekNews",
-      "title": "LLM 메모리 계산기",
-      "link": "https://news.hada.io/topic?id=39051",
-      "published_at": "2026-12-15T21:32:24+09:00",
+      "title": "메이커의 시간표, 에이전트의 시간표 - AI로 코딩은 빨라졌는데 왜 더 바빠졌을까?",
+      "link": "https://news.hada.io/topic?id=39082",
+      "published_at": "2026-12-16T09:41:01+09:00",
       "selection_score": 13,
-      "selection_reason": "LLM 추론 시 비용 절감과 성능 개선을 위해 필수적인 메모리 계산 도구로 실무 활용도가 매우 높습니다.",
+      "selection_reason": "AI 에이전트 도입으로 인한 개발 워크플로의 변화를 분석한 글로, 생산성 측면에서 매우 중요한 통찰을 제공합니다.",
       "feedback_bias": 0,
-      "one_line": "LLM 추론 시 가중치와 KV 캐시 메모리 사용량을 추정하는 계산 도구",
+      "one_line": "AI 에이전트 도입으로 인한 개발자의 '에이전트 시간표' 현상 분석",
       "key_points": [
-        "모델 가중치와 컨텍스트 길이에 따른 KV 캐시 메모리 요구량을 계산하여 GPU 자원 할당을 최적화합니다.",
-        "KV 캐시는 컨텍스트 길이와 배치 크기에 따라 선형적으로 증가하므로 주의 깊은 관리가 필요합니다.",
-        "가중치 양자화(예: 4비트)를 통해 메모리 점유를 줄이고 더 큰 모델을 구동할 수 있는 가능성을 제시합니다."
+        "AI 에이전트의 개입이 잦아지면서 개발자의 업무가 잘게 쪼개지는 '에이전트의 시간표'가 등장함.",
+        "동시 진행 중인 PR 개수가 급증했으나, 실제로는 작성자의 후속 작업을 기다리는 대기 시간이 가장 길었음.",
+        "코드 생성 속도는 빨라졌지만, 병합 및 검토 단계의 병목 현상으로 인해 생산성 저하가 발생할 수 있음."
       ],
       "topics": [
-        "KV 캐시",
-        "모델 양자화",
-        "GPU 메모리 최적화"
+        "메이커의 시간표",
+        "에이전트의 시간표",
+        "개발 생산성 병목"
       ],
-      "recommended_for": "LLM을 로컬이나 서버에 배포할 때 GPU 메모리 효율을 극대화하려는 AI 엔지니어",
+      "recommended_for": "AI 도구를 적극적으로 도입 중인 팀의 리드 개발자 및 엔지니어링 매니저",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 시대의 보안 전략 - 취약점을 하나씩 고치는 것보다 유형 자체를 없애는 게 더 쉬워졌다",
+      "link": "https://news.hada.io/topic?id=39083",
+      "published_at": "2026-12-16T09:50:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI를 활용한 보안 전략과 자동화된 취약점 대응은 실무 엔지니어에게 매우 가치 있는 방법론입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI를 활용한 보안 전략: 취약점 수정에서 유형 제거로의 전환",
+      "key_points": [
+        "개별 취약점을 패치하는 것보다 AI를 활용해 특정 취약점 유형 자체를 설계에서 제거하는 것이 효율적임.",
+        "취약점 탐지, 분류, 티켓 생성, 수정안 작성을 자동화하여 엔지니어가 근본 해결책에 집중하게 함.",
+        "공격자보다 방어자가 시스템 전반의 코드와 인프라에 더 깊은 접근 권한을 가진다는 점을 활용함."
+      ],
+      "topics": [
+        "보안 자동화",
+        "취약점 유형 제거(Vulnerability Class Elimination)",
+        "AI 기반 보안 방어"
+      ],
+      "recommended_for": "보안 아키텍처를 고민하는 백엔드 및 인프라 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "CI 속도를 3배 높인 방법",
+      "link": "https://news.hada.io/topic?id=39085",
+      "published_at": "2026-12-16T10:00:04+09:00",
+      "selection_score": 13,
+      "selection_reason": "CI 최적화, 병렬화, 도구 교체 등 성능 개선과 개발 생산성을 높이는 구체적인 사례 연구입니다.",
+      "feedback_bias": 0,
+      "one_line": "테스트 분산과 도구 최적화를 통한 CI 빌드 시간 3배 단축 사례",
+      "key_points": [
+        "실행 기록 분석을 통해 오래 걸리는 테스트를 분할하고, 여러 머신에 병렬로 분산하여 시간을 절반으로 단축함.",
+        "JavaScript 검사 도구를 Bun으로 통합하고, 프로파일링을 통해 jsdom 및 Python 앱 초기화 비용을 최적화함.",
+        "PR 단계에서는 영향받는 테스트만 실행하고, 병합 전에는 전체 테스트를 수행하는 전략을 채택함."
+      ],
+      "topics": [
+        "CI 최적화",
+        "테스트 병렬화",
+        "프로파일링"
+      ],
+      "recommended_for": "CI/CD 파이프라인 속도 개선이 필요한 백엔드 및 데브옵스 엔지니어",
       "actionability": 5,
       "action": {
         "type": "code_improvement",
-        "title": "운영 중인 LLM 모델의 메모리 사용량 최적화 분석",
+        "title": "CI 파이프라인 프로파일링 및 테스트 병렬화 적용",
         "steps": [
-          "현재 사용 중인 모델의 가중치와 예상 컨텍스트 길이를 계산기에 입력합니다.",
-          "KV 캐시가 차지하는 비중을 확인하고 배치 크기 조정이 필요한지 판단합니다.",
-          "양자화 적용 시 메모리 절감 효과를 시뮬레이션하여 배포 전략을 수정합니다."
+          "CI 실행 기록을 분석하여 가장 오래 걸리는 테스트 파일들을 식별함.",
+          "테스트 실행 도구의 병렬화 옵션을 활성화하거나, 테스트를 분할하여 여러 노드에서 실행하도록 설정함."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 에이전트 시대, 버티컬 AI의 진짜 해자는 무엇인가?",
+      "link": "https://news.hada.io/topic?id=39088",
+      "published_at": "2026-12-16T10:30:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI 에이전트 시대의 비즈니스 가치와 데이터 활용 전략을 다루어, 향후 기술 방향성 설정에 큰 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트 시대, 제품의 경쟁 우위는 데이터 축적과 고객 신뢰라는 '버티컬 AI'의 해자로 이동 중",
+      "key_points": [
+        "AI 에이전트로 인해 기존의 플랫폼 종속성이나 기능 선점 효과 같은 전통적인 경쟁 우위가 약화되고 있음.",
+        "Podium 사례처럼 에이전트를 통해 고객 이전 시간을 획기적으로 단축하는 등 운영 효율성이 핵심 경쟁력으로 부상함.",
+        "진정한 해자는 제품 사용을 통해 축적되는 고유 지식과 이를 바탕으로 한 고객의 신뢰 관계에서 발생함."
+      ],
+      "topics": [
+        "Vertical AI",
+        "AI Agent"
+      ],
+      "recommended_for": "AI 기반 제품을 기획하거나 비즈니스 모델을 설계하는 개발자 및 PM",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Gemini Decision 2 - 멀티모달 입력과 긴 문맥을 더 빠르고 정확하게 평가하는 의사결정 모델",
+      "link": "https://news.hada.io/topic?id=39091",
+      "published_at": "2026-12-16T10:38:18+09:00",
+      "selection_score": 15,
+      "selection_reason": "LLM의 의사결정 모델화와 지연 시간 단축은 에이전트 워크플로 및 성능 최적화 측면에서 매우 중요한 기술적 진보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Google의 Gemini Decision 2는 텍스트 생성 대신 선택지별 확률을 평가하여 의사결정 속도와 정확도를 높인 모델",
+      "key_points": [
+        "Gemini Decision 2는 텍스트를 순차 생성하는 대신 입력에 대해 수백 개의 질문을 한 번에 평가해 확률 점수를 반환함.",
+        "API 지연 시간이 120~170ms로 매우 짧아 실시간 에이전트 워크플로에 최적화됨.",
+        "256K 토큰의 긴 문맥 처리가 가능하며 도구 선택 및 검색 작업에서 높은 성능을 보임."
+      ],
+      "topics": [
+        "Decision Model",
+        "Multimodal",
+        "Latency Optimization"
+      ],
+      "recommended_for": "LLM 기반 에이전트의 응답 속도와 도구 선택 정확도를 개선하고 싶은 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Gemini Decision 2를 활용한 도구 선택 로직 테스트",
+        "steps": [
+          "Google AI Studio에서 Gemini Decision 2 모델을 선택함",
+          "현재 에이전트가 사용하는 도구 선택 프롬프트를 Decision 모델용으로 변환하여 테스트함",
+          "기존 모델 대비 도구 선택 정확도와 응답 지연 시간을 측정함"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: 러스트로 크로미움을 변환하는 프로젝트",
+      "link": "https://news.hada.io/topic?id=39093",
+      "published_at": "2026-12-16T11:02:18+09:00",
+      "selection_score": 13,
+      "selection_reason": "Rust를 활용한 브라우저 최적화 및 메모리 안전성 확보 사례는 백엔드 및 시스템 아키텍처 관점에서 매우 유익합니다.",
+      "feedback_bias": 0,
+      "one_line": "크로미움의 메모리 효율화와 Rust 도입을 통해 브라우저의 리소스 점유율을 낮추는 프로젝트",
+      "key_points": [
+        "V8 엔진의 메모리 할당 축소와 불필요한 백그라운드 기능을 제거하여 리소스 사용량을 최적화함.",
+        "Chromium 내장 Rust 기능(RustyJpeg, HttpChunkedDecoder 등)을 활성화하여 메모리 안전성을 강화함.",
+        "Blink DOM 최적화를 통해 브라우저의 전반적인 성능을 개선함."
+      ],
+      "topics": [
+        "Memory Safety",
+        "Rust",
+        "Chromium Architecture"
+      ],
+      "recommended_for": "시스템 프로그래밍과 메모리 최적화에 관심이 많은 백엔드 및 시스템 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 없이는 일할 수 없게 되기 전까지 AI는 저렴했다",
+      "link": "https://news.hada.io/topic?id=39096",
+      "published_at": "2026-12-16T13:36:16+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI 서비스의 비용 구조 변화와 에이전트 운영 비용에 대한 통찰을 제공하여 실무적인 비용 관리 전략 수립에 필수적입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 연산량 기반 과금 체계로 인해 업무 처리 비용이 급증할 수 있는 위험성 경고",
+      "key_points": [
+        "구독료는 고정되어도 연산량에 따라 실제 비용이 차감되는 방식이 확산되어 비용 예측이 어려워짐.",
+        "OpenAI의 컴퓨터 조작 에이전트처럼 고성능 작업 시 분당 비용이 매우 높게 발생할 수 있음.",
+        "AI 서비스들이 고급 기능에 주간 토큰 총량을 제한하는 등 비용 통제 정책을 강화하고 있음."
+      ],
+      "topics": [
+        "Token Usage",
+        "Cost Management",
+        "Agentic Cost"
+      ],
+      "recommended_for": "AI 에이전트 도입 시 운영 비용 최적화가 필요한 백엔드 및 아키텍트",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "LLM API 호출 비용 모니터링 로직 구현",
+        "steps": [
+          "현재 서비스 내 LLM API 호출 시 토큰 사용량을 로그로 기록하는 미들웨어 작성",
+          "사용량 기반 비용 추정 대시보드(또는 간단한 SQL 쿼리) 생성",
+          "비용 임계값 초과 시 알림을 보내는 로직 추가"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show HN: AMDA - ROCm 없이 AMD GPU에서 CUDA 바이너리를 실행하는 10MB 순수 Rust 런타임",
+      "link": "https://news.hada.io/topic?id=39100",
+      "published_at": "2026-12-16T14:32:41+09:00",
+      "selection_score": 14,
+      "selection_reason": "ROCm 없이 CUDA 바이너리를 실행하는 Rust 런타임은 인프라 비용 절감과 성능 개선 측면에서 매우 혁신적인 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "ROCm 없이 AMD GPU에서 CUDA 바이너리를 직접 실행하여 성능을 높이고 인프라를 경량화하는 Rust 런타임 AMDA 소개",
+      "key_points": [
+        "AMDA는 Linux의 /dev/kfd에 직접 접근하여 10~25GB에 달하는 거대한 ROCm 스택 없이도 CUDA 바이너리를 실행할 수 있게 함.",
+        "Rust로 구현된 10MB 규모의 경량 런타임으로, CUDA 12/13.5 및 주요 라이브러리(cuBLAS, NCCL 등)와 호환되어 기존 코드를 수정 없이 사용 가능.",
+        "MI300X GPU 환경에서 기존 ROCm 대비 1.12~1.28배 향상된 추론 성능을 기록하며, 행렬 곱셈 연산에서도 우수한 처리량을 보임."
+      ],
+      "topics": [
+        "CUDA Compatibility Layer",
+        "GPGPU Runtime",
+        "Linux Kernel Driver Interface (/dev/kfd)"
+      ],
+      "recommended_for": "AMD GPU 인프라를 운영하며 ROCm 스택의 복잡성과 오버헤드를 줄이고 싶은 백엔드 및 인프라 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "AMDA를 활용한 기존 CUDA 기반 추론 워크로드 성능 테스트",
+        "steps": [
+          "AMDA GitHub 저장소에서 런타임을 다운로드하고 로컬 AMD GPU 환경의 /dev/kfd 권한을 확인한다.",
+          "기존에 실행 중인 CUDA 기반 모델(예: llama.cpp)을 AMDA 런타임 환경에서 재실행하여 ROCm 대비 성능 차이를 측정한다."
         ],
         "effort": "30~60분"
       }
@@ -661,23 +648,25 @@
   ],
   "brief_articles": [
     {
-      "company": "Stripe",
-      "title": "Expanding Stripe Radar to protect AI companies from token abuse",
-      "link": "https://stripe.com/blog/expanding-stripe-radar-to-protect-ai-companies-from-token-abuse",
-      "published_at": "Mon, 14 Dec 2026 00:00:00 +0000",
-      "selection_score": 9,
-      "selection_reason": "AI 기업을 위한 토큰 남용 방지 기능은 LLM 서비스 운영 시 비용 절감 및 보안 측면에서 참고할 만한 업데이트입니다.",
+      "company": "GeekNews",
+      "title": "네이버 AI 에이전트 서비스, 버드 출시",
+      "link": "https://news.hada.io/topic?id=39090",
+      "published_at": "2026-12-16T10:34:28+09:00",
+      "selection_score": 10,
+      "selection_reason": "국내 AI 에이전트 서비스의 출시 소식으로, 에이전트 생태계의 흐름을 파악하는 데 참고할 가치가 있습니다.",
       "feedback_bias": 0
     },
     {
       "company": "GeekNews",
-      "title": "Apple 앱으로 WinUI를 홍보한 Microsoft, 정작 Outlook과 Teams는 웹 기반",
-      "link": "https://news.hada.io/topic?id=39039",
-      "published_at": "2026-12-15T15:41:54+09:00",
+      "title": "미국 의회에 보내는 공개서한과 공개 청원: 오픈소스와 오픈웨이트 AI 보호 촉구",
+      "link": "https://news.hada.io/topic?id=39092",
+      "published_at": "2026-12-16T10:41:18+09:00",
       "selection_score": 9,
-      "selection_reason": "웹 기반 앱의 리소스 점유 문제와 네이티브 프레임워크의 괴리를 다루어 백엔드 및 클라이언트 아키텍처 설계 시 참고할 가치가 있습니다.",
+      "selection_reason": "오픈소스 AI 모델의 규제와 관련된 정책적 이슈로, 향후 AI 개발 환경에 영향을 미칠 수 있는 중요한 논의입니다.",
       "feedback_bias": 0
     }
   ],
-  "failed_sources": []
+  "failed_sources": [
+    "G마켓"
+  ]
 }

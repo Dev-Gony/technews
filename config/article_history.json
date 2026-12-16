@@ -1,6 +1,339 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "토스",
+      "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
+      "link": "https://toss.tech/article/webrtc-video-verification",
+      "published_at": "Wed, 16 Dec 2026 01:00:00 GMT",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "WebRTC",
+        "SFU(Selective Forwarding Unit)",
+        "TURN(Traversal Using Relays around NAT)"
+      ],
+      "one_line": "은행 망 환경에서 WebRTC를 활용한 안정적인 영상 인증 시스템 '헬프밋' 구축 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "토스",
+      "title": "더 빠르고 안전하게: 토스증권 셀프서비스 ML 플랫폼 구축기",
+      "link": "https://toss.tech/article/securities-ml-platform",
+      "published_at": "Wed, 16 Dec 2026 05:07:00 GMT",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Kubeflow",
+        "KServe",
+        "GPU 가상화 및 자원 관리"
+      ],
+      "one_line": "사용자 자율성을 보장하면서도 안전장치를 갖춘 토스증권의 MLHub 구축기",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "Google Developers",
+      "title": "Google AI Studio: Publish more, see your data, track usage",
+      "link": "https://developers.googleblog.com/publish-more-apps-google-ai-studio",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Google AI Studio",
+        "Firestore",
+        "LLM 애플리케이션 배포"
+      ],
+      "one_line": "Google AI Studio 업데이트: 앱 배포 확대, 데이터 뷰어 및 트래픽 분석 기능 추가",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "Apple Developer",
+      "title": "Get ready with the latest beta releases",
+      "link": "https://developer.apple.com/news/get-ready-with-latest-beta-27-4",
+      "published_at": "Tue, 15 Dec 2026 10:00:13 PST",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Apple SDK",
+        "Beta Testing",
+        "Xcode"
+      ],
+      "one_line": "Apple OS 베타 릴리스(27.4) 배포 및 Xcode 테스트 권장",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GitHub Blog",
+      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks",
+      "published_at": "Tue, 15 Dec 2026 16:00:00 +0000",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "Model Routing",
+        "LLM 에너지 효율"
+      ],
+      "one_line": "GitHub Copilot Fusion을 통한 AI 에이전트의 에너지 효율 및 비용 최적화 분석",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "Netflix TechBlog",
+      "title": "How Netflix Sees Inside GenAI Requests",
+      "link": "https://netflixtechblog.com/how-netflix-sees-inside-genai-requests-09a835d6335a",
+      "published_at": "Tue, 15 Dec 2026 18:05:43 GMT",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Observability",
+        "Service Mesh",
+        "OpenTelemetry"
+      ],
+      "one_line": "Netflix의 GenAI 요청 관측을 위한 프록시 기반 데이터 수집 아키텍처",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "Netflix TechBlog",
+      "title": "Isolating, observing and controlling AI agents",
+      "link": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7",
+      "published_at": "Tue, 15 Dec 2026 18:05:53 GMT",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Sandboxing",
+        "Least Privilege"
+      ],
+      "one_line": "Netflix의 AI Agent 보안을 위한 샌드박싱 및 정책 관리 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "Stripe",
+      "title": "Giving Tuesday 2026 on Stripe, and four new ways nonprofits can build for 2027",
+      "link": "https://stripe.com/blog/giving-tuesday-2026-on-stripe-and-four-new-ways-nonprofits-can-build-for-2027",
+      "published_at": "Tue, 15 Dec 2026 00:00:00 +0000",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Payment Infrastructure",
+        "Nonprofit Tech"
+      ],
+      "one_line": "Stripe의 비영리 단체 지원 기능 업데이트",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "ChatGPT, Chat과 Work를 통합하고 Codex와 사용량 한도 공유",
+      "link": "https://news.hada.io/topic?id=39073",
+      "published_at": "2026-12-16T08:20:34+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM Inference",
+        "Developer Productivity"
+      ],
+      "one_line": "ChatGPT와 Codex의 통합 및 사용량 정책 변경",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "CVS가 사용을 의무화한 처방전 앱, 이용자 건강 정보로 AI를 학습시키고 광고 판매",
+      "link": "https://news.hada.io/topic?id=39074",
+      "published_at": "2026-12-16T08:23:35+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Privacy",
+        "AI Ethics",
+        "PHR(Personal Health Record)"
+      ],
+      "one_line": "의료 앱의 개인정보 활용 및 AI 학습 이슈",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "Fibmalloc, 새롭게 등장한 가장 빠른 범용 메모리 할당기",
+      "link": "https://news.hada.io/topic?id=39076",
+      "published_at": "2026-12-16T08:38:05+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "메모리 할당기(Memory Allocator)",
+        "피보나치 버디 할당기(Fibonacci Buddy Allocator)",
+        "사전 프로비저닝(Pre-provisioning)"
+      ],
+      "one_line": "C++23 기반의 고성능 메모리 할당기 Fibmalloc 소개",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "Clipy - 버그를 화면 녹화로 보여주면 AI 코딩 에이전트가 이해하는 도구",
+      "link": "https://news.hada.io/topic?id=39079",
+      "published_at": "2026-12-16T09:30:02+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 에이전트",
+        "MCP(Model Context Protocol)",
+        "음성 인식(Speech-to-Text)"
+      ],
+      "one_line": "버그 재현 과정을 AI 에이전트가 이해하도록 변환하는 도구 Clipy",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "메이커의 시간표, 에이전트의 시간표 - AI로 코딩은 빨라졌는데 왜 더 바빠졌을까?",
+      "link": "https://news.hada.io/topic?id=39082",
+      "published_at": "2026-12-16T09:41:01+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "메이커의 시간표",
+        "에이전트의 시간표",
+        "개발 생산성 병목"
+      ],
+      "one_line": "AI 에이전트 도입으로 인한 개발자의 '에이전트 시간표' 현상 분석",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "AI 시대의 보안 전략 - 취약점을 하나씩 고치는 것보다 유형 자체를 없애는 게 더 쉬워졌다",
+      "link": "https://news.hada.io/topic?id=39083",
+      "published_at": "2026-12-16T09:50:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "보안 자동화",
+        "취약점 유형 제거(Vulnerability Class Elimination)",
+        "AI 기반 보안 방어"
+      ],
+      "one_line": "AI를 활용한 보안 전략: 취약점 수정에서 유형 제거로의 전환",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "CI 속도를 3배 높인 방법",
+      "link": "https://news.hada.io/topic?id=39085",
+      "published_at": "2026-12-16T10:00:04+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "CI 최적화",
+        "테스트 병렬화",
+        "프로파일링"
+      ],
+      "one_line": "테스트 분산과 도구 최적화를 통한 CI 빌드 시간 3배 단축 사례",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "AI 에이전트 시대, 버티컬 AI의 진짜 해자는 무엇인가?",
+      "link": "https://news.hada.io/topic?id=39088",
+      "published_at": "2026-12-16T10:30:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Vertical AI",
+        "AI Agent"
+      ],
+      "one_line": "AI 에이전트 시대, 제품의 경쟁 우위는 데이터 축적과 고객 신뢰라는 '버티컬 AI'의 해자로 이동 중",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "Gemini Decision 2 - 멀티모달 입력과 긴 문맥을 더 빠르고 정확하게 평가하는 의사결정 모델",
+      "link": "https://news.hada.io/topic?id=39091",
+      "published_at": "2026-12-16T10:38:18+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Decision Model",
+        "Multimodal",
+        "Latency Optimization"
+      ],
+      "one_line": "Google의 Gemini Decision 2는 텍스트 생성 대신 선택지별 확률을 평가하여 의사결정 속도와 정확도를 높인 모델",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: 러스트로 크로미움을 변환하는 프로젝트",
+      "link": "https://news.hada.io/topic?id=39093",
+      "published_at": "2026-12-16T11:02:18+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Memory Safety",
+        "Rust",
+        "Chromium Architecture"
+      ],
+      "one_line": "크로미움의 메모리 효율화와 Rust 도입을 통해 브라우저의 리소스 점유율을 낮추는 프로젝트",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "브라질 Nubank, AI 에이전트용 MCP 서버 제공 예정",
+      "link": "https://news.hada.io/topic?id=39095",
+      "published_at": "2026-12-16T12:32:52+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "Agentic Workflow",
+        "Secure Integration"
+      ],
+      "one_line": "브라질 Nubank가 MCP 표준을 도입하여 AI 에이전트가 금융 정보를 조회하고 결제를 요청할 수 있는 환경 구축",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "AI 없이는 일할 수 없게 되기 전까지 AI는 저렴했다",
+      "link": "https://news.hada.io/topic?id=39096",
+      "published_at": "2026-12-16T13:36:16+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Token Usage",
+        "Cost Management",
+        "Agentic Cost"
+      ],
+      "one_line": "AI 에이전트의 연산량 기반 과금 체계로 인해 업무 처리 비용이 급증할 수 있는 위험성 경고",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-16T18:29:22.992192+09:00",
+      "company": "GeekNews",
+      "title": "Show HN: AMDA - ROCm 없이 AMD GPU에서 CUDA 바이너리를 실행하는 10MB 순수 Rust 런타임",
+      "link": "https://news.hada.io/topic?id=39100",
+      "published_at": "2026-12-16T14:32:41+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "CUDA Compatibility Layer",
+        "GPGPU Runtime",
+        "Linux Kernel Driver Interface (/dev/kfd)"
+      ],
+      "one_line": "ROCm 없이 AMD GPU에서 CUDA 바이너리를 직접 실행하여 성능을 높이고 인프라를 경량화하는 Rust 런타임 AMDA 소개",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-16T00:17:26.858137+09:00",
       "company": "네이버 D2",
       "title": "선제 대응 3년 차 - 네이버가 양자내성암호로 전환해 온 과정",
@@ -7641,343 +7974,7 @@
       ],
       "one_line": "Git 워크트리 관리와 계정 스위칭 편의성에 집중한 크로스 플랫폼 Git 클라이언트 'ParalleLane' 소개",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "Entire, 에이전트 시대를 위한 분산 Git 네트워크 공개",
-      "link": "https://news.hada.io/topic?id=36760",
-      "published_at": "2026-11-08T00:00:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Distributed Git Network",
-        "Edge Caching",
-        "Agentic Workflow Infrastructure"
-      ],
-      "one_line": "AI 에이전트의 Git 트래픽을 분산하여 성능을 25배 향상시키는 분산 Git 네트워크 서비스",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "Zed의 Delta 공개 베타 - 자체 저장소에서 PR을 끄고 작업 스레드에서 리뷰",
-      "link": "https://news.hada.io/topic?id=36761",
-      "published_at": "2026-11-08T00:01:17+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "DeltaDB",
-        "Collaborative Coding",
-        "Agentic Review Workflow"
-      ],
-      "one_line": "커밋 없이 에이전트와 실시간으로 코드를 리뷰하고 협업하는 Zed의 Delta 베타 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "에이전트 메모리 설계 - 무엇을 기억하고, 잘못된 기억은 어떻게 고칠까",
-      "link": "https://news.hada.io/topic?id=36775",
-      "published_at": "2026-11-08T05:51:20+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Memory Design",
-        "Dreaming (Memory Consolidation)",
-        "Context Optimization"
-      ],
-      "one_line": "에이전트의 장기 기억력을 높이기 위한 노트 작성 및 드리밍(Dreaming) 기반 메모리 최적화",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "10달러짜리 4G USB 동글로 홈 서버 돌리기",
-      "link": "https://news.hada.io/topic?id=36776",
-      "published_at": "2026-11-08T06:48:55+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "HomeLab",
-        "Podman",
-        "Low-power Computing"
-      ],
-      "one_line": "10달러짜리 4G USB 동글을 활용한 저전력 홈 서버 구축 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "모든 Windows 11 앱은 Electron을 버려야 한다, Discord가 그 이유를 보여줬다",
-      "link": "https://news.hada.io/topic?id=36778",
-      "published_at": "2026-11-08T07:35:27+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "GPUI",
-        "Rust",
-        "Desktop App Architecture"
-      ],
-      "one_line": "Discord의 Rust 및 GPUI 전환을 통한 데스크톱 앱 성능 혁신 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "Show HN: Coldframe, 슈퍼마켓 냉장 제어기로 위장하는 허니팟",
-      "link": "https://news.hada.io/topic?id=36779",
-      "published_at": "2026-11-08T07:38:27+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "허니팟(Honeypot)",
-        "웹 지문(Web Fingerprinting)",
-        "보안 모니터링"
-      ],
-      "one_line": "Python 표준 라이브러리만으로 구현된 산업용 냉장 제어기 모방 허니팟, Coldframe",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-08T09:12:27.263485+09:00",
-      "company": "GeekNews",
-      "title": "MaxxBench - “DeepSWE 점수는 좋네요. 그런데 진짜인가요?”",
-      "link": "https://news.hada.io/topic?id=36780",
-      "published_at": "2026-11-08T08:34:44+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "코딩 에이전트(Coding Agent)",
-        "벤치마크 오염(Benchmark Contamination)",
-        "일반화 능력(Generalization)"
-      ],
-      "one_line": "코딩 에이전트의 일반화 능력을 검증하는 벤치마크, MaxxBench",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "네이버 D2",
-      "title": "2026년과 이후 JavaScript의 동향 - 라이브러리와 프레임워크",
-      "link": "https://d2.naver.com/helloworld/0627744",
-      "published_at": "2026-11-06T02:04:33Z",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Server Components",
-        "React Compiler",
-        "Concurrent Rendering"
-      ],
-      "one_line": "2026년 프론트엔드 생태계는 React 중심의 메타 프레임워크와 웹 표준 흡수, AI 도구 활용으로 재편됨.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "뱅크샐러드",
-      "title": "뱅크샐러드가 게임을 만들 때 데이터 정합성을 유지하는 법 (feat. 낙관적 락)",
-      "link": "https://corp.banksalad.com/blog/tech/banksalad-optimistic-lock",
-      "published_at": "Fri, 16 Jan 2026 00:00:00 GMT",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Optimistic Lock",
-        "CAS(Compare-And-Swap)",
-        "Idempotency"
-      ],
-      "one_line": "뱅크샐러드는 게임 서비스의 데이터 정합성을 위해 재시도 로직 없는 낙관적 락(Optimistic Lock)을 도입함.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "뱅크샐러드",
-      "title": "AI 코딩 시대, DDD가 더 필요해진 이유",
-      "link": "https://corp.banksalad.com/blog/tech/banksalad-ddd-in-ai-era",
-      "published_at": "Thu, 15 Oct 2026 00:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "DDD-lite",
-        "Clean Architecture",
-        "DIP(Dependency Inversion Principle)"
-      ],
-      "one_line": "AI 코딩 시대일수록 유지보수 가능한 코드 구조를 위해 DDD와 클린 아키텍처 도입이 필수적임.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "뱅크샐러드",
-      "title": "뱅크샐러드, AI 에이전트 판단·실행 제어 기술 특허 출원",
-      "link": "https://corp.banksalad.com/blog/news/bs1502",
-      "published_at": "Fri, 06 Nov 2026 00:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent Control",
-        "Hallucination Prevention",
-        "Cross-Verification"
-      ],
-      "one_line": "뱅크샐러드가 금융 AI 에이전트의 환각 방지와 안전한 실행을 제어하는 기술 특허를 출원함.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "뱅크샐러드",
-      "title": "뱅크샐러드 '저금리 대출 대리조회' 금융위 혁신금융서비스 지정",
-      "link": "https://corp.banksalad.com/blog/news/bs1501",
-      "published_at": "Fri, 06 Nov 2026 00:00:00 GMT",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "MyData",
-        "Financial Automation",
-        "Agentic Workflow"
-      ],
-      "one_line": "뱅크샐러드의 '저금리 대출 대리조회' 서비스가 혁신금융서비스로 지정되어 AI 에이전트 기반 금융 자동화가 가속화됨.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "LINE Engineering",
-      "title": "녹화 버튼 뒤에서 일어나는 일: LINE 프리미엄콜 개발기",
-      "link": "https://techblog.lycorp.co.jp/ko/line-premium-call-recording",
-      "published_at": "Fri, 06 Nov 2026 02:00:00 GMT",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "VoIP",
-        "온디바이스 AI",
-        "다운샘플링"
-      ],
-      "one_line": "LINE 프리미엄콜의 음성/영상 통합 녹화 및 온디바이스 STT 구현 기술",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "Google Developers",
-      "title": "Agent Distraction",
-      "link": "https://developers.googleblog.com/agent-distraction",
-      "published_at": "",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Hallucination",
-        "Codebase Hygiene"
-      ],
-      "one_line": "코딩 에이전트의 13%가 TODO 주석에 방해받으며, 이는 세션 효율을 크게 저하시킴",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GitHub Blog",
-      "title": "Beyond code generation: A developer’s guide to agentic engineering",
-      "link": "https://github.blog/ai-and-ml/github-copilot/beyond-code-generation-a-developers-guide-to-agentic-engineering",
-      "published_at": "Fri, 06 Nov 2026 22:15:59 +0000",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Engineering",
-        "Stacked Pull Requests",
-        "Observability"
-      ],
-      "one_line": "GitHub Copilot을 활용한 계획, 빌드, 검증, 관찰 단계의 에이전트 엔지니어링 가이드",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "Cloudflare",
-      "title": "The post-quantum future of web privacy",
-      "link": "https://blog.cloudflare.com/vole-mole",
-      "published_at": "Fri, 06 Nov 2026 14:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Post-Quantum Cryptography",
-        "Blind Signature",
-        "Zero-Knowledge Proof"
-      ],
-      "one_line": "양자 컴퓨팅 시대의 웹 프라이버시 보호를 위한 MOLE 및 차세대 암호 기술 연구",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: K-Humanizer - 한국 고객과 자연스럽게 소통하기 위한 한국어 Agent Skill",
-      "link": "https://news.hada.io/topic?id=36707",
-      "published_at": "2026-11-06T23:09:29+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM",
-        "Prompt Engineering",
-        "Localization"
-      ],
-      "one_line": "한국어 비즈니스 커뮤니케이션을 위한 자연스러운 번역 및 교정 에이전트 스킬",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "Kugelblitz - Mac 네이티브 Google Earth 대안",
-      "link": "https://news.hada.io/topic?id=36711",
-      "published_at": "2026-11-07T00:37:01+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "OpenStreetMap",
-        "3D 지리 정보 시스템(GIS)",
-        "네이티브 앱 성능 최적화"
-      ],
-      "one_line": "공개 지리 데이터를 활용한 Mac 네이티브 3D 지구본 탐색 앱 Kugelblitz",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "Gemini Omni 1.2 Flash - 최대 15초 영상 생성과 대화형 편집, API 요금 30% 인하",
-      "link": "https://news.hada.io/topic?id=36712",
-      "published_at": "2026-11-07T01:36:54+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM API",
-        "멀티모달 생성형 AI",
-        "비용 최적화"
-      ],
-      "one_line": "Gemini Omni 1.2 Flash 출시, 영상 생성 시간 확대 및 API 비용 30% 인하",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "Firenook - Rust로 만든 Firebase 에뮬레이터, 쓰기 40배 빠르고 RAM 사용량은 10분의 1",
-      "link": "https://news.hada.io/topic?id=36716",
-      "published_at": "2026-11-07T02:48:19+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Firebase 에뮬레이터",
-        "Rust",
-        "개발 생산성 도구"
-      ],
-      "one_line": "Rust로 구현된 고성능 Firebase 에뮬레이터 Firenook 공개",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-07T09:41:09.273582+09:00",
-      "company": "GeekNews",
-      "title": "AI의 자율 연구개발이 그렇게 독창적이라는 말을 믿기 어렵다",
-      "link": "https://news.hada.io/topic?id=36717",
-      "published_at": "2026-11-07T03:35:37+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "Agentic Workflow",
-        "자율 연구(Autonomous Research)"
-      ],
-      "one_line": "AI Agent의 자율 연구 역량에 대한 비판적 분석과 한계점",
-      "actionability": 2
     }
   ],
-  "updated_at": "2026-12-16T00:17:26.858137+09:00"
+  "updated_at": "2026-12-16T18:29:22.992192+09:00"
 }
