@@ -1,0 +1,540 @@
+{
+  "schema_version": 1,
+  "issue_number": 85,
+  "issue_date": "2026-12-17",
+  "generated_at": "2026-12-17T10:43:54.003670+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAgentic Workflow, MCP (Model Context Protocol), LLM 비용 효율성, AI 코딩 에이전트, 샌드박스 평가\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 챗봇을 넘어 실무 워크플로의 핵심 엔진으로 자리 잡으며, 효율적인 구축과 검증이 개발 생산성의 새로운 척도가 되고 있습니다.\n\n[오늘 왜 중요한가]\n\n최근 기술 생태계는 AI 에이전트의 성능을 넘어, 이를 어떻게 안전하고 비용 효율적으로 운영할지에 집중하고 있습니다. 특히 JVM 환경의 통합, 실무적인 평가(Eval) 방법론, 그리고 비용 최적화 모델의 등장은 실무자가 AI를 실제 프로덕션 환경에 도입할 때 반드시 고려해야 할 핵심 지표입니다.\n\n[왜 이 글들을 골랐나]\n\n• 1번: Java 생태계에서 AI 에이전트 워크플로를 구축할 수 있는 표준적인 도구와 MCP 지원을 포함하고 있어 백엔드 개발자에게 가장 실질적인 업데이트입니다.\n• 7번: 최신 LLM 벤치마크를 통해 성능과 비용 효율성을 동시에 확보할 수 있는 구체적인 대안을 제시하여 의사결정에 직접적인 도움을 줍니다.\n• 13번: 서브에이전트와 MCP를 활용한 터미널 기반의 코딩 에이전트는 개발자의 일상적인 생산성을 즉각적으로 높여줄 수 있는 도구입니다.\n\n[오늘 공부해볼 것]\n\n• MCP (Model Context Protocol)의 기본 개념과 활용: 다양한 AI 도구와 데이터 소스를 표준화된 방식으로 연결하는 방법을 이해하면 에이전트 확장성이 크게 향상됩니다.\n• LLM 프롬프트 캐싱과 비용 최적화 전략: 반복되는 작업에서 API 비용을 획기적으로 줄이는 기술은 프로덕션 환경 운영의 필수 역량입니다.\n• AI 에이전트의 평가(Eval) 방법론: 에이전트의 응답 품질을 정량적으로 측정하는 테스트 케이스 설계는 신뢰성 있는 AI 서비스 구축의 핵심입니다.",
+  "stats": {
+    "candidate_count": 28,
+    "detailed_count": 16,
+    "brief_count": 3,
+    "excluded_count": 9,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "Google Developers",
+      "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+      "link": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents",
+      "published_at": "",
+      "selection_score": 15,
+      "selection_reason": "AI Agent, Agentic Workflow, MCP 등 사용자의 최우선 관심사를 모두 포함한 핵심 기술 업데이트",
+      "feedback_bias": 0,
+      "one_line": "Java용 ADK 2.0 출시로 JVM 환경에서 그래프 기반 AI 에이전트 워크플로 구축 지원",
+      "key_points": [
+        "그래프 기반 워크플로 오케스트레이션을 위한 DSL, 타입 안전 노드, 라우팅 및 재시도 로직을 제공한다.",
+        "Spring AI 및 Spring Boot와의 양방향 통합을 지원하여 기존 Java 생태계와의 호환성을 강화했다.",
+        "Gemini 컨텍스트 캐싱, MCP(Model Context Protocol) 지원 및 워크플로 시각화 도구를 포함한다."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "MCP (Model Context Protocol)",
+        "JVM Agent"
+      ],
+      "recommended_for": "Java 기반의 엔터프라이즈 환경에서 AI 에이전트를 개발하거나 워크플로를 자동화하려는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Spring Boot 프로젝트에 ADK 2.0을 도입하여 간단한 에이전트 워크플로 구성하기",
+        "steps": [
+          "ADK 2.0 라이브러리를 프로젝트에 추가하고 기본 그래프 빌더 DSL을 사용하여 노드 구조 설계",
+          "Spring AI 모델을 연동하여 특정 도구(Tool)를 실행하는 에이전트 노드 구현",
+          "Dev UI를 통해 워크플로 그래프가 정상적으로 시각화되는지 확인"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "DeepSeek V4.1 Flash 1214, Requesty 코딩 벤치마크에서 Sonnet 5.5 및 GPT-6 Astra와 공동 4위",
+      "link": "https://news.hada.io/topic?id=39135",
+      "published_at": "2026-12-17T05:48:03+09:00",
+      "selection_score": 15,
+      "selection_reason": "LLM 성능과 비용 효율성을 벤치마크한 최신 데이터로, 백엔드 아키텍처 및 AI 도입 시 직접적인 의사결정 근거가 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "DeepSeek V4.1 Flash가 코딩 벤치마크에서 상위 모델과 동등한 성능을 보이면서 비용 효율성까지 입증함",
+      "key_points": [
+        "Requesty의 Go 백엔드 작업 평가에서 DeepSeek V4.1 Flash 1214가 Claude Sonnet 5.5 등과 동률의 해결률을 기록함.",
+        "작업당 비용이 0.13달러로, 상위 10개 모델 중 가장 저렴하여 비용 절감 효과가 매우 큼.",
+        "프롬프트 캐싱 기술을 적극 활용하여 전체 실행 비용을 획기적으로 낮추는 결과를 보여줌."
+      ],
+      "topics": [
+        "LLM 벤치마크",
+        "프롬프트 캐싱",
+        "비용 효율성"
+      ],
+      "recommended_for": "LLM 도입 비용을 최적화하고 싶은 백엔드 개발자 및 AI 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 사용 중인 LLM 모델의 비용 대비 성능 재평가",
+        "steps": [
+          "현재 프로젝트의 LLM 호출 비용과 해결률 데이터 수집",
+          "DeepSeek V4.1 Flash의 API 문서 확인 및 프롬프트 캐싱 적용 가능성 검토",
+          "비용 절감 시나리오를 바탕으로 모델 교체 테스트 진행"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: AST diff 확장과 서브에이전트를 지원하는 Rust 터미널 AI 코딩 에이전트",
+      "link": "https://news.hada.io/topic?id=39146",
+      "published_at": "2026-12-17T09:34:59+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 코딩 에이전트, 서브에이전트, MCP 등 사용자의 관심 분야가 집약된 도구로 실무 생산성 향상에 즉각적인 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "Rust로 개발된 고성능 터미널 AI 코딩 에이전트로, 서브에이전트와 MCP를 지원하여 개발 생산성을 극대화함.",
+      "key_points": [
+        "Rust 기반의 TUI 환경에서 동작하며, DeepSeek, Qwen 등 다양한 OpenAI 호환 API를 유연하게 연결할 수 있음.",
+        "복잡한 작업을 분담하는 멀티 서브에이전트 구조를 지원하며, 브라우저 제어 등 외부 도구 연동이 가능함.",
+        "AST diff 기능을 통해 코드 변경 사항을 정밀하게 추적하고, 모델 간 오케스트레이션을 통해 보안 및 성능 최적화가 가능함."
+      ],
+      "topics": [
+        "TUI(Terminal User Interface)",
+        "Sub-agent",
+        "AST(Abstract Syntax Tree) diff"
+      ],
+      "recommended_for": "터미널 환경에서 AI 코딩 에이전트를 활용해 개발 워크플로를 자동화하고 싶은 백엔드 및 풀스택 개발자.",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "로컬 개발 환경에 해당 AI 코딩 에이전트 설치 및 서브에이전트 테스트",
+        "steps": [
+          "GitHub 저장소에서 도구를 클론하고 Rust 환경에서 빌드 및 설치하기",
+          "사용 중인 OpenAI 호환 API 키를 설정하고 간단한 코드 리팩토링 작업 수행하기",
+          "서브에이전트를 활용해 웹 리서치와 코드 작성을 분리하여 실행해보기"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "Google Developers",
+      "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+      "link": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform",
+      "published_at": "",
+      "selection_score": 14,
+      "selection_reason": "AI Agent의 신뢰성 평가와 샌드박스 환경 구축은 실무적으로 매우 중요한 주제",
+      "feedback_bias": 0,
+      "one_line": "Gemini 플랫폼의 Harbor 샌드박스를 활용한 AI 에이전트의 결정론적 평가 환경 제공",
+      "key_points": [
+        "에이전트의 최종 응답뿐만 아니라 파일 및 데이터베이스 수정 등 실행 상태(Trajectory)를 검증한다.",
+        "gVisor 샌드박스 내에서 오픈소스 Harbor 작업을 실행하여 안전하고 격리된 테스트 환경을 제공한다.",
+        "버전 관리된 데이터셋과 리더보드를 통해 에이전트의 기술적 성능을 정량적으로 평가할 수 있다."
+      ],
+      "topics": [
+        "Sandbox Evaluation",
+        "Trajectory Metrics",
+        "gVisor"
+      ],
+      "recommended_for": "AI 에이전트의 신뢰성과 안전성을 확보해야 하는 AI 엔지니어 및 플랫폼 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective",
+      "published_at": "Wed, 16 Dec 2026 17:31:44 +0000",
+      "selection_score": 14,
+      "selection_reason": "개발 생산성 향상을 위한 Copilot 활용과 평가(Eval) 방법론은 실무에 즉시 적용 가능",
+      "feedback_bias": 0,
+      "one_line": "GitHub Copilot Evals를 활용한 에이전트 스킬의 품질 평가 및 개선 방법론",
+      "key_points": [
+        "반복적인 업무를 수행하는 스킬의 성공 기준을 정의하고, 이를 바탕으로 평가(Eval)를 자동화한다.",
+        "Copilot Evals Canvas를 통해 테스트 케이스(Stimuli)와 평가 규칙(Graders)을 설정하고 결과를 검토한다.",
+        "다양한 모델 간의 성능, 비용, 토큰 사용량을 비교하여 최적의 모델을 선택할 수 있다."
+      ],
+      "topics": [
+        "Eval-driven Development",
+        "GitHub Copilot Evals",
+        "Skill Evaluation"
+      ],
+      "recommended_for": "GitHub Copilot을 활용해 반복 업무 자동화 스킬을 개발하고 품질을 최적화하려는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "code_improvement",
+        "title": "현재 사용하는 반복 업무 스킬에 대한 평가(Eval) 세트 구축",
+        "steps": [
+          "자주 사용하는 스킬의 작업 내용과 성공 기준을 문서화하고 Copilot에게 평가 케이스 생성을 요청",
+          "생성된 평가 케이스를 실행하여 실패하는 케이스를 식별하고 스킬 로직 수정",
+          "수정된 스킬을 여러 모델로 실행하여 성능과 비용 효율성 비교"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Meta Engineering",
+      "title": "A Framework for Anonymizing Unstructured Data",
+      "link": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data",
+      "published_at": "Thu, 17 Dec 2026 00:30:37 +0000",
+      "selection_score": 12,
+      "selection_reason": "비정형 데이터 익명화는 LLM 및 AI 서비스 구축 시 필수적인 보안/데이터 처리 기술",
+      "feedback_bias": 0,
+      "one_line": "비정형 데이터의 개인정보 보호를 위한 메타의 6단계 익명화 프레임워크",
+      "key_points": [
+        "비정형 데이터에서 개인 식별 정보(PII)를 제거하기 위해 메타데이터 제거, 식별자 탐지, 위험 평가 등을 수행한다.",
+        "PriNER(Privacy Named Entity Recognition) 모델을 사용하여 문맥 기반으로 31개 유형의 식별자를 탐지한다.",
+        "k-익명성 개념을 적용하여 식별 가능성이 100명 이하인 경우에만 데이터를 제거하거나 대체한다."
+      ],
+      "topics": [
+        "Data Anonymization",
+        "PII Detection",
+        "k-anonymity"
+      ],
+      "recommended_for": "LLM 학습 데이터 구축 시 개인정보 보호 및 데이터 보안을 고민하는 데이터 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "link": "https://blog.cloudflare.com/crawler-waste-freshness",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "selection_score": 11,
+      "selection_reason": "크롤링 효율화는 서버 성능 개선 및 비용 절감 측면에서 중요한 아키텍처적 통찰을 제공",
+      "feedback_bias": 0,
+      "one_line": "크롤링 효율화를 위한 중복 요청 분석 및 서버 부하 절감 전략",
+      "key_points": [
+        "전체 크롤러 요청의 3분의 1이 중복이며, 이는 서버 리소스 낭비와 비용 증가의 원인이 된다.",
+        "콘텐츠 지문(Fingerprint)을 활용해 페이지 변경 여부를 판단함으로써 불필요한 재요청을 줄일 수 있다.",
+        "조건부 요청(304 Not Modified) 활용 및 캐싱 전략을 통해 크롤링 효율을 개선할 수 있다."
+      ],
+      "topics": [
+        "Web Crawling Optimization",
+        "Conditional Requests",
+        "Content Fingerprinting"
+      ],
+      "recommended_for": "웹 크롤러를 운영하거나 서버 인프라 비용 절감을 고민하는 백엔드 및 인프라 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "운영 중인 웹 서비스의 크롤러 요청 로그 분석 및 캐싱 정책 최적화",
+        "steps": [
+          "서버 로그에서 동일한 크롤러가 짧은 시간 내에 반복 요청하는 패턴(Loop) 식별",
+          "정적 파일 및 변경되지 않는 페이지에 대해 적절한 HTTP 캐시 헤더(Last-Modified, ETag) 설정",
+          "불필요한 크롤링을 방지하기 위해 robots.txt 및 속도 제한(Rate Limiting) 정책 재검토"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "link": "https://blog.cloudflare.com/oidc-workers-bindings",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "selection_score": 13,
+      "selection_reason": "AI Agent 보안 및 OIDC를 활용한 자격 증명 관리는 백엔드 아키텍처 설계 시 매우 중요한 보안 이슈",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare Workers에서 OIDC 바인딩을 통해 API 키 노출 없이 외부 서비스와 안전하게 통신하는 방법",
+      "key_points": [
+        "기존의 정적 API 키 방식은 유출 위험이 크며, OIDC 토큰을 직접 다루는 방식도 메모리 내 노출 위험이 존재함.",
+        "Cloudflare의 새로운 federated_credentials 바인딩은 런타임 수준에서 인증을 처리하여 Worker 메모리에 자격 증명을 남기지 않음.",
+        "AWS, Google Cloud, OpenAI 등 주요 서비스와 연동 가능하며, 필요 시 oidc_tokens를 통해 커스텀 인증 게이트웨이 구축이 가능함."
+      ],
+      "topics": [
+        "OIDC(OpenID Connect)",
+        "Capability Bindings",
+        "Workload Identity"
+      ],
+      "recommended_for": "API 키 관리의 보안성을 높이고자 하는 백엔드 개발자 및 클라우드 아키텍트",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "Cloudflare Worker에 federated_credentials 바인딩 적용하기",
+        "steps": [
+          "Cloudflare 대시보드에서 테스트용 Worker 생성 및 federated_credentials 바인딩 설정",
+          "AWS IAM OIDC 공급자로 Cloudflare 계정 등록 및 신뢰 정책 구성",
+          "Worker 코드에서 env.BINDING.fetch()를 사용하여 API 키 없이 AWS S3 리소스 호출 테스트"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "설레지 않는 가중치는 버리세요 - LLM을 미세 조정하는 삭제 튜닝",
+      "link": "https://news.hada.io/topic?id=39137",
+      "published_at": "2026-12-17T05:54:03+09:00",
+      "selection_score": 14,
+      "selection_reason": "LLM 미세 조정의 효율을 극대화하는 새로운 기법을 다루고 있어 AI 모델 최적화 및 성능 개선에 매우 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "LLM의 불필요한 가중치를 0으로 만드는 '삭제 튜닝(Deletion Tuning)' 기법으로 성능 최적화",
+      "key_points": [
+        "삭제 튜닝은 모델의 게이트 가중치 중 극히 일부(0.05% 미만)만 0으로 만들어 미세 조정 성능을 극대화함.",
+        "전체 미세 조정이나 LoRA보다 기존 모델의 능력을 더 잘 보존하면서도 특정 작업에 대한 정답률을 높임.",
+        "학습 데이터에 등장한 패턴을 학습하는 데 있어 기존 기법들보다 우수한 효율성을 입증함."
+      ],
+      "topics": [
+        "Deletion Tuning",
+        "LLM Fine-tuning",
+        "Weight Pruning"
+      ],
+      "recommended_for": "LLM 모델 경량화 및 특정 도메인 최적화에 관심 있는 AI 연구원",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "iOS에서 ‘허용 안 함’을 눌러도 앱의 카메라 접근을 막지 못했던 버그",
+      "link": "https://news.hada.io/topic?id=39140",
+      "published_at": "2026-12-17T06:39:39+09:00",
+      "selection_score": 12,
+      "selection_reason": "iOS의 심각한 보안 취약점 사례로, 모바일 앱 개발자 및 보안 담당자가 반드시 알아야 할 중요한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "iOS의 카메라 권한 우회 취약점(CVE-2026-86990)으로 인한 보안 이슈",
+      "key_points": [
+        "카메라 접근 권한이 거부된 앱이 시스템의 측정 앱 권한을 악용해 실시간 카메라 영상을 수신할 수 있었던 버그임.",
+        "카메라 데몬이 요청 앱과 소유 앱의 일치 여부를 검증하지 않아 발생한 보안 결함임.",
+        "영상 수신 중에도 카메라 사용 표시등이 켜지지 않아 사용자가 인지하기 어려운 심각한 취약점임."
+      ],
+      "topics": [
+        "CVE-2026-86990",
+        "샌드박스 탈출",
+        "권한 관리"
+      ],
+      "recommended_for": "모바일 앱 보안 및 권한 관리에 민감한 iOS 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Redis, 침해 사고 확인…고객 데이터베이스 26개의 백업 데이터 8.4MB 탈취돼",
+      "link": "https://news.hada.io/topic?id=39141",
+      "published_at": "2026-12-17T07:44:04+09:00",
+      "selection_score": 13,
+      "selection_reason": "Redis의 보안 사고와 GitHub 토큰 탈취 사례는 백엔드 인프라 운영 및 CI/CD 보안 워크플로에 중요한 경각심을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "Redis의 GitHub 토큰 탈취 사고로 인한 데이터 유출 및 인프라 보안 강화 필요성",
+      "key_points": [
+        "공격자가 탈취한 GitHub 토큰을 이용해 Redis의 빌드 시스템에서 악성 코드를 실행함.",
+        "일부 입문형 요금제 데이터베이스의 백업 데이터가 유출되었으며, Redis는 즉각적인 토큰 폐기 및 시스템 격리를 수행함.",
+        "CI/CD 파이프라인의 보안과 서드파티 토큰 관리의 중요성을 다시 한번 강조함."
+      ],
+      "topics": [
+        "CI/CD 보안",
+        "GitHub Actions",
+        "공급망 공격"
+      ],
+      "recommended_for": "CI/CD 파이프라인을 운영하는 백엔드 및 DevOps 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "CI/CD 파이프라인 내 토큰 및 권한 보안 점검",
+        "steps": [
+          "GitHub 저장소에 등록된 모든 토큰의 권한 범위(Scope) 최소화 확인",
+          "GitHub Actions의 워크플로 권한 설정 검토 및 불필요한 권한 제거",
+          "주기적인 토큰 로테이션 정책 수립 및 자동화 적용"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Gemini Live 1과 Gemini Live Duplex 1 - 다국어 음성 에이전트용 모델과 전이중 영상 대화 모델",
+      "link": "https://news.hada.io/topic?id=39142",
+      "published_at": "2026-12-17T07:47:04+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트의 핵심인 실시간 음성/영상 대화 모델의 발전은 에이전트 워크플로의 사용자 경험을 혁신할 중요한 기술 변화입니다.",
+      "feedback_bias": 0,
+      "one_line": "Google이 실시간 음성/영상 대화와 다국어 처리에 최적화된 Gemini Live 1 및 Duplex 1 모델을 공개함.",
+      "key_points": [
+        "Gemini Live Duplex 1은 전이중(full-duplex) 방식을 통해 대화 중 끼어들기가 가능한 자연스러운 실시간 상호작용을 지원함.",
+        "Gemini Live 1은 70개 이상의 언어를 지원하며, 복잡한 도구 호출 과정에서도 대화 흐름을 유지하는 능력이 뛰어남.",
+        "Artificial Analysis의 Speech-to-Speech 벤치마크에서 Duplex 1이 종합 1위를 차지하며 성능을 입증함."
+      ],
+      "topics": [
+        "Full-duplex(전이중)",
+        "Speech-to-Speech 모델",
+        "AI 에이전트 인터페이스"
+      ],
+      "recommended_for": "실시간 음성 기반 AI 에이전트 서비스나 고도화된 대화형 인터페이스를 개발하는 엔지니어.",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Sculta - AI 에이전트를 위한 1.7MB짜리 3D 모델링 엔진",
+      "link": "https://news.hada.io/topic?id=39145",
+      "published_at": "2026-12-17T09:30:02+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 에이전트가 3D 모델링을 자동화하는 구체적인 도구로, 에이전트의 활용 범위를 확장하는 실무적 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Rust로 구현된 1.7MB 초경량 3D 모델링 엔진 Sculta가 선언형 언어를 통해 AI 에이전트의 3D 작업 자동화를 지원함.",
+      "key_points": [
+        "Sculta-Pipe라는 선언형 언어를 사용하여 복잡한 3D 모델링 작업을 단 한 줄의 코드로 처리 가능함.",
+        "정점 번호 대신 'vertical', 'top_rim' 등 의미 기반 선택자를 사용하여 모델 수정 시의 유지보수성을 높임.",
+        "1.7MB의 가벼운 용량과 Rust 기반의 빠른 처리 속도로 AI 에이전트가 3D 모델을 생성, 검증, 수정하는 워크플로에 최적화됨."
+      ],
+      "topics": [
+        "선언형 모델링(Declarative Modeling)",
+        "의미 기반 선택자(Semantic Selectors)",
+        "AI 에이전트 워크플로"
+      ],
+      "recommended_for": "3D 모델링 자동화 파이프라인을 구축하거나 AI 에이전트의 물리적 설계 능력을 확장하려는 개발자.",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "LlamaIndex OCRia Nano 1.5 - GPU 없이 CPU에서 실행하는 3,200만 파라미터 문서 인식 모델",
+      "link": "https://news.hada.io/topic?id=39147",
+      "published_at": "2026-12-17T09:40:02+09:00",
+      "selection_score": 12,
+      "selection_reason": "RAG 파이프라인 구축 시 CPU 환경에서 효율적인 문서 처리를 가능하게 하는 경량 모델로 실무적 활용도가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "LlamaIndex가 공개한 3,200만 파라미터의 초경량 OCR 모델로, GPU 없이 CPU 환경에서 효율적인 문서 파싱을 지원함.",
+      "key_points": [
+        "OCR과 LayoutNet을 결합하여 PDF 및 스캔 문서의 텍스트, 표, 레이아웃을 정확하게 추출함.",
+        "한국어, 중국어, 일본어(CJK)를 지원하는 별도 모델을 포함하여 다국어 문서 처리에 강점이 있음.",
+        "ONNX 기반으로 설계되어 Windows, macOS, Linux 등 다양한 환경에서 CPU만으로 초당 26페이지 이상의 고속 처리가 가능함."
+      ],
+      "topics": [
+        "OCR(광학 문자 인식)",
+        "Layout Analysis",
+        "ONNX(Open Neural Network Exchange)"
+      ],
+      "recommended_for": "RAG 파이프라인을 구축 중이며, 비용 절감을 위해 GPU 없이 문서 처리 성능을 확보해야 하는 데이터 엔지니어.",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "기존 RAG 파이프라인의 문서 파싱 모듈을 OCRia Nano로 교체 검토",
+        "steps": [
+          "현재 사용 중인 문서 파싱 도구와 OCRia Nano의 처리 속도 및 정확도 비교하기",
+          "ONNX 런타임을 사용하여 로컬 CPU 환경에서 샘플 PDF 문서 파싱 테스트 수행하기",
+          "결과물(Markdown/JSON)의 구조가 기존 RAG 데이터 파이프라인과 호환되는지 확인하기"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "풀 리퀘스트를 없애고 장점만 남기기",
+      "link": "https://news.hada.io/topic?id=39149",
+      "published_at": "2026-12-17T09:50:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트를 활용한 새로운 소프트웨어 개발 워크플로를 제시하며, 기존 PR 방식의 비효율을 개선하는 혁신적인 사례입니다.",
+      "feedback_bias": 0,
+      "one_line": "Zed의 Delta 팀이 도입한 'PR 없는 협업' 모델로, AI 에이전트와 대화 스레드를 활용해 코드 리뷰와 병합을 효율화함.",
+      "key_points": [
+        "전통적인 풀 리퀘스트(PR) 절차를 생략하고, AI 에이전트와의 대화 스레드 내에서 논의와 자동 검사를 거쳐 병합함.",
+        "리뷰어는 에이전트에게 구현 의도와 대안을 직접 질문할 수 있어 맥락 파악이 빠르고 효율적임.",
+        "작업 중단 시 에이전트가 이전 논의 내용을 요약해 주어 팀원 간 작업 인수인계가 원활함."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "코드 리뷰 자동화",
+        "비동기 협업 최적화"
+      ],
+      "recommended_for": "기존의 무거운 PR 프로세스에 피로감을 느끼며, AI 에이전트를 활용한 민첩한 개발 워크플로를 도입하려는 팀 리드.",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "팀 내 코드 리뷰 프로세스에 AI 에이전트 기반 맥락 공유 도입 검토",
+        "steps": [
+          "현재 PR 프로세스에서 가장 시간이 많이 소요되는 병목 구간 식별하기",
+          "AI 에이전트가 코드 변경 사항의 의도를 요약하도록 하는 프롬프트 템플릿 작성하기",
+          "작은 규모의 프로젝트에서 PR 대신 에이전트 대화 스레드 기반 리뷰를 시범 운영해보기"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: ArachneControl – 로그인된 내 브라우저로 수집하는 셀프호스트 수집기 (클릭 레시피 · MCP 에이전트)",
+      "link": "https://news.hada.io/topic?id=39152",
+      "published_at": "2026-12-17T10:06:14+09:00",
+      "selection_score": 14,
+      "selection_reason": "MCP 에이전트와 연동하여 브라우저 자동화를 구현하는 실무적인 도구로, 데이터 수집 및 업무 자동화에 매우 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "로그인된 브라우저 세션을 활용해 서버 제어 방식으로 웹 데이터를 수집하는 셀프호스트 도구, ArachneControl",
+      "key_points": [
+        "사용자의 브라우저 세션과 쿠키를 그대로 활용하여 로그인 장벽을 우회하고 데이터 수집을 수행한다.",
+        "서버에서 수집 로직을 관리하고 클라이언트는 북마크릿을 통해 명령을 실행하므로, 로직 변경 시 클라이언트 재배포가 필요 없다.",
+        "서버가 직접 타겟 사이트에 요청을 보내지 않아 IP 차단 위험을 줄이고, 사람이 브라우징하는 것과 동일한 환경에서 데이터를 수집한다."
+      ],
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "Browser Automation",
+        "Self-hosting"
+      ],
+      "recommended_for": "로그인 세션 유지와 IP 차단 문제로 웹 크롤링에 어려움을 겪는 백엔드 개발자 및 데이터 수집 자동화가 필요한 분",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "ArachneControl을 설치하여 특정 사이트의 데이터 수집 자동화 테스트하기",
+        "steps": [
+          "GitHub 저장소에서 ArachneControl 서버를 로컬 또는 서버에 배포한다.",
+          "제공된 북마크릿을 브라우저에 등록하고, 수집하고 싶은 타겟 사이트에서 실행해본다.",
+          "서버 측 수집 로직(레시피)을 수정하여 데이터 추출 결과가 즉시 반영되는지 확인한다."
+        ],
+        "effort": "30~60분"
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "유닉스 동적 링커를 C 라이브러리에서 분리하기",
+      "link": "https://news.hada.io/topic?id=39131",
+      "published_at": "2026-12-17T04:48:56+09:00",
+      "selection_score": 10,
+      "selection_reason": "시스템 프로그래밍 및 로우레벨 아키텍처에 관심 있는 개발자에게는 유용한 기술적 깊이가 있는 글",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "문제를 푸는 AI가 놓치는 것 - 어떤 문제를 풀어야 하는가",
+      "link": "https://news.hada.io/topic?id=39132",
+      "published_at": "2026-12-17T04:51:56+09:00",
+      "selection_score": 9,
+      "selection_reason": "AI Agent 개발 시 문제 정의와 협업 방식에 대한 철학적 통찰을 제공하여 실무적 관점에 도움을 줍니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "AI 시대, 현장 배치 엔지니어(FDE)의 채용 공고가 400% 증가한 이유",
+      "link": "https://news.hada.io/topic?id=39150",
+      "published_at": "2026-12-17T10:00:03+09:00",
+      "selection_score": 10,
+      "selection_reason": "AI 시대의 엔지니어링 직무 변화를 다루고 있어 커리어와 조직 운영 측면에서 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}

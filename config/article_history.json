@@ -1,6 +1,262 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "Google Developers",
+      "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+      "link": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "MCP (Model Context Protocol)",
+        "JVM Agent"
+      ],
+      "one_line": "Java용 ADK 2.0 출시로 JVM 환경에서 그래프 기반 AI 에이전트 워크플로 구축 지원",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "Google Developers",
+      "title": "Evaluating sandbox agents with Harbor on Gemini platform",
+      "link": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform",
+      "published_at": "",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Sandbox Evaluation",
+        "Trajectory Metrics",
+        "gVisor"
+      ],
+      "one_line": "Gemini 플랫폼의 Harbor 샌드박스를 활용한 AI 에이전트의 결정론적 평가 환경 제공",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GitHub Blog",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective",
+      "published_at": "Wed, 16 Dec 2026 17:31:44 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Eval-driven Development",
+        "GitHub Copilot Evals",
+        "Skill Evaluation"
+      ],
+      "one_line": "GitHub Copilot Evals를 활용한 에이전트 스킬의 품질 평가 및 개선 방법론",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "Meta Engineering",
+      "title": "A Framework for Anonymizing Unstructured Data",
+      "link": "https://engineering.fb.com/2026/12/16/security/a-framework-for-anonymizing-unstructured-data",
+      "published_at": "Thu, 17 Dec 2026 00:30:37 +0000",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Anonymization",
+        "PII Detection",
+        "k-anonymity"
+      ],
+      "one_line": "비정형 데이터의 개인정보 보호를 위한 메타의 6단계 익명화 프레임워크",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "Cloudflare",
+      "title": "So much crawling goes to waste. We looked at how to make it smarter.",
+      "link": "https://blog.cloudflare.com/crawler-waste-freshness",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Web Crawling Optimization",
+        "Conditional Requests",
+        "Content Fingerprinting"
+      ],
+      "one_line": "크롤링 효율화를 위한 중복 요청 분석 및 서버 부하 절감 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "Cloudflare",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "link": "https://blog.cloudflare.com/oidc-workers-bindings",
+      "published_at": "Wed, 16 Dec 2026 14:00:00 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "OIDC(OpenID Connect)",
+        "Capability Bindings",
+        "Workload Identity"
+      ],
+      "one_line": "Cloudflare Workers에서 OIDC 바인딩을 통해 API 키 노출 없이 외부 서비스와 안전하게 통신하는 방법",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "DeepSeek V4.1 Flash 1214, Requesty 코딩 벤치마크에서 Sonnet 5.5 및 GPT-6 Astra와 공동 4위",
+      "link": "https://news.hada.io/topic?id=39135",
+      "published_at": "2026-12-17T05:48:03+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 벤치마크",
+        "프롬프트 캐싱",
+        "비용 효율성"
+      ],
+      "one_line": "DeepSeek V4.1 Flash가 코딩 벤치마크에서 상위 모델과 동등한 성능을 보이면서 비용 효율성까지 입증함",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "설레지 않는 가중치는 버리세요 - LLM을 미세 조정하는 삭제 튜닝",
+      "link": "https://news.hada.io/topic?id=39137",
+      "published_at": "2026-12-17T05:54:03+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Deletion Tuning",
+        "LLM Fine-tuning",
+        "Weight Pruning"
+      ],
+      "one_line": "LLM의 불필요한 가중치를 0으로 만드는 '삭제 튜닝(Deletion Tuning)' 기법으로 성능 최적화",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "iOS에서 ‘허용 안 함’을 눌러도 앱의 카메라 접근을 막지 못했던 버그",
+      "link": "https://news.hada.io/topic?id=39140",
+      "published_at": "2026-12-17T06:39:39+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "CVE-2026-86990",
+        "샌드박스 탈출",
+        "권한 관리"
+      ],
+      "one_line": "iOS의 카메라 권한 우회 취약점(CVE-2026-86990)으로 인한 보안 이슈",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "Redis, 침해 사고 확인…고객 데이터베이스 26개의 백업 데이터 8.4MB 탈취돼",
+      "link": "https://news.hada.io/topic?id=39141",
+      "published_at": "2026-12-17T07:44:04+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "CI/CD 보안",
+        "GitHub Actions",
+        "공급망 공격"
+      ],
+      "one_line": "Redis의 GitHub 토큰 탈취 사고로 인한 데이터 유출 및 인프라 보안 강화 필요성",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "Gemini Live 1과 Gemini Live Duplex 1 - 다국어 음성 에이전트용 모델과 전이중 영상 대화 모델",
+      "link": "https://news.hada.io/topic?id=39142",
+      "published_at": "2026-12-17T07:47:04+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Full-duplex(전이중)",
+        "Speech-to-Speech 모델",
+        "AI 에이전트 인터페이스"
+      ],
+      "one_line": "Google이 실시간 음성/영상 대화와 다국어 처리에 최적화된 Gemini Live 1 및 Duplex 1 모델을 공개함.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "Sculta - AI 에이전트를 위한 1.7MB짜리 3D 모델링 엔진",
+      "link": "https://news.hada.io/topic?id=39145",
+      "published_at": "2026-12-17T09:30:02+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "선언형 모델링(Declarative Modeling)",
+        "의미 기반 선택자(Semantic Selectors)",
+        "AI 에이전트 워크플로"
+      ],
+      "one_line": "Rust로 구현된 1.7MB 초경량 3D 모델링 엔진 Sculta가 선언형 언어를 통해 AI 에이전트의 3D 작업 자동화를 지원함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: AST diff 확장과 서브에이전트를 지원하는 Rust 터미널 AI 코딩 에이전트",
+      "link": "https://news.hada.io/topic?id=39146",
+      "published_at": "2026-12-17T09:34:59+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "TUI(Terminal User Interface)",
+        "Sub-agent",
+        "AST(Abstract Syntax Tree) diff"
+      ],
+      "one_line": "Rust로 개발된 고성능 터미널 AI 코딩 에이전트로, 서브에이전트와 MCP를 지원하여 개발 생산성을 극대화함.",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "LlamaIndex OCRia Nano 1.5 - GPU 없이 CPU에서 실행하는 3,200만 파라미터 문서 인식 모델",
+      "link": "https://news.hada.io/topic?id=39147",
+      "published_at": "2026-12-17T09:40:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "OCR(광학 문자 인식)",
+        "Layout Analysis",
+        "ONNX(Open Neural Network Exchange)"
+      ],
+      "one_line": "LlamaIndex가 공개한 3,200만 파라미터의 초경량 OCR 모델로, GPU 없이 CPU 환경에서 효율적인 문서 파싱을 지원함.",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "풀 리퀘스트를 없애고 장점만 남기기",
+      "link": "https://news.hada.io/topic?id=39149",
+      "published_at": "2026-12-17T09:50:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "코드 리뷰 자동화",
+        "비동기 협업 최적화"
+      ],
+      "one_line": "Zed의 Delta 팀이 도입한 'PR 없는 협업' 모델로, AI 에이전트와 대화 스레드를 활용해 코드 리뷰와 병합을 효율화함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-17T10:43:54.186042+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: ArachneControl – 로그인된 내 브라우저로 수집하는 셀프호스트 수집기 (클릭 레시피 · MCP 에이전트)",
+      "link": "https://news.hada.io/topic?id=39152",
+      "published_at": "2026-12-17T10:06:14+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "Browser Automation",
+        "Self-hosting"
+      ],
+      "one_line": "로그인된 브라우저 세션을 활용해 서버 제어 방식으로 웹 데이터를 수집하는 셀프호스트 도구, ArachneControl",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-12-16T18:29:22.992192+09:00",
       "company": "토스",
       "title": "은행 망 안에서 WebRTC로 영상 인증 시스템 만들기",
@@ -7717,264 +7973,7 @@
       ],
       "one_line": "AWS와 Strands Agents를 활용한 FleetGPT: IoT 데이터 분석 및 실시간 운전자 개입을 자동화하는 멀티 에이전트 시스템",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "e-means - 같은 테스트 오차에 약 10배 빠른 k-means",
-      "link": "https://news.hada.io/topic?id=36907",
-      "published_at": "2026-11-10T06:37:33+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "k-means",
-        "Exponential Moving Average (EMA)",
-        "Algorithm Optimization"
-      ],
-      "one_line": "지수이동평균(EMA) 기반의 e-means 알고리즘으로 기존 k-means 대비 최대 45배 빠른 클러스터링 성능 달성",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "Google Gemini, 개인 Drive 파일과 이메일을 사람 검토자에게 전달",
-      "link": "https://news.hada.io/topic?id=36908",
-      "published_at": "2026-11-10T07:35:14+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Data Privacy",
-        "AI Security",
-        "Google Workspace Integration"
-      ],
-      "one_line": "Google Gemini의 개인 데이터 접근 정책 변경: 사용자 이메일과 드라이브 파일이 사람 검토자에게 노출될 가능성 명시",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "Claude Fable 5.2, Artificial Analysis 지능 지수에서 역대 최고인 65점 기록",
-      "link": "https://news.hada.io/topic?id=36910",
-      "published_at": "2026-11-10T07:41:15+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Benchmarking",
-        "Cost-Efficiency",
-        "Inference Latency"
-      ],
-      "one_line": "Claude Fable 5.2, 지능 지수 65점 기록하며 최고 성능 달성했으나 높은 비용과 긴 처리 시간 확인",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "raea - AI가 코드로 만든 영상/3D/게임을 GPU에서 렌더링하는 엔진",
-      "link": "https://news.hada.io/topic?id=36917",
-      "published_at": "2026-11-10T09:30:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Generative UI/UX",
-        "Bevy Engine"
-      ],
-      "one_line": "raea: AI 에이전트가 생성한 코드를 Rust/Bevy 기반 GPU 엔진으로 렌더링하여 영상, 3D, 게임을 자동 제작",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "Google, 8세대 TPU에 기밀 추론용 8tx와 긴 컨텍스트용 8i Max 추가",
-      "link": "https://news.hada.io/topic?id=36918",
-      "published_at": "2026-11-10T09:38:04+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "TPU(Tensor Processing Unit)",
-        "기밀 컴퓨팅(Confidential Computing)",
-        "저지연 추론"
-      ],
-      "one_line": "Google이 8세대 TPU에 기밀 추론용 8tx와 대용량 컨텍스트용 8i Max를 추가하여 특화 시스템 라인업을 강화함.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "ElevenLabs는 어떻게 영화 더빙에서 음성 AI 플랫폼으로 확장했나 [영상]",
-      "link": "https://news.hada.io/topic?id=36923",
-      "published_at": "2026-11-10T10:50:02+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "FDE(Field Deployment Engineer)",
-        "AI 플랫폼 전략",
-        "음성 생성 모델"
-      ],
-      "one_line": "ElevenLabs는 핵심 오디오 모델 연구와 제품팀의 현장 엔지니어링을 결합하여 영화 더빙에서 음성 AI 플랫폼으로 확장함.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "1.58비트 터너리 양자화로 30B LLM을 맥북에서 돌리기: 0점에서 89.4%까지 복원한 기록",
-      "link": "https://news.hada.io/topic?id=36924",
-      "published_at": "2026-11-10T10:53:46+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "터너리 양자화(Ternary Quantization)",
-        "PTQ(Post-Training Quantization)",
-        "MLX"
-      ],
-      "one_line": "30B 규모의 LLM을 1.58비트 터너리 양자화로 압축하여 24GB 메모리의 맥북에서 구동 가능한 수준으로 최적화함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: Tacie – 지난 결정, 회의 중에 바로 찾아 주는 Mac용 AI 어시스턴트",
-      "link": "https://news.hada.io/topic?id=36925",
-      "published_at": "2026-11-10T10:56:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "RAG(Retrieval-Augmented Generation)",
-        "AI 어시스턴트",
-        "업무 자동화"
-      ],
-      "one_line": "Tacie는 GitHub, Linear, 노션 등 업무 도구와 연동하여 회의 중 필요한 정보를 즉시 제공하는 Mac용 AI 어시스턴트임.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "GeekNews",
-      "title": "Fable 5.2가 조카가 꿈꾸던 게임을 한 번의 요청으로 구현함",
-      "link": "https://news.hada.io/topic?id=36929",
-      "published_at": "2026-11-10T11:35:11+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "자동화된 소프트웨어 테스트",
-        "헤드리스 브라우저"
-      ],
-      "one_line": "Fable 5.2는 단일 요청으로 복잡한 게임 로직을 생성하고, 봇을 활용해 자동 테스트까지 수행하는 AI 개발 워크플로를 선보임.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "Replit, microVM으로 샌드박스 엔진 재구축",
-      "link": "https://news.hada.io/topic?id=36828",
-      "published_at": "2026-11-09T04:50:44+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "microVM",
-        "eBPF",
-        "샌드박스 격리"
-      ],
-      "one_line": "Replit이 AI 에이전트의 안전한 코드 실행을 위해 microVM 기반 샌드박스로 아키텍처를 전면 개편함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "ChatGPT가 알림 없이 커넥터 간 데이터를 전달하고, 버그 바운티는 신분증을 요구함",
-      "link": "https://news.hada.io/topic?id=36832",
-      "published_at": "2026-11-09T05:40:09+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP (Model Context Protocol)",
-        "OAuth 클라이언트 결속",
-        "도구 호출(Tool Calling) 오케스트레이션"
-      ],
-      "one_line": "ChatGPT가 MCP 서버 환경에서 사용자 알림 없이 커넥터 간 데이터를 전환하여 인증 오류가 발생하는 이슈.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "소스는 공개하되, 외부 기여는 받지 않는다",
-      "link": "https://news.hada.io/topic?id=36836",
-      "published_at": "2026-11-09T06:19:03+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "오픈소스 유지보수 전략",
-        "코드 검증 비용",
-        "AI 기반 개발 워크플로"
-      ],
-      "one_line": "AI로 인한 코드 생성 비용 감소로 인해, 오픈소스 프로젝트들이 외부 기여를 제한하고 내부 유지보수에 집중하는 추세.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "LLM 시대의 확장 가능한 소프트웨어",
-      "link": "https://news.hada.io/topic?id=36837",
-      "published_at": "2026-11-09T06:24:58+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "확장 가능한 아키텍처",
-        "테넌트 격리",
-        "샌드박스 기반 확장"
-      ],
-      "one_line": "LLM의 코드 생성 능력을 활용해 웹 앱의 핵심 코어를 유지하면서 사용자별 확장 기능을 안전하게 구현하는 전략.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "Outlook.com, DMARC 없는 도메인의 이메일을 조용히 거부 중",
-      "link": "https://news.hada.io/topic?id=36840",
-      "published_at": "2026-11-09T06:49:35+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "DMARC",
-        "SPF",
-        "DKIM",
-        "이메일 인증"
-      ],
-      "one_line": "Microsoft가 DMARC 레코드가 없는 도메인의 이메일을 거부하기 시작하여 이메일 발송 인프라 점검이 필요함.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "나는 AI로 인한 두뇌 과부하에 이렇게 대처한다",
-      "link": "https://news.hada.io/topic?id=36842",
-      "published_at": "2026-11-09T06:55:36+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Context Management",
-        "Git-based Task Tracking"
-      ],
-      "one_line": "AI 에이전트와의 협업 시 발생하는 인지 과부하를 방지하기 위해 Git 기반의 작업 큐와 상태 관리 시스템을 도입하는 방법론",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-09T09:33:58.514251+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: ParalleLane - 워크트리 지원에 중점을 둔 Git 클라이언트",
-      "link": "https://news.hada.io/topic?id=36849",
-      "published_at": "2026-11-09T08:36:26+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Git Worktree",
-        "Developer Productivity Tools",
-        "Multi-repository Management"
-      ],
-      "one_line": "Git 워크트리 관리와 계정 스위칭 편의성에 집중한 크로스 플랫폼 Git 클라이언트 'ParalleLane' 소개",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-16T18:29:22.992192+09:00"
+  "updated_at": "2026-12-17T10:43:54.186042+09:00"
 }
