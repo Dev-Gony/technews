@@ -1,0 +1,496 @@
+{
+  "schema_version": 1,
+  "issue_number": 86,
+  "issue_date": "2026-12-18",
+  "generated_at": "2026-12-18T09:12:59.558134+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI 에이전트, 클라우드 장애 대응, 데이터베이스 보안, LLM 컨텍스트 윈도우, 멀티모달 모델\n\n[오늘의 한줄 포인트]\n\nAI 에이전트의 실무 도입이 가속화되는 가운데, 인프라 안정성과 보안 취약점 대응이 개발자의 핵심 역량으로 부상하고 있습니다.\n\n[오늘 왜 중요한가]\n\n최신 AI 모델과 에이전트 기술이 비약적으로 발전하고 있으나, 동시에 클라우드 의존성 리스크와 데이터베이스 보안 취약점 등 운영 환경의 불안정성도 커지고 있습니다. 기술 도입과 더불어 장애 상황에서의 복구 전략과 보안 패치 적용 능력을 갖추는 것이 실무자에게 필수적인 시점입니다.\n\n[왜 이 글들을 골랐나]\n\n• 12번: 클라우드 벤더의 갑작스러운 프로젝트 정지 사례를 통해 실무적인 장애 대응과 다중 클라우드 전략의 중요성을 배울 수 있습니다.\n• 9번: 데이터베이스 연결 풀링 도구의 치명적인 인증 우회 취약점은 운영 중인 서비스의 즉각적인 보안 점검이 필요하기 때문입니다.\n• 11번: 100만 토큰 컨텍스트를 지원하는 새로운 모델의 등장은 RAG 시스템과 에이전트 아키텍처의 설계 방식을 근본적으로 바꿀 수 있는 중요한 변화입니다.\n\n[오늘 공부해볼 것]\n\n• 클라우드 벤더 종속성 완화 전략: 특정 클라우드 서비스 정지 시에도 서비스가 지속될 수 있도록 에뮬레이터 활용 및 인프라 이중화 방안을 학습합니다.\n• 데이터베이스 연결 풀링 보안: PgBouncer와 같은 도구에서 발생할 수 있는 인증 우회 취약점의 원인을 파악하고, 최신 보안 패치 적용 프로세스를 점검합니다.\n• 대규모 컨텍스트 윈도우 활용법: 100만 토큰을 지원하는 모델을 활용해 복잡한 문서를 RAG 없이 직접 처리하거나, 에이전트의 도구 사용 능력을 극대화하는 방법을 연구합니다.",
+  "stats": {
+    "candidate_count": 26,
+    "detailed_count": 15,
+    "brief_count": 2,
+    "excluded_count": 9,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Google, Gemini 약관 위반이 의심된다며 우리 GCP 프로젝트 전체 정지",
+      "link": "https://news.hada.io/topic?id=39189",
+      "published_at": "2026-12-18T04:38:25+09:00",
+      "selection_score": 15,
+      "selection_reason": "클라우드 인프라 정지 대응 사례와 AI 에이전트 장애 복구 경험은 백엔드 아키텍처 및 운영 관점에서 매우 중요한 실무 지식입니다.",
+      "feedback_bias": 0,
+      "one_line": "GCP 프로젝트 정지 상황에서 다중 클라우드 전략과 에뮬레이터 활용으로 서비스를 복구한 사례.",
+      "key_points": [
+        "Google의 갑작스러운 GCP 프로젝트 정지로 인해 AI 에이전트 및 백엔드 서비스가 전면 중단됨.",
+        "Azure로 통화 트래픽을 즉시 전환하고 Firestore 에뮬레이터를 활용해 72분 만에 복구함.",
+        "단일 클라우드 의존의 위험성을 보여주며, 장애 대응을 위한 사전 인프라 이중화의 중요성을 강조함."
+      ],
+      "topics": [
+        "Multi-cloud Strategy",
+        "Disaster Recovery",
+        "Emulator-based Testing"
+      ],
+      "recommended_for": "클라우드 인프라 운영 및 장애 대응 전략을 고민하는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 서비스의 클라우드 의존도 및 장애 복구 시나리오 점검",
+        "steps": [
+          "주요 서비스가 특정 클라우드 벤더에 종속된 부분 식별",
+          "벤더 정지 시 대체 가능한 오픈소스 에뮬레이터나 타 클라우드 서비스 목록 작성",
+          "장애 발생 시 즉시 전환 가능한 자동화 스크립트나 설정값 검토"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "PgBouncer 1.26.2, 비밀번호 'md5'로 로그인할 수 있는 취약점 등 CVE 10건 수정",
+      "link": "https://news.hada.io/topic?id=39180",
+      "published_at": "2026-12-17T23:50:32+09:00",
+      "selection_score": 15,
+      "selection_reason": "백엔드 아키텍처의 핵심인 데이터베이스 연결 풀링 도구의 심각한 보안 취약점 수정은 실무자에게 즉각적인 대응이 필요한 중요 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "PgBouncer 인증 우회 및 권한 상승 취약점 수정",
+      "key_points": [
+        "auth_query가 NULL을 반환할 때 'md5' 문자열을 비밀번호로 처리하여 인증이 우회되는 취약점이 발견됨.",
+        "SCRAM-SHA-256 인증 사용 시에도 빈 비밀번호 허용 등 추가적인 인증 우회 경로가 존재함.",
+        "트랜잭션 풀링 모드에서 타 사용자의 권한으로 데이터베이스 접근이 가능한 심각한 결함이 수정됨."
+      ],
+      "topics": [
+        "PgBouncer",
+        "인증 우회(Authentication Bypass)",
+        "연결 풀링(Connection Pooling)"
+      ],
+      "recommended_for": "PostgreSQL 데이터베이스와 PgBouncer를 사용하는 백엔드 아키텍트.",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "PgBouncer 버전 업데이트 및 인증 설정 검토",
+        "steps": [
+          "현재 사용 중인 PgBouncer 버전 확인",
+          "1.26.2 이상으로 즉시 업데이트",
+          "auth_query 설정 및 SCRAM 인증 구성이 취약점 영향 범위에 있는지 검토"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Mistral 5 Flash와 Nano 출시, Flash는 100만 토큰 컨텍스트 지원",
+      "link": "https://news.hada.io/topic?id=39187",
+      "published_at": "2026-12-18T03:36:33+09:00",
+      "selection_score": 15,
+      "selection_reason": "새로운 LLM 모델의 출시와 100만 토큰 컨텍스트 지원은 AI 에이전트 및 RAG 아키텍처 설계에 직접적인 영향을 주는 핵심 기술 변화입니다.",
+      "feedback_bias": 0,
+      "one_line": "Mistral AI가 100만 토큰 컨텍스트를 지원하는 Mistral 5 Flash와 Nano 모델을 공개함.",
+      "key_points": [
+        "Mistral 5 Flash는 100만 토큰 컨텍스트 윈도우와 도구 사용, 이미지 입력을 지원함.",
+        "Flash는 240억 개, Nano는 70억 개의 활성 파라미터를 가지며 MXFP4 양자화를 적용함.",
+        "공식 API를 통해 제공되며, 토렌트를 통한 배포도 병행함."
+      ],
+      "topics": [
+        "Context Window",
+        "MXFP4 Quantization",
+        "Tool Use"
+      ],
+      "recommended_for": "대규모 컨텍스트 처리가 필요한 RAG 시스템 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Mistral 5 Flash API를 활용한 대용량 문서 RAG 테스트",
+        "steps": [
+          "Mistral API 키를 발급받아 mistral-5-0-flash 모델 접근 권한 확인",
+          "100만 토큰에 근접하는 대규모 기술 문서 세트를 준비",
+          "기존 모델 대비 컨텍스트 처리 성능과 도구 호출 정확도 비교"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "토스",
+      "title": "페이퍼 제로 #1: 인터넷 은행에 종이 서류가 들어오면",
+      "link": "https://toss.tech/article/paper-zero-1",
+      "published_at": "Thu, 17 Dec 2026 10:54:00 GMT",
+      "selection_score": 11,
+      "selection_reason": "기업의 레거시 업무 자동화 및 OCR 도입 사례는 실무적인 워크플로 개선에 직접적인 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "토스뱅크의 '페이퍼제로' 프로젝트: 종이 서류 업무를 시스템화하여 자동화하는 5단계 전략",
+      "key_points": [
+        "종이 서류가 발생하는 4가지 채널(고객접수, 팩스, 스캐너, 메일)을 식별하고 각각 디지털화하는 방식을 설계함.",
+        "OCR을 통해 서류를 분류, 건별 분할, 데이터 추출 과정을 거쳐 업무 시스템에 자동으로 입력되도록 구현함.",
+        "시스템이 추출한 데이터를 사람이 최종 확인하는 'Human-in-the-loop' 방식을 통해 정확성과 효율성을 동시에 확보함."
+      ],
+      "topics": [
+        "OCR(광학 문자 인식)",
+        "업무 자동화(Workflow Automation)",
+        "Human-in-the-loop"
+      ],
+      "recommended_for": "레거시 업무의 디지털 전환과 자동화 워크플로 설계에 관심 있는 백엔드 및 시스템 아키텍트",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+      "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators",
+      "published_at": "",
+      "selection_score": 11,
+      "selection_reason": "로컬 환경에서의 LLM 가속화 및 최적화는 개발 생산성과 비용 절감 측면에서 매우 중요한 기술입니다.",
+      "feedback_bias": 0,
+      "one_line": "LiteRT, 데스크톱 환경에서 NVIDIA, Apple, OpenVINO 가속기를 활용한 Gemma 4 모델 최적화 지원",
+      "key_points": [
+        "LiteRT가 데스크톱 환경에서 Gemma 4 모델의 추론 성능을 높이기 위해 3가지 벤더별 네이티브 백엔드를 지원함.",
+        "NVIDIA TensorRT, Apple Core AI, OpenVINO를 통해 로컬 하드웨어 가속이 가능해짐.",
+        "Google AI Edge 스택을 통해 Hugging Face의 모델을 데스크톱에서 효율적으로 실행할 수 있음."
+      ],
+      "topics": [
+        "LiteRT",
+        "LLM 가속화",
+        "Edge AI"
+      ],
+      "recommended_for": "로컬 환경에서 LLM을 구동하거나 최적화된 AI 모델 배포를 고민하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "로컬 데스크톱에서 LiteRT를 활용한 Gemma 4 모델 가속 테스트",
+        "steps": [
+          "LiteRT 공식 문서를 참조하여 현재 사용 중인 하드웨어(NVIDIA/Apple)에 맞는 백엔드 설정 확인",
+          "Hugging Face에서 Gemma 4 모델을 다운로드하여 로컬 환경에서 추론 속도 벤치마크 측정"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+      "link": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a",
+      "published_at": "",
+      "selection_score": 14,
+      "selection_reason": "AI Agent와 외부 시스템을 연동하는 아키텍처 가이드는 현재 가장 주목받는 Agentic Workflow 구현의 핵심입니다.",
+      "feedback_bias": 0,
+      "one_line": "Gemini Enterprise의 A2A(Agent-to-Agent) 프록시 아키텍처를 통한 외부 시스템 연동 가이드",
+      "key_points": [
+        "독립적인 A2A 서버 구축 없이 외부 앱이나 오케스트레이터에서 Gemini Enterprise 에이전트를 호출하는 방법을 제공함.",
+        "Managed A2A 0.3.0 프록시 아키텍처를 활용하여 HTTP+JSON 기반의 간편한 연동이 가능함.",
+        "최소 권한 원칙(Least-privilege) IAM 설정과 Python/curl 기반의 실무 코드 예제를 포함함."
+      ],
+      "topics": [
+        "A2A(Agent-to-Agent)",
+        "AI Agent Orchestration",
+        "Managed Proxy Architecture"
+      ],
+      "recommended_for": "AI 에이전트를 기존 엔터프라이즈 시스템이나 외부 서비스와 연동하려는 백엔드 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "code_improvement",
+        "title": "Gemini Enterprise A2A 프록시를 활용한 외부 서비스 연동 구현",
+        "steps": [
+          "Gemini Enterprise에서 에이전트 등록 및 A2A 0.3.0 프록시 설정 확인",
+          "제공된 Python 예제 코드를 사용하여 외부 서비스에서 에이전트 호출 테스트",
+          "IAM 정책을 적용하여 최소 권한으로 에이전트 접근 제어 설정"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day",
+      "published_at": "Thu, 17 Dec 2026 23:34:10 +0000",
+      "selection_score": 13,
+      "selection_reason": "GitHub Copilot의 모델 선택 전략과 소프트웨어 팩토리 개념은 최신 개발 워크플로의 방향성을 제시합니다.",
+      "feedback_bias": 0,
+      "one_line": "GitHub Copilot Fusion: 작업 성격에 따라 최적의 모델을 선택하고 조합하는 지능형 모델 라우팅",
+      "key_points": [
+        "Copilot Fusion은 작업의 복잡도와 필요에 따라 단일 모델, Cascade, Critique 패턴으로 모델을 동적으로 선택함.",
+        "클라우드 샌드박스 환경에서 Tailscale 연결, 터미널, 포트 포워딩을 지원하여 에이전트가 직접 앱을 테스트함.",
+        "Adaptive Review Effort 기능을 통해 코드 리뷰의 복잡도에 따라 모델 사용량을 조절하여 비용 효율성을 높임."
+      ],
+      "topics": [
+        "Model Routing",
+        "Agentic Workflow",
+        "Cloud Sandbox"
+      ],
+      "recommended_for": "AI 코딩 도구의 비용 효율적 활용과 에이전트 기반 개발 워크플로를 도입하려는 팀 리드",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "GitHub Copilot Fusion의 Adaptive Review 및 모델 라우팅 설정 검토",
+        "steps": [
+          "조직 내 Copilot 설정에서 Adaptive Review Effort 활성화 및 비용 한도 설정",
+          "Copilot CLI에서 experimental 모드를 켜고 로컬 모델 라우팅 테스트"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "AWS Architecture",
+      "title": "How we built a composable clinical data layer at Merck & Co., Inc.",
+      "link": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc",
+      "published_at": "Thu, 17 Dec 2026 18:37:53 +0000",
+      "selection_score": 12,
+      "selection_reason": "서버리스 환경에서의 데이터 레이어 구축 사례는 백엔드 아키텍처 설계에 실질적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "AWS 서버리스 기반의 임상 데이터 레이어(CDL) 구축: 재사용 가능한 기능의 독립적 구성과 오케스트레이션",
+      "key_points": [
+        "임상 데이터 처리 기능을 독립적인 Lambda 함수로 모듈화하고, 이를 Step Functions로 조합하여 워크플로를 구성함.",
+        "메타데이터 기반의 사양(Specification)을 통해 워크플로를 선언적으로 정의하여 재사용성과 추적성을 확보함.",
+        "Amazon OpenSearch와 S3를 활용하여 기능 검색 및 실행 이력에 대한 강력한 감사 추적(Audit Trail)을 구현함."
+      ],
+      "topics": [
+        "Serverless Orchestration",
+        "Specification-driven Development",
+        "Data Layer Architecture"
+      ],
+      "recommended_for": "복잡한 데이터 처리 파이프라인을 서버리스 아키텍처로 설계하려는 백엔드 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Linux v4.20부터 모든 커널에서 권한 상승 취약점 발견",
+      "link": "https://news.hada.io/topic?id=39173",
+      "published_at": "2026-12-17T22:47:25+09:00",
+      "selection_score": 11,
+      "selection_reason": "Linux 커널의 치명적인 권한 상승 취약점은 서버 운영 및 보안 관점에서 즉각적인 확인이 필요합니다.",
+      "feedback_bias": 0,
+      "one_line": "Linux kTLS 모듈의 Dirty Wrap 취약점으로 인한 root 권한 상승 위험",
+      "key_points": [
+        "kTLS 모듈이 데이터 전송 시 메모리 버퍼 커서를 검증하지 않아 페이지 캐시를 덮어쓰는 취약점이 발견됨.",
+        "일반 사용자가 읽기 권한만 있는 파일의 페이지 캐시를 조작하여 root 권한을 획득할 수 있음.",
+        "주요 Linux 배포판에서 컨테이너 간 수평 이동 및 호스트 root 권한 탈취가 가능해 즉각적인 보안 점검이 필요함."
+      ],
+      "topics": [
+        "kTLS",
+        "페이지 캐시(Page Cache)",
+        "권한 상승(Privilege Escalation)"
+      ],
+      "recommended_for": "Linux 서버를 운영하거나 컨테이너 환경을 관리하는 백엔드 및 인프라 엔지니어.",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 운영 중인 서버의 커널 버전 확인 및 보안 패치 적용",
+        "steps": [
+          "uname -r 명령어로 현재 커널 버전 확인",
+          "배포판별 보안 공지(USN, RHSA 등)를 확인하여 패치된 커널 버전으로 업데이트 계획 수립",
+          "취약점 영향 범위 내의 컨테이너 환경 격리 상태 재점검"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "PHP, 치명적 취약점을 수정하는 보안 업데이트 예고",
+      "link": "https://news.hada.io/topic?id=39175",
+      "published_at": "2026-12-17T22:53:25+09:00",
+      "selection_score": 11,
+      "selection_reason": "PHP의 치명적 보안 업데이트 예고는 운영 중인 서비스의 안정성을 위해 반드시 챙겨야 할 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "PHP 전 버전 대상 치명적(CRITICAL) 보안 업데이트 예고",
+      "key_points": [
+        "PHP 보안팀이 모든 지원 버전의 치명적 취약점을 수정하는 업데이트를 배포할 예정임.",
+        "해당 취약점은 기본 설정 외의 특정 환경에서 발생할 가능성이 높음.",
+        "업데이트 배포 즉시 신속한 업그레이드가 권고됨."
+      ],
+      "topics": [
+        "보안 패치(Security Patch)",
+        "릴리스 주기(Release Cycle)"
+      ],
+      "recommended_for": "PHP 기반의 웹 서비스를 운영 중인 백엔드 개발자.",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Muse Ember 1.1 - 대량의 하위 작업을 병렬 처리하는 경량 멀티모달 모델",
+      "link": "https://news.hada.io/topic?id=39176",
+      "published_at": "2026-12-17T23:26:42+09:00",
+      "selection_score": 14,
+      "selection_reason": "병렬 처리가 가능한 경량 멀티모달 모델은 AI Agent 구현 및 성능 개선에 매우 유용한 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "병렬 처리 성능이 강화된 Meta의 경량 멀티모달 모델 Muse Ember 1.1 공개",
+      "key_points": [
+        "Muse Ember 1.1은 코드 수정, 도구 호출, 문서 요약 등 대량의 하위 작업을 병렬로 처리하는 데 최적화됨.",
+        "텍스트, 이미지, 오디오, 동영상을 직접 처리하며 Meta의 모델 중 가장 높은 비용 효율성을 제공함.",
+        "다수의 벤치마크에서 기존 경쟁 모델들을 상회하는 성능을 기록함."
+      ],
+      "topics": [
+        "멀티모달 모델",
+        "병렬 처리(Parallel Processing)",
+        "AI Agent"
+      ],
+      "recommended_for": "AI Agent 워크플로를 설계하거나 비용 효율적인 LLM 도입을 고려하는 개발자.",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Muse Ember 1.1을 활용한 멀티 에이전트 워크플로 테스트",
+        "steps": [
+          "Muse Ember 1.1 API 문서 확인 및 환경 설정",
+          "기존에 순차적으로 처리하던 작업을 병렬 처리 구조로 변경하여 성능 비교",
+          "비용 효율성 및 작업 완료 시간 측정"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenCode 2.6.0, Electron 대신 Rune으로 네이티브 데스크톱과 웹 UI 구현",
+      "link": "https://news.hada.io/topic?id=39184",
+      "published_at": "2026-12-18T01:40:13+09:00",
+      "selection_score": 11,
+      "selection_reason": "Electron에서 Rust 기반의 Rune으로 전환하여 성능을 개선한 사례는 개발 생산성과 성능 최적화 측면에서 높은 가치가 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "OpenCode 2.6.0, Electron에서 Rust 기반 Rune으로 전환하여 성능 최적화",
+      "key_points": [
+        "Electron 기반의 UI를 Rust와 Rune으로 재구현하여 앱 실행 속도를 최대 100배 개선함.",
+        "설치 파일 크기를 40% 줄이고 메모리 사용량을 대폭 최적화함.",
+        "브라우저 엔진을 분리하여 네이티브 성능을 극대화하는 아키텍처를 채택함."
+      ],
+      "topics": [
+        "Rust",
+        "성능 최적화",
+        "데스크톱 앱 아키텍처"
+      ],
+      "recommended_for": "Electron 기반 앱의 성능 문제로 고민 중인 데스크톱 앱 개발자.",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude Conjectures - Claude와 과학자들이 함께 발굴한 생물학 연구 아이디어 수백 건을 담은 공개 카...",
+      "link": "https://news.hada.io/topic?id=39190",
+      "published_at": "2026-12-18T04:41:25+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트 워크플로를 활용한 대규모 연구 자동화 사례로, 에이전트 설계 및 활용 전략에 큰 통찰을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "Anthropic이 Claude 에이전트들을 활용해 수만 건의 생물학 연구 아이디어를 발굴함.",
+      "key_points": [
+        "수천 개의 에이전트가 자율적으로 유전체 데이터를 분석하고 비판적 검토를 수행함.",
+        "에이전트 간의 협업을 통해 과학적 가설을 생성하고 문헌 조사를 자동화함.",
+        "생성된 아이디어는 실험적 검증이 필요한 추측 단계로, AI가 연구 보조 도구로서의 가능성을 입증함."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "Autonomous Research",
+        "Multi-agent Collaboration"
+      ],
+      "recommended_for": "AI 에이전트 기반의 복잡한 워크플로 자동화를 연구하는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Mistral 5 Nano와 Flash - 자체 인프라에서 실행할 수 있는 오픈 웨이트 AI 모델 프리뷰 공개",
+      "link": "https://news.hada.io/topic?id=39191",
+      "published_at": "2026-12-18T05:32:36+09:00",
+      "selection_score": 14,
+      "selection_reason": "자체 인프라에서 실행 가능한 고성능 오픈 웨이트 모델 출시는 서버 리소스 최적화 및 AI 도입 비용 절감 측면에서 매우 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "NVIDIA와 협력한 Mistral 5 Nano/Flash 모델이 오픈 웨이트 모델 상위권에 진입함.",
+      "key_points": [
+        "Nano는 70억 활성 파라미터로 NVIDIA Hopper GPU 한 대에서 실행 가능한 효율성을 갖춤.",
+        "Flash는 240억 활성 파라미터로 더 큰 규모의 경쟁 모델들과 대등한 성능을 보임.",
+        "자체 인프라에서 고성능 모델을 실행할 수 있어 비용 절감 및 데이터 보안에 유리함."
+      ],
+      "topics": [
+        "Open Weights",
+        "Model Efficiency",
+        "Inference Optimization"
+      ],
+      "recommended_for": "자체 서버에서 LLM을 운영하여 비용을 절감하려는 백엔드 및 인프라 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Mistral 5 Nano 모델 로컬 배포 및 추론 성능 테스트",
+        "steps": [
+          "NVIDIA GPU 환경에서 Mistral 5 Nano 모델 가중치 다운로드",
+          "vLLM 또는 Ollama를 사용하여 로컬 환경에 모델 서빙",
+          "기존 사용 중인 모델과 응답 속도 및 리소스 점유율 비교"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "엡스타인 파일 속 파쇄 문서 복원하기",
+      "link": "https://news.hada.io/topic?id=39192",
+      "published_at": "2026-12-18T07:35:33+09:00",
+      "selection_score": 11,
+      "selection_reason": "AI 에이전트 기반의 복잡한 데이터 재조립 및 자동화 워크플로 사례로, 데이터 분석 및 에이전트 활용의 좋은 레퍼런스입니다.",
+      "feedback_bias": 0,
+      "one_line": "GPT-6.3 Astra를 활용해 파쇄된 문서를 재조립하는 고도화된 데이터 복원 사례.",
+      "key_points": [
+        "기존 소프트웨어 대비 GPT-6.3 Astra를 활용해 파쇄 문서 복원율을 24.7%에서 89.7%로 대폭 향상함.",
+        "여러 에이전트가 역할을 분담하여 조각의 앞뒷면 대조 및 정렬 오차를 최소화함.",
+        "복잡한 비정형 데이터 재조립 작업에서 AI 에이전트의 협업 능력을 증명함."
+      ],
+      "topics": [
+        "Data Reconstruction",
+        "Multi-agent Orchestration",
+        "Pattern Matching"
+      ],
+      "recommended_for": "데이터 분석 및 복잡한 자동화 워크플로를 설계하는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "화웨이 가속기로 로컬 AI를 돌리는 법을 묻자 Claude Opus 5.5가 Opus 5로 전환",
+      "link": "https://news.hada.io/topic?id=39177",
+      "published_at": "2026-12-17T23:41:32+09:00",
+      "selection_score": 9,
+      "selection_reason": "LLM의 안전장치 작동 방식과 모델 전환 이슈는 AI 에이전트 및 LLM 활용 시 고려해야 할 중요한 기술적 제약 사항입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Google 데스크톱 검색, 이제 31번째 결과부터 로그인 필수",
+      "link": "https://news.hada.io/topic?id=39193",
+      "published_at": "2026-12-18T07:38:33+09:00",
+      "selection_score": 10,
+      "selection_reason": "데이터 수집 및 SEO 도구 운영에 영향을 주는 플랫폼 정책 변화로, 관련 서비스 개발자에게는 확인이 필요한 정보입니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}

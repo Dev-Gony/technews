@@ -1,6 +1,245 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #1: 인터넷 은행에 종이 서류가 들어오면",
+      "link": "https://toss.tech/article/paper-zero-1",
+      "published_at": "Thu, 17 Dec 2026 10:54:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "OCR(광학 문자 인식)",
+        "업무 자동화(Workflow Automation)",
+        "Human-in-the-loop"
+      ],
+      "one_line": "토스뱅크의 '페이퍼제로' 프로젝트: 종이 서류 업무를 시스템화하여 자동화하는 5단계 전략",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "Google Developers",
+      "title": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+      "link": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators",
+      "published_at": "",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "LiteRT",
+        "LLM 가속화",
+        "Edge AI"
+      ],
+      "one_line": "LiteRT, 데스크톱 환경에서 NVIDIA, Apple, OpenVINO 가속기를 활용한 Gemma 4 모델 최적화 지원",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "Google Developers",
+      "title": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+      "link": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a",
+      "published_at": "",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "A2A(Agent-to-Agent)",
+        "AI Agent Orchestration",
+        "Managed Proxy Architecture"
+      ],
+      "one_line": "Gemini Enterprise의 A2A(Agent-to-Agent) 프록시 아키텍처를 통한 외부 시스템 연동 가이드",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GitHub Blog",
+      "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+      "link": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day",
+      "published_at": "Thu, 17 Dec 2026 23:34:10 +0000",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Model Routing",
+        "Agentic Workflow",
+        "Cloud Sandbox"
+      ],
+      "one_line": "GitHub Copilot Fusion: 작업 성격에 따라 최적의 모델을 선택하고 조합하는 지능형 모델 라우팅",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "AWS Architecture",
+      "title": "How we built a composable clinical data layer at Merck & Co., Inc.",
+      "link": "https://aws.amazon.com/blogs/architecture/how-we-built-a-composable-clinical-data-layer-at-merck-co-inc",
+      "published_at": "Thu, 17 Dec 2026 18:37:53 +0000",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Serverless Orchestration",
+        "Specification-driven Development",
+        "Data Layer Architecture"
+      ],
+      "one_line": "AWS 서버리스 기반의 임상 데이터 레이어(CDL) 구축: 재사용 가능한 기능의 독립적 구성과 오케스트레이션",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Linux v4.20부터 모든 커널에서 권한 상승 취약점 발견",
+      "link": "https://news.hada.io/topic?id=39173",
+      "published_at": "2026-12-17T22:47:25+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "kTLS",
+        "페이지 캐시(Page Cache)",
+        "권한 상승(Privilege Escalation)"
+      ],
+      "one_line": "Linux kTLS 모듈의 Dirty Wrap 취약점으로 인한 root 권한 상승 위험",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "PHP, 치명적 취약점을 수정하는 보안 업데이트 예고",
+      "link": "https://news.hada.io/topic?id=39175",
+      "published_at": "2026-12-17T22:53:25+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "보안 패치(Security Patch)",
+        "릴리스 주기(Release Cycle)"
+      ],
+      "one_line": "PHP 전 버전 대상 치명적(CRITICAL) 보안 업데이트 예고",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Muse Ember 1.1 - 대량의 하위 작업을 병렬 처리하는 경량 멀티모달 모델",
+      "link": "https://news.hada.io/topic?id=39176",
+      "published_at": "2026-12-17T23:26:42+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "멀티모달 모델",
+        "병렬 처리(Parallel Processing)",
+        "AI Agent"
+      ],
+      "one_line": "병렬 처리 성능이 강화된 Meta의 경량 멀티모달 모델 Muse Ember 1.1 공개",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "PgBouncer 1.26.2, 비밀번호 'md5'로 로그인할 수 있는 취약점 등 CVE 10건 수정",
+      "link": "https://news.hada.io/topic?id=39180",
+      "published_at": "2026-12-17T23:50:32+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "PgBouncer",
+        "인증 우회(Authentication Bypass)",
+        "연결 풀링(Connection Pooling)"
+      ],
+      "one_line": "PgBouncer 인증 우회 및 권한 상승 취약점 수정",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "OpenCode 2.6.0, Electron 대신 Rune으로 네이티브 데스크톱과 웹 UI 구현",
+      "link": "https://news.hada.io/topic?id=39184",
+      "published_at": "2026-12-18T01:40:13+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Rust",
+        "성능 최적화",
+        "데스크톱 앱 아키텍처"
+      ],
+      "one_line": "OpenCode 2.6.0, Electron에서 Rust 기반 Rune으로 전환하여 성능 최적화",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Mistral 5 Flash와 Nano 출시, Flash는 100만 토큰 컨텍스트 지원",
+      "link": "https://news.hada.io/topic?id=39187",
+      "published_at": "2026-12-18T03:36:33+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Context Window",
+        "MXFP4 Quantization",
+        "Tool Use"
+      ],
+      "one_line": "Mistral AI가 100만 토큰 컨텍스트를 지원하는 Mistral 5 Flash와 Nano 모델을 공개함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Google, Gemini 약관 위반이 의심된다며 우리 GCP 프로젝트 전체 정지",
+      "link": "https://news.hada.io/topic?id=39189",
+      "published_at": "2026-12-18T04:38:25+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Multi-cloud Strategy",
+        "Disaster Recovery",
+        "Emulator-based Testing"
+      ],
+      "one_line": "GCP 프로젝트 정지 상황에서 다중 클라우드 전략과 에뮬레이터 활용으로 서비스를 복구한 사례.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Claude Conjectures - Claude와 과학자들이 함께 발굴한 생물학 연구 아이디어 수백 건을 담은 공개 카...",
+      "link": "https://news.hada.io/topic?id=39190",
+      "published_at": "2026-12-18T04:41:25+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Autonomous Research",
+        "Multi-agent Collaboration"
+      ],
+      "one_line": "Anthropic이 Claude 에이전트들을 활용해 수만 건의 생물학 연구 아이디어를 발굴함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "Mistral 5 Nano와 Flash - 자체 인프라에서 실행할 수 있는 오픈 웨이트 AI 모델 프리뷰 공개",
+      "link": "https://news.hada.io/topic?id=39191",
+      "published_at": "2026-12-18T05:32:36+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Open Weights",
+        "Model Efficiency",
+        "Inference Optimization"
+      ],
+      "one_line": "NVIDIA와 협력한 Mistral 5 Nano/Flash 모델이 오픈 웨이트 모델 상위권에 진입함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-18T09:12:59.746456+09:00",
+      "company": "GeekNews",
+      "title": "엡스타인 파일 속 파쇄 문서 복원하기",
+      "link": "https://news.hada.io/topic?id=39192",
+      "published_at": "2026-12-18T07:35:33+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Reconstruction",
+        "Multi-agent Orchestration",
+        "Pattern Matching"
+      ],
+      "one_line": "GPT-6.3 Astra를 활용해 파쇄된 문서를 재조립하는 고도화된 데이터 복원 사례.",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-17T10:43:54.186042+09:00",
       "company": "Google Developers",
       "title": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
@@ -7733,247 +7972,7 @@
       ],
       "one_line": "AWS ARC Region Switch를 활용해 중앙 집중식 인그레스 제어 환경에서도 애플리케이션 팀이 독립적으로 리전 장애 복구(DR)를 수행하는 패턴.",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "AWS Compute",
-      "title": "Nitro Sandboxes: Hardware isolation for every EKS pod, ECS task, and EC2 workload",
-      "link": "https://aws.amazon.com/blogs/compute/nitro-sandboxes-hardware-isolation-for-every-eks-pod-ecs-task-and-ec2-workload",
-      "published_at": "Tue, 10 Nov 2026 20:00:39 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Hardware Isolation",
-        "Confidential Computing",
-        "Attestation"
-      ],
-      "one_line": "AWS가 EKS 파드와 ECS 태스크에 하드웨어 수준의 격리를 제공하는 'Nitro Sandboxes'를 출시함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: [프로젝트] 중학생이 하루 만에 빌드한 AI 연동형 픽셀아트 스튜디오 (Electron, Mac, Windows)",
-      "link": "https://news.hada.io/topic?id=36948",
-      "published_at": "2026-11-11T01:08:28+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agentic Workflow",
-        "Electron",
-        "Developer Tools"
-      ],
-      "one_line": "중학생 개발자가 Electron과 AI를 결합하여 자율적으로 픽셀 아트를 생성하고 프로젝트에 주입하는 도구를 개발함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "GeekNews",
-      "title": "Google, 복잡한 코딩과 연구를 위한 Gemini 4 Carbon 일반 공개",
-      "link": "https://news.hada.io/topic?id=36950",
-      "published_at": "2026-11-11T02:39:01+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Reasoning",
-        "Cost-effective AI",
-        "Benchmark Performance"
-      ],
-      "one_line": "Google이 복잡한 코딩과 추론 작업에 최적화된 고성능 모델 'Gemini 4 Carbon'을 공개함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "GeekNews",
-      "title": "Vercel agent-desktop - AI 에이전트가 데스크톱 앱을 조작하는 CLI",
-      "link": "https://news.hada.io/topic?id=36967",
-      "published_at": "2026-11-11T09:30:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Accessibility API",
-        "MCP (Model Context Protocol)",
-        "Agentic Workflow"
-      ],
-      "one_line": "Vercel의 agent-desktop은 OS 접근성 API를 활용해 AI 에이전트가 데스크톱 앱의 UI 요소를 직접 제어할 수 있게 하는 도구입니다.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "네이버 D2",
-      "title": "로그인 화면, 이제 만들지 마세요 - n3r OIDC",
-      "link": "https://d2.naver.com/helloworld/4293206",
-      "published_at": "2026-11-09T01:47:10Z",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "OIDC (OpenID Connect)",
-        "IAM (Identity and Access Management)",
-        "Token-based Authorization"
-      ],
-      "one_line": "네이버 n3r 플랫폼의 OIDC 연동을 통해 로그인 화면 구현 없이 인증 및 권한 관리를 표준화하는 방법",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "토스",
-      "title": "TASTE, 토스의 추천 파운데이션 플랫폼",
-      "link": "https://toss.tech/article/taste",
-      "published_at": "Mon, 09 Nov 2026 06:54:00 GMT",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Multi-task Learning (MTL)",
-        "User Embedding",
-        "Foundation Model for Recommendation"
-      ],
-      "one_line": "토스의 추천 파운데이션 모델 'TASTE'를 통한 사용자 행동 예측 및 임베딩 전이 학습 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "뱅크샐러드",
-      "title": "망분리 환경에서도 한 달 만에 AX로 생산성을 높인 방법",
-      "link": "https://corp.banksalad.com/blog/tech/banksalad-ax-workflow-automation",
-      "published_at": "Mon, 09 Nov 2026 00:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AX (AI Transformation)",
-        "Workflow Automation",
-        "n8n"
-      ],
-      "one_line": "망분리 환경에서 n8n을 활용해 비개발 직군이 직접 업무 자동화(AX)를 구현한 사례",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "마켓컬리",
-      "title": "코드에서 화면 지도를 그리고, AI와 함께 회귀 테스트의 빈 곳을 채우다",
-      "link": "https://helloworld.kurly.com/blog/web-e2e-coverage-map",
-      "published_at": "Sun, 08 Nov 2026 15:00:00 GMT",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "E2E Testing",
-        "Regression Testing",
-        "AI Agent (Claude Code)"
-      ],
-      "one_line": "Claude Code를 활용해 서비스 코드에서 화면 지도를 그리고 테스트 자동화 범위를 확장한 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "Google Developers",
-      "title": "Announcing Long-Context Training on TPUs with MaxText Context Parallelism",
-      "link": "https://developers.googleblog.com/announcing-long-context-training-on-tpus-with-maxtext-context-parallelism",
-      "published_at": "",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Context Parallelism",
-        "TPU (Tensor Processing Unit)",
-        "MFU (Model FLOPs Utilization)"
-      ],
-      "one_line": "Google Cloud MaxText의 TPU 컨텍스트 병렬화 기술을 통한 1,400만 토큰 학습 지원",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "Google Developers",
-      "title": "From prompt to app: Build with Google Maps in AI Studio",
-      "link": "https://developers.googleblog.com/from-prompt-to-app-build-with-google-maps-in-ai-studio",
-      "published_at": "",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Google AI Studio",
-        "Google Maps Platform",
-        "Prototyping"
-      ],
-      "one_line": "Google AI Studio에서 Google Maps API를 직접 호출하여 빠르게 프로토타이핑할 수 있게 되었습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "Google Developers",
-      "title": "What is Pathways? Single-controller training for large models",
-      "link": "https://developers.googleblog.com/what-is-pathways-single-controller-training-for-large-models",
-      "published_at": "",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Pathways",
-        "Distributed Training",
-        "Dataflow Graph"
-      ],
-      "one_line": "Pathways는 비동기식 중앙 스케줄링을 통해 대규모 모델 학습의 효율성을 극대화하는 분산 처리 시스템입니다.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "Meta Engineering",
-      "title": "Extending LLDB to Debug Applications That Span CPUs and GPUs",
-      "link": "https://engineering.fb.com/2026/11/09/developer-tools/extending-lldb-to-debug-applications-that-span-cpus-and-gpus",
-      "published_at": "Mon, 09 Nov 2026 17:00:12 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "LLDB",
-        "Accelerator Debugging",
-        "Heterogeneous Computing"
-      ],
-      "one_line": "Meta가 개발한 LLDB의 범용 가속기 플러그인 아키텍처로 CPU와 GPU를 통합 디버깅할 수 있습니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "Netflix TechBlog",
-      "title": "Fact-Checking at Scale: Building a More Accurate and Efficient Synopsis Factuality System",
-      "link": "https://netflixtechblog.com/fact-checking-at-scale-building-a-more-accurate-and-efficient-synopsis-factuality-system-d7d85859d808",
-      "published_at": "Mon, 09 Nov 2026 17:01:02 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Fact-Checking",
-        "LLM Reasoning",
-        "Confidence Gating"
-      ],
-      "one_line": "Netflix는 LLM 기반 사실 검증 시스템에 '신뢰도 게이팅'과 '전문가형 판단 모델'을 도입해 비용과 정확도를 개선했습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "AWS Architecture",
-      "title": "How DeepL keeps closest-exit routing during maintenance with AWS Cloud WAN",
-      "link": "https://aws.amazon.com/blogs/architecture/how-deepl-keeps-closest-exit-routing-during-maintenance-with-aws-cloud-wan",
-      "published_at": "Mon, 09 Nov 2026 20:15:09 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "AWS Cloud WAN",
-        "Direct Connect",
-        "BGP Traffic Engineering"
-      ],
-      "one_line": "DeepL은 AWS Cloud WAN과 AS_PATH prepend를 활용해 네트워크 유지보수 중에도 최적의 경로를 유지합니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-10T12:11:20.332829+09:00",
-      "company": "AWS Architecture",
-      "title": "Transforming fleet analytics for Novus Hi-Tech through agentic AI",
-      "link": "https://aws.amazon.com/blogs/architecture/transforming-fleet-analytics-for-novus-hi-tech-through-agentic-ai",
-      "published_at": "Mon, 09 Nov 2026 20:34:35 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Multi-Agent Architecture",
-        "Text-to-SQL",
-        "Agentic Workflow"
-      ],
-      "one_line": "AWS와 Strands Agents를 활용한 FleetGPT: IoT 데이터 분석 및 실시간 운전자 개입을 자동화하는 멀티 에이전트 시스템",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-17T10:43:54.186042+09:00"
+  "updated_at": "2026-12-18T09:12:59.746456+09:00"
 }
