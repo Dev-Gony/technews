@@ -1,6 +1,278 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "요기요",
+      "title": "말로 설명하면 만들어지는 웹 서비스 — Proxmox 기반 AI-Infra 및 AI-Helper 구축기",
+      "link": "https://techblog.yogiyo.co.kr/%EB%A7%90%EB%A1%9C-%EC%84%A4%EB%AA%85%ED%95%98%EB%A9%B4-%EB%A7%8C%EB%93%A4%EC%96%B4%EC%A7%80%EB%8A%94-%EC%9B%B9-%EC%84%9C%EB%B9%84%EC%8A%A4-proxmox-%EA%B8%B0%EB%B0%98-ai-infra-%EB%B0%8F-ai-helper-%EA%B5%AC%EC%B6%95%EA%B8%B0-22efb3131e95",
+      "published_at": "Fri, 18 Dec 2026 03:55:50 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Proxmox VE",
+        "Platform Engineering",
+        "Shadow IT 방지"
+      ],
+      "one_line": "비개발자도 사내 웹 서비스를 직접 배포·운영할 수 있는 Proxmox 기반 AI-Infra 구축 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #2: 개발 없이 만드는 접수 화면",
+      "link": "https://toss.tech/article/paper-zero-2",
+      "published_at": "Fri, 18 Dec 2026 09:22:00 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "No-code/Low-code",
+        "JSON Schema",
+        "Static Analysis"
+      ],
+      "one_line": "개발 리소스 없이 접수 화면을 생성하는 노코드 도구 '고객접수메이커' 구축기",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "Google Developers",
+      "title": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+      "link": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity",
+      "published_at": "",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "MuJoCo",
+        "Sim-to-Real"
+      ],
+      "one_line": "Gemini Helium과 Antigravity를 활용한 로보틱스 에이전트 워크플로 고도화",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "Google Developers",
+      "title": "Self evolving AI in practice: Six emerging enterprise patterns",
+      "link": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Recursive Self-Improving AI",
+        "Closed-loop Evaluation",
+        "Agentic Governance"
+      ],
+      "one_line": "엔터프라이즈 환경을 위한 6가지 자기 진화형 AI 아키텍처 패턴",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "Google Developers",
+      "title": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+      "link": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus",
+      "published_at": "",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Reinforcement Learning",
+        "GRPO",
+        "LLM Fine-tuning"
+      ],
+      "one_line": "RL 파인튜닝을 통한 Gemma 4 기반 대화형 분석 도구의 성능 최적화 및 비용 절감",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "Google Developers",
+      "title": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+      "link": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps",
+      "published_at": "",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "LiteRT",
+        "NPU Acceleration",
+        "Generative AI on Edge"
+      ],
+      "one_line": "TensorFlow Lite에서 LiteRT로의 전환을 통한 모바일 AI 성능 최적화 가이드",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GitHub Blog",
+      "title": "Adding custom CodeQL queries to Code Scanning",
+      "link": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning",
+      "published_at": "Fri, 18 Dec 2026 16:00:00 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "CodeQL",
+        "Static Code Analysis",
+        "GitHub Actions Workflow"
+      ],
+      "one_line": "GitHub Code Scanning에서 커스텀 CodeQL 쿼리를 활용한 보안 취약점 탐지 강화",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "AI 평가 기준을 정할 때 디자이너가 필요한 이유",
+      "link": "https://news.hada.io/topic?id=39243",
+      "published_at": "2026-12-19T02:23:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Evaluation",
+        "Agentic Workflow",
+        "UX Design for AI"
+      ],
+      "one_line": "AI 에이전트의 결과물 평가 설계 시 사용자 맥락을 이해하는 디자이너의 역할",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "선전에서 AI와 함께 15일 만에 만든 첫 하드웨어, 공기질 측정기 Piaf",
+      "link": "https://news.hada.io/topic?id=39245",
+      "published_at": "2026-12-19T02:44:27+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI-Assisted Engineering",
+        "Git-based Workflow",
+        "Hardware Prototyping"
+      ],
+      "one_line": "AI 에이전트와 Git 기반 협업을 활용한 하드웨어 개발 생산성 혁신 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Dive Makeup - Go로 만든 OpenAI Skydive 오픈소스 대안, 메모리 약 30MB",
+      "link": "https://news.hada.io/topic?id=39246",
+      "published_at": "2026-12-19T02:47:27+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Desktop Automation",
+        "AI Agent",
+        "Memory Optimization"
+      ],
+      "one_line": "Go로 구현된 30MB 상주 메모리의 경량 AI 데스크톱 자동화 도구, Dive Makeup",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Go 1.28 릴리스 후보(RC) 공개 - 빌드 속도 약 20% 향상",
+      "link": "https://news.hada.io/topic?id=39247",
+      "published_at": "2026-12-19T02:50:27+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "SIMD API",
+        "sync.Counter",
+        "procmem"
+      ],
+      "one_line": "Go 1.28 RC 공개: 빌드 속도 20% 향상 및 새로운 표준 라이브러리 기능 추가",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Gemini Helium - 대량 작업을 빠르게 처리하는 Google의 AI 모델",
+      "link": "https://news.hada.io/topic?id=39250",
+      "published_at": "2026-12-19T03:41:43+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "LLM 비용 최적화",
+        "병렬 하위 에이전트"
+      ],
+      "one_line": "Google, 다단계 작업 최적화 모델 Gemini Helium 출시로 비용 및 속도 개선",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Anthropic의 Rattle - 실행 파일까지 정형 검증하는 Rust 스타일 프로그래밍 언어",
+      "link": "https://news.hada.io/topic?id=39251",
+      "published_at": "2026-12-19T03:44:43+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "정형 검증(Formal Verification)",
+        "의존 타입(Dependent Types)",
+        "메모리 안전성"
+      ],
+      "one_line": "Anthropic, 정형 검증을 지원하는 Rust 스타일 언어 Rattle 공개",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "전이중 비디오를 지원하는 GPT-Live-1.2",
+      "link": "https://news.hada.io/topic?id=39253",
+      "published_at": "2026-12-19T03:50:44+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Multimodal AI",
+        "AI Agent",
+        "실시간 시청각 처리"
+      ],
+      "one_line": "GPT-Live-1.2 출시: 실시간 비디오 및 화면 공유 처리 기능 지원",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Contabo가 털렸다. 피해가 얼마나 크냐고? Contabo도 그게 궁금하다",
+      "link": "https://news.hada.io/topic?id=39255",
+      "published_at": "2026-12-19T04:42:52+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "보안 사고 대응(Incident Response)",
+        "인프라 보안",
+        "백업 무결성"
+      ],
+      "one_line": "호스팅 업체 Contabo의 보안 사고 대응 실패 사례와 시사점",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "영국 국세청, 해킹으로 850만 명의 개인정보를 도난당하고도 당사자에게 알리지 않아",
+      "link": "https://news.hada.io/topic?id=39257",
+      "published_at": "2026-12-19T06:42:41+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "취약점 관리(Vulnerability Management)",
+        "보안 패치 지연의 위험성",
+        "데이터 유출 사고 대응"
+      ],
+      "one_line": "영국 국세청이 알려진 Oracle WebLogic 취약점을 방치하여 850만 명의 개인정보가 유출된 보안 사고 사례",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-19T09:07:21.087254+09:00",
+      "company": "GeekNews",
+      "title": "Signal의 보안을 기계어 수준에서 정형 검증하기",
+      "link": "https://news.hada.io/topic?id=39262",
+      "published_at": "2026-12-19T08:33:21+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "정형 검증(Formal Verification)",
+        "Lean(정리 증명 보조기)",
+        "순방향 비밀성(Forward Secrecy)"
+      ],
+      "one_line": "Google DeepMind의 AlphaProof Code를 활용해 Signal 프로토콜의 기계어 수준 보안성을 정형 검증한 사례",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-18T09:12:59.746456+09:00",
       "company": "토스",
       "title": "페이퍼 제로 #1: 인터넷 은행에 종이 서류가 들어오면",
@@ -7700,279 +7972,7 @@
       ],
       "one_line": "EC2 애플리케이션 상태 체크를 활용한 자동화된 인스턴스 복구 및 모니터링",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "AWS가 마침내 자체 AWS 에뮬레이터를 만들었다",
-      "link": "https://news.hada.io/topic?id=37001",
-      "published_at": "2026-11-12T04:38:36+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AWS Emulator",
-        "Local Development Environment",
-        "CI/CD Optimization"
-      ],
-      "one_line": "AWS 공식 에뮬레이터 출시로 로컬 개발 및 테스트 환경 개선",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "선형계획법으로 가중치 공간 프로그래밍을 할 수 있을까?",
-      "link": "https://news.hada.io/topic?id=37003",
-      "published_at": "2026-11-12T04:44:36+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Linear Programming (LP)",
-        "Steering Vector",
-        "Weight Optimization"
-      ],
-      "one_line": "선형계획법(LP)을 활용한 LLM 가중치 최적화 및 조향 벡터 기술",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "Fireworks AI 보안 침해, Notion과 고객에게 영향",
-      "link": "https://news.hada.io/topic?id=37005",
-      "published_at": "2026-11-12T05:40:44+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Supply Chain Security",
-        "Data Breach",
-        "Credential Rotation"
-      ],
-      "one_line": "Fireworks AI 보안 사고에 따른 Notion 사용자 데이터 보안 주의보",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "100% AI 사용 의무화 1년 후, 아무도 이해하지 못하는 우리의 코드",
-      "link": "https://news.hada.io/topic?id=37006",
-      "published_at": "2026-11-12T05:43:45+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "바이브 코딩(Vibe Coding)",
-        "기술 부채",
-        "문학적 프로그래밍(Literate Programming)"
-      ],
-      "one_line": "AI 코드 생성 의무화가 개발자의 학습 기회를 박탈하고 코드베이스의 유지보수성을 악화시키고 있음.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "Atuin Threads: 모든 머신의 에이전트 세션을 한곳에",
-      "link": "https://news.hada.io/topic?id=37009",
-      "published_at": "2026-11-12T06:44:21+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP(Model Context Protocol)",
-        "에이전트 세션 동기화",
-        "종단 간 암호화"
-      ],
-      "one_line": "Atuin Threads를 통해 여러 머신과 에이전트 간의 작업 맥락을 통합하고 검색할 수 있음.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "Gemini Decisions API - 입력 하나에 최대 1,000개 질문을 평가하는 멀티모달 API",
-      "link": "https://news.hada.io/topic?id=37011",
-      "published_at": "2026-11-12T07:33:12+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "멀티모달 API",
-        "순전파(Forward Pass) 최적화",
-        "신뢰도 점수(Confidence Score)"
-      ],
-      "one_line": "Gemini Decisions API는 단일 요청으로 최대 1,000개의 질문을 고속으로 평가하는 비용 효율적인 멀티모달 도구임.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "United Airlines, AI 에이전트의 여행객 대리 항공편 예약 금지",
-      "link": "https://news.hada.io/topic?id=37014",
-      "published_at": "2026-11-12T08:38:13+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 에이전트 보안",
-        "서비스 정책 준수",
-        "API 접근 제어"
-      ],
-      "one_line": "United Airlines가 보안 및 규정 준수를 이유로 AI 에이전트의 대리 예약 서비스를 차단함.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "실제로 셀프 호스팅을 안전하게 하려면 어떻게 해야 하나요?",
-      "link": "https://news.hada.io/topic?id=37015",
-      "published_at": "2026-11-12T09:06:05+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "셀프 호스팅",
-        "네트워크 격리",
-        "오픈 소스 보안"
-      ],
-      "one_line": "셀프 호스팅 환경에서 외부 서비스 의존도를 낮추고 보안을 강화하는 오픈 소스 중심의 운영 전략이 필요함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "OpenMAIC - 주제나 문서를 AI 교사와 토론하는 수업으로 만드는 오픈소스 플랫폼",
-      "link": "https://news.hada.io/topic?id=37017",
-      "published_at": "2026-11-12T09:30:02+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agentic Workflow",
-        "Project-Based Learning (PBL)",
-        "Multimodal AI Tutoring"
-      ],
-      "one_line": "사용자 입력 기반으로 슬라이드, 퀴즈, 토론형 수업을 자동 생성하는 AI 교육 플랫폼 OpenMAIC",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: OpenPhoneUse – 화면을 보고 직접 탭하는 모바일용 Computer Use",
-      "link": "https://news.hada.io/topic?id=37020",
-      "published_at": "2026-11-12T09:51:56+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Android Accessibility Service",
-        "Computer Use",
-        "UI Automation"
-      ],
-      "one_line": "ADB나 PC 연결 없이 안드로이드 기기 내에서 직접 화면을 조작하는 모바일용 Computer Use 에이전트",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "네이버 D2",
-      "title": "AI 스킬 만들기 10계명: Figma→Code 자동화 실전기",
-      "link": "https://d2.naver.com/helloworld/8562180",
-      "published_at": "2026-11-10T10:27:18Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Skills",
-        "MCP(Model Context Protocol)",
-        "Progressive Disclosure"
-      ],
-      "one_line": "Figma 디자인을 Android 코드로 자동 변환하는 AI 스킬 구축 시 10가지 원칙",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "토스",
-      "title": "실행은 격리하고, 세션은 이어간다: 망분리 환경의 Agent Platform 설계기",
-      "link": "https://toss.tech/article/agent-platform-foundation",
-      "published_at": "Tue, 10 Nov 2026 07:02:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "샌드박스(Sandbox)",
-        "Linux Namespace",
-        "영속 볼륨(Persistent Volume)"
-      ],
-      "one_line": "망분리 환경에서 보안과 작업 연속성을 보장하는 에이전트 플랫폼 설계",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "Google Developers",
-      "title": "On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gallery",
-      "link": "https://developers.googleblog.com/on-device-speech-recognition-and-text-to-speech-in-google-ai-edge-gallery",
-      "published_at": "",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "온디바이스 AI",
-        "ASR(Automatic Speech Recognition)",
-        "TTS(Text-to-Speech)"
-      ],
-      "one_line": "Google AI Edge Gallery의 온디바이스 음성 인식 및 합성 기능 지원",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "GitHub Blog",
-      "title": "Git security vulnerabilities announced",
-      "link": "https://github.blog/open-source/git/git-security-vulnerabilities-announced-7",
-      "published_at": "Tue, 10 Nov 2026 18:00:00 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE(Common Vulnerabilities and Exposures)",
-        "Arbitrary Code Execution",
-        "Path Traversal"
-      ],
-      "one_line": "Git 보안 취약점 6종 발표 및 업데이트 권고",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "Meta Engineering",
-      "title": "How We Built TLX: A Hardware-Native GPU Compiler for Production ML at Scale",
-      "link": "https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml",
-      "published_at": "Tue, 10 Nov 2026 16:59:31 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Triton",
-        "MIMW(Multiple Instructions, Multiple Warps)",
-        "GPU Kernel Optimization"
-      ],
-      "one_line": "Meta의 GPU 성능 최적화를 위한 하드웨어 네이티브 컴파일러 'TLX' 공개",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "Airbnb Engineering",
-      "title": "Skipper, Airbnb’s embedded workflow engine, is now open source",
-      "link": "https://medium.com/airbnb-engineering/skipper-airbnbs-embedded-workflow-engine-is-now-open-source-78dd354f472b",
-      "published_at": "Tue, 10 Nov 2026 18:01:02 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Durable Workflow",
-        "Deterministic Workflow",
-        "Embedded Orchestration"
-      ],
-      "one_line": "Airbnb가 자사 프로덕션 환경에서 사용하는 임베디드 워크플로 엔진 'Skipper'를 오픈소스로 공개함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-11T10:01:09.726549+09:00",
-      "company": "AWS Architecture",
-      "title": "Self-service regional failover with Amazon Application Recovery Controller Region Switch and centralized ingress controls",
-      "link": "https://aws.amazon.com/blogs/architecture/self-service-regional-failover-with-amazon-application-recovery-controller-region-switch-and-centralized-ingress-controls",
-      "published_at": "Tue, 10 Nov 2026 16:48:09 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Disaster Recovery Orchestration",
-        "Defense in Depth",
-        "Self-service Failover"
-      ],
-      "one_line": "AWS ARC Region Switch를 활용해 중앙 집중식 인그레스 제어 환경에서도 애플리케이션 팀이 독립적으로 리전 장애 복구(DR)를 수행하는 패턴.",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-18T09:12:59.746456+09:00"
+  "updated_at": "2026-12-19T09:07:21.087254+09:00"
 }
