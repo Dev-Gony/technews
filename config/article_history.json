@@ -1,6 +1,150 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "Netflix TechBlog",
+      "title": "Generative Recommendation at Netflix with Semantic IDs",
+      "link": "https://netflixtechblog.com/generative-recommendation-at-netflix-with-semantic-ids-8626c8d802f4",
+      "published_at": "Sat, 19 Dec 2026 11:16:31 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Semantic ID",
+        "Autoregressive Generation",
+        "Cold Start Problem"
+      ],
+      "one_line": "Netflix는 LLM 기반 추천 시스템에 Semantic ID(SID)를 도입하여 콜드 스타트 문제를 해결하고 학습 비용을 73% 절감함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "Stripe",
+      "title": "Store and protect payment credentials with Stripe Vault",
+      "link": "https://stripe.com/blog/introducing-stripe-vault",
+      "published_at": "Fri, 18 Dec 2026 00:00:00 +0000",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "PCI Compliance",
+        "Agentic Payment",
+        "Data Vault"
+      ],
+      "one_line": "Stripe가 인간 및 AI 에이전트의 모든 결제 트랜잭션을 지원하는 범용 결제 데이터 보관소 'Stripe Vault'를 출시함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "Reid Hoffman: AI는 코딩을 넘어 경제 전반으로 어떻게 확산될까?",
+      "link": "https://news.hada.io/topic?id=39306",
+      "published_at": "2026-12-19T22:52:17+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Business Process Reengineering",
+        "AI Adoption Strategy"
+      ],
+      "one_line": "AI 도입은 단순한 업무 보조를 넘어, AI 에이전트 활용을 전제로 한 업무 절차 전체의 재설계가 필요함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "GitLab.com, 양자내성 SSH 키 지원 시작",
+      "link": "https://news.hada.io/topic?id=39308",
+      "published_at": "2026-12-20T00:40:31+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Post-Quantum Cryptography (PQC)",
+        "ML-KEM",
+        "Hybrid Encryption"
+      ],
+      "one_line": "GitLab.com이 양자컴퓨터 공격에 대비하여 ML-KEM 및 ML-DSA 알고리즘을 결합한 양자내성 SSH 키 지원을 시작함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "1Password 보안 사고 분석 - 가짜 채용 면접에서 악성 코드 배포까지",
+      "link": "https://news.hada.io/topic?id=39312",
+      "published_at": "2026-12-20T01:49:30+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Supply Chain Attack",
+        "Deployment Pipeline Security",
+        "Social Engineering"
+      ],
+      "one_line": "1Password 보안 사고는 가짜 채용 면접을 통한 PC 침투와 배포 파이프라인의 자동 승인 취약점을 악용한 사례임.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "전 직원들 “OpenAI와 Anthropic은 안전보다 경쟁에서 이기는 걸 우선했다”",
+      "link": "https://news.hada.io/topic?id=39314",
+      "published_at": "2026-12-20T02:37:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Safety",
+        "Model Alignment",
+        "Responsible AI"
+      ],
+      "one_line": "OpenAI와 Anthropic 전 직원들이 AI 기업의 안전성보다 경쟁 우선주의를 폭로함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "Mojo v1.3.0 - 열거형과 유니온 선언 문법 추가",
+      "link": "https://news.hada.io/topic?id=39315",
+      "published_at": "2026-12-20T03:42:07+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Mojo",
+        "Pattern Matching",
+        "Memory Safety"
+      ],
+      "one_line": "Mojo v1.3.0 업데이트로 enum, union 문법 추가 및 컴파일 성능 대폭 향상",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "Π1 - 로봇이 자율적으로 수행할 수 있는 작업의 범위를 넓히다",
+      "link": "https://news.hada.io/topic?id=39317",
+      "published_at": "2026-12-20T03:48:07+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Embodied AI",
+        "Foundation Model",
+        "Long-horizon Planning"
+      ],
+      "one_line": "Physical Intelligence의 π1 모델, 로봇의 장기 작업 수행 능력과 정밀도 대폭 개선",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-20T08:44:23.057271+09:00",
+      "company": "GeekNews",
+      "title": "1Password, 가짜 채용 면접으로 인한 보안 침해 이후 사내 Linux 기기 사용 중단 예정",
+      "link": "https://news.hada.io/topic?id=39325",
+      "published_at": "2026-12-20T06:38:35+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Supply Chain Attack",
+        "CI/CD Security",
+        "Zero Trust"
+      ],
+      "one_line": "1Password, 가짜 채용 면접을 통한 악성 코드 유입으로 Linux 기기 사용 중단 결정",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-19T09:07:21.087254+09:00",
       "company": "요기요",
       "title": "말로 설명하면 만들어지는 웹 서비스 — Proxmox 기반 AI-Infra 및 AI-Helper 구축기",
@@ -7828,151 +7972,7 @@
       ],
       "one_line": "Google Antigravity에 작업 단계별 모델 자동 전환 기능인 Orchestrator 추가",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: kr-career-skill - 채용 사이트 270 여곳의 공고 검색과 기업분석 및 자소서 초안 작성을 하는 한국 취...",
-      "link": "https://news.hada.io/topic?id=37079",
-      "published_at": "2026-11-13T07:57:53+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "업무 자동화",
-        "AI 에이전트 스킬",
-        "데이터 수집 자동화"
-      ],
-      "one_line": "채용 공고 검색 및 자소서 초안 작성을 자동화하는 오픈소스 에이전트 스킬",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "GeekNews",
-      "title": "nac - 긴 작업에서 원래 목표를 잃지 않게 하는 에이전트 하네스",
-      "link": "https://news.hada.io/topic?id=37085",
-      "published_at": "2026-11-13T09:30:03+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Harness",
-        "MCP (Model Context Protocol)",
-        "Orchestration"
-      ],
-      "one_line": "복잡하고 긴 작업을 수행할 때 에이전트가 목표를 잃지 않도록 돕는 오케스트레이션 하네스, nac",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "네이버 D2",
-      "title": "Socket.IO 서버를 여러 Pod에서 운영하기",
-      "link": "https://d2.naver.com/helloworld/3517874",
-      "published_at": "2026-11-11T08:14:48Z",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Socket.IO",
-        "Kubernetes",
-        "Event Broadcasting"
-      ],
-      "one_line": "쿠버네티스 환경에서 다중 Pod 기반 Socket.IO 서버 운영을 위한 설계 및 검증 전략",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "네이버 D2",
-      "title": "검수도 답변도 호출도 AI가? 커머스API의 2026",
-      "link": "https://d2.naver.com/helloworld/7749530",
-      "published_at": "2026-11-11T08:11:58Z",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "MCP (Model Context Protocol)",
-        "API Gateway"
-      ],
-      "one_line": "커머스 API 플랫폼에 AI Native 기술을 도입하여 검수, 도구화, 운영 자동화를 구현한 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "네이버 D2",
-      "title": "AI 산출물이 프로덕션이 되기까지-AI와 디자인시스템이 함께 일하는 법",
-      "link": "https://d2.naver.com/helloworld/2568242",
-      "published_at": "2026-11-11T08:10:44Z",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Design System",
-        "Design Tokens",
-        "Code Connect"
-      ],
-      "one_line": "AI 산출물을 디자인 시스템과 연동하여 프로덕션 코드로 자동 전환하는 워크플로 구축",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "Google Developers",
-      "title": "A2UI 1.0: Build delightful, fast, reliable, agentic experiences",
-      "link": "https://developers.googleblog.com/a2ui-10-build-delightful-fast-reliable-agentic-experiences",
-      "published_at": "",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Generative UI",
-        "AI Agent",
-        "Open Protocol"
-      ],
-      "one_line": "AI 에이전트가 웹/모바일 인터페이스를 직접 렌더링하는 Generative UI 프로토콜 A2UI 1.0 출시",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "Meta Engineering",
-      "title": "Intelligent Delivery: Making Every Unit of Compute Serve Better Ads",
-      "link": "https://engineering.fb.com/2026/11/11/ml-applications/intelligent-delivery-serve-better-ads",
-      "published_at": "Wed, 11 Nov 2026 17:00:38 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Resource Allocation",
-        "Agentic AI",
-        "System Optimization"
-      ],
-      "one_line": "메타의 광고 랭킹 시스템에서 AI 에이전트를 활용한 컴퓨팅 자원 최적화 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "AWS Architecture",
-      "title": "How Zillow runs 100 million daily notifications on AWS Step Functions",
-      "link": "https://aws.amazon.com/blogs/architecture/how-zillow-runs-100-million-daily-notifications-on-aws-step-functions",
-      "published_at": "Wed, 11 Nov 2026 23:25:00 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Step Functions Express Workflows",
-        "Configuration-driven Orchestration",
-        "Idempotency"
-      ],
-      "one_line": "AWS Step Functions Express Workflows를 활용한 Zillow의 대규모 알림 오케스트레이션 시스템 구축 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-12T11:08:11.864361+09:00",
-      "company": "AWS Compute",
-      "title": "Monitor application health with Amazon EC2 application status checks",
-      "link": "https://aws.amazon.com/blogs/compute/monitor-application-health-with-amazon-ec2-application-status-checks",
-      "published_at": "Wed, 11 Nov 2026 15:48:19 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "EC2 Application Status Checks",
-        "Auto Scaling Group",
-        "Health Check Grace Period"
-      ],
-      "one_line": "EC2 애플리케이션 상태 체크를 활용한 자동화된 인스턴스 복구 및 모니터링",
-      "actionability": 5
     }
   ],
-  "updated_at": "2026-12-19T09:07:21.087254+09:00"
+  "updated_at": "2026-12-20T08:44:23.057271+09:00"
 }
