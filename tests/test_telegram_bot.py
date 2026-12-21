@@ -2,7 +2,10 @@ import json
 import os
 import tempfile
 import unittest
+import urllib.error
+from unittest import mock
 
+import telegram_bot
 from preferences import DEFAULT_PREFERENCES
 from telegram_bot import (
     handle_preference_command,
@@ -125,6 +128,153 @@ class TelegramPreferenceMutationTest(unittest.TestCase):
 
         self.assertFalse(changed)
         self.assertIn("지원하지 않는", response)
+
+
+class _FakeTelegramResponse:
+    def __init__(self, payload):
+        self._body = json.dumps(payload).encode("utf-8")
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc_info):
+        return False
+
+
+class TelegramRequestRetryTest(unittest.TestCase):
+    def setUp(self):
+        self.original_token = telegram_bot.TELEGRAM_BOT_TOKEN
+        telegram_bot.TELEGRAM_BOT_TOKEN = "test-token"
+
+    def tearDown(self):
+        telegram_bot.TELEGRAM_BOT_TOKEN = self.original_token
+
+    @mock.patch.object(telegram_bot.time, "sleep")
+    @mock.patch.object(telegram_bot.urllib.request, "urlopen")
+    def test_retries_on_transient_errors_then_succeeds(
+        self,
+        mock_urlopen,
+        mock_sleep,
+    ):
+        mock_urlopen.side_effect = [
+            ConnectionResetError(104, "Connection reset by peer"),
+            urllib.error.URLError(
+                ConnectionResetError(
+                    104,
+                    "Connection reset by peer",
+                )
+            ),
+            _FakeTelegramResponse(
+                {"ok": True, "result": {"message_id": 1}}
+            ),
+        ]
+
+        result = telegram_bot.send_message(
+            1,
+            "hello",
+        )
+
+        self.assertEqual(result, {"message_id": 1})
+        self.assertEqual(mock_urlopen.call_count, 3)
+        self.assertEqual(
+            mock_sleep.call_args_list,
+            [mock.call(1), mock.call(2)],
+        )
+
+    @mock.patch.object(telegram_bot.time, "sleep")
+    @mock.patch.object(telegram_bot.urllib.request, "urlopen")
+    def test_get_updates_retries_on_url_error(
+        self,
+        mock_urlopen,
+        mock_sleep,
+    ):
+        mock_urlopen.side_effect = [
+            urllib.error.URLError(
+                ConnectionResetError(
+                    104,
+                    "Connection reset by peer",
+                )
+            ),
+            _FakeTelegramResponse(
+                {"ok": True, "result": [{"update_id": 1}]}
+            ),
+        ]
+
+        updates = telegram_bot.get_updates(
+            offset=42
+        )
+
+        self.assertEqual(updates, [{"update_id": 1}])
+        self.assertEqual(mock_urlopen.call_count, 2)
+        mock_sleep.assert_called_once_with(1)
+
+    @mock.patch.object(telegram_bot.time, "sleep")
+    @mock.patch.object(telegram_bot.urllib.request, "urlopen")
+    def test_gives_up_after_max_retries(
+        self,
+        mock_urlopen,
+        mock_sleep,
+    ):
+        mock_urlopen.side_effect = TimeoutError(
+            "timed out"
+        )
+
+        with self.assertRaises(TimeoutError):
+            telegram_bot.get_updates()
+
+        self.assertEqual(
+            mock_urlopen.call_count,
+            telegram_bot.TELEGRAM_REQUEST_MAX_RETRIES + 1,
+        )
+        self.assertEqual(
+            mock_sleep.call_args_list,
+            [
+                mock.call(1),
+                mock.call(2),
+                mock.call(4),
+            ],
+        )
+
+    @mock.patch.object(telegram_bot.time, "sleep")
+    @mock.patch.object(telegram_bot.urllib.request, "urlopen")
+    def test_http_error_is_not_retried(
+        self,
+        mock_urlopen,
+        mock_sleep,
+    ):
+        mock_urlopen.side_effect = urllib.error.HTTPError(
+            "https://api.telegram.org/bottest-token/getUpdates",
+            500,
+            "Internal Server Error",
+            {},
+            None,
+        )
+
+        with self.assertRaises(urllib.error.HTTPError):
+            telegram_bot.get_updates()
+
+        self.assertEqual(mock_urlopen.call_count, 1)
+        mock_sleep.assert_not_called()
+
+    @mock.patch.object(telegram_bot.time, "sleep")
+    @mock.patch.object(telegram_bot.urllib.request, "urlopen")
+    def test_telegram_error_response_is_not_retried(
+        self,
+        mock_urlopen,
+        mock_sleep,
+    ):
+        mock_urlopen.return_value = _FakeTelegramResponse(
+            {"ok": False, "description": "bad request"}
+        )
+
+        with self.assertRaises(RuntimeError):
+            telegram_bot.get_updates()
+
+        self.assertEqual(mock_urlopen.call_count, 1)
+        mock_sleep.assert_not_called()
 
 
 if __name__ == "__main__":
