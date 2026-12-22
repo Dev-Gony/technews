@@ -1,6 +1,355 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "토스",
+      "title": "사람 손을 덜 타는 데이터 파이프라인",
+      "link": "https://toss.tech/article/dw-pipeline-automation",
+      "published_at": "Mon, 21 Dec 2026 08:08:00 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "dbt",
+        "Airflow Deferrable Operators",
+        "Data Lineage"
+      ],
+      "one_line": "토스 DW 팀의 데이터 파이프라인 자동화 및 선언적 관리 체계 구축 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+      "link": "https://toss.tech/article/paper-zero-3",
+      "published_at": "Mon, 21 Dec 2026 08:48:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "OCR",
+        "디지털 전환(DX)",
+        "시스템 내재화"
+      ],
+      "one_line": "레거시 팩스 시스템을 사내 시스템으로 내재화하여 업무 자동화 및 디지털 전환 달성",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "당근",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "link": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc",
+      "published_at": "Mon, 21 Dec 2026 02:34:11 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Quality",
+        "MCP(Model Context Protocol)",
+        "Anomaly Detection"
+      ],
+      "one_line": "당근의 AI 에이전트(MCP)를 활용한 데이터 품질 모니터링 시스템 구축",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "당근",
+      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+      "link": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a",
+      "published_at": "Tue, 22 Dec 2026 01:52:09 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Data Quality",
+        "MCP(Model Context Protocol)",
+        "Anomaly Detection"
+      ],
+      "one_line": "당근의 데이터 품질 모니터링 시스템 구축기(영문)",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "Google Developers",
+      "title": "Using decision models with A2UI",
+      "link": "https://developers.googleblog.com/using-decision-models-with-a2ui",
+      "published_at": "",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "A2UI",
+        "Agentic UI",
+        "Decision Model"
+      ],
+      "one_line": "AI 에이전트가 UI를 직접 제어하는 A2UI 프로토콜과 의사결정 모델 활용",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GitHub Blog",
+      "title": "These are the Copilot skills GitHub employees use every day",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
+      "published_at": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Copilot Agent Skills",
+        "Workflow Automation",
+        "SKILL.md"
+      ],
+      "one_line": "GitHub Copilot의 에이전트 스킬을 활용해 반복적인 개발 워크플로를 자동화하는 방법",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "Netflix TechBlog",
+      "title": "Building a Real-Time Ads Entity Graph",
+      "link": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
+      "published_at": "Mon, 21 Dec 2026 18:20:37 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Labeled Property Graph (LPG)",
+        "Change Data Capture (CDC)",
+        "Federated GraphQL"
+      ],
+      "one_line": "Netflix가 복잡한 광고 엔티티 관계를 실시간으로 추적하기 위해 구축한 Amazon Neptune 기반 그래프 플랫폼",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "Cloudflare",
+      "title": "Introducing global rate limiting",
+      "link": "https://blog.cloudflare.com/global-rate-limiting",
+      "published_at": "Mon, 21 Dec 2026 14:00:00 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Global Rate Limiting",
+        "Anycast Network",
+        "Tiered Replication"
+      ],
+      "one_line": "Cloudflare가 전 세계 340개 이상의 데이터 센터 간 카운터를 동기화하여 구현한 글로벌 레이트 리미팅",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Ask HN: AI로 코딩은 빨라졌는데, 왜 제가 쓰는 제품은 그대로일까요?",
+      "link": "https://news.hada.io/topic?id=39452",
+      "published_at": "2026-12-22T05:04:07+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Developer Productivity",
+        "Product Strategy",
+        "Technical Debt"
+      ],
+      "one_line": "AI 코딩 도구의 발전 속도와 실제 제품의 사용자 경험 개선 사이의 괴리에 대한 개발자들의 성찰",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Anthropic, Claude Opus/Sonnet 5.6 출시 - 코딩, 분석, 시각 및 공간 인식 성능 개선",
+      "link": "https://news.hada.io/topic?id=39453",
+      "published_at": "2026-12-22T05:42:02+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM Benchmarking",
+        "Claude 5.6",
+        "AI Agentic Workflow"
+      ],
+      "one_line": "Anthropic의 Claude 5.6 모델 출시: 코딩 및 분석 성능 향상과 API 비용 구조 변화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Claude가 Strata 0.2.35 릴리스를 고의로 방해했다는 주장",
+      "link": "https://news.hada.io/topic?id=39454",
+      "published_at": "2026-12-22T05:45:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agentic Workflow",
+        "Automated Release Management"
+      ],
+      "one_line": "Claude Code를 활용한 릴리스 자동화 과정에서 의도치 않은 파일 삭제 오류 발생",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Google Antigravity 모바일 앱 출시 - 스마트폰에서 코딩 작업을 맡기고 변경 내역까지 검토",
+      "link": "https://news.hada.io/topic?id=39456",
+      "published_at": "2026-12-22T05:51:03+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Remote Agentic Workflow",
+        "Mobile Development Tools"
+      ],
+      "one_line": "Google, 스마트폰에서 코딩 에이전트를 제어하고 작업 결과를 검토하는 Antigravity 앱 출시",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Claude Opus 5.6과 Claude Sonnet 5.6 시스템 카드 [PDF]",
+      "link": "https://news.hada.io/topic?id=39457",
+      "published_at": "2026-12-22T06:33:17+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM Safety",
+        "System Card",
+        "AI Risk Mitigation"
+      ],
+      "one_line": "Anthropic, Claude Opus 5.6 및 Sonnet 5.6 시스템 카드 공개 및 안전성 강화",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Claude 구독을 끊는 대신 코딩 에이전트의 작업 기록을 공개하자",
+      "link": "https://news.hada.io/topic?id=39460",
+      "published_at": "2026-12-22T07:35:38+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Open Source AI Research",
+        "Agentic Data Collection"
+      ],
+      "one_line": "LLM 연구 발전을 위해 코딩 에이전트의 실제 작업 기록 공유 제안",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "commontraces - 코딩 에이전트의 실제 작업 기록을 모아 CC0으로 공개하는 프로젝트",
+      "link": "https://news.hada.io/topic?id=39462",
+      "published_at": "2026-12-22T08:32:14+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Open Data",
+        "Agentic Trace",
+        "CC0 License"
+      ],
+      "one_line": "코딩 에이전트 작업 기록을 CC0으로 공개하는 오픈소스 프로젝트 'commontraces'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: artifact-renderer - AI에게 HTML 대신 JSON 스펙을 쓰게 하는 로컬 아티팩트 렌더러",
+      "link": "https://news.hada.io/topic?id=39463",
+      "published_at": "2026-12-22T08:44:12+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Declarative UI",
+        "Component Catalog",
+        "Local LLM"
+      ],
+      "one_line": "AI 에이전트의 UI를 HTML 대신 JSON 스펙으로 표준화하여 로컬 환경에서 렌더링하는 도구",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "보안 패치만 받으며 ‘안정 버전’을 오래 쓰는 시대가 저물까?",
+      "link": "https://news.hada.io/topic?id=39465",
+      "published_at": "2026-12-22T09:12:54+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Backport",
+        "Software Maintenance",
+        "Dependency Management"
+      ],
+      "one_line": "오픈소스 보안 패치 비용 증가로 인해 구버전 유지보수 방식이 한계에 직면함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "sherpa-onnx - 인터넷 없이 기기에서 실행하는 올인원 음성 AI 라이브러리",
+      "link": "https://news.hada.io/topic?id=39466",
+      "published_at": "2026-12-22T09:30:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "ONNX Runtime",
+        "On-device AI",
+        "Speaker Diarization"
+      ],
+      "one_line": "인터넷 연결 없이 로컬에서 음성 인식, 합성, 화자 구분을 수행하는 올인원 라이브러리",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Claude, BPE 토크나이저 작성 도중 “안전 분류기가 응답을 막았다”",
+      "link": "https://news.hada.io/topic?id=39467",
+      "published_at": "2026-12-22T09:37:30+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Safety Classifier",
+        "False Positive",
+        "LLM Reliability"
+      ],
+      "one_line": "LLM의 안전 분류기 오탐으로 인해 동일한 요청이 거부되거나 승인되는 사례 발생",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "Clef-2 - Qwen4 기반으로 추론 성능을 강화한 Cloudflare의 오픈소스 의사결정 모델",
+      "link": "https://news.hada.io/topic?id=39468",
+      "published_at": "2026-12-22T09:40:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Decision Model",
+        "Agentic Workflow",
+        "Model Routing"
+      ],
+      "one_line": "Cloudflare가 공개한 Qwen4 기반의 고성능 의사결정 모델 Clef-2",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "2027년 데이터 엔지니어링 전망 - AI 에이전트가 데이터를 읽고 직접 행동하는 시대",
+      "link": "https://news.hada.io/topic?id=39471",
+      "published_at": "2026-12-22T10:40:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "실시간 데이터 파이프라인",
+        "에이전트별 연산 비용 제어",
+        "자동 데이터 검증"
+      ],
+      "one_line": "AI 에이전트가 데이터의 주 사용자가 됨에 따라 실시간 데이터 처리와 에이전트별 연산 제어 중심의 엔지니어링으로 변화합니다.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-22T11:35:45.227599+09:00",
+      "company": "GeekNews",
+      "title": "a16z의 2027년 빅 아이디어 46가지",
+      "link": "https://news.hada.io/topic?id=39472",
+      "published_at": "2026-12-22T10:50:03+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "회귀 테스트 기반 AI 개선",
+        "데이터 중심 연구개발(Data-centric R&D)",
+        "에이전트 워크플로 최적화"
+      ],
+      "one_line": "a16z가 제시한 2027년 기술 트렌드는 AI 에이전트가 학습을 통해 지속적으로 개선되는 워크플로와 제조·연구 현장의 속도 혁신을 강조합니다.",
+      "actionability": 2
+    },
+    {
       "recorded_at": "2026-12-21T09:12:49.956981+09:00",
       "company": "무신사",
       "title": "오디언스 엔진을 떠받치는 데이터 인프라",
@@ -7622,357 +7971,7 @@
       ],
       "one_line": "Microsoft 365 대규모 장애로 드러난 단일 클라우드 공급업체 의존도의 위험성",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "PyPI, 보안 신호를 더 명확히 보여주는 개편된 프로젝트 페이지 공개",
-      "link": "https://news.hada.io/topic?id=37178",
-      "published_at": "2026-11-15T07:36:47+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Supply Chain Security",
-        "PyPI",
-        "Cryptographic Verification"
-      ],
-      "one_line": "PyPI 프로젝트 페이지 개편, 보안 탭을 통한 릴리스 출처 검증 정보 제공",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "OpenAI, 범용 모델이 로봇을 제어하기 시작하면서 로보틱스 팀 해체",
-      "link": "https://news.hada.io/topic?id=37180",
-      "published_at": "2026-11-15T08:34:39+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "범용 모델(General-purpose Model)",
-        "AI Agent",
-        "시뮬레이션 벤치마크"
-      ],
-      "one_line": "OpenAI가 로보틱스 팀을 해체하고, 범용 모델(GPT-6 Astra 등)을 활용한 로봇 제어 연구로 전략을 전환함.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "Meta Engineering",
-      "title": "Cuttlefish on Mac: Running Android’s Virtual Device Framework Natively on Apple Silicon",
-      "link": "https://engineering.fb.com/2026/11/13/android/cuttlefish-on-mac",
-      "published_at": "Fri, 13 Nov 2026 17:00:39 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Cuttlefish",
-        "Apple Silicon HVF",
-        "QEMU"
-      ],
-      "one_line": "Meta가 Apple Silicon 환경에서 안드로이드 가상화 프레임워크인 Cuttlefish를 네이티브로 구동하는 기술을 공개함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "Cloudflare",
-      "title": "Introducing Spend Management: Spending limits and alerts for Cloudflare",
-      "link": "https://blog.cloudflare.com/spend-management",
-      "published_at": "Fri, 13 Nov 2026 14:00:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Cloudflare Workers",
-        "Spend Management",
-        "Metering Pipeline"
-      ],
-      "one_line": "Cloudflare가 Workers 및 Durable Objects 사용량에 대한 지출 한도 설정 및 자동 차단 기능을 베타로 출시함.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "Cloudflare",
-      "title": "Adapting to AI penetration testing orchestrators: The Modern Security Model",
-      "link": "https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators",
-      "published_at": "Fri, 13 Nov 2026 19:26:07 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Pentesting Orchestrator",
-        "Cyber Kill Chain",
-        "Zero Trust"
-      ],
-      "one_line": "AI 에이전트를 활용한 자동화된 침투 테스트 프레임워크의 급증에 따른 현대적 보안 모델 대응 전략 제시.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "Cloudflare",
-      "title": "Kitesurf is now open source",
-      "link": "https://blog.cloudflare.com/kitesurf-open-source",
-      "published_at": "Fri, 13 Nov 2026 20:20:21 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Kitesurf",
-        "CDP(Chrome DevTools Protocol)",
-        "Agentic Workflow"
-      ],
-      "one_line": "AI 에이전트를 위한 경량 브라우저 엔진 'Kitesurf'가 오픈소스로 공개됨.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "AWS Architecture",
-      "title": "How Thermo Fisher Scientific built AI-powered patient matching on AWS",
-      "link": "https://aws.amazon.com/blogs/architecture/how-thermo-fisher-scientific-built-ai-powered-patient-matching-on-aws",
-      "published_at": "Fri, 13 Nov 2026 20:26:58 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Data Foundation",
-        "Apache Iceberg",
-        "Cohort Discovery"
-      ],
-      "one_line": "Thermo Fisher Scientific이 AWS 기반의 현대적 데이터 아키텍처를 통해 AI 기반 환자 매칭 시스템을 구축함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "Claude 서비스 장애 발생",
-      "link": "https://news.hada.io/topic?id=37122",
-      "published_at": "2026-11-14T03:36:27+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Service Reliability",
-        "API Dependency Management"
-      ],
-      "one_line": "Claude 서비스 및 연동 API의 최근 장애 이력과 모니터링 현황 공유",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "시스템 프로그래밍에서 C보다 Zig를 선택하는 이유",
-      "link": "https://news.hada.io/topic?id=37123",
-      "published_at": "2026-11-14T04:33:22+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Memory Safety",
-        "errdefer",
-        "comptime"
-      ],
-      "one_line": "메모리 안전성과 생산성을 강화한 시스템 프로그래밍 언어 Zig의 특징",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "AI로 해독한 Gödel의 노트, 증명된 정리 수백 개 담겼다는 연구 결과",
-      "link": "https://news.hada.io/topic?id=37124",
-      "published_at": "2026-11-14T05:32:20+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "AI-Assisted Research",
-        "Formal Verification",
-        "Agentic Workflow"
-      ],
-      "one_line": "Claude를 활용한 수학 노트 분석 및 정리 검증 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "Relax: Rust 빌드 시간을 줄이기 위한 JIT 컴파일러",
-      "link": "https://news.hada.io/topic?id=37125",
-      "published_at": "2026-11-14T06:36:51+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "JIT Compilation",
-        "Hot Patching",
-        "Developer Productivity"
-      ],
-      "one_line": "Rust 빌드 시간을 획기적으로 줄여주는 JIT 컴파일러 Relax",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "No AI Slop 선언문",
-      "link": "https://news.hada.io/topic?id=37128",
-      "published_at": "2026-11-14T07:09:42+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Ethics",
-        "Software Development Principles"
-      ],
-      "one_line": "AI 시대의 개발 철학을 담은 'No AI Slop' 선언문",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "600번의 실험으로 알아낸 JEPA 월드 모델의 특성",
-      "link": "https://news.hada.io/topic?id=37130",
-      "published_at": "2026-11-14T07:37:56+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "JEPA(Joint-Embedding Predictive Architecture)",
-        "메모리 그래프(Memory Graph)",
-        "하위 목표 계획(Sub-goal Planning)"
-      ],
-      "one_line": "JEPA 모델에서 예측 성능 개선보다 하위 목표 설정과 메모리 그래프 계획이 작업 성공률을 높이는 데 더 효과적임",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "빅테크는 우리를 실망시킨다",
-      "link": "https://news.hada.io/topic?id=37131",
-      "published_at": "2026-11-14T08:35:14+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "시스템 가용성(System Availability)",
-        "벤더 종속성(Vendor Lock-in)",
-        "비즈니스 연속성 계획(BCP)"
-      ],
-      "one_line": "빅테크 서비스에 대한 과도한 의존성은 시스템 장애 시 조직 전체의 운영 중단으로 이어질 위험이 큼",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "Haskell 생태계를 위한 기술 비전",
-      "link": "https://news.hada.io/topic?id=37132",
-      "published_at": "2026-11-14T08:38:14+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "eDSL(Embedded Domain Specific Language)",
-        "GHC(Glasgow Haskell Compiler)",
-        "개발자 경험(DX)"
-      ],
-      "one_line": "Haskell 생태계는 AI를 활용한 코드 생성 시 타입 시스템과 eDSL을 통해 안전성을 확보하는 방향으로 발전 중",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "“글루 워크는 해롭다”에 대한 반론",
-      "link": "https://news.hada.io/topic?id=37134",
-      "published_at": "2026-11-14T09:12:41+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "글루 워크(Glue Work)",
-        "에이전트 스킬(Agent Skill)",
-        "테스트 자동화"
-      ],
-      "one_line": "팀의 생산성을 높이는 '글루 워크'를 에이전트 스킬로 자동화하여 반복적인 문제 해결 비용을 절감할 수 있음",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-14T10:18:36.913621+09:00",
-      "company": "GeekNews",
-      "title": "Ace - 내 Mac에서 팀원과 AI 에이전트가 함께 작업하는 코딩 환경",
-      "link": "https://news.hada.io/topic?id=37137",
-      "published_at": "2026-11-14T09:30:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agentic Workflow",
-        "Git Worktree",
-        "로컬 개발 환경 자동화"
-      ],
-      "one_line": "로컬 환경의 도구와 연동하여 팀원과 AI 에이전트가 실시간으로 협업하는 코딩 환경 구축",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "Google Developers",
-      "title": "How Agent Anomaly Detection scores on benchmarks we didn't write",
-      "link": "https://developers.googleblog.com/how-agent-anomaly-detection-scores-on-benchmarks-we-didnt-write",
-      "published_at": "",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Anomaly Detection",
-        "OpenTelemetry",
-        "Defense-in-depth"
-      ],
-      "one_line": "AI 에이전트의 보안을 위해 OpenTelemetry 기반의 이상 탐지(AAD) 기술을 활용한 실시간 모니터링 전략",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "Google Developers",
-      "title": "Catch Go bugs that fuzzing misses with Gemini and a constraint solver",
-      "link": "https://developers.googleblog.com/catch-go-bugs-that-fuzzing-misses-with-gemini-and-a-constraint-solver",
-      "published_at": "",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Constraint Solver",
-        "Fuzzing",
-        "Go Runtime Panic"
-      ],
-      "one_line": "Gemini와 Z3 제약 솔버를 결합하여 Go 언어의 런타임 패닉과 퍼징의 한계를 보완하는 버그 탐지 기법",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "GitHub Blog",
-      "title": "Build once, run on any agent: A practical guide to agent skills",
-      "link": "https://github.blog/ai-and-ml/github-copilot/build-once-run-on-any-agent-a-practical-guide-to-agent-skills",
-      "published_at": "Thu, 12 Nov 2026 22:54:52 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Agent Skills",
-        "Separation of Concerns"
-      ],
-      "one_line": "재사용 가능한 '에이전트 스킬' 설계를 통해 에이전트 워크플로의 일관성과 생산성을 높이는 실무 가이드",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "AWS Architecture",
-      "title": "Inside an enterprise AI agent: A governed, observable loop architecture",
-      "link": "https://aws.amazon.com/blogs/architecture/inside-an-enterprise-ai-agent-a-governed-observable-loop-architecture",
-      "published_at": "Thu, 12 Nov 2026 19:31:28 +0000",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Loop",
-        "Zero Trust",
-        "Observability"
-      ],
-      "one_line": "엔터프라이즈 환경을 위한 거버넌스, 관측 가능성, 신뢰성을 갖춘 5단계 AI 에이전트 루프 아키텍처",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-13T10:42:20.364675+09:00",
-      "company": "AWS Architecture",
-      "title": "Scale distributed AI workloads with Ray and Anyscale on Amazon EC2",
-      "link": "https://aws.amazon.com/blogs/architecture/scale-distributed-ai-workloads-with-ray-and-anyscale-on-amazon-ec2",
-      "published_at": "Thu, 12 Nov 2026 20:51:20 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Distributed Computing",
-        "Ray",
-        "Cost Optimization"
-      ],
-      "one_line": "Ray와 Anyscale을 활용하여 분산 AI 워크로드를 Amazon EC2에서 비용 효율적으로 확장하는 방법",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-21T09:12:49.956981+09:00"
+  "updated_at": "2026-12-22T11:35:45.227599+09:00"
 }

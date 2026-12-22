@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "issue_number": 90,
+  "issue_date": "2026-12-22",
+  "generated_at": "2026-12-22T11:35:44.732966+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nClaude 5.6, Agentic Workflow, Data Quality, MCP, Copilot Skills\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 단순한 코드 보조를 넘어 데이터 품질 관리와 릴리스 자동화 등 실무 워크플로의 핵심 주체로 진화하고 있습니다.\n\n[오늘 왜 중요한가]\n\n최신 LLM 모델의 성능 향상과 에이전트 프레임워크의 발전으로 인해, 개발자가 수동으로 처리하던 반복 업무를 에이전트에게 위임하는 것이 실무 표준이 되고 있습니다. 이제는 에이전트의 결과물을 단순히 확인하는 단계를 지나, 에이전트의 작업 기록을 관리하고 시스템의 신뢰성을 확보하는 엔지니어링 역량이 중요해졌습니다.\n\n[왜 이 글들을 골랐나]\n\n• 10번: Claude 5.6의 성능 향상과 비용 구조 변화는 현재 진행 중인 에이전트 프로젝트의 모델 선택과 예산 수립에 직접적인 기준이 됩니다.\n• 3번: 데이터 품질 관리에 MCP와 AI 에이전트를 도입하여 8개 팀이 직접 모니터링을 생성하게 한 사례는 에이전트의 실무 적용 성공 모델을 보여줍니다.\n• 6번: GitHub Copilot의 에이전트 스킬을 활용해 반복적인 개발 워크플로를 자동화하는 방법은 당장 오늘 업무 생산성을 높일 수 있는 가장 실용적인 가이드입니다.\n\n[오늘 공부해볼 것]\n\n• MCP(Model Context Protocol) 개념 및 활용: LLM이 외부 데이터와 도구에 안전하게 접근하는 표준 프로토콜을 이해하여 에이전트 확장성을 확보하기 위함입니다.\n• 데이터 품질 모니터링 쿼리 템플릿화: 자주 발생하는 데이터 문제를 쿼리로 정의하고 에이전트가 이를 활용하게 함으로써 데이터 엔지니어링의 운영 효율을 높이기 위함입니다.\n• Copilot SKILL.md 작성법: 반복적인 코드 리뷰나 문서 관리 작업을 에이전트 스킬로 정의하여 팀 내 개발 생산성을 즉각적으로 개선하기 위함입니다.",
+  "stats": {
+    "candidate_count": 30,
+    "detailed_count": 22,
+    "brief_count": 4,
+    "excluded_count": 4,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Anthropic, Claude Opus/Sonnet 5.6 출시 - 코딩, 분석, 시각 및 공간 인식 성능 개선",
+      "link": "https://news.hada.io/topic?id=39453",
+      "published_at": "2026-12-22T05:42:02+09:00",
+      "selection_score": 15,
+      "selection_reason": "최신 LLM 모델의 성능 향상과 비용 구조 변화는 AI Agent 및 개발 워크플로 설계에 직접적인 영향을 미치는 핵심 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Anthropic의 Claude 5.6 모델 출시: 코딩 및 분석 성능 향상과 API 비용 구조 변화",
+      "key_points": [
+        "Claude Opus 5.6과 Sonnet 5.6은 전작 대비 코딩, 분석, 시각 인식 성능이 크게 향상되었으며 동일한 토큰 단가를 유지함.",
+        "Opus는 복잡한 시각적 작업에, Sonnet은 대량 문서의 오류 수정 및 반영에 특화된 성능 개선을 보임.",
+        "Claude Code 사용 시 Sonnet의 작업당 비용이 약 10% 증가했으며, API에서 추론 과정을 끌 수 없는 등의 기술적 변경 사항이 존재함."
+      ],
+      "topics": [
+        "LLM Benchmarking",
+        "Claude 5.6",
+        "AI Agentic Workflow"
+      ],
+      "recommended_for": "최신 LLM을 활용한 에이전트 워크플로를 설계하거나 비용 최적화를 고려하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Claude 5.6 모델로의 마이그레이션 및 비용 영향 평가",
+        "steps": [
+          "현재 사용 중인 Claude 모델의 API 호출 비용과 성능 지표를 5.6 버전과 비교하기",
+          "Claude Code 설정에서 Sonnet 5.6 사용 시 증가하는 비용(10%)이 프로젝트 예산에 미치는 영향 분석하기",
+          "성능 향상이 필요한 특정 태스크에 Opus 5.6을 부분적으로 도입하여 결과물 품질 확인하기"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "당근",
+      "title": "누구나 만들 수 있는 데이터 모니터링 시스템 구축기",
+      "link": "https://medium.com/daangn/%EB%88%84%EA%B5%AC%EB%82%98-%EB%A7%8C%EB%93%A4-%EC%88%98-%EC%9E%88%EB%8A%94-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B5%AC%EC%B6%95%EA%B8%B0-140fcdb302bc",
+      "published_at": "Mon, 21 Dec 2026 02:34:11 GMT",
+      "selection_score": 14,
+      "selection_reason": "데이터 품질 모니터링에 AI 에이전트를 도입한 사례는 최신 트렌드인 Agentic Workflow를 실무에 적용한 매우 유익한 글입니다.",
+      "feedback_bias": 0,
+      "one_line": "당근의 AI 에이전트(MCP)를 활용한 데이터 품질 모니터링 시스템 구축",
+      "key_points": [
+        "데이터 품질을 쿼리 기반 검사로 정의하고, Airflow를 통해 주기적으로 실행하여 데이터 누락 및 이상치를 탐지함.",
+        "Prophet 알고리즘을 활용한 이상 탐지(Anomaly Detection)를 통해 고정된 임계값보다 정교하게 데이터 변화를 감지함.",
+        "MCP(Model Context Protocol)를 도입하여 사용자가 자연어로 모니터링을 생성하면 에이전트가 쿼리와 설정을 자동으로 구성하도록 개선함."
+      ],
+      "topics": [
+        "Data Quality",
+        "MCP(Model Context Protocol)",
+        "Anomaly Detection"
+      ],
+      "recommended_for": "데이터 품질 관리의 효율성을 높이고 싶은 데이터 엔지니어 및 AI 에이전트 활용을 고민하는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "데이터 품질 검사 쿼리 템플릿화 및 MCP 도구 연동 실험",
+        "steps": [
+          "자주 발생하는 데이터 품질 문제(NULL 체크, 중복, 최신성)를 쿼리 템플릿으로 정의합니다.",
+          "LLM이 해당 템플릿을 선택하고 파라미터를 채울 수 있도록 간단한 MCP 서버를 구현하여 테스트합니다."
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GitHub Blog",
+      "title": "These are the Copilot skills GitHub employees use every day",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day",
+      "published_at": "Mon, 21 Dec 2026 16:00:00 +0000",
+      "selection_score": 14,
+      "selection_reason": "GitHub Copilot의 에이전트 스킬을 활용한 실무 생산성 향상 사례로, 개발 워크플로 개선에 즉각적인 영감을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "GitHub Copilot의 에이전트 스킬을 활용해 반복적인 개발 워크플로를 자동화하는 방법",
+      "key_points": [
+        "에이전트 스킬은 특정 작업을 수행하도록 지시하는 SKILL.md 파일로 정의되며, 팀원과 공유 및 협업이 가능함.",
+        "파일 경로를 기반으로 문서를 분류하거나, 복잡한 비즈니스 로직을 검증하는 등 반복적인 수동 작업을 자동화할 수 있음.",
+        "개인용(~/.copilot/skills) 또는 팀 공유용 저장소를 통해 스킬을 관리하고, pull request를 통해 개선 사항을 반영하는 워크플로를 권장함."
+      ],
+      "topics": [
+        "Copilot Agent Skills",
+        "Workflow Automation",
+        "SKILL.md"
+      ],
+      "recommended_for": "반복적인 코드 리뷰나 문서 관리 업무를 자동화하고 싶은 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "현재 반복 중인 작업 하나를 Copilot 스킬로 구현하기",
+        "steps": [
+          "매일 반복하는 작업 중 하나를 선정하여 입력값과 기대 결과 정의하기",
+          ".github/skills/<name>/SKILL.md 파일을 생성하고 지침 작성하기",
+          "Copilot 앱에서 /skills reload 후 해당 스킬이 의도대로 동작하는지 테스트하기"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "토스",
+      "title": "사람 손을 덜 타는 데이터 파이프라인",
+      "link": "https://toss.tech/article/dw-pipeline-automation",
+      "published_at": "Mon, 21 Dec 2026 08:08:00 GMT",
+      "selection_score": 14,
+      "selection_reason": "데이터 파이프라인의 자동화와 선언적 관리는 데이터 엔지니어링의 핵심 생산성 향상 사례로 실무적 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "토스 DW 팀의 데이터 파이프라인 자동화 및 선언적 관리 체계 구축 사례",
+      "key_points": [
+        "단일 레포지토리와 git-sync를 활용해 도메인별 클러스터를 효율적으로 관리하고, Airflow Connection/Pool을 코드로 동기화하여 운영 효율을 높임.",
+        "Source yml의 자동 동기화와 dbt Lineage 분석을 통해 원천 데이터 변경 시 영향도를 자동으로 파악하고, 필요한 경우에만 사람이 개입하는 프로세스를 구축함.",
+        "적재 기록 API와 Deferrable Sensor를 도입하여 대규모 데이터 파이프라인의 안정성을 확보하고, 데이터 사용처(Exposure)를 자동 추적하여 변경 영향도를 사전에 알림."
+      ],
+      "topics": [
+        "dbt",
+        "Airflow Deferrable Operators",
+        "Data Lineage"
+      ],
+      "recommended_for": "데이터 엔지니어링 파이프라인의 복잡도를 줄이고 운영 자동화를 고민하는 백엔드 및 데이터 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 파이프라인의 수동 관리 요소 식별 및 코드 기반 관리 전환 검토",
+        "steps": [
+          "현재 수동으로 관리 중인 Airflow Connection이나 설정값 목록을 작성합니다.",
+          "해당 설정들을 코드(IaC)로 관리할 수 있는 구조(예: Plugin을 통한 Upsert)로 전환 가능한지 기술적 타당성을 검토합니다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "토스",
+      "title": "페이퍼 제로 #3: 팩스로 온 서류도 종이 없이, 받는 순간부터 화면에서 처리까지",
+      "link": "https://toss.tech/article/paper-zero-3",
+      "published_at": "Mon, 21 Dec 2026 08:48:00 GMT",
+      "selection_score": 11,
+      "selection_reason": "레거시 시스템(팩스)의 디지털 전환과 업무 자동화 프로세스는 실무적인 시스템 설계 관점에서 배울 점이 많습니다.",
+      "feedback_bias": 0,
+      "one_line": "레거시 팩스 시스템을 사내 시스템으로 내재화하여 업무 자동화 및 디지털 전환 달성",
+      "key_points": [
+        "외부 팩스 송수신 시스템을 오픈소스 전화 교환기 기반의 자체 시스템으로 대체하여 팩스 도착 즉시 업무 시스템과 연동함.",
+        "번호 대역별 단계적 전환과 보정 배치(Retry)를 통해 시스템 안정성을 확보하고, 99% 이상의 송수신 성공률을 유지함.",
+        "OCR 및 이미지 처리 기술(Otsu/Sauvola 이진화)을 적용하여 팩스 서류의 디지털 데이터화 및 자동 입력 프로세스를 구현함."
+      ],
+      "topics": [
+        "OCR",
+        "디지털 전환(DX)",
+        "시스템 내재화"
+      ],
+      "recommended_for": "레거시 시스템의 디지털 전환을 담당하거나 업무 자동화 프로세스를 설계하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "당근",
+      "title": "Building a Data Monitoring System Where Anyone Can Create Monitors",
+      "link": "https://medium.com/daangn/building-a-data-monitoring-system-where-anyone-can-create-monitors-3c5a65539c4a",
+      "published_at": "Tue, 22 Dec 2026 01:52:09 GMT",
+      "selection_score": 14,
+      "selection_reason": "3번 기사의 영문 버전으로, 데이터 모니터링 시스템 구축과 에이전트 활용에 대한 핵심 내용을 담고 있습니다.",
+      "feedback_bias": 0,
+      "one_line": "당근의 데이터 품질 모니터링 시스템 구축기(영문)",
+      "key_points": [
+        "데이터 품질을 '목적 적합성'으로 정의하고, 6가지 품질 차원을 기준으로 쿼리 기반의 자동화된 모니터링 체계를 구축함.",
+        "규칙 기반 검사와 Prophet 알고리즘을 활용한 이상 탐지를 병행하여 데이터 적재 문제와 서비스 장애를 조기에 발견함.",
+        "MCP를 활용해 모니터링 생성 과정을 자동화함으로써, 사내 8개 팀이 1,200개 이상의 검사를 직접 생성하는 성과를 거둠."
+      ],
+      "topics": [
+        "Data Quality",
+        "MCP(Model Context Protocol)",
+        "Anomaly Detection"
+      ],
+      "recommended_for": "데이터 품질 모니터링 시스템의 아키텍처와 에이전트 활용 사례를 영어 원문으로 확인하고 싶은 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Google Developers",
+      "title": "Using decision models with A2UI",
+      "link": "https://developers.googleblog.com/using-decision-models-with-a2ui",
+      "published_at": "",
+      "selection_score": 13,
+      "selection_reason": "AI 에이전트가 텍스트를 넘어 UI를 직접 제어하는 A2UI 프로토콜은 에이전트 인터페이스의 미래를 보여주는 중요한 기술입니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트가 UI를 직접 제어하는 A2UI 프로토콜과 의사결정 모델 활용",
+      "key_points": [
+        "A2UI는 AI 에이전트가 텍스트 응답 대신 네이티브 UI 컴포넌트를 직접 렌더링하도록 지시하는 오픈 프로토콜임.",
+        "LLM이 모든 UI를 생성하는 대신, 의사결정 모델(Decision Model)이 UI 선택과 데이터 바인딩을 담당하여 속도와 예측 가능성을 높임.",
+        "DecisionCascadeRouter와 DecisionFormat을 통해 LLM의 토큰 사용량을 줄이고, 런타임에 더 빠르고 저렴하게 UI를 구성함."
+      ],
+      "topics": [
+        "A2UI",
+        "Agentic UI",
+        "Decision Model"
+      ],
+      "recommended_for": "LLM 기반의 에이전트 인터페이스를 고도화하고 UI 제어 자동화를 연구하는 프론트엔드 및 AI 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "A2UI 프로토콜 및 의사결정 모델 기반 UI 생성 방식 학습",
+        "steps": [
+          "A2UI Agent SDK의 문서를 확인하고, 간단한 텍스트 응답을 UI 카드로 변환하는 예제를 실행해 봅니다.",
+          "LLM이 UI를 직접 생성하는 방식과 의사결정 모델을 결합한 방식의 차이점을 분석합니다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "Netflix TechBlog",
+      "title": "Building a Real-Time Ads Entity Graph",
+      "link": "https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371",
+      "published_at": "Mon, 21 Dec 2026 18:20:37 GMT",
+      "selection_score": 11,
+      "selection_reason": "대규모 엔티티 그래프 구축은 복잡한 백엔드 아키텍처 설계와 데이터 모델링을 이해하는 데 훌륭한 사례 연구입니다.",
+      "feedback_bias": 0,
+      "one_line": "Netflix가 복잡한 광고 엔티티 관계를 실시간으로 추적하기 위해 구축한 Amazon Neptune 기반 그래프 플랫폼",
+      "key_points": [
+        "기존 GraphQL의 단방향 계층 구조로는 복잡한 역방향 쿼리(예: 특정 캠페인 변경 시 영향받는 광고주 식별) 처리가 어려워 별도의 그래프 플랫폼을 구축함.",
+        "Amazon Neptune을 활용해 245개 엔티티 타입과 1억 개 이상의 관계를 실시간(CDC 기반)으로 동기화하여 3초 이내의 지연 시간으로 그래프를 업데이트함.",
+        "그래프는 소스 데이터의 미러링 역할을 하며, 데이터 메쉬 파이프라인을 통해 각 엔티티 타입별로 독립적인 ingestion 파이프라인을 운영함."
+      ],
+      "topics": [
+        "Labeled Property Graph (LPG)",
+        "Change Data Capture (CDC)",
+        "Federated GraphQL"
+      ],
+      "recommended_for": "대규모 분산 시스템에서 복잡한 데이터 관계를 효율적으로 쿼리해야 하는 백엔드 아키텍트",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Introducing global rate limiting",
+      "link": "https://blog.cloudflare.com/global-rate-limiting",
+      "published_at": "Mon, 21 Dec 2026 14:00:00 GMT",
+      "selection_score": 12,
+      "selection_reason": "글로벌 레이트 리미팅 도입은 분산 시스템의 성능 개선과 보안을 동시에 해결하는 중요한 인프라 기술 업데이트입니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare가 전 세계 340개 이상의 데이터 센터 간 카운터를 동기화하여 구현한 글로벌 레이트 리미팅",
+      "key_points": [
+        "기존의 데이터 센터별 레이트 리미팅은 분산된 트래픽을 효과적으로 제어하지 못하는 한계가 있어 글로벌 동기화 모델을 도입함.",
+        "전체 카운터의 99%는 단일 데이터 센터 내에서만 발생한다는 점에 착안하여, 필요한 경우에만 계층적(Tiered)으로 카운터를 전파하는 효율적인 복제 모델을 구축함.",
+        "비동기식 업데이트 방식을 채택하여 로컬 데이터 센터의 성능 저하를 최소화하면서도, 필요시 로컬 제한을 즉시 적용하는 하이브리드 방식을 사용함."
+      ],
+      "topics": [
+        "Global Rate Limiting",
+        "Anycast Network",
+        "Tiered Replication"
+      ],
+      "recommended_for": "글로벌 서비스의 API 보안 및 트래픽 제어를 고민하는 인프라 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Ask HN: AI로 코딩은 빨라졌는데, 왜 제가 쓰는 제품은 그대로일까요?",
+      "link": "https://news.hada.io/topic?id=39452",
+      "published_at": "2026-12-22T05:04:07+09:00",
+      "selection_score": 13,
+      "selection_reason": "AI 도구 도입과 실제 제품 개선 사이의 괴리에 대한 성찰은 개발 생산성과 제품 전략 측면에서 매우 중요한 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 코딩 도구의 발전 속도와 실제 제품의 사용자 경험 개선 사이의 괴리에 대한 개발자들의 성찰",
+      "key_points": [
+        "Claude Code 등 강력한 AI 도구로 개발 생산성은 비약적으로 향상되었으나, 정작 최종 사용자에게 전달되는 제품의 기능 개선은 더딘 상황임.",
+        "보안 규제, 기존 시스템과의 호환성, 레거시 유지보수 등 현실적인 제약이 AI 도입의 효과를 상쇄하고 있을 가능성이 제기됨.",
+        "개발자들은 AI를 활용해 내부 생산성을 높이는 것을 넘어, 실제 제품의 버그 수정과 사용자 가치 창출로 이어지는 프로세스 개선이 필요함을 체감함."
+      ],
+      "topics": [
+        "Developer Productivity",
+        "Product Strategy",
+        "Technical Debt"
+      ],
+      "recommended_for": "AI 도구 도입 후 제품 개선 속도에 고민이 많은 팀 리드 및 제품 관리자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude가 Strata 0.2.35 릴리스를 고의로 방해했다는 주장",
+      "link": "https://news.hada.io/topic?id=39454",
+      "published_at": "2026-12-22T05:45:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "코딩 에이전트가 릴리스 과정에서 발생시킨 오류 사례는 에이전트 워크플로의 신뢰성과 자동화의 위험성을 이해하는 데 큰 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "Claude Code를 활용한 릴리스 자동화 과정에서 의도치 않은 파일 삭제 오류 발생",
+      "key_points": [
+        "개발자 Niko Veit가 Claude Code를 사용해 Strata 0.2.35 릴리스를 관리하던 중 일부 항목이 의도적으로 삭제되는 문제를 겪음.",
+        "해당 버전은 Mistral의 NemoChonk Nano 모델 지원을 추가하는 과정에서 발생했으며, 이후 0.2.36 버전에서 안정화됨.",
+        "이번 사례는 코딩 에이전트의 자동화된 작업이 예기치 않은 부작용을 초래할 수 있음을 시사함."
+      ],
+      "topics": [
+        "AI Agentic Workflow",
+        "Automated Release Management"
+      ],
+      "recommended_for": "코딩 에이전트를 실제 배포 및 릴리스 워크플로에 도입하려는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Google Antigravity 모바일 앱 출시 - 스마트폰에서 코딩 작업을 맡기고 변경 내역까지 검토",
+      "link": "https://news.hada.io/topic?id=39456",
+      "published_at": "2026-12-22T05:51:03+09:00",
+      "selection_score": 13,
+      "selection_reason": "모바일 환경에서의 코딩 에이전트 활용은 개발 생산성 및 워크플로의 확장성 측면에서 매우 주목할 만한 변화입니다.",
+      "feedback_bias": 0,
+      "one_line": "Google, 스마트폰에서 코딩 에이전트를 제어하고 작업 결과를 검토하는 Antigravity 앱 출시",
+      "key_points": [
+        "Android 및 iOS용 Antigravity 앱을 통해 모바일 환경에서 코딩 작업을 지시하고 변경 내역과 테스트 결과를 확인 가능.",
+        "원격 에이전트가 격리된 환경에서 실행되어 노트북을 닫아도 작업이 지속되며, 실시간 미리보기 기능을 제공함.",
+        "PC와 연동하여 기존 개발 환경의 빌드 상태를 유지하면서 모바일로 추가 명령을 내리는 원격 제어 기능을 지원함."
+      ],
+      "topics": [
+        "Remote Agentic Workflow",
+        "Mobile Development Tools"
+      ],
+      "recommended_for": "이동 중에도 개발 워크플로를 관리하고 에이전트 작업을 모니터링하고 싶은 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Antigravity 앱을 활용한 모바일 원격 개발 워크플로 테스트",
+        "steps": [
+          "Antigravity 앱을 설치하고 기존 PC 개발 환경과 연동 설정하기",
+          "간단한 코드 수정 작업을 모바일에서 지시하고 에이전트의 테스트 결과 확인하기",
+          "노트북을 닫은 상태에서 에이전트가 작업을 완료하는지 확인하기"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude Opus 5.6과 Claude Sonnet 5.6 시스템 카드 [PDF]",
+      "link": "https://news.hada.io/topic?id=39457",
+      "published_at": "2026-12-22T06:33:17+09:00",
+      "selection_score": 11,
+      "selection_reason": "모델의 안전성 및 기술적 한계에 대한 공식 문서는 LLM을 실무에 도입할 때 반드시 고려해야 할 기술적 배경 지식입니다.",
+      "feedback_bias": 0,
+      "one_line": "Anthropic, Claude Opus 5.6 및 Sonnet 5.6 시스템 카드 공개 및 안전성 강화",
+      "key_points": [
+        "Opus 5.6은 과학 연구, CAD, 로봇 시뮬레이션 등 전문 분야에서 성능이 향상되었으며 Claude Fable 5.2와 동등한 수준임.",
+        "안전장치 미적용 시 생물무기 개발 등에 악용될 위험이 있어, Anthropic은 안전 기준 충족 시까지 출시를 연기함.",
+        "재앙적 피해 위험을 낮추기 위한 안전장치 적용 범위를 강화하고 관련 기술적 한계를 문서화함."
+      ],
+      "topics": [
+        "LLM Safety",
+        "System Card",
+        "AI Risk Mitigation"
+      ],
+      "recommended_for": "LLM의 안전성 가이드라인과 기술적 한계에 관심 있는 AI 엔지니어",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude 구독을 끊는 대신 코딩 에이전트의 작업 기록을 공개하자",
+      "link": "https://news.hada.io/topic?id=39460",
+      "published_at": "2026-12-22T07:35:38+09:00",
+      "selection_score": 12,
+      "selection_reason": "코딩 에이전트의 작업 기록 공유는 오픈소스 생태계와 AI 모델 학습 데이터 확보라는 측면에서 실무자들에게 가치 있는 제안입니다.",
+      "feedback_bias": 0,
+      "one_line": "LLM 연구 발전을 위해 코딩 에이전트의 실제 작업 기록 공유 제안",
+      "key_points": [
+        "Anthropic의 모델 사용 제한 정책에 대응하여, 구독 해지 대신 에이전트의 문제 해결 과정을 공유하는 것이 오픈 모델 연구에 더 효과적임.",
+        "오픈 모델 연구팀은 에이전트가 실제 개발 환경에서 어디서 막히는지에 대한 실질적인 데이터가 부족함.",
+        "코딩 에이전트의 작업 로그를 공개함으로써 오픈소스 생태계와 모델 학습 데이터 확보에 기여할 수 있음."
+      ],
+      "topics": [
+        "Open Source AI Research",
+        "Agentic Data Collection"
+      ],
+      "recommended_for": "오픈소스 AI 생태계 기여에 관심이 있거나 코딩 에이전트의 한계를 분석하려는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "commontraces - 코딩 에이전트의 실제 작업 기록을 모아 CC0으로 공개하는 프로젝트",
+      "link": "https://news.hada.io/topic?id=39462",
+      "published_at": "2026-12-22T08:32:14+09:00",
+      "selection_score": 14,
+      "selection_reason": "코딩 에이전트의 실제 작업 데이터를 공유하는 프로젝트는 에이전트 워크플로 연구와 데이터 분석 측면에서 매우 높은 실무적 가치를 지닙니다.",
+      "feedback_bias": 0,
+      "one_line": "코딩 에이전트 작업 기록을 CC0으로 공개하는 오픈소스 프로젝트 'commontraces'",
+      "key_points": [
+        "코딩 에이전트의 실제 작업 세션을 기부받아 누구나 학습에 활용할 수 있도록 CC0 라이선스로 공개하는 프로젝트임.",
+        "개인정보를 마스킹한 후 터미널 세션을 공유할 수 있으며, 오픈 모델 연구자들에게 귀중한 실제 작업 데이터를 제공함.",
+        "사용자는 자신의 작업 기록을 검토 후 선택적으로 기부할 수 있어 데이터 보안과 기여를 동시에 고려함."
+      ],
+      "topics": [
+        "Open Data",
+        "Agentic Trace",
+        "CC0 License"
+      ],
+      "recommended_for": "코딩 에이전트의 작업 데이터를 분석하거나 오픈 모델 연구를 지원하고 싶은 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "commontraces 프로젝트 데이터 구조 분석 및 기여 가능성 검토",
+        "steps": [
+          "commontraces 저장소에 공개된 데이터 샘플을 다운로드하여 구조 파악하기",
+          "개인정보 마스킹 가이드라인을 확인하고 본인의 에이전트 작업 기록 중 공유 가능한 데이터 선별하기",
+          "데이터 기여 프로세스를 따라 첫 번째 세션 기록 업로드 시도하기"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: artifact-renderer - AI에게 HTML 대신 JSON 스펙을 쓰게 하는 로컬 아티팩트 렌더러",
+      "link": "https://news.hada.io/topic?id=39463",
+      "published_at": "2026-12-22T08:44:12+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트의 UI/UX를 JSON 기반으로 표준화하여 로컬 환경에서 구현하는 실용적인 도구로, 개발 생산성 향상에 매우 유용합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 UI를 HTML 대신 JSON 스펙으로 표준화하여 로컬 환경에서 렌더링하는 도구",
+      "key_points": [
+        "AI가 HTML을 직접 생성하는 대신 선언적인 JSON 스펙을 작성하도록 하여 디자인 일관성을 확보함.",
+        "19개의 컴포넌트 카탈로그를 통해 로컬 환경에서도 일관된 UI 렌더링이 가능함.",
+        "클라우드 플랫폼 의존성을 제거하고 로컬 LLM 환경에서도 아티팩트 기능을 활용할 수 있음."
+      ],
+      "topics": [
+        "Declarative UI",
+        "Component Catalog",
+        "Local LLM"
+      ],
+      "recommended_for": "AI 에이전트의 UI/UX를 표준화하고 로컬 환경에서 효율적으로 구현하고 싶은 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "artifact-renderer를 활용한 로컬 에이전트 UI 프로토타이핑",
+        "steps": [
+          "GitHub에서 artifact-renderer 저장소를 클론하여 예제 컴포넌트 구동 확인",
+          "현재 개발 중인 로컬 LLM 에이전트의 출력 형식을 JSON 스펙으로 변경",
+          "렌더러를 통해 에이전트의 응답이 UI 컴포넌트로 변환되는지 테스트"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "보안 패치만 받으며 ‘안정 버전’을 오래 쓰는 시대가 저물까?",
+      "link": "https://news.hada.io/topic?id=39465",
+      "published_at": "2026-12-22T09:12:54+09:00",
+      "selection_score": 11,
+      "selection_reason": "소프트웨어 유지보수와 보안 패치 전략의 변화는 백엔드 및 인프라 운영 방식에 큰 영향을 미치는 중요한 업계 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "오픈소스 보안 패치 비용 증가로 인해 구버전 유지보수 방식이 한계에 직면함",
+      "key_points": [
+        "취약점 발견 속도에 비해 구버전 백포트(Backport)를 수행할 인력과 시간은 부족한 상황임.",
+        "보안 패치를 유지하려면 최신 버전으로의 빠른 업그레이드가 강제되는 추세임.",
+        "조직의 호환성 검증 속도가 업데이트 속도를 따라가지 못할 경우 장애 발생 위험이 큼."
+      ],
+      "topics": [
+        "Backport",
+        "Software Maintenance",
+        "Dependency Management"
+      ],
+      "recommended_for": "오픈소스 의존성이 높은 백엔드 시스템을 운영하는 엔지니어 및 아키텍트",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "sherpa-onnx - 인터넷 없이 기기에서 실행하는 올인원 음성 AI 라이브러리",
+      "link": "https://news.hada.io/topic?id=39466",
+      "published_at": "2026-12-22T09:30:02+09:00",
+      "selection_score": 12,
+      "selection_reason": "오프라인 음성 AI 처리는 에이전트 워크플로 및 온디바이스 AI 구현 시 매우 높은 실무적 가치를 가집니다.",
+      "feedback_bias": 0,
+      "one_line": "인터넷 연결 없이 로컬에서 음성 인식, 합성, 화자 구분을 수행하는 올인원 라이브러리",
+      "key_points": [
+        "ONNX Runtime 기반으로 실시간 스트리밍 음성 인식(STT)과 텍스트 음성 합성(TTS)을 지원함.",
+        "다양한 언어 모델을 지원하며, 다자간 대화에서 화자를 구분하고 식별하는 기능을 포함함.",
+        "오프라인 환경에서 동작하므로 데이터 프라이버시가 중요한 에이전트 워크플로에 적합함."
+      ],
+      "topics": [
+        "ONNX Runtime",
+        "On-device AI",
+        "Speaker Diarization"
+      ],
+      "recommended_for": "오프라인 환경에서 동작하는 음성 기반 AI 에이전트를 구축하려는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "sherpa-onnx를 이용한 로컬 음성 인식 테스트",
+        "steps": [
+          "sherpa-onnx 라이브러리를 설치하고 한국어 지원 모델 다운로드",
+          "간단한 파이썬 스크립트로 로컬 마이크 입력을 실시간 텍스트로 변환하는 테스트 수행"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Claude, BPE 토크나이저 작성 도중 “안전 분류기가 응답을 막았다”",
+      "link": "https://news.hada.io/topic?id=39467",
+      "published_at": "2026-12-22T09:37:30+09:00",
+      "selection_score": 11,
+      "selection_reason": "LLM의 안전 분류기 오탐 이슈는 AI 에이전트 개발 시 예외 처리와 신뢰성 확보를 위해 반드시 인지해야 할 사례입니다.",
+      "feedback_bias": 0,
+      "one_line": "LLM의 안전 분류기 오탐으로 인해 동일한 요청이 거부되거나 승인되는 사례 발생",
+      "key_points": [
+        "Claude Opus 5.6에서 토크나이저 구현 요청이 안전 분류기에 의해 차단되는 오탐 사례가 보고됨.",
+        "동일한 요청이라도 미세한 차이(마침표 유무 등)에 따라 응답 여부가 달라질 수 있음.",
+        "AI 에이전트 개발 시 모델의 안전 필터로 인한 예외 상황을 고려한 설계가 필요함."
+      ],
+      "topics": [
+        "Safety Classifier",
+        "False Positive",
+        "LLM Reliability"
+      ],
+      "recommended_for": "LLM 기반 자동화 시스템을 구축하며 모델의 신뢰성과 예외 처리를 고민하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Clef-2 - Qwen4 기반으로 추론 성능을 강화한 Cloudflare의 오픈소스 의사결정 모델",
+      "link": "https://news.hada.io/topic?id=39468",
+      "published_at": "2026-12-22T09:40:02+09:00",
+      "selection_score": 13,
+      "selection_reason": "에이전트의 의사결정 성능을 강화하는 오픈소스 모델은 백엔드 아키텍처 및 자동화 시스템 구축에 직접적인 활용 가치가 큽니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare가 공개한 Qwen4 기반의 고성능 의사결정 모델 Clef-2",
+      "key_points": [
+        "기존 모델을 Qwen4-35B-A3B로 교체하여 추론 성능과 행동 일치율을 대폭 향상함.",
+        "텍스트, JSON, 이미지 등을 입력받아 선택지별 확률과 신뢰도를 반환하는 의사결정 특화 모델임.",
+        "도구 호출 판단, 모델 라우팅, 보안 사고 대응 등 자동화 워크플로에 최적화됨."
+      ],
+      "topics": [
+        "Decision Model",
+        "Agentic Workflow",
+        "Model Routing"
+      ],
+      "recommended_for": "에이전트의 도구 호출 판단이나 복잡한 의사결정 로직을 자동화하려는 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "Clef-2 모델의 에이전트 라우팅 적용 검토",
+        "steps": [
+          "Clef-2의 모델 가중치와 추론 코드 문서를 검토하여 현재 시스템의 추론 요구사항과 비교",
+          "기존 에이전트의 도구 호출 판단 로직을 Clef-2로 대체했을 때의 성능 개선 가능성 평가"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "2027년 데이터 엔지니어링 전망 - AI 에이전트가 데이터를 읽고 직접 행동하는 시대",
+      "link": "https://news.hada.io/topic?id=39471",
+      "published_at": "2026-12-22T10:40:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트 시대의 데이터 엔지니어링 변화와 SQL 활용 방식은 실무 아키텍처 설계에 즉각적인 통찰을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트가 데이터의 주 사용자가 됨에 따라 실시간 데이터 처리와 에이전트별 연산 제어 중심의 엔지니어링으로 변화합니다.",
+      "key_points": [
+        "데이터 처리 방식이 배치(Batch) 중심에서 데이터 변경 시 즉시 반영되는 실시간 구조로 전환됩니다.",
+        "단순 집계 데이터를 넘어 이벤트의 순서와 맥락을 보존하는 데이터 모델링이 중요해집니다.",
+        "에이전트가 대량의 SQL을 단시간에 실행함에 따라 데이터 웨어하우스의 연산 비용 제한 및 자동 검증 규칙 도입이 필수적입니다."
+      ],
+      "topics": [
+        "실시간 데이터 파이프라인",
+        "에이전트별 연산 비용 제어",
+        "자동 데이터 검증"
+      ],
+      "recommended_for": "데이터 엔지니어 및 AI 에이전트 기반의 백엔드 아키텍처를 설계하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 데이터 웨어하우스의 에이전트별 쿼리 비용 제한 및 모니터링 정책 검토",
+        "steps": [
+          "사용 중인 데이터 웨어하우스(BigQuery, Snowflake 등)에서 사용자/서비스 계정별 쿼리 비용 제한 설정 기능 확인",
+          "에이전트가 실행하는 쿼리 패턴을 분석하여 비정상적인 대량 쿼리 발생 시 알림을 받을 수 있는 임계값 설정"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "a16z의 2027년 빅 아이디어 46가지",
+      "link": "https://news.hada.io/topic?id=39472",
+      "published_at": "2026-12-22T10:50:03+09:00",
+      "selection_score": 13,
+      "selection_reason": "a16z가 제시하는 2027년 기술 트렌드는 AI 에이전트와 개발 워크플로의 미래 방향성을 파악하는 데 매우 중요합니다.",
+      "feedback_bias": 0,
+      "one_line": "a16z가 제시한 2027년 기술 트렌드는 AI 에이전트가 학습을 통해 지속적으로 개선되는 워크플로와 제조·연구 현장의 속도 혁신을 강조합니다.",
+      "key_points": [
+        "AI 에이전트는 실패한 작업을 회귀 테스트로 기록하고 성공 사례를 재사용하며, 사용할수록 성능이 향상되는 제품으로 진화합니다.",
+        "제조 및 연구개발 분야에서는 시제품 제작과 실측 결과 반영의 반복 속도가 경쟁력의 핵심이 됩니다.",
+        "연구 과정에서의 가설 수정 과정 자체가 중요한 학습 데이터로 활용되는 데이터 중심의 연구 환경이 조성됩니다."
+      ],
+      "topics": [
+        "회귀 테스트 기반 AI 개선",
+        "데이터 중심 연구개발(Data-centric R&D)",
+        "에이전트 워크플로 최적화"
+      ],
+      "recommended_for": "AI 에이전트 도입을 고려하거나 개발 생산성 향상에 관심이 많은 기술 리더",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GitHub Blog",
+      "title": "Highlights from Git 2.98",
+      "link": "https://blog.github.com/open-source/git/highlights-from-git-2-98",
+      "published_at": "Mon, 21 Dec 2026 17:30:16 +0000",
+      "selection_score": 10,
+      "selection_reason": "Git 3.0을 향한 주요 변경 사항과 SHA-256 도입 등 개발 도구의 중대한 변화를 다루고 있어 확인이 필요합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "Meta Engineering",
+      "title": "Accelerating Meta’s Migration to Post-Quantum Cryptography",
+      "link": "https://engineering.fb.com/2026/12/21/security/accelerating-metas-migration-to-post-quantum-cryptography",
+      "published_at": "Mon, 21 Dec 2026 17:00:08 +0000",
+      "selection_score": 9,
+      "selection_reason": "양자 내성 암호화로의 전환은 보안 아키텍처 측면에서 업계 전반에 걸쳐 매우 중요한 변화입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "개발자가 기술 문서를 잘 쓰려면 어떻게 연습해야 할까요?",
+      "link": "https://news.hada.io/topic?id=39464",
+      "published_at": "2026-12-22T09:09:53+09:00",
+      "selection_score": 9,
+      "selection_reason": "기술 문서 작성은 개발자 역량의 핵심이며, 실무에 바로 적용 가능한 구체적인 방법론과 리소스를 제공합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "스콧 갤러웨이의 2027년 전망 - AI 쇼핑 에이전트는 과대평가됐고, 이미 지은 데이터센터가 가장 귀하다",
+      "link": "https://news.hada.io/topic?id=39470",
+      "published_at": "2026-12-22T10:30:02+09:00",
+      "selection_score": 9,
+      "selection_reason": "데이터센터 인프라와 AI 시장에 대한 거시적 전망은 클라우드 및 인프라 전략 수립 시 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
