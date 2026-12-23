@@ -1,6 +1,294 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #4: 스캐너에 올리면 끝, 버튼 한 번으로 OCR까지",
+      "link": "https://toss.tech/article/paper-zero-4",
+      "published_at": "Tue, 22 Dec 2026 06:52:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "SDK 콜백",
+        "멱등성(Idempotency)",
+        "윈도우 에이전트"
+      ],
+      "one_line": "스캐너 제조사 SDK와 윈도우 프로그램을 활용해 종이 서류 처리 업무를 자동화한 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "Google Developers",
+      "title": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+      "link": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp",
+      "published_at": "",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP(Model Context Protocol)",
+        "Agentic Workflow",
+        "Semantic Router"
+      ],
+      "one_line": "구글이 데이터 센터 공급망 관리를 위해 ADK와 MCP를 결합한 통합 AI 플랫폼 구축 사례",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "Google Developers",
+      "title": "Disaggregated Serving for Hybrid MoE Models: Scaling GLM-5.3-Flash on Ironwood TPU with SGLang-TorchTPU",
+      "link": "https://developers.googleblog.com/disaggregated-serving-for-hybrid-moe-models-scaling-glm-53-flash-on-ironwood-tpu-with-sglang-torchtpu",
+      "published_at": "",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "MoE(Mixture of Experts)",
+        "XLA Fusion",
+        "LLM Serving Optimization"
+      ],
+      "one_line": "SGLang-TorchTPU를 활용한 하이브리드 MoE 모델의 서빙 성능 최적화 기술",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GitHub Blog",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "link": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream",
+      "published_at": "Tue, 22 Dec 2026 16:00:00 +0000",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Self-improving Agent",
+        "Learning Loop",
+        "Agentic Workflow"
+      ],
+      "one_line": "GitHub의 데이터 분석 에이전트 'Qubot'이 쿼리 이력과 세션 로그를 통해 스스로 학습하는 루프 구현",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "Cloudflare",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "link": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+      "published_at": "Tue, 22 Dec 2026 17:10:18 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "AOF(Agentic Offensive Frameworks)",
+        "Business Logic Flaws",
+        "Identity-gated Edge"
+      ],
+      "one_line": "AI 기반 공격(AOF)의 급증에 따른 비운영 환경 보안 및 비즈니스 로직 취약점 대응 전략",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "Cloudflare",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "link": "https://blog.cloudflare.com/autonomous-waf",
+      "published_at": "Tue, 22 Dec 2026 20:50:57 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Autonomous WAF",
+        "Stateful Detection",
+        "JA4 Fingerprinting"
+      ],
+      "one_line": "Cloudflare, AI 에이전트 기반 공격을 탐지하는 Autonomous WAF 발표",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "AWS Architecture",
+      "title": "How QyrusAI lowered mobile testing costs by 79% with Amazon Bedrock AgentCore",
+      "link": "https://aws.amazon.com/blogs/architecture/how-qyrusai-lowered-mobile-testing-costs-by-79-with-amazon-bedrock-agentcore",
+      "published_at": "Tue, 22 Dec 2026 21:07:23 +0000",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Amazon Bedrock AgentCore",
+        "Test Automation"
+      ],
+      "one_line": "QyrusAI, Amazon Bedrock AgentCore를 활용해 모바일 테스트 비용 79% 절감",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "AWS Compute",
+      "title": "Using CloudEvents with the Amazon EventBridge Custom event bus",
+      "link": "https://aws.amazon.com/blogs/compute/using-cloudevents-with-the-amazon-eventbridge-custom-event-bus",
+      "published_at": "Tue, 22 Dec 2026 21:05:11 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "CloudEvents",
+        "Event-Driven Architecture",
+        "Amazon EventBridge"
+      ],
+      "one_line": "Amazon EventBridge, CloudEvents 표준 지원 및 향상된 Custom event bus 출시",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Claude Opus 5.6 API, 데이터 미보관 계약을 맺은 기업도 적용 자격 확인해야",
+      "link": "https://news.hada.io/topic?id=39517",
+      "published_at": "2026-12-23T03:31:55+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Zero Data Retention (ZDR)",
+        "LLM API Security",
+        "Data Governance"
+      ],
+      "one_line": "Anthropic, Claude Opus 5.6 API 데이터 보관 정책 변경 및 자격 요건 강화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "OpenRouter, AI 추론 제공사의 데이터 미보관 약속을 검증하는 Verified ZDR 도입",
+      "link": "https://news.hada.io/topic?id=39522",
+      "published_at": "2026-12-23T08:36:05+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Verified ZDR",
+        "AI Supply Chain Security",
+        "Independent Audit"
+      ],
+      "one_line": "OpenRouter, 독립 감사 기반의 'Verified ZDR' 도입으로 데이터 미보관 검증 강화",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Google이 밝힌 Gemini의 선두권 복귀 비결 - 오늘의 실패를 내일의 학습 과제로",
+      "link": "https://news.hada.io/topic?id=39524",
+      "published_at": "2026-12-23T08:53:37+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "사후 학습(Post-training)",
+        "에이전트 워크플로",
+        "블라인드 테스트"
+      ],
+      "one_line": "Google DeepMind는 매일의 실패를 학습 데이터로 전환하는 짧은 피드백 루프를 통해 Gemini 모델을 고도화함.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Claude의 안전장치가 오히려 Anthropic에 대한 신뢰를 해칠까?",
+      "link": "https://news.hada.io/topic?id=39527",
+      "published_at": "2026-12-23T08:58:34+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 안전 정책",
+        "신뢰성(Trustworthiness)",
+        "LLM 경쟁 우위"
+      ],
+      "one_line": "Anthropic의 과도한 안전 정책이 사용자 신뢰를 저해하고 비즈니스 경쟁력에 부정적 영향을 줄 수 있다는 우려가 제기됨.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Claude의 사전학습 연구 제한, Anthropic은 사다리를 걷어차고 있나",
+      "link": "https://news.hada.io/article/anthropic-kicking-away-the-ladder",
+      "published_at": "2026-12-23T09:07:39+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Chinchilla Scaling Laws",
+        "매개변수 효율성",
+        "데이터 최적화"
+      ],
+      "one_line": "Chinchilla 연구는 모델 크기보다 데이터의 양과 학습 효율성이 모델 성능에 더 결정적임을 증명함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "LLM으로 쓴 제보가 몰리며 치솟는 hyper의 보안 유지 비용",
+      "link": "https://news.hada.io/topic?id=39530",
+      "published_at": "2026-12-23T09:13:36+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "기술 부채",
+        "오픈소스 유지보수",
+        "보안 제보 자동화"
+      ],
+      "one_line": "LLM으로 생성된 무분별한 보안 제보가 급증하면서 오픈소스 유지보수자의 검증 비용이 한계치에 도달함.",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "프로그래밍 언어 이론 연구에서 생성형 AI를 어디까지 쓸 것인가",
+      "link": "https://news.hada.io/topic?id=39531",
+      "published_at": "2026-12-23T09:16:36+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "연구 윤리",
+        "생성형 AI 활용",
+        "학술적 전문성"
+      ],
+      "one_line": "AI 시대의 연구 윤리를 위해 AI 활용 여부를 스스로 결정하고 인간 전용 트랙을 마련하자는 제안이 나옴.",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "놓치는 즐거움: 기술 피드는 덜 읽고 내 데이터로 직접 검증하기",
+      "link": "https://news.hada.io/topic?id=39533",
+      "published_at": "2026-12-23T09:22:37+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "기술 부채",
+        "벤치마크 검증",
+        "아키텍처 의사결정"
+      ],
+      "one_line": "기술 정보 과부하를 피하고, 외부 조언보다는 자신의 데이터와 환경에서 직접 검증하는 아키텍처 의사결정 전략",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Vercel tui - TypeScript 터미널 앱을 Node.js 없이 실행할 수 있는 단일 파일로 빌드",
+      "link": "https://news.hada.io/topic?id=39534",
+      "published_at": "2026-12-23T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "TUI(Terminal User Interface)",
+        "네이티브 컴파일",
+        "런타임 최적화"
+      ],
+      "one_line": "Node.js 없이 네이티브 실행 파일로 빌드하여 성능과 메모리 효율을 극대화하는 Vercel의 터미널 UI 라이브러리",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-23T10:05:53.538704+09:00",
+      "company": "GeekNews",
+      "title": "Blood - 네이티브 코드와 WebAssembly로 컴파일되는 시스템 프로그래밍 언어",
+      "link": "https://news.hada.io/topic?id=39535",
+      "published_at": "2026-12-23T09:31:58+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "메모리 소유권(Memory Ownership)",
+        "증분 검사(Incremental Checking)",
+        "WebAssembly"
+      ],
+      "one_line": "가비지 컬렉터 없이 컴파일 시점에 메모리 소유권을 검사하는 고성능 시스템 프로그래밍 언어 Blood",
+      "actionability": 3
+    },
+    {
       "recorded_at": "2026-12-22T11:35:45.227599+09:00",
       "company": "토스",
       "title": "사람 손을 덜 타는 데이터 파이프라인",
@@ -7683,295 +7971,7 @@
       ],
       "one_line": "Rust의 타입 시스템과 소유권 모델이 어떻게 더 견고한 소프트웨어 설계를 유도하는지 설명함.",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "GitHub에서 Codeberg로 이전하기",
-      "link": "https://news.hada.io/topic?id=37314",
-      "published_at": "2026-11-17T09:04:51+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Forgejo Actions",
-        "자체 호스팅 러너",
-        "플랫폼 종속성"
-      ],
-      "one_line": "GitHub에서 Codeberg로 이전하며 겪은 CI/CD 환경 구축 및 플랫폼 전환 경험 공유.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "AI 슬롭은 왜 이렇게 읽기 짜증날까?",
-      "link": "https://news.hada.io/topic?id=37316",
-      "published_at": "2026-11-17T09:20:04+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 슬롭",
-        "기술 문서 작성",
-        "의사소통 효율성"
-      ],
-      "one_line": "AI가 생성한 불명확한 글(AI 슬롭)이 개발 생산성과 의사소통에 미치는 부정적 영향 분석.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "AVA - AI 에이전트용 데이터 분석 및 시각화 프레임워크",
-      "link": "https://news.hada.io/topic?id=37317",
-      "published_at": "2026-11-17T09:30:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI 에이전트",
-        "데이터 분석 자동화",
-        "Text-to-SQL"
-      ],
-      "one_line": "자연어로 데이터 분석 및 시각화를 수행하는 AI 에이전트용 프레임워크 AVA 소개.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "세계 최대 브랜드들, Optimizely를 통해 악성코드에 감염",
-      "link": "https://news.hada.io/topic?id=37319",
-      "published_at": "2026-11-17T09:39:50+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "공급망 공격",
-        "서드파티 스크립트 보안",
-        "CDN 무결성"
-      ],
-      "one_line": "Optimizely CDN을 통한 악성코드 배포 사례로 본 서드파티 스크립트 보안 위협.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "CI 시장은 세 갈래로 나뉘었다",
-      "link": "https://news.hada.io/topic?id=37320",
-      "published_at": "2026-11-17T09:40:01+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "CI/CD Pipeline",
-        "Runner Infrastructure",
-        "Orchestration Platform"
-      ],
-      "one_line": "CI 시장이 인프라, 오케스트레이션, 코드 엔지니어링 계층으로 세분화되며 에이전트 도입이 가속화되고 있음",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "Modern Web Guidance 1.0 - 코딩 에이전트에 최신 웹 개발 지침을 제공하는 스킬 모음",
-      "link": "https://news.hada.io/topic?id=37324",
-      "published_at": "2026-11-17T10:10:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Coding Agent",
-        "Static Analysis",
-        "Web Platform Standards"
-      ],
-      "one_line": "크롬팀이 공개한 Modern Web Guidance 1.0은 코딩 에이전트에게 최신 웹 표준과 보안 지침을 제공하여 개발 품질을 높임",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "Branchless Programming - CPU 분기 예측과 분기 없는 프로그래밍 이해하기",
-      "link": "https://news.hada.io/topic?id=37325",
-      "published_at": "2026-11-17T10:10:02+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Branch Prediction",
-        "Branchless Programming",
-        "SIMD"
-      ],
-      "one_line": "Branchless Programming은 조건 분기를 비트 연산 등으로 대체하여 CPU 분기 예측 실패 오버헤드를 줄이는 고성능 최적화 기법임",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "GeekNews",
-      "title": "Windows 11, 사용하는 코딩 에이전트와 개발 도구 정보를 수집함",
-      "link": "https://news.hada.io/topic?id=37327",
-      "published_at": "2026-11-17T10:33:54+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Telemetry",
-        "Diagnostic Data",
-        "Privacy Settings"
-      ],
-      "one_line": "Windows 11이 개발 도구 및 코딩 에이전트 사용 정보를 수집하고 있어 프라이버시 설정 확인이 필요함",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "Lean으로 미국 세법 형식화하기",
-      "link": "https://news.hada.io/topic?id=37215",
-      "published_at": "2026-11-16T04:40:59+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Lean",
-        "Formal Verification",
-        "PolicyEngine"
-      ],
-      "one_line": "Lean 증명 검사기와 AI를 결합해 미국 세법의 논리적 오류를 검증하고 자동화 모델을 구축함",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "Claude라는 망상",
-      "link": "https://news.hada.io/topic?id=37216",
-      "published_at": "2026-11-16T04:44:00+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Autonomous Agent",
-        "AI Overconfidence"
-      ],
-      "one_line": "AI의 코딩 능력이 인간 수준에 도달함에 따라 개발자가 갖는 경외감과 과신에 대한 성찰",
-      "actionability": 1
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "현대 LLM의 위치 임베딩 이해하기",
-      "link": "https://news.hada.io/topic?id=37218",
-      "published_at": "2026-11-16T05:40:06+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "RoPE (Rotary Positional Embedding)",
-        "Attention Mechanism",
-        "Absolute vs Relative Positional Embedding"
-      ],
-      "one_line": "LLM의 토큰 순서와 거리를 처리하는 위치 임베딩 기술과 RoPE의 작동 원리 분석",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "DGX Station 2대에서 vLLM으로 GLM-5.3 로컬 서빙하기",
-      "link": "https://news.hada.io/topic?id=37221",
-      "published_at": "2026-11-16T05:46:06+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "vLLM",
-        "Tensor Parallelism",
-        "RDMA",
-        "FP8 KV Cache"
-      ],
-      "one_line": "vLLM과 텐서 병렬화를 활용해 대규모 GLM-5.3 모델을 로컬 환경에서 효율적으로 서빙하는 방법",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "실전파 컴퓨터 과학자를 위한 도서 목록",
-      "link": "https://news.hada.io/topic?id=37232",
-      "published_at": "2026-11-16T08:37:43+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "System Programming",
-        "Computational Complexity",
-        "Lambda Calculus"
-      ],
-      "one_line": "시스템 프로그래밍과 컴퓨터 과학의 근본을 다지는 실전 중심의 도서 목록",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-16T09:46:23.622699+09:00",
-      "company": "GeekNews",
-      "title": "주요 C 프로젝트 40개의 메모리 관리 방식 조사",
-      "link": "https://news.hada.io/topic?id=37234",
-      "published_at": "2026-11-16T09:02:28+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "영역 기반 할당 (Region-based allocation)",
-        "참조 카운팅 (Reference counting)",
-        "수동 메모리 관리 (Manual memory management)"
-      ],
-      "one_line": "주요 C 프로젝트 40개를 분석한 결과, 단순 malloc/free 외에도 영역 기반 할당, 참조 카운팅 등 다양한 메모리 관리 전략이 혼용되고 있음",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "Claude Fable 5.2로 에이전트 1,000개 팀 안전하게 돌리기 - 페르마의 마지막 정리 형식화 실험",
-      "link": "https://news.hada.io/topic?id=37159",
-      "published_at": "2026-11-14T23:39:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Formal Verification",
-        "Multi-Agent Orchestration"
-      ],
-      "one_line": "Claude Fable 5.2를 활용한 1,000개 에이전트 협업으로 페르마의 마지막 정리 형식화 성공",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "Unsloth Qwen3.8-27B 양자화 모델, Dynamic v3.1 업데이트",
-      "link": "https://news.hada.io/topic?id=37162",
-      "published_at": "2026-11-15T00:36:16+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM Quantization",
-        "GGUF",
-        "Model Optimization"
-      ],
-      "one_line": "Unsloth의 Dynamic v3.1 업데이트로 Qwen3.8-27B 모델의 양자화 성능 5~10% 향상",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "Lovable 앱에서 여권 정보와 20만 건 이상의 비공개 메시지 노출",
-      "link": "https://news.hada.io/topic?id=37169",
-      "published_at": "2026-11-15T04:43:32+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Database Security",
-        "Row Level Security (RLS)",
-        "Backend Architecture"
-      ],
-      "one_line": "Lovable 프로젝트의 Supabase 설정 오류로 인한 대규모 개인정보 및 메시지 유출 사고",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-15T09:46:11.676717+09:00",
-      "company": "GeekNews",
-      "title": "Microsoft 장애, 고객들에게 Microsoft 의존도를 뼈저리게 깨닫게 하다",
-      "link": "https://news.hada.io/topic?id=37175",
-      "published_at": "2026-11-15T06:33:00+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Cloud Dependency",
-        "Disaster Recovery",
-        "Redundancy"
-      ],
-      "one_line": "Microsoft 365 대규모 장애로 드러난 단일 클라우드 공급업체 의존도의 위험성",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-22T11:35:45.227599+09:00"
+  "updated_at": "2026-12-23T10:05:53.538704+09:00"
 }
