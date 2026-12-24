@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "issue_number": 92,
+  "issue_date": "2026-12-24",
+  "generated_at": "2026-12-24T10:11:18.722740+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAIOps, LLM 추론 최적화, 구조화된 출력(Structured Output), MoE(Mixture of Experts), 인프라 자동화\n\n[오늘의 한줄 포인트]\n\nAI 에이전트와 LLM 도입이 실무 단계로 진입함에 따라, 운영 효율화와 비용 최적화가 엔지니어링의 핵심 과제로 떠오르고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 모델 활용을 넘어, LLM의 API 정책 변화와 인프라 운영 비용을 실무적으로 제어해야 하는 시점입니다. 오늘 소개된 글들은 AI 에이전트 구축부터 추론 성능 개선까지, 실제 서비스 환경에서 직면할 수 있는 기술적 난제들에 대한 구체적인 해결책을 제시합니다.\n\n[왜 이 글들을 골랐나]\n\n• 4번: Claude API의 정책 변경은 현재 운영 중인 서비스의 비용 구조와 에러 핸들링 로직에 즉각적인 수정이 필요하기 때문입니다.\n• 1번: Amazon Bedrock을 활용한 SRE 운영 자동화 사례는 AI를 실무 생산성 향상에 어떻게 적용할지 보여주는 가장 모범적인 케이스입니다.\n• 6번: Apple Silicon 환경에서 MoE 모델의 메모리 효율을 극대화하는 기술은 로컬 LLM 운영의 한계를 돌파할 실질적인 인사이트를 제공합니다.\n\n[오늘 공부해볼 것]\n\n• LLM API 에러 핸들링 및 재시도 전략: Anthropic의 정책 변화에 대응하여, 구조화된 출력 실패 시의 예외 처리와 비용 누수를 방지하는 견고한 아키텍처를 설계해 봅니다.\n• AIOps를 위한 런북(Runbook) 자동화: 팀 내 반복적인 인프라 조회 업무를 AI 에이전트가 수행할 수 있도록, 데이터 소스와 프롬프트 템플릿을 구조화하는 연습을 합니다.\n• MoE 모델의 메모리 최적화 원리: 전문가 캐싱(Expert Caching) 기법이 어떻게 대규모 모델의 메모리 점유율을 낮추는지 학습하여, 로컬 환경에서의 모델 서빙 효율을 높입니다.",
+  "stats": {
+    "candidate_count": 26,
+    "detailed_count": 9,
+    "brief_count": 6,
+    "excluded_count": 11,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "Anthropic, Claude 5.6부터 JSON 스키마 준수를 보장하지 않고 실패한 응답에도 과금한다고 발표",
+      "link": "https://news.hada.io/topic?id=39572",
+      "published_at": "2026-12-24T02:37:27+09:00",
+      "selection_score": 15,
+      "selection_reason": "LLM API의 비용 구조와 스키마 준수 정책 변화는 백엔드 아키텍처 및 비용 최적화에 직접적인 영향을 미치는 핵심 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Anthropic이 Claude 5.6부터 JSON 스키마 준수 보장을 철회하고 실패한 응답에도 과금 정책을 적용함",
+      "key_points": [
+        "Claude 5.6 API부터 구조화 출력 시 JSON 스키마 준수를 보장하지 않으며, 실패한 응답에 대해서도 요금을 부과함.",
+        "공식 SDK가 자동 재시도를 지원하지 않으므로 개발자가 직접 응답의 성공 여부와 스키마 준수 여부를 검증해야 함.",
+        "반환되지 않은 텍스트 토큰도 응답 한도에 포함되므로, max_tokens 설정 시 출력 잘림 방지를 위해 기존보다 여유 있는 값을 설정해야 함."
+      ],
+      "topics": [
+        "Structured Output",
+        "API Cost Optimization",
+        "LLM Error Handling"
+      ],
+      "recommended_for": "Claude API를 사용하여 애플리케이션을 개발 중인 모든 백엔드 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "Claude API 호출부의 에러 핸들링 및 비용 정책 검토",
+        "steps": [
+          "현재 Claude API를 사용하는 코드에서 JSON 스키마 검증 로직이 누락되어 있는지 확인한다.",
+          "응답 실패 시 재시도 로직을 구현하고, max_tokens 설정을 최신 정책에 맞춰 조정한다.",
+          "API 비용 모니터링을 강화하여 실패한 응답으로 인한 비용 누수를 추적한다."
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "요기요",
+      "title": "요기요의 SRE 알림이, 요알이 개발기",
+      "link": "https://techblog.yogiyo.co.kr/%EC%9A%94%EA%B8%B0%EC%9A%94%EC%9D%98-sre-%EC%95%8C%EB%A6%BC%EC%9D%B4-%EC%9A%94%EC%95%8C%EC%9D%B4-%EA%B0%9C%EB%B0%9C%EA%B8%B0-e313b5156c34",
+      "published_at": "Wed, 23 Dec 2026 07:34:33 GMT",
+      "selection_score": 14,
+      "selection_reason": "AI Agent와 AIOps를 활용한 SRE 운영 효율화 사례로, 실무적인 문제 해결과 생산성 향상 관점에서 매우 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "요기요 SRE팀이 Amazon Bedrock AgentCore를 활용해 인프라 운영 자동화 도구 '요알이'를 구축하여 운영 효율을 높임",
+      "key_points": [
+        "반복적인 인프라 조회 및 장애 분석 업무를 자동화하기 위해 Amazon Bedrock AgentCore 기반의 AIOps 도구 '요알이'를 개발함.",
+        "라이트사이징, 비용 분석, 쿠폰 이벤트 프리워밍 등 SRE팀의 반복 업무를 런북(Runbook)화하여 Slack 알림과 연동함.",
+        "Amazon Bedrock의 프롬프트 캐싱을 활용해 분석 비용을 절감하고, 담당자의 조사 결과를 정답 데이터로 삼아 런북을 지속적으로 고도화함."
+      ],
+      "topics": [
+        "AIOps",
+        "SRE",
+        "Amazon Bedrock AgentCore"
+      ],
+      "recommended_for": "운영 자동화와 AI 에이전트 도입을 고민하는 SRE 및 백엔드 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "반복적인 운영 질문을 자동화하는 간단한 Slack 봇 프로토타입 만들기",
+        "steps": [
+          "팀 내에서 가장 자주 발생하는 운영 질문 3가지를 선정하고 관련 데이터 소스를 정리한다.",
+          "Amazon Bedrock 또는 OpenAI API를 사용하여 해당 데이터를 조회하고 요약하는 간단한 봇을 구현한다.",
+          "봇의 응답 정확도를 높이기 위해 런북 형태의 프롬프트 템플릿을 작성하고 테스트한다."
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show HN: Inferrax - 통합 메모리 약 23 GiB로 95B MoE를 실행하는 Rust와 Metal 4.1 기반 LLM 엔진",
+      "link": "https://news.hada.io/topic?id=39576",
+      "published_at": "2026-12-24T04:35:30+09:00",
+      "selection_score": 14,
+      "selection_reason": "메모리 효율화와 추론 성능 개선은 대규모 모델을 운영하는 백엔드 엔지니어에게 매우 실질적인 가치를 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "Apple Silicon에서 MoE 모델의 전문가 캐싱을 통해 메모리 사용량을 절반으로 줄이고 추론 속도를 높인 Inferrax 엔진",
+      "key_points": [
+        "Mistral Large 5 95B-A7B 모델 실행 시, 필요한 전문가만 SSD에서 읽어오는 방식으로 메모리 사용량을 42.6 GiB에서 23.19 GiB로 최적화함.",
+        "토큰마다 512개의 전문가 중 10개만 활성화하는 MoE 특성을 활용하여 GPU 캐시 크기를 효율적으로 관리함.",
+        "MTP(Multi-Token Prediction) 적용 시 토큰 생성 속도가 초당 58.8개에서 91.1개로 크게 향상됨."
+      ],
+      "topics": [
+        "MoE (Mixture of Experts)",
+        "MXFP4 Quantization",
+        "MTP (Multi-Token Prediction)"
+      ],
+      "recommended_for": "Apple Silicon 환경에서 대규모 언어 모델을 로컬로 운영하며 메모리 효율을 고민하는 백엔드 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "로컬 환경에서 MoE 모델의 메모리 점유율 테스트",
+        "steps": [
+          "Inferrax 저장소의 벤치마크 가이드를 확인하여 현재 보유한 Apple Silicon 기기에서 모델 로딩 시 메모리 사용량 측정",
+          "기존 MLX 기반 로딩 방식과 Inferrax의 전문가 캐싱 방식의 메모리 점유율 비교"
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "당근",
+      "title": "DNS 응답부터 도메인 만료까지, 당근의 도메인 모니터링 구축",
+      "link": "https://medium.com/daangn/dns-%EC%9D%91%EB%8B%B5%EB%B6%80%ED%84%B0-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%A7%8C%EB%A3%8C%EA%B9%8C%EC%A7%80-%EB%8B%B9%EA%B7%BC%EC%9D%98-%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EA%B5%AC%EC%B6%95%EA%B8%B0-cb4d2d5d89dd",
+      "published_at": "Wed, 23 Dec 2026 06:06:04 GMT",
+      "selection_score": 12,
+      "selection_reason": "인프라 운영의 핵심인 DNS 모니터링 구축 과정을 상세히 다루고 있어 백엔드 및 SRE 실무자에게 실질적인 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "당근 SRE팀이 DNS 응답 모니터링과 RDAP 기반 도메인 상태 확인을 통해 도메인 장애를 선제적으로 대응함",
+      "key_points": [
+        "Route 53 지표만으로는 개별 도메인의 조회 성공 여부와 hold 상태를 파악하기 어려워 별도의 모니터링 수집기를 구축함.",
+        "sre-cloud-exporter를 통해 퍼블릭/프라이빗 리졸버별 DNS 응답을 수집하고, RDAP 프로토콜로 도메인 만료일 및 hold 상태를 감시함.",
+        "메트릭 라벨 최적화와 백그라운드 수집 방식을 통해 수천 건의 DNS 질의 부하를 줄이고 모니터링 시스템의 신뢰성을 확보함."
+      ],
+      "topics": [
+        "DNS Monitoring",
+        "RDAP",
+        "Split-horizon DNS"
+      ],
+      "recommended_for": "대규모 도메인 인프라를 운영하며 DNS 장애 대응 체계를 구축하려는 SRE 및 인프라 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "Cloudflare",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "link": "https://blog.cloudflare.com/tepd-disaggregation",
+      "published_at": "Wed, 23 Dec 2026 20:11:04 GMT",
+      "selection_score": 13,
+      "selection_reason": "LLM 추론 파이프라인의 성능 개선(TTFT 최적화)과 인프라 아키텍처를 다루고 있어 기술적 깊이가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Cloudflare가 LLM 추론 파이프라인에서 토큰화와 인코딩 단계를 분리한 TEPD 아키텍처로 TTFT 성능을 51.9% 개선함",
+      "key_points": [
+        "토큰화(Tokenization)와 비전 인코딩(Vision Encoding)을 추론 엔진과 분리하여 독립적으로 확장 가능한 TEPD 아키텍처를 도입함.",
+        "로드 밸런서에서 이미지 그리드 크기를 미리 계산하여 KV 캐시 히트 여부를 사전에 판단하고 불필요한 인코딩 작업을 제거함.",
+        "KV Lookup 서비스를 통해 분산된 KV 캐시 상태를 추적함으로써 최적의 prefill pod로 요청을 라우팅하여 TTFT를 획기적으로 단축함."
+      ],
+      "topics": [
+        "TEPD Disaggregation",
+        "TTFT(Time To First Token)",
+        "KV Cache"
+      ],
+      "recommended_for": "LLM 추론 성능 최적화와 대규모 멀티모달 모델 서빙 아키텍처에 관심 있는 백엔드/ML 엔지니어",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "GLM-5.4 - Z.ai의 첫 루프 트랜스포머 기반 플래그십 모델 가중치 공개",
+      "link": "https://news.hada.io/topic?id=39573",
+      "published_at": "2026-12-24T03:37:30+09:00",
+      "selection_score": 13,
+      "selection_reason": "최신 루프 트랜스포머 아키텍처와 로컬 배포 지원은 LLM 활용 및 성능 최적화 측면에서 매우 중요한 기술적 진보입니다.",
+      "feedback_bias": 0,
+      "one_line": "Z.ai가 루프 트랜스포머 아키텍처를 적용한 플래그십 모델 GLM-5.4의 가중치를 공개하고 로컬 배포를 지원함",
+      "key_points": [
+        "Z.ai가 루프 트랜스포머 아키텍처를 적용한 첫 플래그십 모델 GLM-5.4를 공개하여 로컬 환경에서 실행 가능함.",
+        "매개변수 2조~3조 개 규모의 모델과 견줄 만한 지능을 갖췄으며, 범용 코딩(Generalized Coding) 능력을 강조함.",
+        "SGLang, vLLM, TokenSpeed, Transformers 등 주요 추론 프레임워크를 통해 로컬 배포를 지원함."
+      ],
+      "topics": [
+        "Loop Transformer",
+        "Local LLM",
+        "Generalized Coding"
+      ],
+      "recommended_for": "최신 LLM 아키텍처를 연구하거나 로컬 환경에서 고성능 모델을 직접 배포하려는 AI 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "vLLM을 활용한 GLM-5.4 로컬 배포 테스트",
+        "steps": [
+          "Hugging Face에서 GLM-5.4 가중치를 다운로드할 환경을 준비한다.",
+          "vLLM 프레임워크를 사용하여 로컬 GPU 서버에 모델을 서빙한다.",
+          "간단한 코딩 벤치마크를 실행하여 모델의 범용 코딩 성능을 테스트한다."
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show HN: MesmerTools 무료 TTS 생성기 - 내 기기에서 10가지 목소리로 텍스트 읽기",
+      "link": "https://news.hada.io/topic?id=39579",
+      "published_at": "2026-12-24T05:33:21+09:00",
+      "selection_score": 12,
+      "selection_reason": "경량화된 TTS 엔진과 WebAssembly 활용 사례는 업무 자동화 및 로컬 AI 도구 개발에 유용한 레퍼런스입니다.",
+      "feedback_bias": 0,
+      "one_line": "WebAssembly 기반의 초경량 TTS 엔진 Heart v4로 로컬 환경에서 실시간 음성 합성 구현",
+      "key_points": [
+        "Heart v4 모델은 압축 시 405kB, 엔진 포함 최초 다운로드 용량이 0.74MB에 불과한 초경량 TTS 솔루션임.",
+        "데이터가 기기 밖으로 나가지 않는 로컬 환경에서 작동하며, Node.js 환경에서 실시간의 1,326배 속도로 합성 가능.",
+        "가입 절차 없이 브라우저 및 로컬 환경에서 즉시 10가지 목소리로 텍스트를 읽어주는 기능을 제공함."
+      ],
+      "topics": [
+        "WebAssembly",
+        "TTS (Text-to-Speech)",
+        "Model Distillation"
+      ],
+      "recommended_for": "로컬 환경에서 개인정보 보호가 중요한 음성 합성 기능을 구현하려는 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "일반 Rust 코드로 최적화된 CUDA보다 18% 더 빠르게",
+      "link": "https://news.hada.io/topic?id=39583",
+      "published_at": "2026-12-24T07:38:27+09:00",
+      "selection_score": 13,
+      "selection_reason": "Rust와 SIMD를 활용한 고성능 컴퓨팅 최적화 사례로, 백엔드 성능 개선 및 효율적인 자원 활용에 매우 유용한 기술적 통찰을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "Rust의 std::simd를 활용하여 CUDA보다 18% 빠른 GPU 병렬 처리 성능 달성",
+      "key_points": [
+        "Rust의 std::simd를 사용하여 GPU 워프(Warp)와 SIMD 레인을 매핑함으로써 별도의 GPU 전용 코드 없이 고성능 병렬 처리를 구현함.",
+        "스미스 워터먼 알고리즘 테스트에서 기존 최적화된 CUDASW++ 4.0 대비 4~18% 높은 처리량을 기록함.",
+        "unsafe 코드 없이 표준 라이브러리만으로 CPU와 GPU를 아우르는 이식성 높은 고성능 코드 작성이 가능함을 입증함."
+      ],
+      "topics": [
+        "SIMD (Single Instruction, Multiple Data)",
+        "GPGPU",
+        "Rust std::simd"
+      ],
+      "recommended_for": "Rust를 활용해 고성능 컴퓨팅 및 병렬 처리 최적화에 관심이 많은 백엔드 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "Rust std::simd를 활용한 병렬 처리 패턴 학습",
+        "steps": [
+          "Rust 공식 문서의 std::simd 모듈 예제 코드를 실행하여 기본 벡터 연산 방식 이해",
+          "hyalite 라이브러리의 소스 코드를 분석하여 GPU 워프 매핑 로직이 어떻게 구현되었는지 확인"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: ACENT Project – GitHub Issues와 Projects를 Linear처럼 쓰는 macOS 네이티브 앱",
+      "link": "https://news.hada.io/topic?id=39589",
+      "published_at": "2026-12-24T09:12:30+09:00",
+      "selection_score": 14,
+      "selection_reason": "GitHub 워크플로 개선 및 개발 생산성 향상에 직접적인 도움을 주는 도구이며, API 활용 측면에서도 실무적 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "GitHub API를 직접 활용하여 Linear와 유사한 경험을 제공하는 macOS 네이티브 프로젝트 관리 앱",
+      "key_points": [
+        "별도의 백엔드나 동기화 서비스 없이 GitHub GraphQL/REST API를 직접 호출하여 데이터를 관리함.",
+        "인증 토큰을 macOS 키체인에만 저장하여 보안성을 높이고, GitHub의 기존 인프라(Issues, Projects)를 그대로 활용함.",
+        "웹 기반 GitHub 인터페이스의 무거움을 해결하고 Linear와 같은 생산성 높은 작업 흐름을 macOS 네이티브 환경에서 제공함."
+      ],
+      "topics": [
+        "GitHub API (GraphQL/REST)",
+        "macOS Keychain",
+        "Developer Productivity Tools"
+      ],
+      "recommended_for": "GitHub 이슈 관리의 생산성을 높이고 싶거나 Linear와 같은 깔끔한 UI를 선호하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "GitHub API 기반 워크플로 도입 검토",
+        "steps": [
+          "ACENT Project를 설치하여 현재 사용 중인 GitHub 프로젝트 보드와 연동 테스트",
+          "기존 GitHub 웹 환경 대비 작업 처리 속도와 맥락 유지 효율성 평가"
+        ],
+        "effort": "30~60분"
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "당근",
+      "title": "Why Isn’t Our Domain Resolving? Building DNS and RDAP Monitoring at Karrot",
+      "link": "https://medium.com/daangn/why-isnt-our-domain-resolving-building-dns-and-rdap-monitoring-at-karrot-65cbe4e46db2",
+      "published_at": "Wed, 23 Dec 2026 06:16:31 GMT",
+      "selection_score": 10,
+      "selection_reason": "2번 기사의 영문 버전으로, 동일한 기술적 인사이트를 제공하므로 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "AWS Architecture",
+      "title": "Building partition-aware infrastructure as code for the AWS European Sovereign Cloud",
+      "link": "https://aws.amazon.com/blogs/architecture/building-partition-aware-infrastructure-as-code-for-the-aws-european-sovereign-cloud",
+      "published_at": "Wed, 23 Dec 2026 21:49:43 +0000",
+      "selection_score": 10,
+      "selection_reason": "AWS 클라우드 환경의 파티션 관리와 IaC 설계는 대규모 인프라를 운영하는 엔지니어에게 중요한 지식입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: ComfyUI 워크플로 한 번 실행 비용을 계산해 주는 도구",
+      "link": "https://news.hada.io/topic?id=39568",
+      "published_at": "2026-12-24T00:45:13+09:00",
+      "selection_score": 10,
+      "selection_reason": "AI 워크플로의 비용 최적화 도구로, 실무에서 AI 모델을 운영할 때 비용 절감 측면에서 유용합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Anthropic의 새 언어 Rattle, 코드 출처를 추적해 보니 70%가 오픈소스에서 왔다",
+      "link": "https://news.hada.io/topic?id=39581",
+      "published_at": "2026-12-24T06:38:30+09:00",
+      "selection_score": 10,
+      "selection_reason": "오픈소스 코드 활용과 컴파일러 아키텍처 분석은 소프트웨어 개발 워크플로 및 라이선스 관리 측면에서 참고할 만합니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show HN: AI 연구소에 대한 해커뉴스 여론",
+      "link": "https://news.hada.io/topic?id=39582",
+      "published_at": "2026-12-24T07:35:27+09:00",
+      "selection_score": 9,
+      "selection_reason": "주요 AI 모델들의 시장 평가와 개발자 여론 변화를 파악하여 LLM 도입 전략을 세우는 데 참고할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Tell HN: OpenAI도 모델 성능을 제한하고 있음, Daybreak를 켜도 마찬가지",
+      "link": "https://news.hada.io/topic?id=39584",
+      "published_at": "2026-12-24T08:39:32+09:00",
+      "selection_score": 10,
+      "selection_reason": "LLM의 과도한 거부 성향과 성능 제한 이슈는 AI 에이전트 및 자동화 워크플로를 설계하는 개발자에게 중요한 고려 사항입니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
