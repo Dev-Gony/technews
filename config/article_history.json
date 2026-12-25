@@ -1,6 +1,196 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "네이버 D2",
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "link": "https://d2.naver.com/news/8635019",
+      "published_at": "2026-12-24T07:14:16Z",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent",
+        "RAG",
+        "E2E Test Harness"
+      ],
+      "one_line": "네이버 D2의 2026년 결산: AI 에이전트의 실무 도입과 인프라 최적화 경험 공유",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #5: 메일로 온 서류를 업무 시스템까지 안전하게 옮기는 방법",
+      "link": "https://toss.tech/article/paper-zero-5",
+      "published_at": "Thu, 24 Dec 2026 02:05:00 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "파일 무해화(Content Disarm and Reconstruction)",
+        "개인정보 마스킹",
+        "SMTP 서버 직접 구현"
+      ],
+      "one_line": "토스뱅크의 메일 첨부 파일 업무 시스템 자동 등록 및 보안 처리 아키텍처",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "토스",
+      "title": "토스증권 데이터 플랫폼 쿠버네티스의 Capacity Engineering",
+      "link": "https://toss.tech/article/data-platform-kubernetes",
+      "published_at": "Thu, 24 Dec 2026 04:31:00 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Capacity Engineering",
+        "Topology Spread Constraints",
+        "Noisy Neighbor"
+      ],
+      "one_line": "토스증권의 쿠버네티스 기반 데이터 플랫폼 Capacity Engineering 및 노드 효율화 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "당근",
+      "title": "하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a",
+      "published_at": "Thu, 24 Dec 2026 02:16:16 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Flink Broadcast State",
+        "Fan-out Architecture",
+        "Dead Letter Queue(DLQ)"
+      ],
+      "one_line": "당근의 하루 160억 건 이벤트를 처리하는 실시간 Event Bus 아키텍처",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "당근",
+      "title": "하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4",
+      "published_at": "Thu, 24 Dec 2026 08:29:23 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Partition Skew",
+        "Spark Event Log Analysis",
+        "Skew-aware Partitioning"
+      ],
+      "one_line": "당근의 Spark 애플리케이션 리소스 최적화 및 모니터링 시스템 구축기",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: SILLOG(실록) - Mac 작업 기록을 업무 그래프로 묶어 AI에 연결하는 앱",
+      "link": "https://news.hada.io/topic?id=39633",
+      "published_at": "2026-12-24T21:47:28+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "개인화된 AI 컨텍스트"
+      ],
+      "one_line": "Mac 작업 기록을 자동으로 수집해 AI 에이전트의 맥락으로 제공하는 '실록(SILLOG)'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "젠슨 황 “NVIDIA는 이제 프런티어 AI 모델 기업이 될 것”",
+      "link": "https://news.hada.io/topic?id=39635",
+      "published_at": "2026-12-24T22:40:16+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "프런티어 AI 모델",
+        "초특화 지능 (Super Specialized Intelligence)",
+        "도메인 특화 미세 조정"
+      ],
+      "one_line": "NVIDIA가 범용 모델을 넘어 특정 분야에 특화된 프런티어 AI 모델 기업으로 전환을 선언함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "AI 에이전트 샌드박스를 위한 Firecracker와 gVisor 비교",
+      "link": "https://news.hada.io/topic?id=39643",
+      "published_at": "2026-12-25T05:35:04+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "샌드박스(Sandbox)",
+        "Firecracker",
+        "gVisor"
+      ],
+      "one_line": "AI 에이전트의 코드 실행을 위한 샌드박스 기술로 Firecracker와 gVisor 비교 분석",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: jhu.icon - 한글로 검색되는 무료 SVG 아이콘 10,000종 (API·MCP 지원)",
+      "link": "https://news.hada.io/topic?id=39646",
+      "published_at": "2026-12-25T08:48:45+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "SVG 아이콘",
+        "MCP 지원 도구"
+      ],
+      "one_line": "한글 검색을 지원하는 10,000종의 무료 SVG 아이콘 라이브러리 'jhu.icon'",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "Freefall - 원하는 AI 모델로 음성과 화면을 이용해 컴퓨터를 조작하는 오픈소스 Skydive 대안",
+      "link": "https://news.hada.io/topic?id=39647",
+      "published_at": "2026-12-25T09:00:03+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 에이전트",
+        "컴퓨터 사용 에이전트(Computer Use)",
+        "멀티모달 워크플로"
+      ],
+      "one_line": "음성과 화면을 실시간 분석해 컴퓨터를 조작하는 오픈소스 AI 에이전트 'Freefall'",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "Mirage - 이미지 속 글자와 사물, 사물 간 관계까지 추출하는 22MB 비전 모델",
+      "link": "https://news.hada.io/topic?id=39650",
+      "published_at": "2026-12-25T09:10:02+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "2비트 양자화",
+        "온디바이스 AI",
+        "구조화된 데이터 추출"
+      ],
+      "one_line": "22MB의 초경량 비전 모델 Mirage는 이미지 내 객체, 텍스트, 공간 관계를 구조화된 데이터로 추출합니다.",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-25T10:05:23.140760+09:00",
+      "company": "GeekNews",
+      "title": "Kyber - PostgreSQL에 Firebase 스타일의 실시간 쿼리 구독 기능을 추가하는 확장",
+      "link": "https://news.hada.io/topic?id=39651",
+      "published_at": "2026-12-25T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "실시간 쿼리 구독",
+        "Diff 스트림",
+        "PostgreSQL 확장"
+      ],
+      "one_line": "Kyber는 PostgreSQL에서 별도의 동기화 서버 없이 Firebase 스타일의 실시간 쿼리 구독을 가능하게 하는 확장입니다.",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-12-24T10:11:19.047448+09:00",
       "company": "요기요",
       "title": "요기요의 SRE 알림이, 요알이 개발기",
@@ -7779,199 +7969,7 @@
       ],
       "one_line": "Amazon API Gateway에서 Lambda 없이 JWT를 직접 검증하는 네이티브 인증 기능 도입",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "가중치 약 7GB LLM, \"26학년도 수능 표점 400점 초과 달성",
-      "link": "https://news.hada.io/topic?id=37366",
-      "published_at": "2026-11-18T06:15:46+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "On-device AI",
-        "Quantization",
-        "Edge Computing"
-      ],
-      "one_line": "7GB급 경량 LLM이 수능 표준점수 400점대를 기록하며 온디바이스 AI의 고성능화 입증",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "MAI Code 2와 Code 2 Flash - 일상적인 기업 코딩의 가격 대비 성능에 초점을 맞춘 모델",
-      "link": "https://news.hada.io/topic?id=37368",
-      "published_at": "2026-11-18T06:41:05+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Coding LLM",
-        "Cost-performance Optimization",
-        "Benchmark"
-      ],
-      "one_line": "Microsoft의 코딩 특화 모델 MAI Code 2 시리즈 공개: 성능과 비용 효율성 강조",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "Java4Shell: OpenJDK Base64 디코더에서 인증 없는 원격 코드 실행 취약점 발견 (CVE-2026-114938)",
-      "link": "https://news.hada.io/topic?id=37370",
-      "published_at": "2026-11-18T07:35:23+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "RCE (Remote Code Execution)",
-        "OpenJDK",
-        "Memory Corruption"
-      ],
-      "one_line": "OpenJDK Base64 디코더의 AVX-512 최적화 코드에서 치명적인 RCE 취약점(CVE-2026-114938) 발견",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "jQuery 4.1.0 - 폼 연결 커스텀 요소 지원과 선택자 ReDoS 수정",
-      "link": "https://news.hada.io/topic?id=37372",
-      "published_at": "2026-11-18T07:40:23+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "ReDoS",
-        "Custom Elements",
-        "Ajax API"
-      ],
-      "one_line": "jQuery 4.1.0 출시, 폼 커스텀 요소 지원 및 보안 취약점 수정",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: Rebut - 구독 API 크레딧으로 AI가 작성한 코드를 독립 리뷰하는 MCP",
-      "link": "https://news.hada.io/topic?id=37373",
-      "published_at": "2026-11-18T08:15:07+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP (Model Context Protocol)",
-        "LLM Agent",
-        "Code Review Automation"
-      ],
-      "one_line": "AI가 작성한 코드를 다른 모델로 교차 검토하는 MCP 'Rebut' 공개",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "Solid 2.0 - 비동기를 반응형 그래프에 통합한 안정 버전 출시",
-      "link": "https://news.hada.io/topic?id=37376",
-      "published_at": "2026-11-18T08:38:42+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Reactive Graph",
-        "Async/Await Integration",
-        "RPC"
-      ],
-      "one_line": "Solid 2.0 출시, 비동기 작업과 반응형 그래프의 완벽 통합",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "실제로 등장한 curl의 Rust 재작성 프로젝트들",
-      "link": "https://news.hada.io/topic?id=37377",
-      "published_at": "2026-11-18T09:02:29+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Memory Safety",
-        "Legacy Code Migration",
-        "AI-assisted Refactoring"
-      ],
-      "one_line": "curl의 Rust 재작성 프로젝트들, AI 에이전트 기반 재구현의 한계 직면",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "B2B 요금 모델: 사용자 수 기반 과금을 대체하는 3가지 방식",
-      "link": "https://news.hada.io/topic?id=37378",
-      "published_at": "2026-11-18T09:20:02+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Usage-based Pricing",
-        "Outcome-based Pricing",
-        "AI Business Model"
-      ],
-      "one_line": "AI 에이전트 시대의 B2B 비즈니스 모델 변화: 사용자 수 과금에서 성과 과금으로",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "chrome-capture - Chrome 탭의 화면과 소리를 최대 4K 120fps로 녹화하는 도구",
-      "link": "https://news.hada.io/topic?id=37379",
-      "published_at": "2026-11-18T09:30:02+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Chrome Recording API",
-        "Browser Automation",
-        "AV1 Encoding"
-      ],
-      "one_line": "Chrome 153의 내장 API를 활용해 별도 FFmpeg 없이 브라우저 화면을 고화질로 녹화하는 도구",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GeekNews",
-      "title": "Show HN: Alloy CSS, JavaScript를 꺼도 작동하는 대화상자, 메뉴, 탭",
-      "link": "https://news.hada.io/topic?id=37385",
-      "published_at": "2026-11-18T10:32:22+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "CSS-only UI",
-        "Web Accessibility",
-        "Zero-JS Architecture"
-      ],
-      "one_line": "JavaScript 없이 CSS만으로 대화상자, 메뉴, 탭 등 복잡한 UI 컴포넌트를 구현하는 Alloy CSS",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "네이버 D2",
-      "title": "흩어진 행동을 연결하다: 네이버 전 지면의 사용자 행동을 학습하는 추천 모델 개발기",
-      "link": "https://d2.naver.com/helloworld/1599966",
-      "published_at": "2026-11-16T07:55:27Z",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "크로스 도메인 추천",
-        "지식 증류(Knowledge Distillation)",
-        "추천 모델 서빙 최적화"
-      ],
-      "one_line": "네이버의 다양한 도메인 데이터를 통합하여 추천 성능을 높이는 버티컬 추천 모델(VMs) 개발 및 최적화 사례",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-17T12:25:28.511381+09:00",
-      "company": "네이버 D2",
-      "title": "카페 관리도구 개편기: 문서는 낡았고, 사람은 떠났고, 코드만 남았다.",
-      "link": "https://d2.naver.com/helloworld/4049909",
-      "published_at": "2026-11-16T07:55:13Z",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "레거시 시스템 마이그레이션",
-        "Storybook",
-        "MSW(Mock Service Worker)"
-      ],
-      "one_line": "14년 된 레거시 카페 관리도구를 AI 분석과 현대적 프론트엔드 도구로 재구축한 개편 사례",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-24T10:11:19.047448+09:00"
+  "updated_at": "2026-12-25T10:05:23.140760+09:00"
 }

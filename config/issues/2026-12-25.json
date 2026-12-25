@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "issue_number": 93,
+  "issue_date": "2026-12-25",
+  "generated_at": "2026-12-25T10:05:22.875198+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAI 에이전트, 샌드박스, 이벤트 스트리밍, 실시간 데이터 파이프라인, 인프라 최적화\n\n[오늘의 한줄 포인트]\n\nAI 에이전트가 실무의 핵심 동료로 자리 잡으면서, 이를 안전하게 구동할 샌드박스 환경과 대규모 데이터를 실시간으로 처리하는 아키텍처의 중요성이 커지고 있습니다.\n\n[오늘 왜 중요한가]\n\n단순한 AI 활용을 넘어 AI 에이전트를 실무 시스템에 안정적으로 통합하고 운영하는 단계로 진입하고 있습니다. 에이전트의 보안 격리, 대규모 이벤트 처리, 그리고 인프라 효율화는 이제 백엔드 및 플랫폼 엔지니어에게 필수적인 역량이 되었습니다.\n\n[왜 이 글들을 골랐나]\n\n• 8번: AI 에이전트의 코드 실행 시 보안과 격리를 위한 샌드박스 기술을 실무 관점에서 명확히 비교 분석하고 있습니다.\n• 10번: 음성과 화면을 활용한 실시간 컴퓨터 조작 에이전트의 오픈소스 대안을 제시하여 업무 자동화의 미래를 보여줍니다.\n• 4번: 하루 160억 건의 이벤트를 처리하는 당근의 사례를 통해 대규모 실시간 데이터 라우팅 아키텍처의 핵심을 배울 수 있습니다.\n\n[오늘 공부해볼 것]\n\n• AI 에이전트 샌드박스 격리 기술: Firecracker와 gVisor의 동작 원리를 이해하고, 현재 운영 중인 서비스의 보안 요구사항에 맞는 기술을 선택하는 기준을 세워봅니다.\n• Flink Broadcast State 패턴: 스트리밍 데이터 처리 시 잡 재시작 없이 실시간으로 설정을 변경하는 메커니즘을 학습하여 운영 효율성을 높입니다.\n• PostgreSQL 실시간 쿼리 구독(Kyber): 폴링 방식의 비효율을 개선하고 실시간 데이터 동기화를 구현하는 아키텍처를 검토하여 시스템 성능을 최적화합니다.",
+  "stats": {
+    "candidate_count": 27,
+    "detailed_count": 12,
+    "brief_count": 6,
+    "excluded_count": 9,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "AI 에이전트 샌드박스를 위한 Firecracker와 gVisor 비교",
+      "link": "https://news.hada.io/topic?id=39643",
+      "published_at": "2026-12-25T05:35:04+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트 워크플로의 핵심인 샌드박스 기술 비교로, 실무 아키텍처 설계에 직접적인 가이드라인을 제공합니다.",
+      "feedback_bias": 0,
+      "one_line": "AI 에이전트의 코드 실행을 위한 샌드박스 기술로 Firecracker와 gVisor 비교 분석",
+      "key_points": [
+        "Firecracker는 샌드박스마다 독립된 커널을 실행하여 격리 수준이 높고 Linux 호환성이 뛰어나 복잡한 환경 구성에 적합하다.",
+        "gVisor는 사용자 공간에서 시스템 호출을 처리하며, KVM이 없는 환경이나 Kubernetes 환경에서 운영 효율성이 높다.",
+        "에이전트가 패키지 설치나 Docker Compose 실행 등 복잡한 작업을 수행해야 한다면 Firecracker가 유리하다."
+      ],
+      "topics": [
+        "샌드박스(Sandbox)",
+        "Firecracker",
+        "gVisor"
+      ],
+      "recommended_for": "AI 에이전트 서비스의 보안 아키텍처를 설계하는 백엔드 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "현재 구축 중인 에이전트 서비스의 샌드박스 아키텍처 검토",
+        "steps": [
+          "에이전트가 수행하는 작업의 복잡도(패키지 설치 여부 등) 확인하기",
+          "운영 환경(Kubernetes vs Bare metal)에 따른 샌드박스 기술 적합성 평가하기",
+          "E2B 등 Firecracker 기반 관리형 서비스 도입 가능성 검토하기"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "Freefall - 원하는 AI 모델로 음성과 화면을 이용해 컴퓨터를 조작하는 오픈소스 Skydive 대안",
+      "link": "https://news.hada.io/topic?id=39647",
+      "published_at": "2026-12-25T09:00:03+09:00",
+      "selection_score": 15,
+      "selection_reason": "AI 에이전트와 업무 자동화 분야의 핵심 기술로, 실무 워크플로를 혁신할 수 있는 매우 높은 가치를 지닌 오픈소스 프로젝트입니다.",
+      "feedback_bias": 0,
+      "one_line": "음성과 화면을 실시간 분석해 컴퓨터를 조작하는 오픈소스 AI 에이전트 'Freefall'",
+      "key_points": [
+        "사용자의 화면을 실시간으로 보며 음성/텍스트 지시를 수행하는 Skydive의 오픈소스 대안이다.",
+        "음성 인식 중간 결과를 분석해 즉시 작업을 시작하고, 소형 모델을 활용해 빠른 판단과 명령 실행을 수행한다.",
+        "스크롤, 탭 전환 등 빈번한 조작은 모델 호출 없이 1ms 내에 처리하여 반응 속도를 최적화했다."
+      ],
+      "topics": [
+        "AI 에이전트",
+        "컴퓨터 사용 에이전트(Computer Use)",
+        "멀티모달 워크플로"
+      ],
+      "recommended_for": "업무 자동화와 AI 에이전트의 실시간 조작 성능에 관심 있는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "Freefall을 설치하여 로컬 컴퓨터 자동화 테스트",
+        "steps": [
+          "GitHub에서 Freefall 저장소를 클론하고 의존성 설치하기",
+          "Dry-run 모드를 사용하여 실제 클릭 없이 AI의 조작 의도 파악하기",
+          "간단한 웹 브라우징 및 앱 실행 작업을 음성으로 지시하여 성능 체감하기"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "당근",
+      "title": "하루 160억 건의 이벤트를 필요한 팀에 실시간으로: Event Bus",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-160%EC%96%B5-%EA%B1%B4%EC%9D%98-%EC%9D%B4%EB%B2%A4%ED%8A%B8%EB%A5%BC-%ED%95%84%EC%9A%94%ED%95%9C-%ED%8C%80%EC%97%90-%EC%8B%A4%EC%8B%9C%EA%B0%84%EC%9C%BC%EB%A1%9C-event-bus-56851bab985a",
+      "published_at": "Thu, 24 Dec 2026 02:16:16 GMT",
+      "selection_score": 14,
+      "selection_reason": "대규모 이벤트 스트리밍 아키텍처와 실시간 데이터 파이프라인 구축 사례로 백엔드 엔지니어에게 매우 유익한 글입니다.",
+      "feedback_bias": 0,
+      "one_line": "당근의 하루 160억 건 이벤트를 처리하는 실시간 Event Bus 아키텍처",
+      "key_points": [
+        "원본 Kafka 토픽을 한 번만 읽고 팀별로 필요한 이벤트만 필터링하여 전달하는 Fan-out 구조로 브로커 부하를 최소화함.",
+        "Flink의 Broadcast State 패턴을 사용하여 잡 재시작 없이 실시간으로 구독 설정을 변경함.",
+        "데이터 플랫폼 DB를 원본으로, Kafka config 토픽을 결과물로 관리하여 설정 변경의 정합성과 이력을 관리함."
+      ],
+      "topics": [
+        "Flink Broadcast State",
+        "Fan-out Architecture",
+        "Dead Letter Queue(DLQ)"
+      ],
+      "recommended_for": "대규모 이벤트 스트리밍 파이프라인을 설계하거나 실시간 데이터 라우팅을 고민하는 백엔드 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "study",
+        "title": "Flink Broadcast State 패턴 학습 및 적용 검토",
+        "steps": [
+          "Flink 공식 문서에서 Broadcast State 패턴의 동작 원리 파악",
+          "현재 운영 중인 스트리밍 잡에서 설정 변경 시 재배포가 필요한 구간 식별",
+          "설정 변경을 위한 별도의 제어 스트림(Control Stream) 도입 가능성 검토"
+        ],
+        "effort": "1~2시간"
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "네이버 D2",
+      "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
+      "link": "https://d2.naver.com/news/8635019",
+      "published_at": "2026-12-24T07:14:16Z",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트의 실무 도입 사례와 운영 안정성 확보 전략을 다루고 있어 관심 분야와 매우 밀접하며 실무적 통찰이 뛰어납니다.",
+      "feedback_bias": 0,
+      "one_line": "네이버 D2의 2026년 결산: AI 에이전트의 실무 도입과 인프라 최적화 경험 공유",
+      "key_points": [
+        "AI 에이전트가 단순 도구를 넘어 장애 분석, 테스트 작성, 운영 자동화 등 실무 동료로 자리 잡음.",
+        "AI 활용을 위해 팀 위키를 지식층으로 구축하고, AI 산출물을 검증하는 E2E 테스트 하네스 및 평가 체계가 필수적임.",
+        "AI 인프라 효율화를 위해 vLLM 서빙 최적화, GPU 격리, 대규모 메트릭 저장소 운영 등 인프라 기본기의 중요성이 강조됨."
+      ],
+      "topics": [
+        "AI Agent",
+        "RAG",
+        "E2E Test Harness"
+      ],
+      "recommended_for": "AI 에이전트를 실무에 도입하거나 대규모 인프라 운영 효율화를 고민하는 백엔드 및 플랫폼 개발자",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "토스",
+      "title": "페이퍼 제로 #5: 메일로 온 서류를 업무 시스템까지 안전하게 옮기는 방법",
+      "link": "https://toss.tech/article/paper-zero-5",
+      "published_at": "Thu, 24 Dec 2026 02:05:00 GMT",
+      "selection_score": 12,
+      "selection_reason": "업무 자동화와 보안을 고려한 시스템 설계 과정을 상세히 다루고 있어 실무적인 아키텍처 설계에 큰 도움이 됩니다.",
+      "feedback_bias": 0,
+      "one_line": "토스뱅크의 메일 첨부 파일 업무 시스템 자동 등록 및 보안 처리 아키텍처",
+      "key_points": [
+        "메일 첨부 파일을 업무 시스템으로 옮기는 과정을 자동화하여 건당 2분의 수작업을 버튼 클릭 한 번으로 단축함.",
+        "외부 파일의 매크로 등을 제거하는 '무해화' 과정을 거치고, 모든 파일은 PDF로 변환하여 보안성을 확보함.",
+        "개인정보 보호를 위해 로그 내 주소 마스킹 전용 타입 도입 및 애너테이션 기반의 자동 검증 테스트를 구축함."
+      ],
+      "topics": [
+        "파일 무해화(Content Disarm and Reconstruction)",
+        "개인정보 마스킹",
+        "SMTP 서버 직접 구현"
+      ],
+      "recommended_for": "사내 업무 자동화 시스템을 구축하거나 보안이 중요한 데이터 파이프라인을 설계하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "로그 데이터의 개인정보 마스킹 자동화 구현",
+        "steps": [
+          "로그에 남는 민감 정보(이메일 등)를 일반 문자열 대신 전용 타입(Wrapper Class)으로 정의하여 마스킹 강제화",
+          "애너테이션을 활용해 특정 필드가 로그에 노출되지 않도록 직렬화 설정",
+          "클래스 스캔 테스트를 통해 마스킹 애너테이션이 누락된 필드를 배포 전 탐지하는 로직 추가"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "토스",
+      "title": "토스증권 데이터 플랫폼 쿠버네티스의 Capacity Engineering",
+      "link": "https://toss.tech/article/data-platform-kubernetes",
+      "published_at": "Thu, 24 Dec 2026 04:31:00 GMT",
+      "selection_score": 13,
+      "selection_reason": "쿠버네티스 기반의 대규모 데이터 인프라 운영과 비용/성능 최적화(Capacity Engineering) 사례로 실무 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "토스증권의 쿠버네티스 기반 데이터 플랫폼 Capacity Engineering 및 노드 효율화 전략",
+      "key_points": [
+        "로그 파이프라인의 트래픽 급증 시 처리 지연(Lag)을 방지하기 위해 CPU 코어당 처리량을 측정하여 자원을 가늠함.",
+        "특정 노드에 부하가 집중되는 '시끄러운 이웃(Noisy Neighbor)' 문제를 해결하기 위해 Topology Spread Constraints를 활용함.",
+        "워크로드별 특성에 맞춰 노드풀을 구성하고, IaC를 통해 노드 설정 및 라벨링을 체계적으로 관리함."
+      ],
+      "topics": [
+        "Capacity Engineering",
+        "Topology Spread Constraints",
+        "Noisy Neighbor"
+      ],
+      "recommended_for": "쿠버네티스 클러스터의 리소스 효율성과 안정적인 대규모 데이터 처리를 고민하는 플랫폼 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "adoption_review",
+        "title": "쿠버네티스 워크로드 분산 배치 규칙 검토",
+        "steps": [
+          "현재 운영 중인 핵심 서비스의 Deployment에 TopologySpreadConstraints가 적용되어 있는지 확인",
+          "부하가 집중되는 파드들의 노드 분포를 모니터링하고, 필요시 Kyverno 등을 통해 강제 분산 규칙 적용",
+          "워크로드별 CPU 사용 패턴을 분석하여 노드풀 분리 전략 수립"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "당근",
+      "title": "하루 5만 개의 Spark 애플리케이션을 관측하고 최적화하기",
+      "link": "https://medium.com/daangn/%ED%95%98%EB%A3%A8-5%EB%A7%8C-%EA%B0%9C%EC%9D%98-spark-%EC%95%A0%ED%94%8C%EB%A6%AC%EC%BC%80%EC%9D%B4%EC%85%98%EC%9D%84-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B3%A0-%EC%B5%9C%EC%A0%81%ED%99%94%ED%95%98%EA%B8%B0-16ecf72037a4",
+      "published_at": "Thu, 24 Dec 2026 08:29:23 GMT",
+      "selection_score": 14,
+      "selection_reason": "Spark 애플리케이션의 성능 개선 및 리소스 최적화 사례를 다루고 있어 데이터 엔지니어링 실무에 직접적인 도움을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "당근의 Spark 애플리케이션 리소스 최적화 및 모니터링 시스템 구축기",
+      "key_points": [
+        "성공한 작업이라도 리소스 효율이 낮을 수 있음을 인지하고, Spark event log를 분석하여 코어 활용률을 측정함.",
+        "Partition skew를 탐지하기 위해 Spark listener를 활용하고, BigQuery 데이터를 분석하여 skew-aware 파티셔닝을 적용함.",
+        "실행 기록을 BigQuery에 적재하여 stream 단위의 리소스 사용량을 시각화하고, 유휴 코어 시간을 기준으로 최적화 대상을 선정함."
+      ],
+      "topics": [
+        "Partition Skew",
+        "Spark Event Log Analysis",
+        "Skew-aware Partitioning"
+      ],
+      "recommended_for": "Spark 기반 데이터 파이프라인의 성능 개선과 비용 절감을 고민하는 데이터 엔지니어",
+      "actionability": 5,
+      "action": {
+        "type": "experiment",
+        "title": "Spark 애플리케이션 코어 활용률 분석",
+        "steps": [
+          "Spark History Server 또는 event log를 통해 특정 작업의 할당 코어 시간 대비 실제 태스크 실행 시간 비율 계산",
+          "코어 활용률이 낮은 작업의 원인(유휴 시간, 데이터 불균형 등) 파악",
+          "분석 결과를 바탕으로 executor 수 조정 또는 파티셔닝 전략 변경 테스트"
+        ],
+        "effort": "1~2시간"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: SILLOG(실록) - Mac 작업 기록을 업무 그래프로 묶어 AI에 연결하는 앱",
+      "link": "https://news.hada.io/topic?id=39633",
+      "published_at": "2026-12-24T21:47:28+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI 에이전트와 MCP를 활용한 개인 생산성 도구 사례로, 최신 기술 트렌드와 실무 활용 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "Mac 작업 기록을 자동으로 수집해 AI 에이전트의 맥락으로 제공하는 '실록(SILLOG)'",
+      "key_points": [
+        "사용자의 앱 사용, 웹 페이지, 화면 텍스트, AI 코딩 요청 등을 자동으로 기록하고 5분 단위로 업무별 그룹화한다.",
+        "MCP(Model Context Protocol)를 지원하여 ChatGPT나 Claude 데스크톱에서 개인의 작업 맥락을 즉시 참조할 수 있다.",
+        "수동으로 작업 내용을 정리할 필요 없이 AI에게 바로 업무 관련 질문을 던질 수 있어 생산성을 높인다."
+      ],
+      "topics": [
+        "MCP (Model Context Protocol)",
+        "개인화된 AI 컨텍스트"
+      ],
+      "recommended_for": "AI 에이전트를 활용해 업무 효율을 높이고 싶은 개발자 및 지식 노동자",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "실록을 설치하여 MCP 기반 AI 워크플로 구축하기",
+        "steps": [
+          "실록 앱을 설치하여 로컬 작업 기록 수집 시작하기",
+          "Claude 또는 ChatGPT 데스크톱 설정에서 MCP 서버로 실록 연결하기",
+          "최근 작업 내용을 바탕으로 AI에게 업무 요약 요청해보기"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "젠슨 황 “NVIDIA는 이제 프런티어 AI 모델 기업이 될 것”",
+      "link": "https://news.hada.io/topic?id=39635",
+      "published_at": "2026-12-24T22:40:16+09:00",
+      "selection_score": 12,
+      "selection_reason": "NVIDIA의 프런티어 모델 기업 선언은 AI 인프라 및 LLM 생태계의 향후 방향성을 결정짓는 중요한 업계 변화입니다.",
+      "feedback_bias": 0,
+      "one_line": "NVIDIA가 범용 모델을 넘어 특정 분야에 특화된 프런티어 AI 모델 기업으로 전환을 선언함",
+      "key_points": [
+        "젠슨 황은 NVIDIA가 물리 AI, 로봇, 자율주행 등 특정 분야에서 선도적인 프런티어 모델을 직접 개발할 것임을 밝혔다.",
+        "기반 모델을 공개하고 파트너들이 미세 조정과 강화학습을 통해 특정 도메인에서 범용 모델을 능가하게 만드는 전략을 취한다.",
+        "향후 범용 인공지능(AGI)과 함께 특정 분야에 최적화된 '초특화 지능(Super Specialized Intelligence)'이 공존할 것으로 전망한다."
+      ],
+      "topics": [
+        "프런티어 AI 모델",
+        "초특화 지능 (Super Specialized Intelligence)",
+        "도메인 특화 미세 조정"
+      ],
+      "recommended_for": "AI 인프라 전략과 LLM 생태계 변화에 관심 있는 백엔드 및 AI 엔지니어",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Show GN: jhu.icon - 한글로 검색되는 무료 SVG 아이콘 10,000종 (API·MCP 지원)",
+      "link": "https://news.hada.io/topic?id=39646",
+      "published_at": "2026-12-25T08:48:45+09:00",
+      "selection_score": 12,
+      "selection_reason": "한글 검색 지원과 MCP 지원은 개발 생산성을 높이고 실무 프로젝트에 즉시 활용 가능한 유용한 도구입니다.",
+      "feedback_bias": 0,
+      "one_line": "한글 검색을 지원하는 10,000종의 무료 SVG 아이콘 라이브러리 'jhu.icon'",
+      "key_points": [
+        "기존 아이콘 서비스의 영어 검색 한계를 극복하기 위해 한글 검색어를 매핑한 10,000종의 SVG 아이콘을 제공한다.",
+        "MIT 라이선스로 자유롭게 사용 가능하며, 별도의 가입이나 API 키 없이 API를 통해 즉시 호출할 수 있다.",
+        "MCP를 지원하여 AI 도구에서 아이콘을 직접 검색하고 프로젝트에 통합하는 워크플로를 구축할 수 있다."
+      ],
+      "topics": [
+        "SVG 아이콘",
+        "MCP 지원 도구"
+      ],
+      "recommended_for": "프론트엔드 개발자 및 AI를 활용해 빠르게 UI 프로토타이핑을 하는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "프로젝트에 jhu.icon API 연동 및 MCP 활용 테스트",
+        "steps": [
+          "jhu.icon 웹사이트에서 필요한 아이콘의 API 호출 방식 확인하기",
+          "현재 진행 중인 프로젝트의 아이콘 라이브러리에 jhu.icon 추가하기",
+          "Claude 데스크톱 MCP 설정에 jhu.icon을 추가하여 대화 중 아이콘 검색해보기"
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Mirage - 이미지 속 글자와 사물, 사물 간 관계까지 추출하는 22MB 비전 모델",
+      "link": "https://news.hada.io/topic?id=39650",
+      "published_at": "2026-12-25T09:10:02+09:00",
+      "selection_score": 11,
+      "selection_reason": "경량화된 비전 모델은 온디바이스 AI나 데이터 추출 자동화 파이프라인 구축 시 실무적으로 활용도가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "22MB의 초경량 비전 모델 Mirage는 이미지 내 객체, 텍스트, 공간 관계를 구조화된 데이터로 추출합니다.",
+      "key_points": [
+        "약 5,130만 개의 파라미터를 2비트 양자화 기술로 압축하여 22MB 수준의 가벼운 모델 크기를 구현했습니다.",
+        "이미지 내 객체의 위치, 윤곽, 텍스트 정보를 구조화하여 반환하므로 데이터 추출 자동화 파이프라인에 적합합니다.",
+        "라틴 문자 기반의 다국어를 지원하며, 객체 간의 공간적 관계까지 파악하여 정교한 데이터 분석이 가능합니다."
+      ],
+      "topics": [
+        "2비트 양자화",
+        "온디바이스 AI",
+        "구조화된 데이터 추출"
+      ],
+      "recommended_for": "온디바이스 환경에서 이미지 데이터 추출 자동화를 구현하려는 백엔드 및 AI 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Mirage 모델을 활용한 이미지 데이터 추출 파이프라인 프로토타입 구축",
+        "steps": [
+          "Mirage 모델 저장소에서 모델 파일을 다운로드하고 로컬 환경에 로드합니다.",
+          "샘플 이미지를 입력하여 객체와 텍스트가 JSON 형태로 구조화되어 출력되는지 확인합니다.",
+          "추출된 데이터를 기존 데이터베이스나 워크플로에 연동하는 간단한 파이프라인을 구성합니다."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "Kyber - PostgreSQL에 Firebase 스타일의 실시간 쿼리 구독 기능을 추가하는 확장",
+      "link": "https://news.hada.io/topic?id=39651",
+      "published_at": "2026-12-25T09:30:02+09:00",
+      "selection_score": 14,
+      "selection_reason": "PostgreSQL의 실시간 쿼리 구독은 백엔드 아키텍처 설계와 성능 최적화 측면에서 매우 실용적이고 중요한 기술입니다.",
+      "feedback_bias": 0,
+      "one_line": "Kyber는 PostgreSQL에서 별도의 동기화 서버 없이 Firebase 스타일의 실시간 쿼리 구독을 가능하게 하는 확장입니다.",
+      "key_points": [
+        "SELECT 쿼리 결과를 구독하면 데이터 변경 시 추가, 변경, 삭제된 diff 스트림만 클라이언트로 전송합니다.",
+        "폴링이나 별도의 LISTEN/NOTIFY 구현 없이 PostgreSQL 내부에서 변경 사항을 감지하여 효율적입니다.",
+        "쿼리가 참조하는 행의 키와 인덱스 범위를 추적하여 실시간 데이터 동기화의 성능을 최적화합니다."
+      ],
+      "topics": [
+        "실시간 쿼리 구독",
+        "Diff 스트림",
+        "PostgreSQL 확장"
+      ],
+      "recommended_for": "실시간 데이터 업데이트가 필요한 백엔드 아키텍처를 설계하거나 성능 최적화를 고민하는 개발자",
+      "actionability": 5,
+      "action": {
+        "type": "adoption_review",
+        "title": "기존 프로젝트의 폴링 방식 쿼리를 Kyber 실시간 구독으로 전환 검토",
+        "steps": [
+          "현재 프로젝트에서 주기적으로 폴링 중인 SELECT 쿼리 목록을 식별합니다.",
+          "Kyber를 테스트 환경의 PostgreSQL에 설치하고 해당 쿼리를 구독 방식으로 변경하여 성능 변화를 측정합니다.",
+          "기존 동기화 서버 로직을 제거하고 클라이언트가 직접 diff 스트림을 처리하도록 아키텍처를 수정합니다."
+        ],
+        "effort": "1~2시간"
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "Offlimits와 The Firewall 승소, 네덜란드 법원이 카메라 달린 Meta 안경 판매 즉시 금지",
+      "link": "https://news.hada.io/topic?id=39634",
+      "published_at": "2026-12-24T22:37:16+09:00",
+      "selection_score": 9,
+      "selection_reason": "AI 기술의 법적/윤리적 규제와 관련된 중요한 업계 소식으로, 기술 정책 변화 측면에서 확인할 가치가 있습니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Home Assistant의 SmartThings 연동에 유료 API 요금제 도입 - 무엇이 바뀌고 어떻게 해야 하나",
+      "link": "https://news.hada.io/topic?id=39639",
+      "published_at": "2026-12-25T02:36:30+09:00",
+      "selection_score": 10,
+      "selection_reason": "홈 자동화 시스템의 API 유료화 사례로, 서비스 운영 및 외부 API 연동 시 고려해야 할 비용 이슈를 다룹니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "Warn HN: Vultr 서버 한 대에 사흘째 접속 불가, 고객 지원팀은 묵묵부답",
+      "link": "https://news.hada.io/topic?id=39641",
+      "published_at": "2026-12-25T03:39:15+09:00",
+      "selection_score": 9,
+      "selection_reason": "클라우드 인프라 장애 대응 및 고객 지원 이슈로, 서버 운영 환경 선택 시 참고할 만한 실무적 경고입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "오픈소스 AI 지지자들, 워싱턴 정책 공방 앞두고 결집",
+      "link": "https://news.hada.io/topic?id=39642",
+      "published_at": "2026-12-25T04:32:42+09:00",
+      "selection_score": 9,
+      "selection_reason": "오픈소스 AI 규제 관련 정책 공방은 향후 AI 개발 생태계와 도구 사용에 영향을 미칠 중요한 이슈입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenAI Codex와 ChatGPT, Sound 도입 후 MIDI·악보·코드로 작곡해 달라는 요청 거부",
+      "link": "https://news.hada.io/topic?id=39644",
+      "published_at": "2026-12-25T07:33:12+09:00",
+      "selection_score": 10,
+      "selection_reason": "OpenAI 모델의 기능 업데이트에 따른 기존 기능 제약 이슈로, LLM 기반 개발 시 주의해야 할 플랫폼 변화입니다.",
+      "feedback_bias": 0
+    },
+    {
+      "company": "GeekNews",
+      "title": "OpenAI, ChatGPT와 Codex에 Sound 도입 - 게임과 영상에 맞춰 효과음·배경음악·대사 생성",
+      "link": "https://news.hada.io/topic?id=39645",
+      "published_at": "2026-12-25T08:30:02+09:00",
+      "selection_score": 10,
+      "selection_reason": "멀티모달 AI의 발전과 오디오 생성 모델의 통합은 AI 에이전트 및 콘텐츠 자동화 분야에서 주목할 만한 기술적 진보입니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}
