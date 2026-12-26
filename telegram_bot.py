@@ -20,6 +20,12 @@ TELEGRAM_ALLOWED_CHAT_ID = os.environ.get(
 
 TELEGRAM_API_BASE = "https://api.telegram.org"
 TELEGRAM_OFFSET_FILE = "runtime/telegram_offset.json"
+TELEGRAM_REQUEST_TIMEOUT = 45
+# Transient network errors (connection reset, timeout) are retried with a short
+# backoff. HTTP 4xx/5xx responses (urllib.error.HTTPError) are not retried and
+# propagate exactly as before.
+TELEGRAM_REQUEST_MAX_RETRIES = 3
+TELEGRAM_RETRY_BACKOFF_SECONDS = (1, 2, 4)
 
 
 def parse_command(text):
@@ -237,26 +243,50 @@ def _telegram_request(
         payload or {}
     ).encode("utf-8")
 
-    request = urllib.request.Request(
-        url,
-        data=encoded,
-        headers={
-            "Content-Type": (
-                "application/x-www-form-urlencoded"
-            )
-        },
-        method="POST",
-    )
-
-    with urllib.request.urlopen(
-        request,
-        timeout=45,
-    ) as response:
-        result = json.loads(
-            response.read().decode(
-                "utf-8"
-            )
+    for attempt in range(
+        TELEGRAM_REQUEST_MAX_RETRIES + 1
+    ):
+        request = urllib.request.Request(
+            url,
+            data=encoded,
+            headers={
+                "Content-Type": (
+                    "application/x-www-form-urlencoded"
+                )
+            },
+            method="POST",
         )
+
+        try:
+            with urllib.request.urlopen(
+                request,
+                timeout=TELEGRAM_REQUEST_TIMEOUT,
+            ) as response:
+                result = json.loads(
+                    response.read().decode(
+                        "utf-8"
+                    )
+                )
+            break
+        except urllib.error.HTTPError:
+            # HTTP 4xx/5xx: keep the existing behavior (no retry).
+            raise
+        except (
+            ConnectionResetError,
+            TimeoutError,
+            urllib.error.URLError,
+        ) as error:
+            if attempt >= TELEGRAM_REQUEST_MAX_RETRIES:
+                raise
+
+            delay = TELEGRAM_RETRY_BACKOFF_SECONDS[attempt]
+
+            print(
+                f"Telegram API 요청 실패({method}): {error} "
+                f"- {delay}초 후 재시도 "
+                f"({attempt + 1}/{TELEGRAM_REQUEST_MAX_RETRIES})"
+            )
+            time.sleep(delay)
 
     if not result.get("ok"):
         raise RuntimeError(
