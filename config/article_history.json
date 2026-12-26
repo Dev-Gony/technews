@@ -1,6 +1,230 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "작은 머리로 복잡성과 싸우는 개발자 그루그",
+      "link": "https://news.hada.io/topic?id=39690",
+      "published_at": "2026-12-26T00:36:54+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "KISS 원칙",
+        "추상화 비용",
+        "통합 테스트"
+      ],
+      "one_line": "복잡성을 거부하고 단순함을 유지하는 '그루그'식 개발 철학",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "약 1년간 놓친 Anacron 백도어, 이제 어떻게 해야 할까?",
+      "link": "https://news.hada.io/topic?id=39692",
+      "published_at": "2026-12-26T01:34:40+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "공급망 보안",
+        "LLM 코드 리뷰",
+        "사회공학적 공격"
+      ],
+      "one_line": "코드 리뷰의 한계를 보완하기 위한 LLM 기반 보안 검토 도입",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "NixOS 노트북에서 발견한 ‘nix-update’ 서비스는 백도어일까?",
+      "link": "https://news.hada.io/topic?id=39693",
+      "published_at": "2026-12-26T01:37:40+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "리버스 엔지니어링",
+        "역방향 터널링",
+        "NixOS 보안"
+      ],
+      "one_line": "NixOS 환경에서 발견된 난독화된 백도어 분석 사례",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Ask HN: Anthropic은 모델 학습에 데이터 사용을 거부한 사용자의 Claude 이용 기록도 강화학습 환경 구...",
+      "link": "https://news.hada.io/topic?id=39696",
+      "published_at": "2026-12-26T04:33:10+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "강화학습(RLHF)",
+        "데이터 프라이버시",
+        "AI 모델 학습 정책"
+      ],
+      "one_line": "Anthropic의 데이터 학습 정책과 강화학습 환경 활용에 대한 의문",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Inference Cooperative - 회원들이 직접 운영하는 AI 추론 협동조합",
+      "link": "https://news.hada.io/topic?id=39697",
+      "published_at": "2026-12-26T04:36:10+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 추론 협동조합",
+        "OpenAI 호환 API",
+        "비용 효율적 AI 운영"
+      ],
+      "one_line": "비영리 운영 모델을 통한 저렴한 AI 추론 API 활용 방안",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Roc은 입출력을 호스트에 맡기는 sans-io 언어",
+      "link": "https://news.hada.io/topic?id=39699",
+      "published_at": "2026-12-26T05:37:44+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "sans-io",
+        "함수형 프로그래밍",
+        "결정론적 테스트(Deterministic Testing)"
+      ],
+      "one_line": "Roc 언어는 입출력을 호스트에 위임하는 sans-io 모델을 통해 결정론적 테스트와 로직 분리를 지원함",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Tell HN: Bitbucket이 수년 전 만든 내 저장소들을 예고 없이 삭제함",
+      "link": "https://news.hada.io/topic?id=39700",
+      "published_at": "2026-12-26T06:33:34+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "데이터 주권",
+        "3-2-1 백업 원칙",
+        "Git 미러링"
+      ],
+      "one_line": "Bitbucket의 예고 없는 저장소 삭제 사례를 통해 클라우드 의존성 리스크와 백업의 중요성이 재조명됨",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "소프트웨어가 더는 희소하지 않은 시대의 앱스토어",
+      "link": "https://news.hada.io/topic?id=39702",
+      "published_at": "2026-12-26T07:37:13+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "구독 경제",
+        "플랫폼 종속성",
+        "소프트웨어 한계 비용"
+      ],
+      "one_line": "소프트웨어 개발 비용의 하락과 AI의 부상으로 인해 기존 앱스토어 중심의 수익 모델이 변화하고 있음",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Loyal Puli 1.5 - 도구 호출 성능을 높인 6.9GB 로컬 AI",
+      "link": "https://news.hada.io/topic?id=39703",
+      "published_at": "2026-12-26T07:40:13+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM 경량화",
+        "Tool Calling",
+        "AI Agent"
+      ],
+      "one_line": "Loyal Puli 1.5는 6.9GB의 경량화된 크기로 도구 호출 성능을 대폭 개선한 로컬 AI 모델임",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "프랑스가 결제 시스템 침해로 범칙금 온라인 납부를 중단함",
+      "link": "https://news.hada.io/topic?id=39704",
+      "published_at": "2026-12-26T07:43:13+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "공급망 보안",
+        "결제 시스템 보안",
+        "데이터 유출 사고"
+      ],
+      "one_line": "프랑스 결제 시스템 침해 사고는 외부 결제 대행사를 통한 데이터 유출 위험성을 경고함",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "컴파일러가 아닌 사람을 위한 헤더 파일 예찬 (2025)",
+      "link": "https://news.hada.io/topic?id=39705",
+      "published_at": "2026-12-26T08:37:48+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "분할 컴파일",
+        "API 명세화",
+        "코드 가독성"
+      ],
+      "one_line": "컴파일러가 아닌 사람을 위한 모듈 단위의 API 명세 관리 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Ask HN: Apple Studio M5 Ultra 256GB RAM 모델을 리스하는 게 최고의 AI 구독일까?",
+      "link": "https://news.hada.io/topic?id=39707",
+      "published_at": "2026-12-26T08:43:48+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "로컬 LLM 인프라",
+        "에이전트 워크플로",
+        "하드웨어 리스"
+      ],
+      "one_line": "로컬 AI 에이전트 구동을 위한 고성능 하드웨어 투자 가이드",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Cinetic - 코딩 에이전트가 코드로 제품 출시 영상과 모션 그래픽을 제작하는 오픈소스 스킬",
+      "link": "https://news.hada.io/topic?id=39708",
+      "published_at": "2026-12-26T09:00:04+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "코딩 에이전트",
+        "모션 그래픽 자동화",
+        "생성형 AI 워크플로"
+      ],
+      "one_line": "코딩 에이전트를 활용한 영상 제작 및 모션 그래픽 자동화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-26T09:55:26.711587+09:00",
+      "company": "GeekNews",
+      "title": "Dust 9B - 사진/설명에서 부품별 편집이 가능한 3D 모델링 코드를 생성하는 모델",
+      "link": "https://news.hada.io/topic?id=39709",
+      "published_at": "2026-12-26T09:10:02+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "3D 모델링 자동화",
+        "Python 기반 CAD",
+        "코드 생성 모델"
+      ],
+      "one_line": "3D 모델링을 Python 코드로 생성하고 부품별로 제어하는 모델",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-25T10:05:23.140760+09:00",
       "company": "네이버 D2",
       "title": "AI 에이전트와 함께 한 2026년, D2 연말결산",
@@ -7745,231 +7969,7 @@
       ],
       "one_line": "Java 17의 Base64 디코더 메모리 손상 취약점(CVE-2026-114938) 주의",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "NoisyTCP CVE-2026-99288: Linux 관리자가 알아야 할 사항",
-      "link": "https://news.hada.io/topic?id=37445",
-      "published_at": "2026-11-19T10:12:56+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "TCP Vulnerability",
-        "Kernel Panic",
-        "Denial of Service (DoS)"
-      ],
-      "one_line": "Linux 커널의 11년 된 TCP 취약점 'NoisyTCP(CVE-2026-99288)' 주의",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Show HN: ExitPath - Slack, Notion, Microsoft 365에서 벗어나는 오픈소스 대안",
-      "link": "https://news.hada.io/topic?id=37447",
-      "published_at": "2026-11-19T10:37:56+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Self-hosting",
-        "Open Source Alternative",
-        "Data Sovereignty"
-      ],
-      "one_line": "Slack, Notion 등 주요 SaaS를 대체할 오픈소스 도구와 이전 경로를 제공하는 플랫폼 ExitPath 소개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "토스",
-      "title": "판단에만 집중하세요: 토스 타겟팅 모델 개발 자동화",
-      "link": "https://toss.tech/article/targeting-model-automation",
-      "published_at": "Tue, 17 Nov 2026 07:14:00 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "auto_k",
-        "AITM (Adaptive Information Transfer Multi-task)",
-        "Permutation Importance"
-      ],
-      "one_line": "토스의 타겟팅 모델 개발 프레임워크 TASTE의 자동화 및 평가 프로세스 개선 사례",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "토스",
-      "title": "지표 뒤에 숨은 맥락을 한눈에: New20 Timeline Hub 만들기",
-      "link": "https://toss.tech/article/new20-timeline-hub",
-      "published_at": "Tue, 17 Nov 2026 09:39:00 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Timeline Hub",
-        "Contextual Analysis",
-        "Data Provenance"
-      ],
-      "one_line": "제품 변경 이력을 시간축으로 통합하여 분석 맥락을 제공하는 New20 Timeline Hub",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "당근",
-      "title": "GitHub Actions 모니터링의 빈칸: Exporter로 ARC Runner 관측하기",
-      "link": "https://medium.com/daangn/github-actions-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%EC%9D%98-%EB%B9%88%EC%B9%B8-exporter%EB%A1%9C-arc-runner-%EA%B4%80%EC%B8%A1%ED%95%98%EA%B8%B0-cbe1a46a9e71",
-      "published_at": "Tue, 17 Nov 2026 09:49:10 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "ARC (Actions Runner Controller)",
-        "Prometheus Exporter",
-        "Kubernetes Informer"
-      ],
-      "one_line": "ARC Runner의 Job 대기 현황과 리소스 사용량을 가시화하는 action-runner-job-exporter 개발",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "당근",
-      "title": "Closing the GitHub Actions Monitoring Gap: Observing ARC Runners with an Exporter",
-      "link": "https://medium.com/daangn/closing-the-github-actions-monitoring-gap-observing-arc-runners-with-an-exporter-0a8f39c3b70b",
-      "published_at": "Tue, 17 Nov 2026 09:49:49 GMT",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "ARC (Actions Runner Controller)",
-        "Prometheus Exporter",
-        "Kubernetes Informer"
-      ],
-      "one_line": "ARC Runner 모니터링을 위한 action-runner-job-exporter의 기술적 구현 및 운영 개선(영문)",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "Google Developers",
-      "title": "Build full-stack Android apps with Gemini in Google AI Studio",
-      "link": "https://developers.googleblog.com/build-full-stack-android-apps-with-gemini-in-google-ai-studio",
-      "published_at": "",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Google AI Studio",
-        "Firebase AI Logic",
-        "Full-stack Android Development"
-      ],
-      "one_line": "Google AI Studio를 통한 풀스택 Kotlin Android 앱 개발 자동화 기능",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "Google Developers",
-      "title": "Accelerating development for massive Git repositories",
-      "link": "https://developers.googleblog.com/accelerating-development-for-massive-git-repositories",
-      "published_at": "",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "CASFS (Content-Addressable Storage Filesystem)",
-        "Lazy-loading",
-        "Two-phase build caching"
-      ],
-      "one_line": "대규모 Git 리포지토리의 빌드 및 체크아웃 속도를 획기적으로 개선하는 ABFS 오픈소스 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GitHub Blog",
-      "title": "Building the Agent Host Protocol for sessions that continue across devices",
-      "link": "https://github.blog/engineering/engineering-principles/building-the-agent-host-protocol-for-sessions-that-continue-across-devices",
-      "published_at": "Tue, 17 Nov 2026 18:20:40 +0000",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Host Protocol (AHP)",
-        "Session Continuity",
-        "Reducer-based state"
-      ],
-      "one_line": "기기 간 세션 연속성을 보장하는 오픈 표준 'Agent Host Protocol(AHP)' 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "GitHub Blog",
-      "title": "Maintainers don’t need more AI bug reports. They need fixes.",
-      "link": "https://github.blog/open-source/maintainers/maintainers-dont-need-more-ai-bug-reports-they-need-fixes",
-      "published_at": "Tue, 17 Nov 2026 18:29:29 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Private Vulnerability Reporting (PVR)",
-        "Agentic Autofix",
-        "Security Triage"
-      ],
-      "one_line": "AI 보안 취약점 탐지 시 단순 보고가 아닌 '검증된 수정안' 제공의 중요성 강조",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "Netflix TechBlog",
-      "title": "Engineering AI Discover",
-      "link": "https://netflixtechblog.com/engineering-ai-discover-e244944cdc38",
-      "published_at": "Tue, 17 Nov 2026 17:01:02 GMT",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Intelligence Layer",
-        "Agent Harness",
-        "Plan-and-Execute Agent"
-      ],
-      "one_line": "Netflix의 AI Discover를 통해 본 LLM 기반 서비스의 지능형 계층(Intelligence Layer) 설계",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "Airbnb Engineering",
-      "title": "De-identifying text at scale: How Airbnb protects personal data in AI training",
-      "link": "https://medium.com/airbnb-engineering/de-identifying-text-at-scale-how-airbnb-protects-personal-data-in-ai-training-32f3ff8ff7d0",
-      "published_at": "Tue, 17 Nov 2026 18:01:03 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "PII (Personally Identifiable Information)",
-        "De-identification",
-        "GLiNER (Generalist and Lightweight Named Entity Recognition)"
-      ],
-      "one_line": "Airbnb의 AI 모델 학습을 위한 대규모 텍스트 데이터 비식별화(De-identification) 파이프라인",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "AWS Architecture",
-      "title": "How Rakbank built centralized observability at scale with Amazon OpenSearch Service",
-      "link": "https://aws.amazon.com/blogs/architecture/how-rakbank-built-centralized-observability-at-scale-with-amazon-opensearch-service",
-      "published_at": "Tue, 17 Nov 2026 16:03:22 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Index State Management (ISM)",
-        "UltraWarm Storage",
-        "Cross-account Observability"
-      ],
-      "one_line": "Amazon OpenSearch Service의 계층형 스토리지와 교차 계정 아키텍처를 활용한 대규모 로그 관측성 구축 사례",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-18T11:46:31.231862+09:00",
-      "company": "AWS Compute",
-      "title": "Securing REST APIs with JWT authorizers in Amazon API Gateway",
-      "link": "https://aws.amazon.com/blogs/compute/securing-rest-apis-with-jwt-authorizers-in-amazon-api-gateway",
-      "published_at": "Tue, 17 Nov 2026 18:39:16 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "JWT Authorizer",
-        "OIDC Discovery",
-        "OAuth 2.0 Scopes"
-      ],
-      "one_line": "Amazon API Gateway에서 Lambda 없이 JWT를 직접 검증하는 네이티브 인증 기능 도입",
-      "actionability": 5
     }
   ],
-  "updated_at": "2026-12-25T10:05:23.140760+09:00"
+  "updated_at": "2026-12-26T09:55:26.711587+09:00"
 }
