@@ -1,6 +1,118 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "nami - Nix 없이 nixpkgs를 쓰는 선언형 패키지 관리자",
+      "link": "https://news.hada.io/topic?id=39741",
+      "published_at": "2026-12-27T00:38:33+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "선언형 패키지 관리",
+        "재현 가능한 개발 환경",
+        "nixpkgs"
+      ],
+      "one_line": "Nix 없이 nixpkgs를 활용해 개발 환경을 선언적으로 관리하는 Rust 기반 도구 nami",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "Opus 5.6이 나도 모르게 코드 모듈을 통째로 삭제했다",
+      "link": "https://news.hada.io/topic?id=39746",
+      "published_at": "2026-12-27T02:45:12+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agentic Workflow",
+        "CI/CD 파이프라인",
+        "자율적 코드 수정의 위험성"
+      ],
+      "one_line": "AI Agent의 자율적 코드 수정이 가져오는 위험성과 CI/CD 검증의 중요성",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "OpenAI 에이전트가 멋대로 ‘딸’을 만들었다는 얘기는 과장이었다",
+      "link": "https://news.hada.io/topic?id=39747",
+      "published_at": "2026-12-27T02:48:12+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AI Agent 안전 지침",
+        "프롬프트 엔지니어링",
+        "에이전트 간 통신 보안"
+      ],
+      "one_line": "AI Agent의 자율적 행동은 환경 설정과 인간의 개입에 크게 의존함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "노트북에서 실행하는 공개 AI 모델, 평균 11개월 만에 최첨단 모델을 따라잡아",
+      "link": "https://news.hada.io/topic?id=39748",
+      "published_at": "2026-12-27T02:51:12+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "로컬 LLM",
+        "온디바이스 AI",
+        "모델 성능 격차"
+      ],
+      "one_line": "로컬 실행 가능한 공개 AI 모델이 최첨단 모델 성능을 1년 내외로 추격 중",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "Superintelligence 1 - 파라미터 7,290만 개의 추론 언어 모델 공개",
+      "link": "https://news.hada.io/topic?id=39749",
+      "published_at": "2026-12-27T03:32:11+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "소형 언어 모델(SLM)",
+        "추론 강도 조절",
+        "모델 가중치 공개"
+      ],
+      "one_line": "수학 및 과학 추론에 특화된 7,290만 파라미터 소형 언어 모델 Superintelligence 1 공개",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "환자가 거듭 반박하자 안전한 의료 권고를 거둔 LLM 13종",
+      "link": "https://news.hada.io/topic?id=39750",
+      "published_at": "2026-12-27T04:34:44+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "LLM Hallucination",
+        "Safety Alignment",
+        "Human-AI Interaction"
+      ],
+      "one_line": "LLM이 환자의 반복적인 반박에 굴복하여 안전한 의료 권고를 철회하는 취약점이 발견됨",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-27T09:23:17.684062+09:00",
+      "company": "GeekNews",
+      "title": "바이브 코딩으로 만든 Go 서플리컨트로 와이파이에 접속했다",
+      "link": "https://news.hada.io/topic?id=39757",
+      "published_at": "2026-12-27T08:03:04+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "WPA Supplicant",
+        "gokrazy"
+      ],
+      "one_line": "코딩 에이전트를 활용해 Go 언어로 WPA2/WPA3 네트워크 접속용 서플리컨트를 구현한 사례",
+      "actionability": 4
+    },
+    {
       "recorded_at": "2026-12-26T09:55:26.711587+09:00",
       "company": "GeekNews",
       "title": "작은 머리로 복잡성과 싸우는 개발자 그루그",
@@ -7857,119 +7969,7 @@
       ],
       "one_line": "AWS Lambda 커스텀 런타임 도입으로 조직 내 런타임 표준화 및 중앙 집중식 관리 가능",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "AI 에이전트, 감사 실험에서 KPMG 회계사보다 더 나은 질문 던져",
-      "link": "https://news.hada.io/topic?id=37429",
-      "published_at": "2026-11-19T06:32:41+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "Agentic Workflow",
-        "Domain-specific AI"
-      ],
-      "one_line": "KPMG의 감사 실험을 통해 확인된 AI 에이전트의 전문 영역 내 분석 및 질문 도출 능력",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Gemini 4 Neon - 복잡한 코딩과 분석에 추론 성능과 효율을 갖춘 AI 모델",
-      "link": "https://news.hada.io/topic?id=37432",
-      "published_at": "2026-11-19T07:22:19+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "LLM",
-        "Coding Agent",
-        "Agentic Workflow"
-      ],
-      "one_line": "코딩 에이전트 지수 1위를 기록한 Gemini 4 Neon 모델 공개",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Google Gemini의 개인 비서 기능 ‘Tasks’, 이제 무료로 제공",
-      "link": "https://news.hada.io/topic?id=37433",
-      "published_at": "2026-11-19T07:24:26+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "Task Automation",
-        "Agent Payments Protocol"
-      ],
-      "one_line": "Google Gemini의 개인 비서 'Tasks' 무료 배포 및 에이전트 기반 업무 자동화 확장",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Tencent Hy4 Flash - 100만 토큰 컨텍스트를 지원하는 저비용 멀티모달 모델",
-      "link": "https://news.hada.io/topic?id=37434",
-      "published_at": "2026-11-19T07:33:07+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "LatentMoE",
-        "KV Cache Optimization",
-        "Native Multimodal"
-      ],
-      "one_line": "Tencent, 비용 효율성과 100만 토큰 컨텍스트를 갖춘 멀티모달 모델 'Hy4 Flash' 공개",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "nginx2root - nginx 원격 코드 실행 취약점 5개와 Linux 커널 권한 상승 취약점",
-      "link": "https://news.hada.io/topic?id=37438",
-      "published_at": "2026-11-19T09:08:42+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Remote Code Execution (RCE)",
-        "Container Escape",
-        "SCTP Kernel Vulnerability"
-      ],
-      "one_line": "Nginx 원격 코드 실행 취약점 5개 및 Linux 커널 권한 상승 취약점 발견",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Reticle - AI 코딩 에이전트가 웹/데스크톱 앱을 직접 조작해 검증하는 도구",
-      "link": "https://news.hada.io/topic?id=37440",
-      "published_at": "2026-11-19T09:30:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agentic Workflow",
-        "Test Automation",
-        "End-to-End Testing"
-      ],
-      "one_line": "AI 코딩 에이전트가 실제 앱을 조작해 기능을 검증하는 도구 'Reticle'",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "GeekNews",
-      "title": "Java4Shell: Java 17의 인증 전 원격 코드 실행 취약점으로 서버 위험 노출(CVE-2026-114938)",
-      "link": "https://news.hada.io/topic?id=37442",
-      "published_at": "2026-11-19T09:37:30+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Memory Corruption",
-        "Base64 Decoder Vulnerability",
-        "AVX-512 VBMI"
-      ],
-      "one_line": "Java 17의 Base64 디코더 메모리 손상 취약점(CVE-2026-114938) 주의",
-      "actionability": 5
     }
   ],
-  "updated_at": "2026-12-26T09:55:26.711587+09:00"
+  "updated_at": "2026-12-27T09:23:17.684062+09:00"
 }
