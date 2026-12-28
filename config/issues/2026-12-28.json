@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "issue_number": 96,
+  "issue_date": "2026-12-28",
+  "generated_at": "2026-12-28T09:35:34.662274+09:00",
+  "profile_name": "default",
+  "editorial": "[오늘의 기술 키워드]\n\nAgentic Workflow, GPU 가속 파싱, LLM 추론 최적화, EUV 노광, AI 거버넌스\n\n[오늘의 한줄 포인트]\n\nAI 인프라의 물리적 한계를 극복하기 위한 하드웨어 최적화와, 소프트웨어 측면의 효율적인 에이전트 설계가 기술적 돌파구가 되고 있습니다.\n\n[오늘 왜 중요한가]\n\nAI 모델의 규모가 커짐에 따라 하드웨어 자원 확보와 비용 효율적인 운영이 개발자의 핵심 역량이 되고 있습니다. 인프라부터 에이전트 워크플로까지, 성능과 비용을 최적화하는 실무적 접근법을 익히는 것이 중요합니다.\n\n[왜 이 글들을 골랐나]\n\n• 8번: 복잡한 도구 대신 범용적인 Bash를 활용해 토큰 비용을 38% 절감한 사례는 실무 에이전트 설계에 즉각적인 영감을 줍니다.\n• 3번: GPU의 병렬 처리 능력을 활용해 JSON 파싱 속도를 높이는 기법은 대규모 데이터 처리 성능을 고민하는 엔지니어에게 필수적입니다.\n• 7번: 최신 GPU 아키텍처와 양자화 기술을 활용한 추론 최적화는 AI 인프라 구축의 실질적인 가이드라인을 제시합니다.\n\n[오늘 공부해볼 것]\n\n• Bash 기반 에이전트 워크플로: 전용 API 호출과 범용 명령어 사용 시의 토큰 효율성과 작업 성공률 차이를 직접 테스트해 봅니다.\n• GPU 병렬 파싱 알고리즘: 유한 상태 머신(FSM)과 병렬 프리픽스 스캔의 개념을 이해하고, 데이터 처리 파이프라인에 적용 가능한지 검토합니다.\n• KV 캐시 양자화(MXFP4): 대규모 모델 추론 시 메모리 사용량을 줄이고 토큰 처리량을 늘리는 양자화 기술의 원리를 학습합니다.",
+  "stats": {
+    "candidate_count": 20,
+    "detailed_count": 8,
+    "brief_count": 1,
+    "excluded_count": 11,
+    "unresolved_count": 0
+  },
+  "top_stories": [
+    {
+      "company": "GeekNews",
+      "title": "코딩 에이전트의 파일 작업엔 Bash 하나면 충분하다",
+      "link": "https://news.hada.io/topic?id=39819",
+      "published_at": "2026-12-28T06:53:30+09:00",
+      "selection_score": 14,
+      "selection_reason": "AI Agent의 워크플로 최적화와 비용 절감에 관한 실질적인 실험 결과로, 즉시 적용 가능한 가치가 매우 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "코딩 에이전트 도구로 전용 API 대신 Bash를 사용하면 토큰 비용을 최대 38% 절감 가능",
+      "key_points": [
+        "파일 편집 전용 도구(read, write, edit)보다 Bash 명령어만 사용하는 것이 에이전트의 작업 성공률은 유지하면서 토큰 효율은 더 높음.",
+        "실험 결과 Bash 사용 시 입력 토큰 비용이 20~38% 절감되었으며, 전용 도구 호출 빈도는 매우 낮았음.",
+        "에이전트에게 복잡한 전용 도구를 제공하기보다 범용적인 Bash 환경을 제공하는 것이 비용과 성능 면에서 유리함."
+      ],
+      "topics": [
+        "Agentic Workflow",
+        "Tool Use Optimization",
+        "LLM 토큰 비용 절감"
+      ],
+      "recommended_for": "AI 에이전트를 직접 구축하거나 LLM 기반 코딩 도구를 개발하는 엔지니어.",
+      "actionability": 5,
+      "action": {
+        "type": "code_improvement",
+        "title": "AI 에이전트의 파일 조작 도구 단순화 및 Bash 기반으로 전환",
+        "steps": [
+          "현재 사용 중인 에이전트의 파일 관련 도구(read, write 등) 호출 로그를 분석하여 실제 사용 빈도를 확인한다.",
+          "불필요한 전용 도구를 제거하고, Bash 명령어를 통한 파일 조작 기능을 에이전트 시스템 프롬프트에 추가한다.",
+          "동일한 작업 세트를 대상으로 토큰 사용량과 성공률을 이전과 비교 측정한다."
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 1
+    },
+    {
+      "company": "GeekNews",
+      "title": "JSON Huang - GPU에서 JSON을 병렬로 파싱하는 알고리즘",
+      "link": "https://news.hada.io/topic?id=39806",
+      "published_at": "2026-12-28T04:35:15+09:00",
+      "selection_score": 14,
+      "selection_reason": "GPU를 활용한 고성능 데이터 처리 알고리즘으로, 백엔드 성능 개선 및 데이터 분석 실무에 직접적인 영감을 줍니다.",
+      "feedback_bias": 0,
+      "one_line": "GPU의 병렬 처리 능력을 활용하여 JSON 파싱 속도를 획기적으로 높이는 알고리즘 기법",
+      "key_points": [
+        "유한 상태 머신을 병렬화하여 JSON을 바이트 단위로 순차 처리하지 않고 동시에 파싱함.",
+        "병렬 프리픽스 스캔(prefix scan)을 사용하여 이스케이프 문자와 구분 기호를 효율적으로 식별함.",
+        "Rust 라이브러리 'pleasant'를 통해 GPU 기반 JSON 파싱의 첫 단계를 구현할 수 있음."
+      ],
+      "topics": [
+        "병렬 프리픽스 스캔",
+        "유한 상태 머신(FSM)",
+        "GPU 가속 파싱"
+      ],
+      "recommended_for": "대규모 데이터 처리 성능 최적화가 필요한 백엔드 및 데이터 엔지니어",
+      "actionability": 4,
+      "action": {
+        "type": "experiment",
+        "title": "Rust 라이브러리 pleasant를 활용한 GPU JSON 파싱 테스트",
+        "steps": [
+          "GitHub에서 pleasant 라이브러리 저장소를 클론하고 예제 코드를 실행함.",
+          "기존 CPU 기반 JSON 파싱 코드와 처리 속도를 비교하는 벤치마크를 작성함."
+        ],
+        "effort": "30~60분"
+      },
+      "editorial_rank": 2
+    },
+    {
+      "company": "GeekNews",
+      "title": "인텔, GPU D270에서 Qwen4 등 최신 AI 모델 추론 시연",
+      "link": "https://news.hada.io/topic?id=39815",
+      "published_at": "2026-12-28T06:41:30+09:00",
+      "selection_score": 13,
+      "selection_reason": "최신 GPU 아키텍처와 LLM 추론 최적화 기술은 백엔드 인프라 및 AI 서비스 성능 개선에 매우 유용한 정보입니다.",
+      "feedback_bias": 0,
+      "one_line": "인텔, 신규 GPU D270에서 vLLM 및 SGLang 기반 LLM 추론 성능 공개",
+      "key_points": [
+        "인텔의 Xe3P 아키텍처 기반 D270 GPU가 vLLM과 SGLang 환경에서 높은 추론 성능을 입증함.",
+        "480GB LPDDR5X 메모리를 탑재하여 대규모 모델 구동에 유리하며, 350W 전력 제한 내에서 효율적인 성능을 보임.",
+        "KV 캐시를 MXFP4로 양자화하여 BF16 대비 동일 메모리 용량에서 3배 더 많은 토큰을 처리할 수 있음."
+      ],
+      "topics": [
+        "Xe3P 아키텍처",
+        "KV 캐시 양자화(MXFP4)",
+        "vLLM/SGLang"
+      ],
+      "recommended_for": "AI 인프라 구축 및 LLM 추론 성능 최적화에 관심 있는 백엔드 엔지니어.",
+      "actionability": 3,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      },
+      "editorial_rank": 3
+    }
+  ],
+  "more_detailed": [
+    {
+      "company": "GeekNews",
+      "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
+      "link": "https://news.hada.io/topic?id=39803",
+      "published_at": "2026-12-28T02:44:55+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI 인프라의 핵심인 GPU/HBM 공급망 변화를 다루며, 클라우드 및 AI 산업의 미래를 이해하는 데 중요합니다.",
+      "feedback_bias": 0,
+      "one_line": "Nvidia AI 칩 수요 급증으로 인해 전 세계 EUV 노광 공정 점유율이 3년 만에 최대 9배까지 상승함",
+      "key_points": [
+        "Nvidia AI 칩 생산에 투입되는 EUV 노광 용량 비중이 2023년 1%에서 2026년 6~9%로 급증함.",
+        "AI 칩의 고대역폭 메모리(HBM) 공정이 복잡해지면서 전체 노광 횟수 증가분의 약 60%를 차지함.",
+        "전 세계 EUV 용량이 2배 늘어나는 동안 Nvidia의 수요는 연간 73만 회에서 1,260만 회로 폭증함."
+      ],
+      "topics": [
+        "EUV(극자외선) 노광",
+        "HBM(고대역폭 메모리)",
+        "반도체 공급망"
+      ],
+      "recommended_for": "AI 인프라 및 하드웨어 공급망의 흐름을 파악하려는 백엔드 및 클라우드 아키텍트",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "사다리를 걷어차고 미래를 가로막는 AI 기업들",
+      "link": "https://news.hada.io/topic?id=39805",
+      "published_at": "2026-12-28T03:36:56+09:00",
+      "selection_score": 12,
+      "selection_reason": "LLM 생태계의 폐쇄성 논란은 AI Agent 및 개발 도구 활용 측면에서 중요한 업계 담론입니다.",
+      "feedback_bias": 0,
+      "one_line": "주요 AI 기업들이 안전을 명분으로 자사 모델의 연구·개발 능력을 제한하는 폐쇄적 행보가 비판받고 있음",
+      "key_points": [
+        "OpenAI와 Anthropic이 경쟁 모델 개발을 방해하는 방식으로 AI 사용을 제한하고 있음.",
+        "일반 사용자에게는 엄격한 제한을 두면서 내부 연구용 모델에는 동일한 제한을 적용하지 않는 이중잣대 논란이 있음.",
+        "과거 오픈 소스 생태계가 제공하던 혁신의 기회가 거대 AI 기업의 통제 하에 놓이게 됨."
+      ],
+      "topics": [
+        "AI 모델 폐쇄성",
+        "AI 거버넌스",
+        "모델 안전성(Safety)"
+      ],
+      "recommended_for": "AI Agent 및 LLM 기반 서비스를 개발하며 생태계의 독립성을 고민하는 개발자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "개인정보 유출 타임라인 '오늘도 털렸어?' 10일 운영 삽질기 (도메인 이전, 네이버 색인, 무인 수집)",
+      "link": "https://news.hada.io/topic?id=39808",
+      "published_at": "2026-12-28T04:38:44+09:00",
+      "selection_score": 13,
+      "selection_reason": "1인 프로젝트 운영, 도메인 이전, 트래픽 처리 등 실무적인 개발 생산성과 운영 경험을 공유하여 가치가 높습니다.",
+      "feedback_bias": 0,
+      "one_line": "1인 프로젝트 운영 시 발생하는 도메인 이전 및 트래픽 유입 데이터 유실 방지 노하우",
+      "key_points": [
+        "도메인 이전 시 리퍼러(Referer) 유실을 막기 위해 쿼리 파라미터로 정보를 넘기고 history.replaceState로 정리함.",
+        "초기 서비스 운영 시 트래픽 급증에 따른 인프라 전환(Firebase 등) 과정에서 발생한 실무적 문제들을 공유함.",
+        "사용자 유입 경로를 정확히 추적하기 위한 기술적 우회 전략의 중요성을 강조함."
+      ],
+      "topics": [
+        "도메인 마이그레이션",
+        "웹 리퍼러 관리",
+        "1인 개발 운영"
+      ],
+      "recommended_for": "사이드 프로젝트를 운영하며 서비스 배포 및 운영 이슈를 겪고 있는 개발자",
+      "actionability": 4,
+      "action": {
+        "type": "code_improvement",
+        "title": "현재 운영 중인 서비스의 리퍼러 추적 로직 점검",
+        "steps": [
+          "현재 서비스의 도메인 변경이나 리다이렉트 시 리퍼러 데이터가 유실되는지 확인함.",
+          "기사에서 언급된 쿼리 파라미터 전달 및 history.replaceState 패턴을 적용하여 데이터 유실 방지 로직을 구현함."
+        ],
+        "effort": "30~60분"
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "구글, Gemini의 암호 해독 제한…일부 수학 연구도 포함",
+      "link": "https://news.hada.io/topic?id=39811",
+      "published_at": "2026-12-28T05:41:06+09:00",
+      "selection_score": 12,
+      "selection_reason": "LLM의 기능 제한 정책은 AI 모델을 활용한 서비스 개발 및 보안 아키텍처 설계 시 반드시 고려해야 할 중요한 변화입니다.",
+      "feedback_bias": 0,
+      "one_line": "구글 Gemini 모델이 암호 해독 및 관련 수학 연구에 대한 안전장치를 강화함",
+      "key_points": [
+        "Gemini Carbon과 Neon 모델에 암호 해독 및 취약점 분석 관련 작업 제한을 적용함.",
+        "암호 체계의 안전성에 영향을 줄 수 있는 복잡도 연구까지 제한 범위에 포함됨.",
+        "양자내성암호(PQC) 전환이나 교과서적 학습은 지원하며 보안 전문가와 협력하여 정책을 수립함."
+      ],
+      "topics": [
+        "AI 안전 정책",
+        "암호 해독 제한",
+        "양자내성암호(PQC)"
+      ],
+      "recommended_for": "LLM을 활용한 보안 도구 개발자 및 AI 서비스 기획자",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    },
+    {
+      "company": "GeekNews",
+      "title": "미 하원에 일부 AI 모델 다운로드 시 신원 확인을 요구하는 법안 발의",
+      "link": "https://news.hada.io/topic?id=39812",
+      "published_at": "2026-12-28T05:44:06+09:00",
+      "selection_score": 12,
+      "selection_reason": "AI 모델 배포 및 활용에 관한 규제 변화는 개발 워크플로와 보안 정책에 직접적인 영향을 미치는 중요한 이슈입니다.",
+      "feedback_bias": 0,
+      "one_line": "미 하원, 특정 AI 모델 다운로드 시 사용자 신원 확인을 의무화하는 TRACE Act 발의",
+      "key_points": [
+        "미 의회가 Hugging Face 등 플랫폼에서 특정 AI 모델을 다운로드할 때 사용자 등록을 의무화하는 법안을 발의함.",
+        "해외 우려 기관의 모델이나 그 파생 모델(미세 조정, 양자화 등)이 규제 대상에 포함될 수 있음.",
+        "모델 다운로드 시 이름, 소속, 인증된 연락처 정보 제공이 요구되며, 향후 상무부가 모델 크기 기준을 결정할 예정임."
+      ],
+      "topics": [
+        "TRACE Act",
+        "AI 모델 거버넌스",
+        "공급망 보안"
+      ],
+      "recommended_for": "AI 모델을 상용 서비스에 도입하거나 오픈소스 모델을 활용하는 백엔드 및 보안 담당자.",
+      "actionability": 2,
+      "action": {
+        "type": "none",
+        "title": "",
+        "steps": [],
+        "effort": ""
+      }
+    }
+  ],
+  "brief_articles": [
+    {
+      "company": "GeekNews",
+      "title": "AI 기업의 채무불이행에 대비하는 비용이 사상 최고치로 급등",
+      "link": "https://news.hada.io/topic?id=39822",
+      "published_at": "2026-12-28T08:32:15+09:00",
+      "selection_score": 9,
+      "selection_reason": "주요 클라우드 및 AI 인프라 기업의 재무 리스크는 향후 인프라 비용 및 서비스 안정성에 영향을 줄 수 있는 중요한 지표입니다.",
+      "feedback_bias": 0
+    }
+  ],
+  "failed_sources": []
+}

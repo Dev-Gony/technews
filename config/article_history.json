@@ -1,6 +1,134 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
+      "link": "https://news.hada.io/topic?id=39803",
+      "published_at": "2026-12-28T02:44:55+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "EUV(극자외선) 노광",
+        "HBM(고대역폭 메모리)",
+        "반도체 공급망"
+      ],
+      "one_line": "Nvidia AI 칩 수요 급증으로 인해 전 세계 EUV 노광 공정 점유율이 3년 만에 최대 9배까지 상승함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "사다리를 걷어차고 미래를 가로막는 AI 기업들",
+      "link": "https://news.hada.io/topic?id=39805",
+      "published_at": "2026-12-28T03:36:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 모델 폐쇄성",
+        "AI 거버넌스",
+        "모델 안전성(Safety)"
+      ],
+      "one_line": "주요 AI 기업들이 안전을 명분으로 자사 모델의 연구·개발 능력을 제한하는 폐쇄적 행보가 비판받고 있음",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "JSON Huang - GPU에서 JSON을 병렬로 파싱하는 알고리즘",
+      "link": "https://news.hada.io/topic?id=39806",
+      "published_at": "2026-12-28T04:35:15+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "병렬 프리픽스 스캔",
+        "유한 상태 머신(FSM)",
+        "GPU 가속 파싱"
+      ],
+      "one_line": "GPU의 병렬 처리 능력을 활용하여 JSON 파싱 속도를 획기적으로 높이는 알고리즘 기법",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "개인정보 유출 타임라인 '오늘도 털렸어?' 10일 운영 삽질기 (도메인 이전, 네이버 색인, 무인 수집)",
+      "link": "https://news.hada.io/topic?id=39808",
+      "published_at": "2026-12-28T04:38:44+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "도메인 마이그레이션",
+        "웹 리퍼러 관리",
+        "1인 개발 운영"
+      ],
+      "one_line": "1인 프로젝트 운영 시 발생하는 도메인 이전 및 트래픽 유입 데이터 유실 방지 노하우",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "구글, Gemini의 암호 해독 제한…일부 수학 연구도 포함",
+      "link": "https://news.hada.io/topic?id=39811",
+      "published_at": "2026-12-28T05:41:06+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 안전 정책",
+        "암호 해독 제한",
+        "양자내성암호(PQC)"
+      ],
+      "one_line": "구글 Gemini 모델이 암호 해독 및 관련 수학 연구에 대한 안전장치를 강화함",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "미 하원에 일부 AI 모델 다운로드 시 신원 확인을 요구하는 법안 발의",
+      "link": "https://news.hada.io/topic?id=39812",
+      "published_at": "2026-12-28T05:44:06+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "TRACE Act",
+        "AI 모델 거버넌스",
+        "공급망 보안"
+      ],
+      "one_line": "미 하원, 특정 AI 모델 다운로드 시 사용자 신원 확인을 의무화하는 TRACE Act 발의",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "인텔, GPU D270에서 Qwen4 등 최신 AI 모델 추론 시연",
+      "link": "https://news.hada.io/topic?id=39815",
+      "published_at": "2026-12-28T06:41:30+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Xe3P 아키텍처",
+        "KV 캐시 양자화(MXFP4)",
+        "vLLM/SGLang"
+      ],
+      "one_line": "인텔, 신규 GPU D270에서 vLLM 및 SGLang 기반 LLM 추론 성능 공개",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-28T09:35:34.849833+09:00",
+      "company": "GeekNews",
+      "title": "코딩 에이전트의 파일 작업엔 Bash 하나면 충분하다",
+      "link": "https://news.hada.io/topic?id=39819",
+      "published_at": "2026-12-28T06:53:30+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Tool Use Optimization",
+        "LLM 토큰 비용 절감"
+      ],
+      "one_line": "코딩 에이전트 도구로 전용 API 대신 Bash를 사용하면 토큰 비용을 최대 38% 절감 가능",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-12-27T09:23:17.684062+09:00",
       "company": "GeekNews",
       "title": "nami - Nix 없이 nixpkgs를 쓰는 선언형 패키지 관리자",
@@ -7841,135 +7969,7 @@
       ],
       "one_line": "고성능 분산 학습을 위한 IB NIC 배치 최적화, SPDK 기반 NVMe 공유 및 vCPU 배치 전략",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "Meta Engineering",
-      "title": "Design Once, Deploy at Scale: Building a Template-Driven ML Ecosystem",
-      "link": "https://engineering.fb.com/2026/11/18/ml-applications/design-once-deploy-at-scale-template-driven-ml-ecosystem",
-      "published_at": "Wed, 18 Nov 2026 16:59:38 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Standard Model Templates (SMT)",
-        "Multi-model Optimization",
-        "Agentic ML"
-      ],
-      "one_line": "Meta의 템플릿 기반 ML 생태계(SMT)를 통한 모델 설계 표준화 및 개발 생산성 향상 전략",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "Meta Engineering",
-      "title": "How Meta Uses AI Agents to Scale ML Innovations Across Ads Ranking Models",
-      "link": "https://engineering.fb.com/2026/11/18/ml-applications/ai-agents-to-scale-ml-innovations-across-ads-ranking-models",
-      "published_at": "Wed, 18 Nov 2026 17:00:00 +0000",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Technique Propagation",
-        "MLOps Automation"
-      ],
-      "one_line": "Meta는 AI 에이전트를 활용해 광고 랭킹 모델의 기술 전파를 자동화하여 엔지니어링 생산성을 3배 높이고 4,500만 달러 이상의 컴퓨팅 비용을 절감했습니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "Cloudflare",
-      "title": "How Cloudflare WAF helps protect against Java4Shell (CVE-2026-114938)",
-      "link": "https://blog.cloudflare.com/java4shell-waf-protection",
-      "published_at": "Wed, 18 Nov 2026 14:52:10 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE-2026-114938",
-        "Java4Shell",
-        "Heap Corruption"
-      ],
-      "one_line": "OpenJDK의 Base64 디코더 취약점(Java4Shell)이 발견되어 원격 코드 실행 위험이 있으므로 즉시 패치 및 WAF 규칙 적용이 필요합니다.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "Cloudflare",
-      "title": "An updated Clairic and Clairic-flash are now open-weight, from the new Workers AI Superintelligence team",
-      "link": "https://blog.cloudflare.com/open-clairic",
-      "published_at": "Wed, 18 Nov 2026 22:00:00 GMT",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Data Extraction",
-        "Open-weight Model",
-        "Workers AI"
-      ],
-      "one_line": "Cloudflare가 문서 및 이미지 데이터 추출에 특화된 고성능 오픈 웨이트 모델 'Clairic'과 경량 버전 'Clairic-flash'를 공개했습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "AWS Architecture",
-      "title": "Resilience testing your agents on Amazon Bedrock AgentCore",
-      "link": "https://aws.amazon.com/blogs/architecture/resilience-testing-your-agents-on-amazon-bedrock-agentcore",
-      "published_at": "Wed, 18 Nov 2026 20:06:14 +0000",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Fault Injection",
-        "Resilience Testing",
-        "Agentic Reliability"
-      ],
-      "one_line": "AWS FIS를 활용해 AI 에이전트의 도구 호출 실패 및 데이터 오염 상황을 시뮬레이션하여 에이전트의 탄력성을 테스트하는 방법론입니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "AWS Architecture",
-      "title": "How United Airlines streams database changes to Apache Iceberg with Amazon Data Firehose",
-      "link": "https://aws.amazon.com/blogs/architecture/how-united-airlines-streams-database-changes-to-apache-iceberg-with-amazon-data-firehose",
-      "published_at": "Wed, 18 Nov 2026 20:37:39 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "CDC (Change Data Capture)",
-        "Apache Iceberg",
-        "Data Pipeline Modernization"
-      ],
-      "one_line": "Amazon Data Firehose와 Apache Iceberg를 활용하여 트랜잭션 데이터베이스의 변경 사항을 실시간으로 분석 시스템에 동기화하는 아키텍처입니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "AWS Architecture",
-      "title": "Aderant modernizes analytics data pipeline with Apache Iceberg and AWS Lambda",
-      "link": "https://aws.amazon.com/blogs/architecture/aderant-modernizes-analytics-data-pipeline-with-apache-iceberg-and-aws-lambda",
-      "published_at": "Thu, 19 Nov 2026 00:36:23 +0000",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Medallion Architecture",
-        "Apache Iceberg",
-        "Change Data Capture (CDC)"
-      ],
-      "one_line": "Apache Iceberg와 AWS Lambda를 활용한 이벤트 기반 메달리온 아키텍처로 데이터 파이프라인 성능과 비용 최적화",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "AWS Compute",
-      "title": "Control your AWS Lambda runtimes with customer-managed runtimes",
-      "link": "https://aws.amazon.com/blogs/compute/control-your-aws-lambda-runtimes-with-customer-managed-runtimes",
-      "published_at": "Wed, 18 Nov 2026 18:53:02 +0000",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "Customer-managed Runtimes",
-        "Runtime Alias",
-        "Serverless Governance"
-      ],
-      "one_line": "AWS Lambda 커스텀 런타임 도입으로 조직 내 런타임 표준화 및 중앙 집중식 관리 가능",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-27T09:23:17.684062+09:00"
+  "updated_at": "2026-12-28T09:35:34.849833+09:00"
 }
