@@ -1,6 +1,182 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "토스",
+      "title": "페이퍼 제로 #6: 서류를 읽고 옮겨 적는 OCR",
+      "link": "https://toss.tech/article/paper-zero-6",
+      "published_at": "Mon, 28 Dec 2026 05:32:00 GMT",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "OCR(Optical Character Recognition)",
+        "Kafka 컨슈머",
+        "멀티모달 모델"
+      ],
+      "one_line": "토스뱅크의 서류 OCR 시스템 구축 및 운영 경험 공유",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "쏘카",
+      "title": "백엔드 2026.12.28 11분 읽기 레거시 API 마이그레이션, 실제 트래픽으로 검증하기 PHP에서 NestJS로, 앱 전환을 기다리지 않는 검증 토닉",
+      "link": "https://tech.socar.kr/dev/2026/12/28/shadow-comparison-sidecar",
+      "published_at": "",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Traffic Mirroring",
+        "Sidecar Pattern",
+        "Legacy Migration"
+      ],
+      "one_line": "앱 전환 없이 실제 운영 트래픽으로 레거시 API를 검증하는 사이드카 전략",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "무신사",
+      "title": "행동만 알던 공간이 처음 보는 검색어를 읽기까지",
+      "link": "https://techblog.musinsa.com/%ED%96%89%EB%8F%99%EB%A7%8C-%EC%95%8C%EB%8D%98-%EA%B3%B5%EA%B0%84%EC%9D%B4-%EC%B2%98%EC%9D%8C-%EB%B3%B4%EB%8A%94-%EA%B2%80%EC%83%89%EC%96%B4%EB%A5%BC-%EC%9D%BD%EA%B8%B0%EA%B9%8C%EC%A7%80-dd34de5abd86",
+      "published_at": "Mon, 28 Dec 2026 22:01:01 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "RotatE",
+        "통합임베딩",
+        "개인화 추천"
+      ],
+      "one_line": "통합임베딩 모델 개선 및 언어모델 결합을 통한 검색어 개인화",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GitHub Blog",
+      "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+      "link": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack",
+      "published_at": "Mon, 28 Dec 2026 16:00:00 +0000",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "DNS 아키텍처",
+        "PowerDNS",
+        "Traffic Shadowing"
+      ],
+      "one_line": "PowerDNS 기반의 GitHub 내부 DNS 아키텍처 재설계 및 복원력 강화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "Netflix TechBlog",
+      "title": "From Nine Hours to One: Rethinking How Netflix Runs Machine Learning on its Catalog",
+      "link": "https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4",
+      "published_at": "Mon, 28 Dec 2026 16:47:45 GMT",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "ML 파이프라인 최적화",
+        "GPU 효율화",
+        "워크플로우 오케스트레이션"
+      ],
+      "one_line": "ML 파이프라인의 병목 제거를 통한 처리 시간 9배 단축",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "Lava가 Ansible 공식 레지스트리 침해 사실을 확인",
+      "link": "https://news.hada.io/topic?id=39887",
+      "published_at": "2026-12-29T04:32:04+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "공급망 공격(Supply Chain Attack)",
+        "제로데이 취약점",
+        "무결성 검증"
+      ],
+      "one_line": "Ansible Galaxy 인프라 침해 사고 발생, 12월 7일 이후 다운로드한 컬렉션 무결성 검증 필요",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "SELECT FOR UPDATE 없이, UPDATE 위치만 바꿔서 중복 요청 막기",
+      "link": "https://news.hada.io/topic?id=39895",
+      "published_at": "2026-12-29T08:23:54+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "Race Condition",
+        "Atomic Update",
+        "Optimistic Locking"
+      ],
+      "one_line": "SELECT FOR UPDATE 대신 원자적 UPDATE 문을 활용한 Race Condition 해결법",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "FastAPI에 FastMCP 기반 MCP 서버 기능 추가",
+      "link": "https://news.hada.io/topic?id=39898",
+      "published_at": "2026-12-29T08:43:17+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "MCP(Model Context Protocol)",
+        "FastMCP",
+        "의존성 주입(Dependency Injection)"
+      ],
+      "one_line": "FastAPI와 FastMCP를 결합하여 HTTP 엔드포인트와 AI 도구를 동시에 제공하는 방법",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "Show GN: tinykey - 모바일 로컬추론 음성인식 키보드",
+      "link": "https://news.hada.io/topic?id=39899",
+      "published_at": "2026-12-29T08:48:16+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "On-device AI",
+        "로컬 추론(Local Inference)",
+        "음성인식(ASR)"
+      ],
+      "one_line": "로컬 LLM 추론을 활용한 온디바이스 음성인식 키보드 'tinykey' 공개",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "FLiTo - 사진 한 장에서 한 번의 생성 단계로 3D 물체를 만드는 Apple의 모델",
+      "link": "https://news.hada.io/topic?id=39903",
+      "published_at": "2026-12-29T09:10:02+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "지식 증류(Knowledge Distillation)",
+        "3D 가우시안 스플래팅",
+        "생성형 AI 최적화"
+      ],
+      "one_line": "Apple의 FLiTo 모델, 지식 증류를 통해 사진 한 장으로 3D 물체 생성 속도 획기적 개선",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-29T12:29:56.088429+09:00",
+      "company": "GeekNews",
+      "title": "카카오클라우드, 관리자 계정 탈취로 개인정보 유출 - 액세스 키 등 인증정보도 유출 정황",
+      "link": "https://news.hada.io/topic?id=39913",
+      "published_at": "2026-12-29T11:20:02+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Access Key/Secret Key",
+        "Credential Management",
+        "Security Incident Response"
+      ],
+      "one_line": "카카오클라우드 관리자 계정 탈취로 인한 개인정보 및 인증정보 유출 사고 발생",
+      "actionability": 5
+    },
+    {
       "recorded_at": "2026-12-28T09:35:34.849833+09:00",
       "company": "GeekNews",
       "title": "Nvidia AI 칩에 쓰이는 세계 EUV 노광 용량 비중, 1%에서 6~9%로",
@@ -7793,183 +7969,7 @@
       ],
       "one_line": "PHP 전 버전 대상 치명적(CRITICAL) 보안 취약점 릴리스 예고",
       "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "너희 AI 안전장치 따위 엿 먹어라",
-      "link": "https://news.hada.io/topic?id=37484",
-      "published_at": "2026-11-20T04:47:32+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Safety Guardrails",
-        "Security Engineering",
-        "Developer Productivity"
-      ],
-      "one_line": "AI 코딩 도구의 과도한 안전장치가 실제 보안 업무를 방해하는 딜레마",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "RAM을 사지 말고 압축하자",
-      "link": "https://news.hada.io/topic?id=37489",
-      "published_at": "2026-11-20T06:39:38+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "zram",
-        "Memory Compression",
-        "Linux Kernel Optimization"
-      ],
-      "one_line": "Linux 서버 메모리 효율을 높이는 zram 압축 기술 활용",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "Pete Warden이 말하는 로컬 AI, 개방형 모델, 음성 인터페이스와 하드웨어의 미래",
-      "link": "https://news.hada.io/topic?id=37491",
-      "published_at": "2026-11-20T07:35:25+09:00",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "로컬 AI(Local AI)",
-        "양자화(Quantization)",
-        "음성 인터페이스(VUI)"
-      ],
-      "one_line": "로컬 AI의 핵심은 모델 품질을 넘어선 사용성과 200ms 이하의 응답 속도를 갖춘 인터페이스 설계에 있음",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "이해 가능성을 위한 설계",
-      "link": "https://news.hada.io/topic?id=37494",
-      "published_at": "2026-11-20T09:04:58+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "국소적 추론(Local Reasoning)",
-        "계약에 의한 설계(Design by Contract)",
-        "부수 효과 격리(Side-effect Isolation)"
-      ],
-      "one_line": "LLM 시대의 코드 품질은 국소적 추론(local reasoning)을 가능하게 하는 설계 원칙 준수에 달려 있음",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "Kiri - 무료 ngrok 대안을 내장한 경량 Docker Desktop 대체재",
-      "link": "https://news.hada.io/topic?id=37496",
-      "published_at": "2026-11-20T09:30:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "컨테이너 런타임",
-        "로컬 터널링(Local Tunneling)",
-        "Docker 호환성"
-      ],
-      "one_line": "Docker와 호환되면서 무료 터널링 기능을 내장한 경량 컨테이너 런타임 Kiri",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: OneHandy - 회원가입 없이 브라우저에서 쓰는 무료 웹 도구 123종 (계산기·변환기·텍스트·이미지)",
-      "link": "https://news.hada.io/topic?id=37499",
-      "published_at": "2026-11-20T09:59:44+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "정적 사이트 생성(SSG)",
-        "브라우저 기반 유틸리티",
-        "Astro 5"
-      ],
-      "one_line": "브라우저 내에서 즉시 실행되는 123종의 무료 개발자 유틸리티 모음, OneHandy",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: 법원 경매 예상 낙찰가 - 다음 매각기일 물건을 말로 찾고 지도로 보는 무료 사이트",
-      "link": "https://news.hada.io/topic?id=37502",
-      "published_at": "2026-11-20T10:22:32+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "데이터 분석",
-        "자연어 검색(Natural Language Search)",
-        "예측 모델링"
-      ],
-      "one_line": "법원 경매 데이터를 LLM으로 자연어 검색하고 낙찰가를 예측하는 데이터 분석 서비스",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "네이버 D2",
-      "title": "컨테이너처럼 쓰고, VM처럼 격리하기 1편 - 컨테이너와 VM의 차이, Kata Containers의 Pod 실행 구조",
-      "link": "https://d2.naver.com/helloworld/8055238",
-      "published_at": "2026-11-18T05:46:34Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Kata Containers",
-        "VM exit",
-        "virtio"
-      ],
-      "one_line": "Kata Containers를 활용해 GPU 서버에서 컨테이너를 VM 수준으로 격리하여 실행하는 구조와 네트워크 연결 방식",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "네이버 D2",
-      "title": "컨테이너처럼 쓰고, VM처럼 격리하기 2편 - GPU 패스스루 계층과 GPU 8장 VM의 부팅·메모리 구성",
-      "link": "https://d2.naver.com/helloworld/1376800",
-      "published_at": "2026-11-18T05:46:58Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "IOMMU",
-        "VFIO",
-        "NUMA"
-      ],
-      "one_line": "GPU 8장 VM의 부팅 지연 문제를 THP와 대용량 페이지(Hugepages)로 해결하고 NUMA 토폴로지를 최적화하는 방법",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "네이버 D2",
-      "title": "컨테이너처럼 쓰고, VM처럼 격리하기 3편 - Fabric Manager 파티션과 DRA를 이용한 GPU 할당",
-      "link": "https://d2.naver.com/helloworld/6180316",
-      "published_at": "2026-11-18T05:47:12Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "DRA (Dynamic Resource Allocation)",
-        "NVLink",
-        "Fabric Manager"
-      ],
-      "one_line": "Kubernetes DRA를 활용해 NVLink 기반 GPU 파티션을 동적으로 할당하고 VM에 연결하는 아키텍처",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-19T11:17:19.420154+09:00",
-      "company": "네이버 D2",
-      "title": "컨테이너처럼 쓰고, VM처럼 격리하기 4편 - IB 네트워크와 로컬 NVMe, vCPU 배치, 베어메탈 대비 성능",
-      "link": "https://d2.naver.com/helloworld/5896967",
-      "published_at": "2026-11-18T05:48:06Z",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "RDMA",
-        "SR-IOV",
-        "SPDK"
-      ],
-      "one_line": "고성능 분산 학습을 위한 IB NIC 배치 최적화, SPDK 기반 NVMe 공유 및 vCPU 배치 전략",
-      "actionability": 4
     }
   ],
-  "updated_at": "2026-12-28T09:35:34.849833+09:00"
+  "updated_at": "2026-12-29T12:29:56.088429+09:00"
 }
