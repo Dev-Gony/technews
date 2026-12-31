@@ -1,6 +1,230 @@
 {
   "articles": [
     {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "당근",
+      "title": "잘 돌고 있다면서요? 당근의 MySQL CDC 재구축기",
+      "link": "https://medium.com/daangn/%EC%9E%98-%EB%8F%8C%EA%B3%A0-%EC%9E%88%EB%8B%A4%EB%A9%B4%EC%84%9C%EC%9A%94-%EB%8B%B9%EA%B7%BC%EC%9D%98-mysql-cdc-%EC%9E%AC%EA%B5%AC%EC%B6%95%EA%B8%B0-e16cd7abe752",
+      "published_at": "Wed, 30 Dec 2026 09:24:20 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "CDC (Change Data Capture)",
+        "Apache Flink",
+        "pt-online-schema-change"
+      ],
+      "one_line": "당근의 MySQL CDC 파이프라인을 Flink 기반으로 재구축하여 운영 효율과 데이터 정합성을 확보한 사례",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "당근",
+      "title": "“But the Job Is Running Fine”: Rebuilding MySQL CDC at Karrot",
+      "link": "https://medium.com/daangn/but-the-job-is-running-fine-rebuilding-mysql-cdc-at-karrot-9f75b8105a8c",
+      "published_at": "Wed, 30 Dec 2026 09:25:01 GMT",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "CDC",
+        "Flink CDC",
+        "Data Pipeline Architecture"
+      ],
+      "one_line": "당근의 MySQL CDC 재구축 사례를 다룬 영문 기술 블로그",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "LINE Engineering",
+      "title": "Medallion 아키텍처로 QA 데이터 파이프라인 만들기: 알림과 대시보드로 살펴보는 데이터 재사용",
+      "link": "https://techblog.lycorp.co.jp/ko/medallion-qa-test-data",
+      "published_at": "Wed, 30 Dec 2026 02:00:00 GMT",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Medallion Architecture",
+        "Data Lake",
+        "QA Automation"
+      ],
+      "one_line": "Medallion 아키텍처를 활용하여 테스트 데이터의 원본 보존과 재사용성을 높인 QA 파이프라인 구축기",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GitHub Blog",
+      "title": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+      "link": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026",
+      "published_at": "Wed, 30 Dec 2026 16:00:00 +0000",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Git Worktrees",
+        "GitHub Copilot SDK"
+      ],
+      "one_line": "2026년 GitHub 블로그에서 가장 주목받은 코딩 에이전트, 자동화, Git 아키텍처 관련 핵심 콘텐츠 요약",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "AWS Architecture",
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 1",
+      "link": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-1",
+      "published_at": "Wed, 30 Dec 2026 18:16:26 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AWS Well-Architected Framework",
+        "Cloud Cost Optimization",
+        "Infrastructure as Code (IaC)"
+      ],
+      "one_line": "AWS Well-Architected 최적화 기능을 활용한 비용 절감 및 성능 개선 가이드",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "AWS Architecture",
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 2",
+      "link": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-2",
+      "published_at": "Wed, 30 Dec 2026 18:16:43 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Well-Architected Optimization",
+        "Application Context",
+        "AWS Trusted Advisor"
+      ],
+      "one_line": "AWS Ops Agent의 Well-Architected 최적화 기능을 비즈니스 목표에 맞춰 정교하게 설정하는 방법",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "AWS Architecture",
+      "title": "Best practices for Well-Architected optimization with AWS Ops Agent – Part 3",
+      "link": "https://aws.amazon.com/blogs/architecture/best-practices-for-well-architected-optimization-with-aws-ops-agent-part-3",
+      "published_at": "Wed, 30 Dec 2026 18:16:58 +0000",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "Remediation",
+        "Infrastructure as Code (IaC)",
+        "Systems Manager Runbook"
+      ],
+      "one_line": "AWS Well-Architected 권장 사항을 실제 운영 프로세스에 통합하고 IaC로 자동화하는 실무 가이드",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "LLM은 어떻게 다음 토큰을 예측할까? - 인터랙티브 시각화로 이해하기",
+      "link": "https://news.hada.io/topic?id=40022",
+      "published_at": "2026-12-31T03:40:53+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Tokenization",
+        "Attention Mechanism",
+        "Embedding"
+      ],
+      "one_line": "LLM의 토큰 예측 과정을 3차원 임베딩과 어텐션 메커니즘으로 시각화하여 이해하는 가이드",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "Shrooms.md - AI 에이전트에게 먹이는 ‘환각 버섯’",
+      "link": "https://news.hada.io/topic?id=40027",
+      "published_at": "2026-12-31T05:38:56+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "Prompt Engineering",
+        "Contextual Reinterpretation"
+      ],
+      "one_line": "AI 에이전트의 창의적 사고를 유도하기 위해 대화 맥락을 재해석하는 'Shrooms.md' 도구",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "Unute, 동작 보존과 메모리 격리를 형식 검증한 Wasm 컴파일러",
+      "link": "https://news.hada.io/topic?id=40031",
+      "published_at": "2026-12-31T07:42:09+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "WebAssembly (Wasm)",
+        "Formal Verification",
+        "AOT Compiler"
+      ],
+      "one_line": "AI 에이전트가 증명 코드를 작성하여 메모리 격리를 검증한 Wasm 컴파일러 'Unute'",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "Show HN: Trapman - AI 공격 에이전트를 붙잡는 끝없는 허니팟 미로",
+      "link": "https://news.hada.io/topic?id=40032",
+      "published_at": "2026-12-31T07:45:09+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "허니팟(Honeypot)",
+        "AI 에이전트 보안",
+        "동적 인프라 생성"
+      ],
+      "one_line": "AI 공격 에이전트의 자원을 소모시키는 동적 생성형 허니팟 시스템, Trapman",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "초지능 연구소들의 수학적 발견으로 위협받는 공개키 암호들",
+      "link": "https://news.hada.io/topic?id=40034",
+      "published_at": "2026-12-31T07:51:32+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "양자내성암호(PQC)",
+        "공개키 암호(PKI)",
+        "암호화 알고리즘 취약성"
+      ],
+      "one_line": "미국 정부가 경고한 기존 공개키 암호의 취약성과 양자내성암호(PQC) 전환의 시급성",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "Motty - SSH, SFTP, 원격 데스크톱을 한 창에 통합한 오픈소스 서버 관리 앱",
+      "link": "https://news.hada.io/topic?id=40040",
+      "published_at": "2026-12-31T09:00:03+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "원격 서버 관리",
+        "개발 생산성 도구",
+        "통합 개발 환경(IDE)"
+      ],
+      "one_line": "SSH, SFTP, 원격 데스크톱을 통합하여 서버 관리 생산성을 높이는 오픈소스 도구 Motty",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2026-12-31T10:31:47.747051+09:00",
+      "company": "GeekNews",
+      "title": "GitHub을 떠납니다, 회사 일은 빼고요",
+      "link": "https://news.hada.io/topic?id=40042",
+      "published_at": "2026-12-31T09:07:05+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "개발 워크플로",
+        "플랫폼 종속성(Vendor Lock-in)",
+        "분산형 코드 관리"
+      ],
+      "one_line": "GitHub의 기능적 한계와 대안적 워크플로를 위한 Tangled로의 전환",
+      "actionability": 2
+    },
+    {
       "recorded_at": "2026-12-30T10:47:02.094728+09:00",
       "company": "요기요",
       "title": "AI 에이전트로 만든 인프라 요청 자동화",
@@ -7749,228 +7973,7 @@
       ],
       "one_line": "Ruby의 힙 버퍼 오버플로우 취약점(ruby2shell)이 공개되었으며, 즉각적인 패치와 WAF 차단 설정이 권장됩니다.",
       "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "AWS Architecture",
-      "title": "How Bee implemented Zero Operator Access for personal AI on AWS",
-      "link": "https://aws.amazon.com/blogs/architecture/how-bee-implemented-zero-operator-access-for-personal-ai-on-aws",
-      "published_at": "Fri, 20 Nov 2026 18:49:05 +0000",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Zero Operator Access(ZOA)",
-        "EC2 Instance Attestation",
-        "AWS Nitro System"
-      ],
-      "one_line": "Bee는 AWS Nitro System과 EC2 인스턴스 증명을 활용해 운영자조차 데이터에 접근할 수 없는 'Zero Operator Access'를 구현했습니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "언어 모델은 자신의 가중치를 직접 다시 쓸 수 있다",
-      "link": "https://news.hada.io/topic?id=37540",
-      "published_at": "2026-11-21T03:38:36+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Self-rewriting",
-        "Model Weight Optimization",
-        "LLM Agent"
-      ],
-      "one_line": "Qwen3.5 27B 모델이 그래디언트 업데이트 없이 스스로 가중치를 수정하여 문제 해결 정확도를 6.6%p 향상시켰습니다.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "Inkling 2 Mini - 노트북에서 실행하는 반복형 트랜스포머 모델",
-      "link": "https://news.hada.io/topic?id=37545",
-      "published_at": "2026-11-21T06:38:36+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Recurrent Transformer",
-        "Local LLM",
-        "Inference Optimization"
-      ],
-      "one_line": "Thinking Machines Lab이 공개한 Inkling 2 Mini는 노트북에서 실행 가능한 고성능 반복형 트랜스포머 모델입니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "우리는 개발자들에게 알리지도 않고 아키텍트로 승진시켰다",
-      "link": "https://news.hada.io/topic?id=37548",
-      "published_at": "2026-11-21T07:33:30+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "AI-Assisted Development",
-        "Software Architecture"
-      ],
-      "one_line": "AI 코딩 도구 활용 시 성능과 보안을 위해 개발자가 직접 아키텍처를 설계해야 합니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "jj-musubi 공개: Jujutsu 저장소의 실시간 동기화",
-      "link": "https://news.hada.io/topic?id=37549",
-      "published_at": "2026-11-21T09:03:36+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Jujutsu (jj)",
-        "Version Control Workflow"
-      ],
-      "one_line": "jj-musubi는 여러 머신 간 Jujutsu 저장소의 이력을 실시간으로 동기화하는 도구입니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "항상 작동하는 에이전트 구축하기",
-      "link": "https://news.hada.io/topic?id=37550",
-      "published_at": "2026-11-21T09:20:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic Workflow",
-        "Event-driven Architecture",
-        "Long-running Agents"
-      ],
-      "one_line": "상시 작동 에이전트는 이벤트 기반 아키텍처와 메모리 관리를 통해 효율적으로 구축할 수 있습니다.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "SignuDoc - 내 계정에 배포해 운영하는 오픈소스 전자서명 앱",
-      "link": "https://news.hada.io/topic?id=37551",
-      "published_at": "2026-11-21T09:30:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Electronic Signature",
-        "Workflow Automation"
-      ],
-      "one_line": "SignuDoc은 가입 없이 서명 가능한 오픈소스 전자서명 앱으로, 업무 자동화에 활용할 수 있습니다.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "초대형 Git 저장소의 개발 속도 높이기",
-      "link": "https://news.hada.io/topic?id=37552",
-      "published_at": "2026-11-21T09:31:01+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Build Caching",
-        "Virtual File System",
-        "Git Performance"
-      ],
-      "one_line": "Google의 ABFS는 가상 파일 시스템과 2단계 캐싱을 통해 대규모 Git 저장소의 빌드 속도를 획기적으로 개선합니다.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "Nvidia 회계 처리, SEC가 조사 중이라고 소식통 전해",
-      "link": "https://news.hada.io/topic?id=37553",
-      "published_at": "2026-11-21T09:36:41+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "10-Q",
-        "매출 인식",
-        "회계 감사"
-      ],
-      "one_line": "Nvidia의 잠재적 회계 부정 의혹에 대한 SEC 조사 소식으로 주가가 급락함.",
-      "actionability": 1
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "‘확률적 앵무새’가 리만 가설을 증명한 모양이다",
-      "link": "https://news.hada.io/topic?id=37554",
-      "published_at": "2026-11-21T09:39:41+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Lean",
-        "형식 검증(Formal Verification)",
-        "리만 가설"
-      ],
-      "one_line": "Anthropic 모델을 활용해 1,740만 줄의 Lean 코드로 리만 가설 증명이 시도됨.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "Cloudflare가 Raft 대신 QuePaxa를 선택한 이유",
-      "link": "https://news.hada.io/topic?id=37555",
-      "published_at": "2026-11-21T09:40:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "합의 알고리즘",
-        "분산 시스템",
-        "제어 평면(Control Plane)"
-      ],
-      "one_line": "Cloudflare가 리더 의존성을 제거한 합의 알고리즘 QuePaxa를 도입함.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "Codex로 일하는 새로운 방식 [영상]",
-      "link": "https://news.hada.io/topic?id=37556",
-      "published_at": "2026-11-21T09:50:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "AI Agent",
-        "Agentic Workflow",
-        "Developer Tools"
-      ],
-      "one_line": "Codex가 CLI, Slack, API 등과 통합되어 코딩부터 배포까지 자동화하는 에이전트 워크플로를 지원함.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "GeekNews",
-      "title": "Anthropic, IPO 직후 주가 급락…Nasdaq은 2026년 상승분 반납",
-      "link": "https://news.hada.io/topic?id=37557",
-      "published_at": "2026-11-21T10:32:44+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "시장 조정",
-        "거시 경제",
-        "투자 심리"
-      ],
-      "one_line": "Anthropic 주가 급락과 함께 AI 투자 열풍에 대한 우려로 나스닥이 조정 국면에 진입함.",
-      "actionability": 1
-    },
-    {
-      "recorded_at": "2026-11-20T11:01:30.390658+09:00",
-      "company": "Google Developers",
-      "title": "Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText",
-      "link": "https://developers.googleblog.com/distributed-llm-training-across-metros-streaming-diloco-in-maxtext",
-      "published_at": "",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "DiLoCo",
-        "Distributed Training",
-        "MaxText"
-      ],
-      "one_line": "MaxText에서 Streaming DiLoCo를 사용하여 지리적으로 분산된 TPU 간 LLM 학습 효율을 극대화함.",
-      "actionability": 3
     }
   ],
-  "updated_at": "2026-12-30T10:47:02.094728+09:00"
+  "updated_at": "2026-12-31T10:31:47.747051+09:00"
 }
