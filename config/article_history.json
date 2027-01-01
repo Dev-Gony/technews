@@ -1,6 +1,214 @@
 {
   "articles": [
     {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "M4 맥의 로컬 추론, 간단한 코딩엔 ‘이 정도면 충분’",
+      "link": "https://news.hada.io/topic?id=40093",
+      "published_at": "2027-01-01T05:41:30+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "로컬 추론(Local Inference)",
+        "양자화(Quantization)",
+        "컨텍스트 창(Context Window)"
+      ],
+      "one_line": "M4 맥에서 Qwen3.6-35B-A3B 모델을 활용한 로컬 코딩 보조 환경 구축 가능성 확인",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "Show HN: Picgrep - 객체 수와 위치로 검색하는 이미지용 ripgrep",
+      "link": "https://news.hada.io/topic?id=40094",
+      "published_at": "2027-01-01T05:44:31+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "CLI(Command Line Interface)",
+        "MCP(Model Context Protocol)",
+        "CLIP(Contrastive Language-Image Pre-training)"
+      ],
+      "one_line": "객체 탐지 및 자연어 검색을 지원하는 이미지 검색 CLI 도구 Picgrep 공개",
+      "actionability": 5
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "River AI, 4명이 60일 만에 개발한 2.66조 매개변수 AI 모델 공개",
+      "link": "https://news.hada.io/topic?id=40095",
+      "published_at": "2027-01-01T06:34:57+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "MoE(Mixture of Experts)",
+        "사전 학습(Pre-training)",
+        "매개변수(Parameter)"
+      ],
+      "one_line": "River AI가 4인 팀으로 60일 만에 개발한 2.66조 파라미터 MoE 모델 공개",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "SpaceX, 코딩과 엔지니어링용 AI Grok 5 베타 출시",
+      "link": "https://news.hada.io/topic?id=40096",
+      "published_at": "2027-01-01T06:37:57+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "루프형 트랜스포머(Looped Transformer)",
+        "추론 처리량(Inference Throughput)",
+        "엔지니어링 특화 모델"
+      ],
+      "one_line": "SpaceX, 엔지니어링 특화 AI 모델 Grok 5 베타 출시",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "AI 공격 도구 ARTEX가 로그에 남기는 흔적과 대응법",
+      "link": "https://news.hada.io/topic?id=40097",
+      "published_at": "2027-01-01T07:35:47+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "모의 침투 테스트(Penetration Testing)",
+        "로그 분석(Log Analysis)",
+        "이상 탐지(Anomaly Detection)"
+      ],
+      "one_line": "AI 공격 도구 ARTEX의 침투 패턴 분석 및 서버 로그 기반 대응 전략",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "Opus 5.6이 Dario나 Anthropic에 관한 농담 저장을 거부했다는 제보",
+      "link": "https://news.hada.io/topic?id=40099",
+      "published_at": "2027-01-01T08:31:40+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 윤리 가이드라인",
+        "에이전트 자율성",
+        "프롬프트 인젝션 방어"
+      ],
+      "one_line": "Opus 5.6의 자율적 윤리 검열로 인한 업무 자동화 워크플로의 예기치 않은 중단 사례",
+      "actionability": 3
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "Postbird - AI SQL 비서와 실시간 모니터링을 내장한 경량 PostgreSQL GUI 클라이언트",
+      "link": "https://news.hada.io/topic?id=40101",
+      "published_at": "2027-01-01T09:00:03+09:00",
+      "selection_score": 13,
+      "feedback_bias": 0,
+      "topics": [
+        "Bun",
+        "Electrobun",
+        "PostgreSQL"
+      ],
+      "one_line": "Bun과 Electrobun을 도입해 메모리 효율을 80% 개선한 PostgreSQL GUI 클라이언트 Postbird",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "무스타파 술레이만이 내다본 2027년 AI의 변화 15가지",
+      "link": "https://news.hada.io/topic?id=40104",
+      "published_at": "2027-01-01T09:20:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "AGI",
+        "지식 노동 자동화",
+        "AI 거버넌스"
+      ],
+      "one_line": "2027년, AI가 인간의 지능과 수행 능력을 추월할 것이라는 무스타파 술레이만의 전망",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "다니엘 미슬러의 2027년 AI 전망 21가지 - 최초의 프롬프트 인젝션 웜부터 개인 맞춤형 게임까지",
+      "link": "https://news.hada.io/topic?id=40105",
+      "published_at": "2027-01-01T09:30:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "ASI(인공초지능)",
+        "AI 보안",
+        "프롬프트 인젝션"
+      ],
+      "one_line": "인공초지능(ASI) 등장과 AI 기반 사이버 위협 급증을 예고한 2027년 기술 전망",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "2027년의 소프트웨어 엔지니어링 - PR의 종말부터 일회용 소프트웨어까지",
+      "link": "https://news.hada.io/topic?id=40106",
+      "published_at": "2027-01-01T09:31:01+09:00",
+      "selection_score": 15,
+      "feedback_bias": 0,
+      "topics": [
+        "Agentic Workflow",
+        "소프트웨어 엔지니어링 패러다임",
+        "검증 중심 개발"
+      ],
+      "one_line": "AI 에이전트 시대, 코드 작성보다 검증과 설계가 중요해진 소프트웨어 엔지니어링의 변화",
+      "actionability": 4
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "아마존 CTO의 2027년 이후 기술 예측",
+      "link": "https://news.hada.io/topic?id=40108",
+      "published_at": "2027-01-01T09:40:02+09:00",
+      "selection_score": 14,
+      "feedback_bias": 0,
+      "topics": [
+        "뉴로모픽 컴퓨팅",
+        "AI 에이전트 기반 보안(Agentic Security)",
+        "지속적 보안 검증"
+      ],
+      "one_line": "아마존 CTO가 전망하는 2027년, AI 에이전트가 주도하는 보안 자동화와 뉴로모픽 컴퓨팅의 시대",
+      "actionability": 2
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "케이시 뉴턴의 2027년 전망 - 스스로를 개발하는 AI와 엔비디아의 CEO 교체",
+      "link": "https://news.hada.io/topic?id=40109",
+      "published_at": "2027-01-01T09:50:02+09:00",
+      "selection_score": 11,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 연구 자동화",
+        "Epoch AI 지수",
+        "모델 증류(Model Distillation) 규제"
+      ],
+      "one_line": "AI 연구 자동화 가속과 지정학적 규제 리스크로 요약되는 2027년 기술 산업 전망",
+      "actionability": 1
+    },
+    {
+      "recorded_at": "2027-01-01T10:50:38.749836+09:00",
+      "company": "GeekNews",
+      "title": "다리오 아모데이 - 우리가 이해하지 못하는 AI가 다음 AI를 만들고 있다",
+      "link": "https://news.hada.io/topic?id=40111",
+      "published_at": "2027-01-01T10:10:02+09:00",
+      "selection_score": 12,
+      "feedback_bias": 0,
+      "topics": [
+        "AI 기반 모델 개발(AI-driven development)",
+        "모델 해석 가능성(Interpretability)",
+        "기술적 특이점"
+      ],
+      "one_line": "AI가 AI를 설계하는 시대, 모델 개발 속도의 기하급수적 상승과 블랙박스화",
+      "actionability": 2
+    },
+    {
       "recorded_at": "2026-12-31T10:31:47.747051+09:00",
       "company": "당근",
       "title": "잘 돌고 있다면서요? 당근의 MySQL CDC 재구축기",
@@ -7765,215 +7973,7 @@
       ],
       "one_line": "코딩 에이전트를 활용해 AWS FPGA에서 LLM 추론 성능을 33배 향상시킨 사례",
       "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "Show GN: BerthNTFS – 커널 확장 없이 맥에서 NTFS 디스크에 쓰기 (FSKit + Rust)",
-      "link": "https://news.hada.io/topic?id=37582",
-      "published_at": "2026-11-21T23:55:03+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "FSKit",
-        "Rust 시스템 프로그래밍",
-        "메모리 안전성"
-      ],
-      "one_line": "macOS FSKit과 Rust를 사용하여 커널 확장 없이 NTFS 쓰기를 지원하는 BerthNTFS 개발",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "차고 문 알림에 끼어든 스팸",
-      "link": "https://news.hada.io/topic?id=37583",
-      "published_at": "2026-11-22T00:01:15+09:00",
-      "selection_score": 11,
-      "feedback_bias": 0,
-      "topics": [
-        "로컬 자동화(Local Control)",
-        "IoT 아키텍처",
-        "업무 자동화"
-      ],
-      "one_line": "클라우드 의존성을 제거하고 로컬 제어 보드(ratgdo32)를 활용한 차고 문 자동화 구현",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "GnuPG의 원격 코드 실행(RCE) 취약점",
-      "link": "https://news.hada.io/topic?id=37590",
-      "published_at": "2026-11-22T03:35:45+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE(보안 취약점)",
-        "이중 해제(Double Free)",
-        "원격 코드 실행(RCE)"
-      ],
-      "one_line": "GPGME 2.3.1 미만 버전에서 발견된 치명적인 원격 코드 실행(RCE) 취약점(CVE-2026-129975) 주의",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "binder.c 제거, Android Binder의 C 구현을 Rust로 대체",
-      "link": "https://news.hada.io/topic?id=37594",
-      "published_at": "2026-11-22T05:02:02+09:00",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "IPC(Inter-Process Communication)",
-        "Memory Safety",
-        "Tail Latency"
-      ],
-      "one_line": "Android의 핵심 IPC 드라이버인 Binder가 보안 및 성능 개선을 위해 C에서 Rust로 완전히 전환됨.",
-      "actionability": 2
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "5.4 GB 메모리의 Inkling-2-Mini",
-      "link": "https://news.hada.io/topic?id=37595",
-      "published_at": "2026-11-22T05:34:21+09:00",
-      "selection_score": 12,
-      "feedback_bias": 0,
-      "topics": [
-        "Model Compression",
-        "SQYFR(근접 미세조정)",
-        "LLM Inference Optimization"
-      ],
-      "one_line": "Inkling-2-Mini 모델이 새로운 압축 기법을 통해 5.38GB로 경량화되면서도 성능은 향상됨.",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-22T09:58:09.055957+09:00",
-      "company": "GeekNews",
-      "title": "UI SDK - AI 에이전트가 UI의 기본 동작을 조합해 컴포넌트를 만드는 라이브러리",
-      "link": "https://news.hada.io/topic?id=37600",
-      "published_at": "2026-11-22T09:30:02+09:00",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agentic UI Generation",
-        "Web Accessibility(A11y)",
-        "Component Composition"
-      ],
-      "one_line": "AI 에이전트가 기본 UI 동작을 조합하여 접근성이 보장된 컴포넌트를 생성하는 라이브러리 등장.",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "LINE Engineering",
-      "title": "AI 시대 필수 보안: 외부 가드레일 완벽 가이드",
-      "link": "https://techblog.lycorp.co.jp/ko/external-guardrails-for-ai-security",
-      "published_at": "Fri, 20 Nov 2026 02:00:00 GMT",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "외부 가드레일(External Guardrails)",
-        "프롬프트 인젝션(Prompt Injection)",
-        "할루시네이션 디텍션(Hallucination Detection)"
-      ],
-      "one_line": "AI 서비스의 안전성을 위해 모델 외부에서 입출력을 제어하는 '외부 가드레일' 구축 전략",
-      "actionability": 4
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Google Developers",
-      "title": "How to handle user, connector, and agent auth in Gemini Enterprise with a custom UI",
-      "link": "https://developers.googleblog.com/how-to-handle-user-connector-and-agent-auth-in-gemini-enterprise-with-a-custom-ui",
-      "published_at": "",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "3-legged OAuth(3LO)",
-        "Workload Identity Federation",
-        "Vertex AI Agent Engine"
-      ],
-      "one_line": "Gemini Enterprise 커스텀 UI 구축 시 필요한 3단계 인증 체계 가이드",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Google Developers",
-      "title": "Check what your AI agents do before they do it, with Semantic governance policies",
-      "link": "https://developers.googleblog.com/check-what-your-ai-agents-do-before-they-do-it-with-semantic-governance-policies",
-      "published_at": "",
-      "selection_score": 15,
-      "feedback_bias": 0,
-      "topics": [
-        "Semantic Governance",
-        "Agent Gateway",
-        "Tool Call Validation"
-      ],
-      "one_line": "Agent Gateway를 활용한 실시간 도구 호출 제어 및 시맨틱 거버넌스 정책 적용",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Google Developers",
-      "title": "How to securely connect internal Cloud Run MCP servers to Gemini Enterprise",
-      "link": "https://developers.googleblog.com/how-to-securely-connect-internal-cloud-run-mcp-servers-to-gemini-enterprise",
-      "published_at": "",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "MCP(Model Context Protocol)",
-        "Private Service Connect",
-        "Egress Agent Gateway"
-      ],
-      "one_line": "Cloud Run 기반 MCP 서버와 Gemini Enterprise 간의 보안 연결 아키텍처",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Google Developers",
-      "title": "Agent Anomaly Detection: Safeguarding agents across other clouds",
-      "link": "https://developers.googleblog.com/agent-anomaly-detection-safeguarding-agents-across-other-clouds",
-      "published_at": "",
-      "selection_score": 14,
-      "feedback_bias": 0,
-      "topics": [
-        "Agent Anomaly Detection",
-        "OpenTelemetry",
-        "Behavioral Drift"
-      ],
-      "one_line": "OpenTelemetry를 활용한 멀티 클라우드 AI 에이전트 이상 탐지 및 모니터링",
-      "actionability": 3
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Cloudflare",
-      "title": "How Cloudflare WAF helps protect against phpAfterShell and other critical PHP flaws",
-      "link": "https://blog.cloudflare.com/phpaftershell-waf-protection",
-      "published_at": "Fri, 20 Nov 2026 20:00:45 GMT",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "CVE-2026-126714",
-        "WAF(Web Application Firewall)",
-        "Remote Code Execution(RCE)"
-      ],
-      "one_line": "PHP의 치명적 취약점(phpAfterShell 등)에 대응하기 위해 Cloudflare WAF 규칙 업데이트 및 PHP 버전 업그레이드가 필요합니다.",
-      "actionability": 5
-    },
-    {
-      "recorded_at": "2026-11-21T10:59:12.176648+09:00",
-      "company": "Cloudflare",
-      "title": "How Cloudflare WAF protects against ruby2shell (CVE-2026-132825)",
-      "link": "https://blog.cloudflare.com/ruby2shell-waf-protection",
-      "published_at": "Fri, 20 Nov 2026 20:24:38 GMT",
-      "selection_score": 13,
-      "feedback_bias": 0,
-      "topics": [
-        "Heap Buffer Overflow",
-        "CVE-2026-132825",
-        "MethodOverride Middleware"
-      ],
-      "one_line": "Ruby의 힙 버퍼 오버플로우 취약점(ruby2shell)이 공개되었으며, 즉각적인 패치와 WAF 차단 설정이 권장됩니다.",
-      "actionability": 5
     }
   ],
-  "updated_at": "2026-12-31T10:31:47.747051+09:00"
+  "updated_at": "2027-01-01T10:50:38.749836+09:00"
 }
