@@ -211,7 +211,7 @@ const NewsCover: React.FC<{ text: string; heroFrames: number; raised?: boolean }
     <div
       style={{
         position: "absolute",
-        top: (raised ? 250 : 520) + rise - shrink * 40,
+        top: (raised ? 250 : 520 + rise) - shrink * 40,
         left: layout.side,
         width: width - layout.side * 2,
         // 0프레임부터 보인다: 쇼츠 피드에서 빈 첫 화면은 그대로 넘겨진다

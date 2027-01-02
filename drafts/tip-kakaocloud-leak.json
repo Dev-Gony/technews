@@ -20,7 +20,7 @@
     {"line": "정부가 운영하는 / 털린 내 정보 찾기예요.", "emphasis": ["털린", "찾기예요."], "heading": "여기서\n확인해요", "section": "방법", "visual": {"type": "keywords", "items": ["털린 내 정보 찾기"]}},
     {"line": "이메일 인증하고, / 아이디랑 비밀번호를 / 넣으면 / 결과가 나와요.", "emphasis": ["결과가"], "heading": "세 단계면\n끝나요", "section": "방법", "visual": {"type": "flow", "items": ["이메일 인증", "계정 입력", "결과 확인"]}},
     {"line": "비밀번호를 넣으니까 / 이 주소가 맞는지 / 꼭 보세요.", "emphasis": ["주소가"], "heading": "가짜 사이트\n조심", "section": "주의", "visual": {"type": "keywords", "items": ["kidc.eprivacy.go.kr"]}},
-    {"line": "털렸다고 나오면 / 비밀번호부터 바꾸고, / 2단계 인증도 켜세요.", "emphasis": ["비밀번호부터", "2단계"], "heading": "비번 바꾸고\n2단계 인증", "section": "털렸다면", "visual": {"type": "scene3d", "scene": "vault3d", "beats": [{"target": "lock", "label": "새 비밀번호"}, {"target": "shield", "label": "2단계 인증"}]}},
+    {"line": "털렸다고 나오면 / 비밀번호부터 바꾸고, / 2단계 인증도 켜세요.", "emphasis": ["비밀번호부터", "2단계"], "heading": "털렸다면\n이 두 가지", "section": "털렸다면", "visual": {"type": "flow", "items": ["비밀번호 바꾸기", "2단계 인증 켜기"]}},
     {"line": "저도 / 지금 / 확인하러 갑니다.", "emphasis": [], "heading": "털린 내 정보 찾기\n지금 확인", "section": "정리", "visual": {"type": "none"}}
   ]
 }
