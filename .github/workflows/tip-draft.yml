@@ -14,63 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # 날짜마다 "할 일이 있는 기사 + 방법"이 나오는지만 (영상 없음)
-  coverage:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        date: ["2026-12-22", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-31", "2027-01-01"]
-    env:
-      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-      - run: pip install -q -r requirements.txt && npm install -g @anthropic-ai/claude-code
-      - name: Pick and research
-        run: |
-          python - "${{ matrix.date }}" <<'PY'
-          import os, sys
-          import shorts
-
-          date = sys.argv[1]
-          history = shorts.load_json(shorts.SHORTS_HISTORY_FILE, [])
-          # 카카오클라우드 편도 다시 고르는지 보려고 그 기록만 뺀다
-          history = [e for e in history if e.get("video_id") != "-zfPDgzFDU0"]
-          used = {e["link"] for e in history}
-          titles = [e["title"] for e in history if e.get("video_id")][-shorts.PICK_RECENT_TITLES:]
-
-          for attempt in range(shorts.FACTCHECK_ATTEMPTS):
-              keep = lambda name, data: shorts.save_json(os.path.join("out", f"{attempt}-{name}"), data)
-              article = shorts.pick_article_for_viewers([(date, shorts.load_issue(date))], used, keep, titles)
-              if not article:
-                  print(f"RESULT {date}: 쉼 (할 일 기사 없음)")
-                  break
-              used.add(article["link"])
-              source = shorts.fetch_source_text(article)
-              if len(source) < shorts.source_min_chars(source):
-                  print(f"RESULT {date}: 원문 {len(source)}자 - {article['title']}")
-                  continue
-              try:
-                  planned, _ = shorts.research_action(article, source, keep)
-                  print(f"RESULT {date}: 가능 - {article['title']} => {planned['action']}")
-                  break
-              except (shorts.NoActionFound, shorts.ResearchUnavailable) as error:
-                  print(f"RESULT {date}: {type(error).__name__} - {article['title']} => {error}")
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: coverage-${{ matrix.date }}
-          path: out/
-          if-no-files-found: ignore
-          retention-days: 7
-
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 45

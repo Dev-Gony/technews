@@ -563,7 +563,8 @@ SCRIPT_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널 "{channel}"�
    시청자에게 "끝까지 보세요"라고 시키거나 내용을 미리 늘어놓지 않는다.
 3. 3~4컷: 나와 무슨 상관인지. 오해하기 쉬운 점(대상이 아닌 사람, 다른 서비스)이 있으면 여기서 바로잡는다. scene3d로.
 4. 다음 2~4컷: 지금 할 일. 대본 요청의 "지금 할 일"과 원문에 적힌 순서 그대로, 어디서 무엇을 누르는지 따라 할 수 있게.
-   단계는 flow 카드로. 공식 사이트에 들어가야 하면 [공식 안내]의 주소를 keywords 카드 하나(items 1개)에 원문 그대로 띄운다. 그 밖의 주소(.com 등)는 대본 어디에도 쓰지 않는다. 주소를 소리 내어 읽지는 않는다.
+   단계는 flow 카드로. 그 사이트에 들어가서 직접 확인·신청하는 일이면 사이트 주소를 keywords 카드 하나(items 1개)에 https:// 없이 띄운다.
+   앱이나 설정 메뉴에서 하는 일이면 주소 카드를 쓰지 않는다 (안내 글 주소는 설명란에 자동으로 들어간다). 그 밖의 주소(.com 등)는 대본 어디에도 쓰지 않는다. 주소를 소리 내어 읽지는 않는다.
 5. 주의할 점이 원문에 있으면 1컷 (가짜 사이트, 조건, 되는 기기). 없으면 넣지 않는다.
    원문에 없는 조언·절차·일반 상식은 지어내지 않는다. 그래픽(flow 단계, keywords 등)도 원문에 나온 행동만.
 6. 마지막 컷: 잇고니의 한 방 결말. 채널 소개·"구독해 주세요"·"매일 올려요" 금지.
@@ -2575,9 +2576,11 @@ def add_hook_visual(props_cuts, style):
     if pick:
         props_cuts[0]["visual"] = {**pick, "beats": []} if pick["type"] == "scene3d" else dict(pick)
 
-        # 마지막 컷(잇고니 한 방 결말)이 글자만이면 처음 그림으로 닫는다
-        if len(props_cuts) > 2 and props_cuts[-1]["visual"].get("type") == "none" and pick["type"] == "scene3d":
-            props_cuts[-1]["visual"] = {**pick, "beats": []}
+        # 글자만 있는 컷(주의, 잇고니 한 방 결말)은 화면이 몇 초씩 멈춰 보인다. 같은 장면을 이름표 없이 다시 띄운다
+        if pick["type"] == "scene3d":
+            for cut in props_cuts[1:]:
+                if cut["visual"].get("type") == "none":
+                    cut["visual"] = {**pick, "beats": []}
 
     return props_cuts
 
