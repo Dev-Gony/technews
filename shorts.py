@@ -1862,7 +1862,8 @@ def research_action(article, source_text, keep=lambda name, data: None):
             if searched:
                 found = searched
                 plan = decide(found)
-            elif failed:
+
+            if failed and not plan["doable"]:
                 search_error = "공식 안내 페이지에 접속하지 못했습니다: " + ", ".join(failed)
         except ResearchUnavailable:
             raise

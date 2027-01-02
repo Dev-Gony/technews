@@ -550,9 +550,9 @@ const ExplainOutro: React.FC<{ channel: string }> = ({ channel }) => {
           translate: `0px ${interpolate(line, [0, 1], [16, 0])}px`,
         }}
       >
-        AI·IT 소식,
+        IT 소식, 그래서 나는?
         <br />
-        매일 아침 8시 <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
+        <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
       </div>
     </AbsoluteFill>
   );

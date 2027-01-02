@@ -450,6 +450,10 @@ class ShortsTest(unittest.TestCase):
         with self.assertRaises(shorts.ResearchUnavailable):
             run([no_way, {"urls": ["https://korea.kr/a"]}], failed=("https://korea.kr/a",))
 
+        # 안내 하나는 받고 하나는 접속이 안 됐는데 방법이 없으면, 기사 탓으로 기록하지 않는다
+        with self.assertRaises(shorts.ResearchUnavailable):
+            run([no_way, {"urls": ["u1", "u2"]}, no_way], found=(guide,), failed=("https://korea.kr/a",))
+
         # 기사에 방법이 있으면 안내 없이 기사만으로 만든다
         (planned, source), _ = run([{**plan, "guide": 0}], catalog=(guide,))
         self.assertIsNone(planned["guide"])

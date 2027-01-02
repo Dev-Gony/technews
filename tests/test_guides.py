@@ -47,6 +47,12 @@ class FetchGuidesTests(unittest.TestCase):
         self.assertEqual(found[0]["publisher"], "대한민국 정책브리핑")
         self.assertEqual(failed, ["https://korea.kr/gone"])
 
+    def test_missing_page_is_not_a_connection_failure(self):
+        def download(url):
+            raise guides.urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+
+        self.assertEqual(guides.fetch_guides(["https://korea.kr/none"], str, download), ([], []))
+
     def test_decodes_korean_page_without_header_charset(self):
         response = mock.MagicMock()
         response.__enter__.return_value = response
@@ -106,12 +112,22 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(guides.unknown_addresses(with_image, source), [])
 
         for text, address in (("https://kidc-eprivacy.com 접속", "kidc-eprivacy.com"), ("kisa.or.kr로 가세요", "kisa.or.kr"),
-                              ("bit.ly/abc", "bit.ly"), ("evil.xyz에서", "evil.xyz"), ("확인.한국", "확인.한국"),
-                              ("https://kidc.eprivacy.go.kr/fake", "https://kidc.eprivacy.go.kr/fake")):
+                              ("bit.ly/abc", "bit.ly/abc"), ("evil.xyz에서", "evil.xyz"), ("확인.한국", "확인.한국"),
+                              ("https://kidc.eprivacy.go.kr/fake", "kidc.eprivacy.go.kr/fake"),
+                              ("kidc.eprivacy.go.kr/mai에서", "kidc.eprivacy.go.kr/mai"), ("https://evil.vip/x", "evil.vip/x")):
             self.assertIn(address, guides.unknown_addresses({**good, "tips": [text]}, source), text)
 
         # 기사(이용자 글)에 적혀 있어도 공식 사이트가 아니면 막는다
         self.assertEqual(guides.unknown_addresses({"tips": ["evil-check.com"]}, "확인은 evil-check.com에서"), ["evil-check.com"])
+
+        self.assertEqual(guides.unknown_addresses({"tips": ["https://evil.vip/x"]}, "https://evil.vip/x"), ["evil.vip/x"])
+
+    def test_known_service_names_and_exact_official_links_pass(self):
+        source = "Character.AI와 claude.ai, Node.js 소식. https://kidc.eprivacy.go.kr/main 참고"
+        script = {"title": "Character.AI 쓴다면", "tips": ["claude.ai에서 설정", "https://kidc.eprivacy.go.kr/main에서 확인", "Node.js 5.6버전"]}
+        self.assertEqual(guides.unknown_addresses(script, source), [])
+        # 서비스 이름이라도 경로가 붙으면 안내 주소로 보고 막는다
+        self.assertEqual(guides.unknown_addresses({"tips": ["claude.ai/free"]}, "claude.ai/free"), ["claude.ai/free"])
 
     def test_checked_plan_rejects_wrong_shapes(self):
         plan = {"doable": True, "guide": 0, "action": "a", "steps": ["1"], "caveat": None, "reason": ""}

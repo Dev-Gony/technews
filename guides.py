@@ -7,6 +7,7 @@
 
 import json
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date
@@ -105,13 +106,18 @@ PLAN_SCHEMA = {
     "additionalProperties": False,
 }
 
-# 대본에 나온 주소처럼 보이는 글자 (예: kidc.eprivacy.go.kr). 뒤에 조사("…kr로")가 붙어도 찾는다. Node.js 같은 이름은 걸리지 않는다.
+# 대본에 나온 주소처럼 보이는 글자: 도메인 + (있으면) 경로. 끝 글자(TLD)는 가리지 않는다: evil.vip도 잡아야 한다.
+# 뒤에 조사("…kr로")가 붙어도 찾는다.
 ADDRESS = re.compile(
-    r"(?<![A-Za-z0-9_@.-])(?:(?:[a-z0-9-]+\.)+(?:com|net|org|kr|io|ai|dev|app|me|co|info|biz|xyz|ly|gg|gl|cc|to|us|tv|site|online|shop|store|link|page|club|top|cloud|tech)"
-    r"|[a-z0-9가-힣-]+\.한국)(?![A-Za-z0-9_-])",
+    r"(?<![A-Za-z0-9_@.-])(?:https?://)?((?:[a-z0-9-]+\.)+[a-z]{2,}|[a-z0-9가-힣-]+\.한국)(?![A-Za-z0-9_-])((?::\d+)?(?:[/?#][^\s<>\"')\]가-힣]*)?)",
     re.IGNORECASE,
 )
-FULL_URL = re.compile(r"https?://[^\s<>\"')\]가-힣]+", re.IGNORECASE)
+# 주소가 아니라 파일·기술 이름 (Node.js, main.py)
+NOT_TLD = {"js", "ts", "tsx", "jsx", "py", "rs", "rb", "go", "java", "cpp", "css", "html", "json", "md", "txt", "pdf", "yml", "yaml",
+           "toml", "sh", "exe", "zip", "png", "jpg", "jpeg", "gif", "webp", "mp4", "mp3", "csv", "xml", "sql"}
+# 이름이 주소처럼 생긴 잘 알려진 서비스. 경로 없이 이름으로만, 원문에 있을 때만 쓸 수 있다.
+SERVICE_NAMES = {"character.ai", "claude.ai", "chatgpt.com", "grok.com", "perplexity.ai", "booking.com", "asp.net",
+                 "gemini.google.com", "passwords.google.com", "account.apple.com"}
 
 
 def official_site(url):
@@ -201,7 +207,11 @@ def fetch_guides(urls, to_text, download=download_guide):
             text = to_text(html)
         except Exception as error:
             print(f"공식 안내를 받지 못했습니다: {url} ({error})")
-            failed.append(url)
+
+            # 없는 페이지(404)·웹페이지가 아님·사이트 밖으로 이동은 다시 해도 같다. 시간 초과·차단만 "접속 실패"로 센다.
+            if not isinstance(error, ValueError) and getattr(error, "code", None) not in (404, 410):
+                failed.append(url)
+
             continue
 
         if len(text) < GUIDE_MIN_CHARS:
@@ -271,14 +281,20 @@ def with_guide(source_text, guide, max_chars):
 SPOKEN_KEYS = ("title", "question", "cover", "summary", "tips", "caution", "hashtags", "cuts")
 
 
-def bare_host(host):
-    return host.lower().removeprefix("www.")
+def addresses(text):
+    """글에 나온 주소들: {(www. 뗀 도메인, 경로)}"""
+    return {
+        (host.lower().removeprefix("www."), rest.rstrip("/.,?#"))
+        for host, rest in ADDRESS.findall(text or "")
+        if host.rsplit(".", 1)[-1].lower() not in NOT_TLD
+    }
 
 
 def unknown_addresses(script, source_text):
     """대본에 나온 주소 중 믿을 수 없는 것. 시청자를 엉뚱한 사이트로 보내지 않게 막는다.
 
-    정해 둔 공식 사이트이면서 원문(기사·공식 안내)에도 있는 주소만 통과한다. https://…로 적은 것은 경로까지 원문과 같아야 한다.
+    - 경로가 있는 주소: 공식 사이트이고, 원문(기사·공식 안내)에 똑같은 주소가 있어야 한다.
+    - 도메인만: 공식 사이트이거나 잘 알려진 서비스 이름이고, 그 도메인이 원문에 있어야 한다.
     """
     def texts(value):
         if isinstance(value, str):
@@ -290,13 +306,13 @@ def unknown_addresses(script, source_text):
             for item in value:
                 yield from texts(item)
 
-    source_text = source_text or ""
-    known = {bare_host(host) for host in ADDRESS.findall(source_text)}
-    bad = set()
+    known = addresses(source_text)
+    known_hosts = {host for host, _ in known}
 
-    for text in texts([script.get(key) for key in SPOKEN_KEYS]):
-        bad.update(host.lower() for host in ADDRESS.findall(text)
-                   if bare_host(host) not in known or not official_site(f"https://{host}/"))
-        bad.update(url for url in FULL_URL.findall(text) if url.rstrip("/.,") not in source_text)
+    def trusted(host, rest):
+        if rest:
+            return (host, rest) in known and bool(official_site(f"https://{host}{rest}"))
 
-    return sorted(bad)
+        return host in known_hosts and (host in SERVICE_NAMES or bool(official_site(f"https://{host}/")))
+
+    return sorted({host + rest for text in texts([script.get(key) for key in SPOKEN_KEYS]) for host, rest in addresses(text) if not trusted(host, rest)})
