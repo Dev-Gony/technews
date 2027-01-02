@@ -411,6 +411,7 @@ VIEWER_PICK_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. �
 후보 기사마다 action(시청자가 오늘 휴대폰·PC로 몇 분 안에 혼자 할 수 있는 일 한 줄)을 적고, 그 영상이 얼마나 도움이 될지 점수(1~10)를 매긴다.
 action 예: "내 계정이 유출됐는지 확인하고 비밀번호 바꾸기", "휴대폰을 새 버전으로 업데이트하기", "새로 생긴 무료 기능 켜 보기".
 - 기사에 방법이 없어도, 아래 "방법을 확인해 둔 공식 안내"에 맞는 일이 있거나 그 서비스의 공식 안내에 방법이 있을 만한 일이면 적는다.
+- 회사에서 이메일·비밀번호가 유출된 소식은 그 회사를 안 쓰는 사람에게도 "내 계정이 떠도는지 확인하기"로 자연스럽게 이어진다 (그 사고의 피해 여부를 알려 주는 것은 아니라고 밝히면 된다).
 - 기사 속 회사와 이름이 비슷한 다른 서비스를 헷갈리지 않는다 (예: 기업용 카카오클라우드 사고는 카카오톡 계정 사고가 아니다).
 - 기사 소식과 자연스럽게 이어져야 한다. 억지로 붙인 일반 상식이면 action은 빈 문자열.
 - 개발자·회사 담당자만 할 수 있는 일(서버 설정, 라이브러리 업데이트, 명령어), "지켜보기"·"알아 두기"는 action이 아니다. 빈 문자열로 둔다.
@@ -1012,7 +1013,7 @@ def fetch_source_text(article):
                 # 굵은 글씨 등 인라인 태그에서 줄이 끊기지 않게 문단·목록 단위로 모은다.
                 blocks = [el.get_text(" ", strip=True) for el in contents.find_all(["h2", "h3", "h4", "p", "li", "pre"])]
                 text = "\n".join(block for block in blocks if block) or contents.get_text(" ", strip=True)
-                parts.append("[GeekNews 정리]\n" + text)
+                parts.append(GEEKNEWS_MARK + "\n" + text)
 
             original = soup.select_one(".topictitle a")
             original_url = original.get("href") if original else ""
@@ -1720,6 +1721,9 @@ class SourceTooShort(FactCheckFailed):
 
 # 원문 본문이 이보다 짧으면 메뉴·꼬리말만 받은 것으로 본다 (11/17 D2 글: 메뉴만 136자)
 SOURCE_MIN_CHARS = int(os.environ.get("SHORTS_SOURCE_MIN_CHARS", "800"))
+# GeekNews 정리는 본문 자리를 정확히 집어 오므로 짧아도 메뉴가 아니라 글이다
+GEEKNEWS_MARK = "[GeekNews 정리]"
+GEEKNEWS_MIN_CHARS = 250
 
 
 class NoActionFound(FactCheckFailed):
@@ -1826,6 +1830,10 @@ def verify_script(script, article, source_text, keep=lambda name, data: None):
     raise FactCheckFailed(" / ".join(errors))
 
 
+def source_min_chars(source_text):
+    return GEEKNEWS_MIN_CHARS if source_text.startswith(GEEKNEWS_MARK) else SOURCE_MIN_CHARS
+
+
 def research_action(article, source_text, keep=lambda name, data: None):
     """시청자가 할 일을 정하고 공식 안내를 붙인다. 돌려주는 값: (할 일이 담긴 기사, 대본이 근거로 쓸 원문)."""
     def decide(found):
@@ -1910,8 +1918,10 @@ def generate_script(article, work_dir=None):
     source_text = fetch_source_text(article)
     print(f"원문 취재: {len(source_text)}자")
 
-    if len(source_text) < SOURCE_MIN_CHARS:
-        raise SourceTooShort(f"원문 본문이 {len(source_text)}자뿐입니다 (기준 {SOURCE_MIN_CHARS}자). 대조할 원문 없이 만들지 않습니다.")
+    min_chars = source_min_chars(source_text)
+
+    if len(source_text) < min_chars:
+        raise SourceTooShort(f"원문 본문이 {len(source_text)}자뿐입니다 (기준 {min_chars}자). 대조할 원문 없이 만들지 않습니다.")
 
     article, source_text = research_action(article, source_text, keep)
 

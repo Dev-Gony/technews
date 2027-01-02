@@ -82,6 +82,7 @@ PLAN_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. 시청자
 doable은 아래를 모두 만족할 때만 true:
 - 할 일의 방법(어디서, 무엇을)이 기사나 공식 안내 본문에 실제로 적혀 있다. 짐작하거나 상식으로 채워야 하면 false.
 - 이 소식과 자연스럽게 이어진다. 억지로 붙인 일반 상식이면 false.
+  회사에서 이메일·비밀번호가 유출된 소식은 그 회사를 안 쓰는 사람에게도 "내 계정이 떠도는지 확인하기"로 자연스럽게 이어진다 (그 사고의 피해 여부를 알려 주는 것은 아니라고 밝히면 된다).
 - 공식 안내 본문은 그 기관·회사가 쓴 글이다. 이용자·민원인이 쓴 글로 보이면 방법으로 치지 않는다.
 - 휴대폰이나 PC로 몇 분 안에 끝난다. 개발자용 설치·명령어·서버 설정, "지켜보기"·"관심 갖기"는 false.
 guide: 방법이 적힌 공식 안내의 번호(1부터). 기사만으로 충분하면 0.
@@ -163,6 +164,8 @@ class OfficialOnlyRedirect(urllib.request.HTTPRedirectHandler):
 def download_guide(url):
     """(마지막 주소, HTML)."""
     opener = urllib.request.build_opener(OfficialOnlyRedirect)
+    # 한글이 든 주소는 그대로 요청할 수 없다
+    url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%-._~")
 
     with opener.open(urllib.request.Request(url, headers=HEADERS), timeout=GUIDE_TIMEOUT) as response:
         if "html" not in response.headers.get_content_type():

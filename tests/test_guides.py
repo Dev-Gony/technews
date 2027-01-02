@@ -57,7 +57,10 @@ class FetchGuidesTests(unittest.TestCase):
 
         with mock.patch.object(guides.urllib.request, "build_opener") as opener:
             opener.return_value.open.return_value = response
-            self.assertIn("비밀번호", guides.download_guide("https://korea.kr/a")[1])
+            self.assertIn("비밀번호", guides.download_guide("https://korea.kr/a?b=1")[1])
+            guides.download_guide("https://korea.kr/설정")
+            requested = [call.args[0].full_url for call in opener.return_value.open.call_args_list]
+            self.assertEqual(requested, ["https://korea.kr/a?b=1", "https://korea.kr/%EC%84%A4%EC%A0%95"])
 
 
 class CatalogTests(unittest.TestCase):

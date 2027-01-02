@@ -396,6 +396,10 @@ class ShortsTest(unittest.TestCase):
                 mock.patch.object(shorts, "gemini_json", side_effect=RuntimeError("no key")):
             self.assertIsNone(shorts.pick_article_for_viewers([("2026-11-23", issue)], set()))
 
+    def test_short_geeknews_body_is_enough_but_short_page_is_not(self):
+        self.assertLess(shorts.source_min_chars("[GeekNews 정리]\n본문"), 745)
+        self.assertEqual(shorts.source_min_chars("메뉴 로그인"), shorts.SOURCE_MIN_CHARS)
+
     def test_research_action_attaches_official_guide(self):
         from unittest import mock
 

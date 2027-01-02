@@ -53,7 +53,7 @@ jobs:
                   break
               used.add(article["link"])
               source = shorts.fetch_source_text(article)
-              if len(source) < shorts.SOURCE_MIN_CHARS:
+              if len(source) < shorts.source_min_chars(source):
                   print(f"RESULT {date}: 원문 {len(source)}자 - {article['title']}")
                   continue
               try:
