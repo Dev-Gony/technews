@@ -220,6 +220,7 @@ class ShortsTest(unittest.TestCase):
             return gemini_script
 
         with mock.patch.object(shorts, "fetch_source_text", return_value=LONG_SOURCE), \
+                mock.patch.object(shorts, "research_action", side_effect=lambda article, source, keep: (article, source)), \
                 mock.patch.object(shorts, "claude_json", side_effect=limited), \
                 mock.patch.object(shorts, "gemini_json", side_effect=fake_gemini) as gemini:
             script = shorts.generate_script({"title": "t", "link": "l"})
@@ -238,6 +239,7 @@ class ShortsTest(unittest.TestCase):
             return weak_script
 
         with mock.patch.object(shorts, "fetch_source_text", return_value=LONG_SOURCE), \
+                mock.patch.object(shorts, "research_action", side_effect=lambda article, source, keep: (article, source)), \
                 mock.patch.object(shorts, "claude_json", side_effect=limited), \
                 mock.patch.object(shorts, "gemini_json", side_effect=fake_weak):
             with self.assertRaises(shorts.ScriptQualityFailed):
@@ -318,6 +320,7 @@ class ShortsTest(unittest.TestCase):
             return {"script": {**fake_script("짧음"), "cuts": fake_script("짧음")["cuts"][:2]}, "changes": []}
 
         with mock.patch.object(shorts, "fetch_source_text", return_value=LONG_SOURCE), \
+                mock.patch.object(shorts, "research_action", side_effect=lambda article, source, keep: (article, source)), \
                 mock.patch.object(shorts, "claude_json", side_effect=fake_claude), \
                 mock.patch.object(shorts, "gemini_json", side_effect=bad_gemini):
             with self.assertRaises(shorts.FactCheckFailed):
@@ -332,7 +335,7 @@ class ShortsTest(unittest.TestCase):
         articles = [{"title": f"기사{i}", "link": f"https://a/{i}", "issue_date": "2026-11-14"} for i in range(3)]
         picked = []
 
-        def fake_pick(issues, used, keep=None):
+        def fake_pick(issues, used, keep=None, recent_titles=()):
             article = next(a for a in articles if a["link"] not in used)
             picked.append(article["link"])
             return article
@@ -341,6 +344,7 @@ class ShortsTest(unittest.TestCase):
         with mock.patch("sys.argv", ["shorts.py", "--date", "2026-11-14"]), \
                 mock.patch.object(shorts, "load_json", return_value=[]), \
                 mock.patch.object(shorts, "load_issue", return_value={}), \
+                mock.patch.object(shorts, "FACTCHECK_ATTEMPTS", 2), \
                 mock.patch.object(shorts, "pick_article_for_viewers", side_effect=fake_pick), \
                 mock.patch.object(shorts, "generate_script", side_effect=shorts.FactCheckFailed("컷 수가 이상합니다: 2")), \
                 mock.patch.object(shorts, "notify_slack") as slack, \
@@ -365,29 +369,79 @@ class ShortsTest(unittest.TestCase):
             {"title": "AI가 사고 쳤다", "link": "https://a/1", "key_points": ["x"]},
             {"title": "이미 만든 기사", "link": "https://a/2", "key_points": ["x"]},
         ]}
-        ranks = [{"score": 2, "kind": "dev", "reason": ""}, {"score": 8, "kind": "accident", "reason": "웃김"}]
+        # 점수가 높아도 시청자가 할 일이 없으면 고르지 않는다
+        ranks = [{"score": 9, "kind": "wow", "action": "", "reason": ""},
+                 {"score": 7, "kind": "accident", "action": "비밀번호 바꾸기", "reason": "유출"}]
         kept = {}
 
         with mock.patch.object(shorts, "rank_for_viewers", return_value=(ranks, "claude")) as rank:
-            article = shorts.pick_article_for_viewers([("2026-11-23", issue)], {"https://a/2"}, lambda name, data: kept.update({name: data}))
+            article = shorts.pick_article_for_viewers(
+                [("2026-11-23", issue)], {"https://a/2"}, lambda name, data: kept.update({name: data}), ["지난 영상"])
 
-        # 이미 만든 기사는 후보에서 빠지고, 시청자 점수가 높은 기사 + 시리즈
+        # 이미 만든 기사는 후보에서 빠지고, 최근 영상 제목을 함께 넘긴다
         self.assertEqual([c["link"] for c in rank.call_args[0][0]], ["https://a/0", "https://a/1"])
+        self.assertEqual(rank.call_args[0][1], ["지난 영상"])
         self.assertEqual(article["link"], "https://a/1")
+        self.assertEqual(article["action"], "비밀번호 바꾸기")
         self.assertEqual(article["series"], "AI 사고일지")
         self.assertEqual(kept["pick.json"]["judge"], "claude")
 
         # 기준 점수 미달이면 만들지 않는다
-        low = [{"score": 2, "kind": "dev", "reason": ""}, {"score": 3, "kind": "dev", "reason": ""}]
+        low = [ranks[0], {**ranks[1], "score": shorts.PICK_MIN_SCORE - 1}]
         with mock.patch.object(shorts, "rank_for_viewers", return_value=(low, "claude")):
             self.assertIsNone(shorts.pick_article_for_viewers([("2026-11-23", issue)], {"https://a/2"}))
 
-        # 모델을 못 쓰면 단어 규칙: 개발자 전용 소식은 뒤로
+        # 모델을 못 쓰면 할 일을 알 수 없으니 쉰다
         with mock.patch.object(shorts, "claude_json", side_effect=RuntimeError("limit")), \
                 mock.patch.object(shorts, "gemini_json", side_effect=RuntimeError("no key")):
-            rules, judge = shorts.rank_for_viewers([{"title": "nginx 취약점 CVE"}, {"title": "AI가 사고 쳤다"}])
-        self.assertEqual(judge, "rules")
-        self.assertLess(rules[0]["score"], rules[1]["score"])
+            self.assertIsNone(shorts.pick_article_for_viewers([("2026-11-23", issue)], set()))
+
+    def test_research_action_attaches_official_guide(self):
+        from unittest import mock
+
+        article = {"title": "유출", "company": "GeekNews", "link": "l", "action": "확인하기"}
+        guide = {"url": "https://kidc.eprivacy.go.kr/", "publisher": "개인정보보호위원회", "text": "이메일 인증 후 조회"}
+        plan = {"doable": True, "guide": 1, "action": "유출 확인", "steps": ["이메일 인증", "조회"], "caveat": "이 사고 확인은 아님", "reason": ""}
+
+        def run(claude, gemini=RuntimeError("no key"), found=(guide,)):
+            with mock.patch.object(shorts, "claude_json", side_effect=claude) as ask, \
+                    mock.patch.object(shorts, "gemini_json", side_effect=gemini), \
+                    mock.patch.object(shorts.guides, "fetch_guides", return_value=list(found)):
+                return shorts.research_action(article, "기사 본문"), ask
+
+        (planned, source), ask = run([{"urls": ["https://kidc.eprivacy.go.kr/"]}, plan])
+        self.assertEqual(ask.call_args_list[0].kwargs["tools"], "WebSearch")
+        self.assertNotIn("tools", ask.call_args_list[1].kwargs)
+        self.assertIn("이메일 인증 후 조회", source)
+        self.assertIn("기사 본문", source)
+
+        prompt = shorts.build_script_prompt(planned, source)
+        self.assertIn("지금 할 일: 유출 확인\n  1. 이메일 인증\n  2. 조회", prompt)
+        self.assertIn("이 사고 확인은 아님", prompt)
+
+        script = {"title": "t", "cuts": [{"line": "주소", "visual": {"items": ["kidc.eprivacy.go.kr"]}}], "hashtags": []}
+        finished = shorts.finish_tip(script, planned, source)
+        self.assertEqual(finished["source_label"], "출처: GeekNews · 개인정보보호위원회")
+        self.assertIn("📌 공식 안내\nhttps://kidc.eprivacy.go.kr/", shorts.build_description(finished, article))
+
+        # 원문에 없는 주소는 막는다
+        with self.assertRaises(shorts.FactCheckFailed):
+            shorts.finish_tip({**script, "tips": ["https://fake-eprivacy.com"]}, planned, source)
+
+        # 방법이 없는 기사는 건너뛰고(기록), 검색·모델이 안 된 경우는 기록 없이 다음에 다시
+        no_way = {**plan, "doable": False, "reason": "방법 없음"}
+        with self.assertRaises(shorts.NoActionFound):
+            run([{"urls": []}, no_way], found=())
+        with self.assertRaises(shorts.ResearchUnavailable):
+            run([RuntimeError("search"), no_way])
+        with self.assertRaises(shorts.ResearchUnavailable):
+            run(RuntimeError("limit"))
+
+        # 검색이 안 돼도 기사에 방법이 있으면 기사만으로 만든다
+        (planned, source), _ = run([RuntimeError("search"), {**plan, "guide": 0}])
+        self.assertIsNone(planned["guide"])
+        self.assertEqual(source, "기사 본문")
+        self.assertNotIn("source_label", shorts.finish_tip({"title": "t"}, planned, source))
 
     def test_script_style_and_prompt(self):
         from unittest import mock

@@ -19,6 +19,8 @@ import time
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
+import guides
+
 
 SLACK_WEBHOOK_URL = os.environ.get("SLACK_WEBHOOK_URL", "").strip()
 YOUTUBE_CLIENT_ID = os.environ.get("YOUTUBE_CLIENT_ID", "").strip()
@@ -387,10 +389,12 @@ def pick_article(issues, used_links):
     )
 
 
-# 시청자 기준 기사 고르기 (11/23 채널 방향 재설정)
-# 자동 요약 뉴스 쇼츠는 다른 채널도 조회수가 안 나온다. 개발자가 아닌 친구에게 보내고 싶은 소식만 고른다.
-PICK_POOL = int(os.environ.get("SHORTS_PICK_POOL", "20"))
-PICK_MIN_SCORE = int(os.environ.get("SHORTS_PICK_MIN_SCORE", "5"))
+# 시청자 기준 기사 고르기 (2027-01-02: daily 기사 중 "그래서 나는 뭘 하면 되나"에 답할 수 있는 것만)
+# 일반인이 바로 할 일이 없는 소식은 만들지 않는다. 그런 날은 쉰다.
+PICK_POOL = int(os.environ.get("SHORTS_PICK_POOL", "40"))
+PICK_MIN_SCORE = int(os.environ.get("SHORTS_PICK_MIN_SCORE", "6"))
+# 같은 할 일을 되풀이하지 않게 모델에 알려 줄 최근 영상 수
+PICK_RECENT_TITLES = 20
 
 # 기사 종류 → 시리즈 이름 (화면 위 채널 이름 옆, 해시태그)
 SERIES = {
@@ -402,28 +406,17 @@ SERIES = {
     "dev": "개발자 소식",
 }
 
-# 기사 고를 때 종류별 가산점 (11/28 국내 IT 채널 100곳 조사: 실용 팁 > 신기한 결과 > 뉴스형)
-KIND_BONUS = {"tip": 2, "wow": 1, "accident": -1, "drama": -1}
-
-# 종류별로 시청자가 가져가야 할 것 (대본 요청에 붙인다)
-KIND_PAYOFF = {
-    "accident": "AI·기술이 사고 친 일. 무슨 일이 벌어졌는지 장면처럼 보여 주고, 마지막은 반전이나 웃픈 한마디로.",
-    "wow": "눈이 휘둥그레지는 결과·데모. 뭐가 신기한지 바로 보여 주고(원문 이미지가 있으면 2컷에), 마지막은 감탄이나 웃긴 한마디로.",
-    "life": "생활·돈·일자리에 닿는 소식. 내 하루·지갑에 뭐가 달라지는지 원문 사실로, 마지막은 공감 한마디로.",
-    "tip": "모르면 손해인 실용 팁. 원문에 나온 방법을 '1, 2, 3' 단계로 따라 할 수 있게 쉬운 말로 (flow 카드 1번 써도 된다), "
-           "제목은 '모르면 손해', 'N가지', '~하는 법', '아직도 ~하세요?' 같은 공식으로. 마지막은 '저도 오늘 해 볼래요' 같은 한마디로.",
-    "drama": "빅테크·유명인 업계 드라마. 누가 누구와 무엇으로 부딪쳤는지 이야기처럼, 마지막은 관전평 한마디로.",
-    "dev": "개발자 소식이지만 일반인도 알아들을 핵심 하나만. 마지막은 쉬운 한마디로.",
-}
-
 VIEWER_PICK_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. 시청자는 개발자가 아닌 일반인(학생·직장인)이다.
-아래 후보 기사마다 "개발자가 아닌 친구에게 이 소식을 보내고 싶은가?"로 점수(1~10)와 종류를 매긴다.
-높은 점수(7~10): AI·기술이 사고 친 일, 눈이 휘둥그레지는 데모·결과, 생활·돈·일자리에 닿는 소식,
-  누구나 바로 써먹는 팁, 빅테크·유명인 드라마, 누구나 아는 서비스(챗GPT·구글·애플·삼성·카카오·유튜브 등)의 큰 변화.
-낮은 점수(1~3): 서버·인프라·CI·프로토콜·데이터베이스 내부·보안 취약점 번호(CVE)·라이브러리 버전·개발 방법론·논문 수식처럼
-  개발자끼리만 알아듣는 소식, 광고성 글, 의견 칼럼.
-kind: accident(사고) / wow(신기한 결과·데모) / life(생활·돈·일) / tip(써먹는 팁) / drama(업계 드라마) / dev(개발자 전용).
-tip은 일반인이 오늘 바로 따라 할 수 있는 무료 도구·설정·단축키·사용법이 원문에 있을 때만 (개발자용 설치·명령어는 dev).
+이 채널의 영상은 IT 소식을 전한 뒤 "그래서 나는 지금 뭘 하면 되나"를 알려 준다.
+후보 기사마다 action(시청자가 오늘 휴대폰·PC로 몇 분 안에 혼자 할 수 있는 일 한 줄)을 적고, 그 영상이 얼마나 도움이 될지 점수(1~10)를 매긴다.
+action 예: "내 계정이 유출됐는지 확인하고 비밀번호 바꾸기", "휴대폰을 새 버전으로 업데이트하기", "새로 생긴 무료 기능 켜 보기".
+- 기사에 방법이 없어도, 정부나 그 서비스의 공식 안내에 방법이 있을 만한 일이면 적는다.
+- 기사 소식과 자연스럽게 이어져야 한다. 억지로 붙인 일반 상식이면 action은 빈 문자열.
+- 개발자·회사 담당자만 할 수 있는 일(서버 설정, 라이브러리 업데이트, 명령어), "지켜보기"·"알아 두기"는 action이 아니다. 빈 문자열로 둔다.
+- 최근 영상과 할 일이 사실상 같으면 빈 문자열.
+높은 점수(7~10): 안 하면 돈·계정·개인정보를 잃을 수 있는 일, 누구나 쓰는 서비스(카카오·네이버·구글·애플·삼성·유튜브·챗GPT 등)에서 바로 켜거나 끌 것, 무료로 바로 써먹는 기능.
+낮은 점수(1~3): action이 없는 기사, 국내 일반인 대부분이 쓰지 않는 제품, 광고성 글.
+kind: accident(사고·유출) / wow(신기한 결과·데모) / life(생활·돈·일) / tip(써먹는 기능·팁) / drama(업계 드라마) / dev(개발자 전용).
 reason은 한 줄. 모든 후보에 점수를 매긴다(index는 0부터)."""
 
 VIEWER_PICK_SCHEMA = {
@@ -437,9 +430,10 @@ VIEWER_PICK_SCHEMA = {
                     "index": {"type": "integer"},
                     "score": {"type": "integer"},
                     "kind": {"type": "string", "enum": list(SERIES)},
+                    "action": {"type": "string"},
                     "reason": {"type": "string"},
                 },
-                "required": ["index", "score", "kind", "reason"],
+                "required": ["index", "score", "kind", "action", "reason"],
                 "additionalProperties": False,
             },
         },
@@ -448,23 +442,9 @@ VIEWER_PICK_SCHEMA = {
     "additionalProperties": False,
 }
 
-# 모델을 못 쓸 때: 제목·요약에 이런 말이 있으면 개발자 전용으로 보고 뒤로 미룬다
-DEV_ONLY_WORDS = (
-    "cve", "취약점", "nginx", "kubernetes", "k8s", "ci/cd", "github actions", "러너", "프로토콜", "합의 알고리즘",
-    "컴파일러", "런타임", "데이터베이스", "postgres", "redis", "kafka", "grpc", "임베딩", "게이트웨이", "rfc",
-)
-
-
-# 모델을 못 쓸 때: 누구나 아는 이름·사고·돈 이야기
-CONSUMER_WORDS = (
-    "챗gpt", "chatgpt", "openai", "오픈ai", "구글", "google", "애플", "apple", "아이폰", "삼성", "갤럭시", "테슬라", "tesla",
-    "유튜브", "youtube", "카카오", "네이버", "메타", "엔비디아", "nvidia", "anthropic", "앤트로픽", "클로드", "claude",
-    "제미나이", "gemini", "주가", "ipo", "개인정보", "해킹", "유출", "소송", "로봇", "스팸",
-)
-
-
-def viewer_pick_prompt(candidates):
-    lines = ["후보 기사:"]
+def viewer_pick_prompt(candidates, recent_titles=()):
+    lines = ["최근 영상:", *[f"- {title}" for title in recent_titles], ""] if recent_titles else []
+    lines.append("후보 기사:")
 
     for index, article in enumerate(candidates):
         lines.append(f"[{index}] {article.get('title')}")
@@ -473,9 +453,10 @@ def viewer_pick_prompt(candidates):
     return "\n".join(lines)
 
 
-def rank_for_viewers(candidates):
-    """후보마다 (점수, 종류, 이유). Claude → Gemini → 단어 규칙 순서로 시도한다."""
-    prompt = viewer_pick_prompt(candidates)
+def rank_for_viewers(candidates, recent_titles=()):
+    """후보마다 (점수, 종류, 할 일, 이유). Claude → Gemini 순서로 시도한다. 둘 다 안 되면 할 일을 알 수 없으니 모두 0점."""
+    missing = {"score": 0, "kind": "dev", "action": "", "reason": "점수 없음"}
+    prompt = viewer_pick_prompt(candidates, recent_titles)
 
     for name, ask in (
         ("claude", lambda: claude_json(VIEWER_PICK_PROMPT, prompt, VIEWER_PICK_SCHEMA, model=CANDIDATE_MODEL)),
@@ -486,25 +467,15 @@ def rank_for_viewers(candidates):
             ranked = {pick["index"]: pick for pick in picks if 0 <= pick["index"] < len(candidates)}
 
             if ranked:
-                return [ranked.get(index, {"score": 0, "kind": "dev", "reason": "점수 없음"}) for index in range(len(candidates))], name
+                return [ranked.get(index, missing) for index in range(len(candidates))], name
         except Exception as error:
             print(f"기사 고르기({name}) 실패: {error}")
 
-    rules = []
-
-    for article in candidates:
-        title = (article.get("title") or "").lower()
-        dev = any(word in title for word in DEV_ONLY_WORDS)
-        known = any(word in title for word in CONSUMER_WORDS)
-        # 누구나 아는 이름·사고·돈 이야기만 기준을 넘긴다. 나머지는 모델 판단 없이 올리지 않는다.
-        score = 2 if dev else PICK_MIN_SCORE + 1 if known else PICK_MIN_SCORE - 1
-        rules.append({"score": score, "kind": "dev" if dev else "wow", "reason": "단어 규칙"})
-
-    return rules, "rules"
+    return [missing] * len(candidates), "none"
 
 
-def pick_article_for_viewers(issues, used_links, keep=lambda name, data: None):
-    """최근 기사 PICK_POOL개를 시청자 기준(보내고 싶은 소식)으로 점수 매겨 가장 높은 것 하나. 기준 미달이면 None."""
+def pick_article_for_viewers(issues, used_links, keep=lambda name, data: None, recent_titles=()):
+    """최근 기사 PICK_POOL개 중 시청자가 바로 할 일이 있고 점수가 가장 높은 것 하나. 없으면 None."""
     candidates = [
         {**article, "issue_date": issue_date}
         for issue_date, issue in issues
@@ -525,7 +496,7 @@ def pick_article_for_viewers(issues, used_links, keep=lambda name, data: None):
         reverse=True,
     )
     candidates = candidates[:PICK_POOL]
-    ranks, judge = rank_for_viewers(candidates)
+    ranks, judge = rank_for_viewers(candidates, recent_titles)
     keep("pick.json", {
         "judge": judge,
         "candidates": [
@@ -534,18 +505,18 @@ def pick_article_for_viewers(issues, used_links, keep=lambda name, data: None):
         ],
     })
 
-    # 점수 → 최신 순 (정렬이 안정적이라 같은 점수면 앞쪽=최신·주요 기사).
-    # 11/28 조사: "모르면 손해" 실용 팁은 잘 퍼지고 사고·드라마 같은 뉴스형은 가장 덜 퍼져서 종류별로 가산·감산한다.
-    best = max(range(len(candidates)), key=lambda index: ranks[index]["score"] + KIND_BONUS.get(ranks[index].get("kind"), 0))
-    rank = ranks[best]
+    # 정렬이 안정적이라 같은 점수면 앞쪽(최신·주요 기사)이 뽑힌다.
+    actionable = [index for index, rank in enumerate(ranks) if (rank.get("action") or "").strip() and rank["score"] >= PICK_MIN_SCORE]
 
-    if rank["score"] < PICK_MIN_SCORE:
-        print(f"시청자 기준 {PICK_MIN_SCORE}점 넘는 기사가 없습니다 (최고 {rank['score']}점: {candidates[best].get('title')})")
+    if not actionable:
+        print(f"시청자가 바로 할 일이 있는 기사({PICK_MIN_SCORE}점 이상)가 없습니다 (후보 {len(candidates)}개, {judge})")
         return None
 
+    best = max(actionable, key=lambda index: ranks[index]["score"])
+    rank = ranks[best]
     kind = rank.get("kind") if rank.get("kind") in SERIES else "wow"
-    print(f"기사 고르기({judge}): {rank['score']}점 {SERIES[kind]} — {rank.get('reason', '')}")
-    return {**candidates[best], "kind": kind, "series": SERIES[kind], "pick_score": rank["score"]}
+    print(f"기사 고르기({judge}): {rank['score']}점 {SERIES[kind]} — {rank['action']}")
+    return {**candidates[best], "kind": kind, "series": SERIES[kind], "pick_score": rank["score"], "action": rank["action"]}
 
 
 # ---------------------------------------------------------------------------
@@ -577,24 +548,20 @@ SCRIPT_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널 "{channel}"�
 - 한 컷 = 한 호흡 = 사실 하나. line은 짧은 문장 하나(20자 이내). 사실이 두 개면 두 컷으로 쪼갠다.
 - line 안에 화면 자막을 끊을 위치를 " / "로 표시한다. 한 조각은 1~3어절, 의미가 붙어 있는 말은 절대 떼지 않는다.
   좋은 예: "로봇한테 / 전용 뇌가 / 필요 없대요."  나쁜 예: "로봇한 / 테 전용"
-- 컷은 6~8개, 길이는 20~30초. 맥락(누가, 무엇을)은 빼지 않는다. 같은 말 반복과 군더더기는 뺀다.
+- 컷은 7~9개, 길이는 20~30초. 맥락(누가, 무엇을)은 빼지 않는다. 같은 말 반복과 군더더기는 뺀다.
 - 숫자는 소리 내어 읽기 자연스럽게 쓴다: 소수점 끝 0 금지("0.30달러" X → "0.3달러" O).
 - 숫자는 반드시 "무엇의" 숫자인지 같이 말한다. ("70% 개선" → "리드타임이 70% 줄었다")
 
-구조:
-1. 1컷(훅, 첫 3초): 인사·채널 소개·"오늘은" 절대 금지. 전문 용어 없이, 들으면 "진짜?" 하게 되는 궁금증이나 놀라운 사실 하나.
-   (예: "로봇한테 / 전용 뇌가 / 필요 없대요.", "AI가 / 수학 숙제를 / 혼자 끝냈대요.", "내 비밀 메시지가 / 다 보였대요.")
-2. 2컷: 무슨 일인지 한 문장으로 쉽게 (누가 무엇을 했는지).
-   시청자에게 뭘 하라고 시키거나("끝까지 보세요") 내용을 미리 늘어놓지 않는다.
-3. 중간 2~4컷: 일상 비유 하나로 "어떻게, 왜"를 설명한다. 이 중 2~3컷은 3D 꼬마 캐릭터 장면(scene3d)으로 연기한다.
-   - 비유는 영상 하나에 하나만 골라 끝까지 일관되게 쓴다. 비유와 실제 기술을 꼭 짝지어 말한다.
-     예: "AI는 / 요리사, / 프롬프트는 / 주문서예요."
-   - 비유로 설명하기 어려운 내용이면 억지로 쓰지 말고 쉬운 말과 flow로 설명한다.
-4. 핵심 숫자 1컷(원문에 센 숫자가 있을 때만): 가장 센 숫자 하나를 체감되게 ("처음엔 A, 지금은 B" 또는 "100번 중 몇 번").
-5. 끝에서 두 번째 컷: "그래서 나한테 뭐가 달라지나"를 쉬운 말 한 마디로. 단, 원문에 나온 사실·행동만 쓴다
-   (원문의 설치·업데이트 방법, 명령어, 설정, 권고, 주의 사항). 원문에 없는 조언·절차·일반 상식은 지어내지 않는다.
-   그래픽(flow 단계, keywords 등)도 원문에 나온 행동만. 원문에 행동이 없으면 이 컷은 원문 사실로 의미를 정리한다.
-   (예: 원문에 "rustup update stable"이 있으면 "rustup update로 / 바로 올려 보세요.")
+구조 (무슨 일 → 나한테 왜 중요 → 지금 할 일. 영상의 절반 이상을 "지금 할 일"에 쓴다):
+1. 1컷(훅, 첫 3초): 인사·채널 소개·"오늘은" 절대 금지. 전문 용어 없이, 시청자가 "어, 나도?" 하고 멈추게 하는 한마디.
+   (예: "내 비밀번호, / 이미 털렸을 / 수도 있어요.", "이 설정, / 아직 / 켜져 있을걸요?") 원문에 없는 겁주기·과장은 금지.
+2. 2컷: 무슨 일인지 한 문장으로 쉽게 (누가 무엇을 했는지). scene3d로 연기한다.
+   시청자에게 "끝까지 보세요"라고 시키거나 내용을 미리 늘어놓지 않는다.
+3. 3~4컷: 나와 무슨 상관인지. 오해하기 쉬운 점(대상이 아닌 사람, 다른 서비스)이 있으면 여기서 바로잡는다. scene3d로.
+4. 다음 2~4컷: 지금 할 일. 대본 요청의 "지금 할 일"과 원문에 적힌 순서 그대로, 어디서 무엇을 누르는지 따라 할 수 있게.
+   단계는 flow 카드로. 공식 사이트에 들어가야 하면 주소를 keywords 카드 하나(items 1개)에 원문 그대로 띄운다. 주소를 소리 내어 읽지는 않는다.
+5. 주의할 점이 원문에 있으면 1컷 (가짜 사이트, 조건, 되는 기기). 없으면 넣지 않는다.
+   원문에 없는 조언·절차·일반 상식은 지어내지 않는다. 그래픽(flow 단계, keywords 등)도 원문에 나온 행동만.
 6. 마지막 컷: 잇고니의 한 방 결말. 채널 소개·"구독해 주세요"·"매일 올려요" 금지.
    기사 사실을 듣고 친구가 할 법한 짧은 반응·농담·반전 한마디(15자 안팎)로 끝낸다. 시청자가 피식 웃거나 고개를 끄덕이게.
    새 사실·숫자·예측·조언을 넣지 않는다. 반응은 내 감정·느낌으로만 ("~할 것 같아요", "~인가 봐요"처럼 사실을 추측하는 말 금지).
@@ -667,8 +634,8 @@ visual의 숫자와 사실도 기사에 있는 것만 쓴다.
 cover: 이 영상의 훅이자 썸네일. 1컷 동안 화면 가운데에 크게 나왔다가 위로 줄어들어 영상 내내 고정된다.
   전문 용어 없이 궁금해지는 쉬운 말로, 기사에서 가장 놀라운 결과를 담는다(체감되는 숫자면 포함). 숫자가 든 어절은 자동으로 강조된다.
   2줄, 줄 사이에 \\n, 줄당 10자 이내. 예: "로봇 전용 뇌\\n필요 없대요", "비밀 메시지\\n20만 건 노출".
-title은 28자 이내, 해시태그 없이. 친구한테 말하듯 짧은 궁금증 제목 하나. 보고서식 "제품명, 수치, 기술 용어" 나열 금지.
-  잘 되는 형식: "~인 이유", "왜 다들 ~할까?", "~했더니 ~됨", "~가 ~했다고?", "결국 ~한 ~".
+title은 28자 이내, 해시태그 없이. 친구한테 말하듯, 보면 내게 뭐가 도움이 되는지 보이는 제목 하나. 보고서식 "제품명, 수치, 기술 용어" 나열 금지.
+  잘 되는 형식: "~하는 법", "~했는지 확인하는 법", "아직도 ~하세요?", "~인 이유", "왜 다들 ~할까?", "~했더니 ~됨", "~가 ~했다고?", "결국 ~한 ~".
   누구나 아는 이름(챗GPT·구글·애플·삼성·테슬라·유튜브 등)은 넣고, 일반인이 모르는 제품명·버전 번호는 빼거나 쉬운 말로 바꾼다.
   제목의 사실·숫자도 원문에 있는 것만. 원문보다 센 말(폭락·대폭락·충격·역대급·대박·초토화 등)로 부풀리지 않는다:
   9% 하락은 "급락"이나 "뚝"이지 "폭락"이 아니다. cover도 같다.
@@ -837,8 +804,11 @@ def build_script_prompt(article, source_text="", angle=""):
     if angle:
         lines += ["", f"이번 대본의 각도: {angle}"]
 
-    if article.get("kind") in KIND_PAYOFF:
-        lines += ["", f"이 기사 종류: {SERIES[article['kind']]} — {KIND_PAYOFF[article['kind']]}"]
+    if article.get("steps"):
+        lines += ["", f"지금 할 일: {article['action']}", *[f"  {number}. {step}" for number, step in enumerate(article["steps"], start=1)]]
+
+        if article.get("caveat"):
+            lines.append(f"오해 주의 (대본과 caution에서 반드시 지킨다): {article['caveat']}")
 
     roles = scene3d_roles_prompt(article)
 
@@ -917,7 +887,7 @@ def describe_oauth_token(token):
     )
 
 
-def claude_json(system_prompt, user_prompt, schema, model=None, meta=None):
+def claude_json(system_prompt, user_prompt, schema, model=None, meta=None, tools=""):
     """Claude Code CLI(claude -p)로 schema에 맞는 JSON을 받는다.
 
     API 키 대신 Claude 구독 계정으로 실행된다. 로컬은 로그인된 상태를 쓰고,
@@ -932,10 +902,13 @@ def claude_json(system_prompt, user_prompt, schema, model=None, meta=None):
         claude,
         "-p",
         "--output-format", "json",
-        "--tools", "",
+        "--tools", tools,
         "--system-prompt", system_prompt,
         "--json-schema", json.dumps(schema),
     ]
+
+    if tools:
+        command += ["--allowedTools", tools]
 
     if model or CLAUDE_MODEL:
         command += ["--model", model or CLAUDE_MODEL]
@@ -1378,9 +1351,9 @@ def fetch_source_images(article, out_dir):
 # ---------------------------------------------------------------------------
 
 SCRIPT_ANGLES = [
-    "꼬마 캐릭터 비유 중심. 식당·학교·택배 같은 일상 장면 하나로, 이게 어떻게 동작하는지 5살 아이도 알게 꼬마들이 연기하게 한다.",
-    "놀라운 결과 하나 중심. 가장 신기한 사실 하나로 궁금증을 걸고, 그게 왜 신기한지 쉬운 말로 풀어 준다. 숫자는 1~2개만.",
-    "나랑 무슨 상관 중심. 이 소식이 평범한 사람의 일상·일에 어떻게 닿는지 쉬운 말로 이어 준다. 원문에 있는 사실·행동만 쓴다.",
+    "나도 해당될까 중심. 시청자가 자기 얘기라고 느끼는 상황으로 걸고, 내가 해당되는지 확인하는 방법으로 이어 간다.",
+    "안 하면 손해 중심. 그대로 두면 어떻게 되는지 원문 사실로 짧게 보여 주고, 바로 막는 방법을 순서대로 알려 준다.",
+    "따라 하기 중심. 무슨 일인지는 최대한 짧게, 어디서 무엇을 누르는지 한 단계씩 쉽게 보여 준다.",
 ]
 
 JUDGE_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널의 편집장이다. 같은 기사로 쓴 쇼츠 대본 후보들을 심사해서 하나를 고른다.
@@ -1389,7 +1362,7 @@ JUDGE_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널의 편집장�
   일상 비유와 꼬마 캐릭터 장면(scene3d)으로 그림이 그려질수록 높다. 수치·사례를 늘어놓으면 크게 깎는다.
 - hook: 첫 3초에 넘기던 손가락을 멈추게 하는가. 전문 용어 없이 "진짜?" 하게 되는 궁금증·놀라운 사실인가.
 - accuracy: 모든 숫자·사실·동작 방식이 원문에 있는가. 원문에 없는 내용이 하나라도 있으면 크게 깎는다. 원문에 없는 행동 제안·조언도 원문에 없는 내용이다.
-- clarity: 처음 보는 사람이 끝까지 보고 정확히 이해하는가. 용어 설명, 한 컷에 사실 하나, 맥락(누가·무엇을·왜).
+- clarity: 처음 보는 사람이 영상만 보고 "지금 할 일"을 그대로 따라 할 수 있는가. 방법이 빠졌거나 순서가 흐리면 크게 깎는다. 용어 설명, 한 컷에 사실 하나, 맥락(누가·무엇을·왜).
 - visual: 비유 그림·숫자·비교 그래픽이 내용을 직관적으로 보여주는가. 비유가 사실을 왜곡하지 않는가.
 - retention: 짧은 연결 컷, 리듬, 군더더기 없음, 마지막 컷이 피식 웃거나 고개를 끄덕이게 하는 한 방 결말인가(채널 홍보·"매일 올려요"면 크게 깎는다).
 total은 accuracy와 easy를 2배로 쳐서 합산한다(accuracy*2 + easy*2 + 나머지). 가장 높은 후보를 best로 고른다(0부터 센 번호)."""
@@ -1432,6 +1405,8 @@ FACTCHECK_SYSTEM_PROMPT = """너는 기술 뉴스 쇼츠의 팩트체커다. 대
 - 마지막 컷은 진행자 "잇고니"의 한 방 결말(반응·농담)이다. 사실을 주장하지 않는 감정·느낌 표현("솔직히 좀 아찔하네요",
   "저도 써 보고 싶어요")은 원문에 없어도 그대로 둔다. 새 사실·숫자·예측·조언을 담았거나 그렇게 읽히면
   (예: "곧 회복되겠죠", "잠깐 쉬는 거예요") 사실을 주장하지 않는 감정 표현으로 바꾼다. 원문 사실 요약으로 바꾸지 않는다.
+- 원문에 [공식 안내]와 [기사]가 함께 있으면 둘 다 근거다. 단, 둘을 섞어 없는 관계를 만들면 안 된다
+  (예: 공식 확인 서비스가 기사 속 사고의 피해 여부를 알려 준다고 말하는 것). 그렇게 읽히면 고친다.
 - 맞는 내용은 그대로 둔다. 말투, 구조, 자막 끊기(" / "), 컷 순서, 그래픽 종류는 바꾸지 않는다.
 - "기사에 없어요" 같은 대본 밖 이야기를 넣지 않는다.
 script에 고친 대본 전체를, changes에 고친 곳마다 before / after / reason을 적는다. 고칠 게 없으면 changes는 빈 배열."""
@@ -1464,7 +1439,7 @@ def factcheck_schema():
 STYLE_PROMPT = """
 이 영상은 잡지 페이지처럼 만든다. 컷 하나 = 페이지 하나: 위에 섹션 이름, 그 아래 큰 헤드라인, 가운데 큰 카드 하나, 아래 자막.
 scene3d(꼬마 캐릭터 장면)는 카드 대신 헤드라인 아래를 크게 채운다. 위 scene3d 설명대로 영상마다 2~3번 꼭 쓴다.
-글자 목록 카드(keywords·flow·diagram·metaphor)는 영상 전체에서 합쳐 1번까지. 글자를 읽게 하는 화면은 넘긴다.
+글자 목록 카드(keywords·flow·diagram·metaphor)는 "지금 할 일" 컷에서만, 합쳐 3번까지. 앞쪽 컷에는 쓰지 않는다: 글자를 읽게 하는 화면은 넘긴다.
 나머지는 scene3d, image, number(숫자 하나 크게), none(헤드라인만 크게)으로 채운다.
 metaphor·diagram은 아이콘 없이 글자 표·단계 목록으로 보인다.
 
@@ -1482,7 +1457,7 @@ metaphor·diagram은 아이콘 없이 글자 표·단계 목록으로 보인다.
 나머지 컷은 scene3d, image, number, beforeafter, compare, flow, keywords, quote, diagram, metaphor, code 중 대사에 맞는 것으로 채운다.
 image(원문 이미지)는 카드 자리에 원문의 실제 사진·화면을 크게 띄운다.
 숫자 카드(number·compare·beforeafter)는 영상 전체에서 2번까지 (숫자를 늘어놓으면 어렵다).
-keywords는 1~3개를 큰 글씨 줄로 보여 준다 (각 12자 이내). 기사에 나온 기술·기능 이름을 쓰기 좋다.
+keywords는 1~3개를 큰 글씨 줄로 보여 준다 (각 12자 이내. 공식 사이트 주소는 길어도 나누지 말고 1개로). 기사에 나온 기능 이름을 쓰기 좋다.
 
 code 카드 (에디터 창으로 보인다. 대본에 code 컷이 있으면 남색 다크 화면, 없으면 크림 잡지 화면이 된다):
 - 원문에 실제로 나온 코드·명령어·설정·API 이름만 쓴다. 원문에 없는 코드를 지어내지 않는다. 원문에 코드가 없으면 code를 쓰지 않는다.
@@ -1746,6 +1721,17 @@ class SourceTooShort(FactCheckFailed):
 SOURCE_MIN_CHARS = int(os.environ.get("SHORTS_SOURCE_MIN_CHARS", "800"))
 
 
+class NoActionFound(FactCheckFailed):
+    """기사와 공식 안내를 다 봐도 시청자가 따라 할 방법이 적혀 있지 않다."""
+
+    reason = "no_action"
+    label = "시청자가 할 일을 찾지 못함"
+
+
+class ResearchUnavailable(Exception):
+    """모델·검색을 못 써서 할 일을 확인하지 못함. 기사 탓이 아니므로 기록하지 않고 다음 실행에서 다시 시도한다."""
+
+
 class ScriptQualityFailed(Exception):
     """예비(Gemini) 대본이 화면 품질 기준에 못 미침. 올리지 않고, 기록도 남기지 않아 다음 실행에서 Claude로 다시 시도한다."""
 
@@ -1839,8 +1825,66 @@ def verify_script(script, article, source_text, keep=lambda name, data: None):
     raise FactCheckFailed(" / ".join(errors))
 
 
+def research_action(article, source_text, keep=lambda name, data: None):
+    """시청자가 할 일을 정하고 공식 안내를 붙인다. 돌려주는 값: (할 일이 담긴 기사, 대본이 근거로 쓸 원문)."""
+    found, search_error = [], None
+
+    try:
+        urls = claude_json(
+            guides.SEARCH_PROMPT, guides.article_block(article, source_text), guides.SEARCH_SCHEMA, model=CANDIDATE_MODEL, tools="WebSearch"
+        )["urls"]
+        found = guides.fetch_guides(urls, page_text)
+    except Exception as error:
+        search_error = error
+        print(f"공식 안내 검색 실패, 기사만으로 판단합니다: {error}")
+
+    request = guides.plan_request(article, source_text, found)
+    plan = None
+
+    for name, ask in (("claude", claude_json), ("gemini", gemini_json)):
+        try:
+            plan = ask(guides.PLAN_PROMPT, request, guides.PLAN_SCHEMA)
+            break
+        except Exception as error:
+            print(f"할 일 정하기({name}) 실패: {error}")
+
+    keep("action.json", {"plan": plan, "guides": found, "search_error": str(search_error or "")})
+
+    if plan is None:
+        raise ResearchUnavailable("Claude와 Gemini를 모두 쓸 수 없어 할 일을 정하지 못했습니다.")
+
+    if not plan["doable"] or not plan["steps"]:
+        if search_error:
+            raise ResearchUnavailable(f"공식 안내를 검색하지 못했고 기사에는 방법이 없습니다: {search_error}")
+
+        raise NoActionFound(plan["reason"])
+
+    guide = guides.chosen_guide(plan, found)
+    print(f"할 일: {plan['action']} (공식 안내: {guide['url'] if guide else '없음, 기사에 방법이 있음'})")
+
+    return (
+        {**article, "action": plan["action"], "steps": plan["steps"], "caveat": plan["caveat"], "guide": guide},
+        guides.with_guide(source_text, guide, SOURCE_MAX_CHARS),
+    )
+
+
+def finish_tip(script, article, source_text):
+    """마지막 검사와 출처: 원문에 없는 주소가 하나라도 있으면 올리지 않는다."""
+    unknown = guides.unknown_addresses(script, source_text)
+
+    if unknown:
+        raise FactCheckFailed("원문에 없는 주소가 대본에 있습니다: " + ", ".join(unknown))
+
+    guide = article.get("guide")
+
+    if not guide:
+        return script
+
+    return {**script, "guide_url": guide["url"], "source_label": f"출처: {article.get('company')} · {guide['publisher']}"}
+
+
 def generate_script(article, work_dir=None):
-    """원문 취재 → 각도가 다른 대본 후보 여러 개(동시에) → 편집장 심사 → 팩트체크.
+    """원문 취재 → 할 일·공식 안내 → 각도가 다른 대본 후보 여러 개(동시에) → 편집장 심사 → 팩트체크.
 
     중간 단계가 실패하면(사용량 한도 등) 그 단계까지 나온 결과로, 그것도 없으면 예전처럼 한 번에 쓴다.
     단계별 결과는 work_dir/research/에 남긴다.
@@ -1858,6 +1902,8 @@ def generate_script(article, work_dir=None):
 
     if len(source_text) < SOURCE_MIN_CHARS:
         raise SourceTooShort(f"원문 본문이 {len(source_text)}자뿐입니다 (기준 {SOURCE_MIN_CHARS}자). 대조할 원문 없이 만들지 않습니다.")
+
+    article, source_text = research_action(article, source_text, keep)
 
     if research_dir:
         os.makedirs(research_dir, exist_ok=True)
@@ -1899,7 +1945,7 @@ def generate_script(article, work_dir=None):
         if problems:
             raise ScriptQualityFailed(" / ".join(problems))
 
-        return script
+        return finish_tip(script, article, source_text)
 
     keep("candidates.json", candidates)
     print(f"대본 후보 {len(candidates)}개 작성")
@@ -1917,7 +1963,7 @@ def generate_script(article, work_dir=None):
         except Exception as error:
             print(f"심사 단계 실패, 첫 후보를 씁니다: {error}")
 
-    return finish_script(verify_script(best, article, source_text, keep), source_text, keep, images)
+    return finish_tip(finish_script(verify_script(best, article, source_text, keep), source_text, keep, images), article, source_text)
 
 
 # 화면·제목·설명란에서 지울 글자: 깨진 글자, 제어 문자, 보이지 않는 문자(폭 없는 공백, 방향 표시, BOM, 소프트 하이픈)
@@ -3112,6 +3158,9 @@ def build_description(script, article, history=()):
     if script.get("caution"):
         sections.append(f"⚠️ 주의\n{script['caution']}")
 
+    if script.get("guide_url"):
+        sections.append(f"📌 공식 안내\n{script['guide_url']}")
+
     sections.append(f"🔗 원문\n{article['link']}")
 
     recent = [entry for entry in history if entry.get("video_id")][-3:]
@@ -3171,7 +3220,7 @@ def youtube_error_reason(error):
 RENDER_CRF = int(os.environ.get("SHORTS_RENDER_CRF", "14"))
 
 # 한 번 실행에서 팩트체크 실패 시 시도할 기사 수
-FACTCHECK_ATTEMPTS = int(os.environ.get("SHORTS_FACTCHECK_ATTEMPTS", "2"))
+FACTCHECK_ATTEMPTS = int(os.environ.get("SHORTS_FACTCHECK_ATTEMPTS", "3"))
 
 
 def next_publish_slot(history, now=None):
@@ -3469,7 +3518,12 @@ def main():
                 None,
             )
         else:
-            article = pick_article_for_viewers(issues, used_links, lambda name, data: save_json(os.path.join(OUTPUT_DIR, name), data))
+            article = pick_article_for_viewers(
+                issues,
+                used_links,
+                lambda name, data: save_json(os.path.join(OUTPUT_DIR, name), data),
+                [entry["title"] for entry in history if entry.get("video_id")][-PICK_RECENT_TITLES:],
+            )
 
         if not article:
             print(f"{args.date} 기준 최근 {LOOKBACK_DAYS}일 이슈에 영상으로 만들 새 기사가 없습니다.")
@@ -3479,7 +3533,7 @@ def main():
             # 시험 실행(기사 지정)도 종류·시리즈를 매겨 실제와 같은 대본이 나오게
             rank = rank_for_viewers([article])[0][0]
             kind = rank.get("kind") if rank.get("kind") in SERIES else "wow"
-            article = {**article, "kind": kind, "series": SERIES[kind], "pick_score": rank.get("score")}
+            article = {**article, "kind": kind, "series": SERIES[kind], "pick_score": rank.get("score"), "action": rank.get("action") or ""}
             print(f"지정한 기사 종류: {SERIES[kind]} ({rank.get('score')}점)")
 
         print(f"선택한 기사: [{article['issue_date']}] {article['title']}")
@@ -3502,6 +3556,10 @@ def main():
                 script["hashtags"] = [tag, *[t for t in script["hashtags"] if t != tag]][:6]
 
             break
+        except ResearchUnavailable as error:
+            print(f"이번 실행은 업로드하지 않습니다: {error}")
+            notify_slack(f"[{CHANNEL_NAME}] Shorts 건너뜀 (할 일 확인 불가)\n*{article['title']}*\n{str(error)[:500]}")
+            return
         except ScriptQualityFailed as error:
             # 예비 대본이 부실하면 이번 실행은 올리지 않는다. 기록에 안 남기므로 다음 실행에서 같은 기사를 다시 시도한다.
             print(f"예비(Gemini) 대본 품질 미달로 이번 실행은 업로드하지 않습니다: {error}")
