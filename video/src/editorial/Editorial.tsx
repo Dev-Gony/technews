@@ -590,7 +590,7 @@ const NewsOutro: React.FC<{ channel: string }> = ({ channel }) => {
         {channel.toUpperCase()} · AI NEWS
       </div>
       <div style={{ marginTop: 18, fontFamily, fontWeight: 700, fontSize: 36, color: colors.muted, opacity: line }}>
-        AI·IT 소식, 매일 아침 8시
+        IT 소식, 그래서 나는 뭘 하면 되나
       </div>
     </AbsoluteFill>
   );

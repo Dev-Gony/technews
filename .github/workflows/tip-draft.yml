@@ -22,7 +22,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        date: ["2026-12-22", "2026-12-24", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01"]
+        date: ["2026-12-22", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-31", "2027-01-01"]
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
