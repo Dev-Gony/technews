@@ -3533,7 +3533,8 @@ def main():
     narration_path, cut_words, voice = synthesize_narration(script["cuts"], work_dir, voice)
     print("음성 생성 완료")
 
-    source_label = f"출처: {article.get('company')} · {urllib.parse.urlsplit(article['link']).netloc}"
+    # 공식 안내를 함께 쓴 대본은 출처를 직접 적는다 (예: "출처: GeekNews · 개인정보보호위원회")
+    source_label = script.get("source_label") or f"출처: {article.get('company')} · {urllib.parse.urlsplit(article['link']).netloc}"
     video_path = build_video(
         script, narration_path, cut_words, source_label, work_dir, os.path.join(work_dir, "short.mp4")
     )

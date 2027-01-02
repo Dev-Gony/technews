@@ -214,7 +214,8 @@ const NewsCover: React.FC<{ text: string; heroFrames: number; raised?: boolean }
         top: (raised ? 250 : 520) + rise - shrink * 40,
         left: layout.side,
         width: width - layout.side * 2,
-        opacity: interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" }) * (1 - shrink),
+        // 0프레임부터 보인다: 쇼츠 피드에서 빈 첫 화면은 그대로 넘겨진다
+        opacity: 1 - shrink,
       }}
     >
       <div

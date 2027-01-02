@@ -3,6 +3,7 @@
   "question": "내 아이디와 비밀번호가 유출됐는지 어떻게 확인할까?",
   "cover": "내 비밀번호도\n털렸을까?",
   "series": "내 일상 IT",
+  "source_label": "출처: GeekNews · 개인정보보호위원회",
   "summary": "카카오엔터프라이즈가 운영하는 기업용 클라우드 '카카오클라우드'에서 이메일 주소, 사용자명, 비밀번호가 유출됐다고 보도됐습니다(2026년 12월 24일 사고). 이 사고와 별개로, 내 계정정보가 다크웹 등에서 떠도는지는 개인정보보호위원회와 KISA의 '털린 내 정보 찾기'에서 확인할 수 있습니다.",
   "tips": [
     "털린 내 정보 찾기: https://kidc.eprivacy.go.kr",
@@ -14,11 +15,11 @@
   "cuts": [
     {"line": "내 비밀번호, / 이미 털렸을 / 수도 있어요.", "emphasis": ["털렸을"], "heading": "", "section": "", "visual": {"type": "hook", "value": "털렸을까?"}},
     {"line": "얼마 전 / 카카오클라우드에서 / 이메일이랑 비밀번호가 / 유출됐대요.", "emphasis": ["유출됐대요."], "heading": "이메일·비밀번호\n유출됐다", "section": "무슨 일", "visual": {"type": "scene3d", "scene": "vault3d", "beats": [{"target": "safe", "label": "카카오클라우드"}, {"target": "red", "label": "침입자"}]}},
-    {"line": "카톡이 아니라 / 회사들이 쓰는 / 서비스예요.", "emphasis": ["회사들이"], "heading": "카톡 아니고\n기업용 클라우드", "section": "무슨 일", "visual": {"type": "none"}},
+    {"line": "카톡이 아니라 / 회사들이 쓰는 / 서비스예요.", "emphasis": ["회사들이"], "heading": "카톡 아니고\n기업용 클라우드", "section": "무슨 일", "visual": {"type": "scene3d", "scene": "vault3d", "beats": [{"target": "white", "label": "쓰는 회사들"}, {"target": "safe", "label": "기업용 클라우드"}]}},
     {"line": "이참에 / 내 계정은 괜찮은지 / 직접 확인해 봐요.", "emphasis": ["직접"], "heading": "내 계정은\n직접 확인", "section": "나한테는", "visual": {"type": "scene3d", "scene": "vault3d", "beats": [{"target": "blue", "label": "나"}, {"target": "door", "label": "털린 계정?"}]}},
     {"line": "정부가 운영하는 / 털린 내 정보 찾기예요.", "emphasis": ["털린", "찾기예요."], "heading": "여기서\n확인해요", "section": "방법", "visual": {"type": "keywords", "items": ["털린 내 정보 찾기"]}},
     {"line": "이메일 인증하고, / 아이디랑 비밀번호를 / 넣으면 / 결과가 나와요.", "emphasis": ["결과가"], "heading": "세 단계면\n끝나요", "section": "방법", "visual": {"type": "flow", "items": ["이메일 인증", "계정 입력", "결과 확인"]}},
-    {"line": "비밀번호를 넣으니까 / 이 주소가 맞는지 / 꼭 보세요.", "emphasis": ["주소가"], "heading": "가짜 사이트\n조심", "section": "주의", "visual": {"type": "keywords", "items": ["kidc", ".eprivacy", ".go.kr"]}},
+    {"line": "비밀번호를 넣으니까 / 이 주소가 맞는지 / 꼭 보세요.", "emphasis": ["주소가"], "heading": "가짜 사이트\n조심", "section": "주의", "visual": {"type": "keywords", "items": ["kidc.eprivacy.go.kr"]}},
     {"line": "털렸다고 나오면 / 비밀번호부터 바꾸고, / 2단계 인증도 켜세요.", "emphasis": ["비밀번호부터", "2단계"], "heading": "비번 바꾸고\n2단계 인증", "section": "털렸다면", "visual": {"type": "scene3d", "scene": "vault3d", "beats": [{"target": "lock", "label": "새 비밀번호"}, {"target": "shield", "label": "2단계 인증"}]}},
     {"line": "저도 / 지금 / 확인하러 갑니다.", "emphasis": [], "heading": "털린 내 정보 찾기\n지금 확인", "section": "정리", "visual": {"type": "none"}}
   ]

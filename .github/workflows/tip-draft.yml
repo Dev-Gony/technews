@@ -4,7 +4,7 @@ name: Tip Shorts (draft)
 on:
   push:
     branches: [claude/daily-tips]
-    paths: [drafts/tip-kakaocloud-leak.json, .github/workflows/tip-draft.yml]
+    paths: [drafts/tip-kakaocloud-leak.json, shorts.py, "video/src/**", .github/workflows/tip-draft.yml]
 
 permissions:
   contents: read
