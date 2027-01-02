@@ -80,9 +80,13 @@ SEARCH_SCHEMA = {
 
 PLAN_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. 시청자는 개발자가 아닌 일반인(학생·직장인)이다.
 기사와 공식 안내를 읽고, 이 소식을 본 시청자가 오늘 혼자서 바로 할 수 있는 일을 하나 정한다.
+direct: 할 일이 기사에서 문제가 된 바로 그것을 확인하거나 막거나 써 보는 일이면 true. 회사나 주제만 같고 다른 문제를 다루면 false.
+  true 예: "약관상 입력 내용을 학습에 쓸 수 있다" → 학습에 쓰지 않게 끄기 / "비밀번호 유출" → 내 계정이 유출됐는지 확인 / "크롬 보안 결함 수정" → 크롬 업데이트.
+  false 예: "AI가 추적 코드를 짜 줬다는 실험" → 대화 학습 끄기 / "새 모델 출시" → 대화 학습 끄기 / "미래 보안 전망" → 2단계 인증.
+  "이걸 막는 건 아니지만"이라고 덧붙여야 이어진다면 false.
 doable은 아래를 모두 만족할 때만 true:
 - 할 일의 방법(어디서, 무엇을)이 기사나 공식 안내 본문에 실제로 적혀 있다. 짐작하거나 상식으로 채워야 하면 false.
-- 이 소식과 자연스럽게 이어진다. 억지로 붙인 일반 상식이면 false.
+- direct가 true다.
   회사에서 이메일·비밀번호가 유출된 소식은 그 회사를 안 쓰는 사람에게도 "내 계정이 떠도는지 확인하기"로 자연스럽게 이어진다 (그 사고의 피해 여부를 알려 주는 것은 아니라고 밝히면 된다).
 - 공식 안내 본문은 그 기관·회사가 쓴 글이다. 이용자·민원인이 쓴 글로 보이면 방법으로 치지 않는다.
 - 휴대폰이나 PC로 몇 분 안에 끝난다. 개발자용 설치·명령어·서버 설정, "지켜보기"·"관심 갖기"는 false.
@@ -95,6 +99,7 @@ reason: 판단 이유 한 줄.
 PLAN_SCHEMA = {
     "type": "object",
     "properties": {
+        "direct": {"type": "boolean"},
         "doable": {"type": "boolean"},
         "guide": {"type": "integer"},
         "action": {"type": "string"},
@@ -102,7 +107,7 @@ PLAN_SCHEMA = {
         "caveat": {"type": "string"},
         "reason": {"type": "string"},
     },
-    "required": ["doable", "guide", "action", "steps", "caveat", "reason"],
+    "required": ["direct", "doable", "guide", "action", "steps", "caveat", "reason"],
     "additionalProperties": False,
 }
 
@@ -248,8 +253,8 @@ def checked_plan(plan):
     """모델이 준 계획의 모양 확인 (Gemini는 스키마를 어길 수 있다). 이상하면 ValueError."""
     steps = plan.get("steps")
 
-    if not isinstance(plan.get("doable"), bool) or not isinstance(plan.get("guide"), int):
-        raise ValueError("할 일 계획의 doable·guide 형식이 이상합니다")
+    if not all(isinstance(plan.get(key), bool) for key in ("direct", "doable")) or not isinstance(plan.get("guide"), int):
+        raise ValueError("할 일 계획의 direct·doable·guide 형식이 이상합니다")
 
     if not isinstance(steps, list) or not all(isinstance(step, str) for step in steps):
         raise ValueError("할 일 계획의 steps 형식이 이상합니다")
@@ -257,7 +262,9 @@ def checked_plan(plan):
     if plan["doable"] and not (steps and str(plan.get("action") or "").strip()):
         raise ValueError("할 일이나 단계가 비어 있습니다")
 
-    return {**plan, **{key: str(plan.get(key) or "") for key in ("action", "caveat", "reason")}}
+    texts = {key: str(plan.get(key) or "") for key in ("action", "caveat", "reason")}
+
+    return {**plan, **texts, "doable": plan["doable"] and plan["direct"]}
 
 
 def chosen_guide(plan, guides):

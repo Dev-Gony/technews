@@ -414,7 +414,7 @@ class ShortsTest(unittest.TestCase):
 
         article = {"title": "유출", "company": "GeekNews", "link": "l", "action": "확인하기"}
         guide = {"url": "https://kidc.eprivacy.go.kr/", "publisher": "개인정보보호위원회", "text": "이메일 인증 후 조회"}
-        plan = {"doable": True, "guide": 1, "action": "유출 확인", "steps": ["이메일 인증", "조회"], "caveat": "이 사고 확인은 아님", "reason": ""}
+        plan = {"direct": True, "doable": True, "guide": 1, "action": "유출 확인", "steps": ["이메일 인증", "조회"], "caveat": "이 사고 확인은 아님", "reason": ""}
 
         no_way = {**plan, "doable": False, "guide": 0, "reason": "방법 없음"}
 

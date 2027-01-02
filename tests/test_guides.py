@@ -130,9 +130,11 @@ class PlanTests(unittest.TestCase):
         self.assertEqual(guides.unknown_addresses({"tips": ["claude.ai/free"]}, "claude.ai/free"), ["claude.ai/free"])
 
     def test_checked_plan_rejects_wrong_shapes(self):
-        plan = {"doable": True, "guide": 0, "action": "a", "steps": ["1"], "caveat": None, "reason": ""}
+        plan = {"direct": True, "doable": True, "guide": 0, "action": "a", "steps": ["1"], "caveat": None, "reason": ""}
         self.assertEqual(guides.checked_plan(plan)["caveat"], "")
-        for wrong in ({"doable": "false"}, {"guide": "1"}, {"steps": "1"}, {"steps": []}, {"action": ""}):
+        # 기사와 직접 이어지지 않으면 방법이 있어도 만들지 않는다
+        self.assertFalse(guides.checked_plan({**plan, "direct": False})["doable"])
+        for wrong in ({"doable": "false"}, {"direct": None}, {"guide": "1"}, {"steps": "1"}, {"steps": []}, {"action": ""}):
             with self.assertRaises(ValueError):
                 guides.checked_plan({**plan, **wrong})
 

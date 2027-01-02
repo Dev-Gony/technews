@@ -14,6 +14,41 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # 기사별로 "직접 이어지는 할 일"을 맞게 가르는지 (영상 없음)
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt && npm install -g @anthropic-ai/claude-code
+      - run: |
+          python - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          import shorts
+
+          CASES = [("2027-01-02", "Grok 5 약관", True), ("2026-12-29", "카카오클라우드", True), ("2026-12-26", "학습에 데이터 사용을 거부", True),
+                   ("2027-01-02", "사용자 추적 구현", False), ("2026-12-22", "Opus/Sonnet 5.6 출시", False), ("2027-01-01", "전망 21가지", False)]
+
+          def run(case):
+              date, word, want = case
+              article = next(a for a in shorts.issue_articles(shorts.load_issue(date)) if word in a["title"])
+              try:
+                  plan, _ = shorts.research_action(article, shorts.fetch_source_text(article))
+                  got, note = True, plan["action"]
+              except (shorts.NoActionFound, shorts.ResearchUnavailable) as error:
+                  got, note = False, f"{type(error).__name__}: {error}"
+              return f"RESULT {'OK ' if got == want else 'BAD'} want={want} {word} => {note}"
+
+          with ThreadPoolExecutor(3) as pool:
+              print("\n".join(pool.map(run, CASES)))
+          PY
+
   render:
     runs-on: ubuntu-latest
     timeout-minutes: 45
