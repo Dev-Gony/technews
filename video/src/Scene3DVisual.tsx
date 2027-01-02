@@ -132,7 +132,8 @@ export const Scene3DVisual: React.FC<{
   accentText?: string;
   dimAmount?: number;
   overviewZoom?: number;
-}> = ({ visual, sceneFrames = 120, chunks = [], area, accent = colors.accent, accentText = "#FFFFFF", dimAmount = DIM, overviewZoom = 1 }) => {
+  instant?: boolean; // 첫 컷: 0프레임부터 다 보이게 (등장 효과 없음)
+}> = ({ visual, sceneFrames = 120, chunks = [], area, accent = colors.accent, accentText = "#FFFFFF", dimAmount = DIM, overviewZoom = 1, instant = false }) => {
   const frame = useCurrentFrame();
   const scene = visual.scene as Scene3D | undefined;
   const valid = Boolean(scene && scene in SCENES_3D);
@@ -159,7 +160,7 @@ export const Scene3DVisual: React.FC<{
   const s0 = (bottom - top) / CONTENT_HEIGHT;
   const centerY = (top + bottom) / 2;
 
-  const enter = pop(frame, 0, 14);
+  const enter = instant ? 1 : pop(frame, 0, 14);
   const labelIn = pop(frame, 6, 12);
 
   // ---- 카메라: 초점(f, 영상 px), 확대(z), 초점을 놓을 화면 자리(cx, cy)

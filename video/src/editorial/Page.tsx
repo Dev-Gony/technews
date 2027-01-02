@@ -303,7 +303,7 @@ const SingleKeywordCard: React.FC<{ word: string; p: Palette; frame: number }> =
       <div style={{ display: "flex", alignItems: "center", gap: 16, opacity: rise(frame, 0) }}>
         <span style={{ width: 40, height: 4, background: p.accent }} />
         <span style={{ fontFamily: `${monoFamily}, ${fontFamily}`, fontWeight: 700, fontSize: 30, letterSpacing: 4, color: news ? p.accent : "#6EA8FF" }}>
-          KEYWORD
+          {/^[\w-]+(\.[\w-]+)+$/.test(word) ? "주소" : "KEYWORD"}
         </span>
       </div>
       <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -717,6 +717,7 @@ export const EditorialPage: React.FC<{ cut: Cut; index: number; style: Style; em
           accentText={style === "news" ? "#FFFFFF" : "#15130F"}
           dimAmount={0}
           overviewZoom={1.2}
+          instant
         />
       ) : null}
       {hookVisual?.type === "image" && hookVisual.src ? (

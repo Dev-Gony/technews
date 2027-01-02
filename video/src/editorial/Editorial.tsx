@@ -211,10 +211,11 @@ const NewsCover: React.FC<{ text: string; heroFrames: number; raised?: boolean }
     <div
       style={{
         position: "absolute",
-        top: (raised ? 250 : 520) + rise - shrink * 40,
+        top: (raised ? 250 : 520 + rise) - shrink * 40,
         left: layout.side,
         width: width - layout.side * 2,
-        opacity: interpolate(frame, [0, 6], [0, 1], { extrapolateRight: "clamp" }) * (1 - shrink),
+        // 0프레임부터 보인다: 쇼츠 피드에서 빈 첫 화면은 그대로 넘겨진다
+        opacity: 1 - shrink,
       }}
     >
       <div
@@ -549,9 +550,9 @@ const ExplainOutro: React.FC<{ channel: string }> = ({ channel }) => {
           translate: `0px ${interpolate(line, [0, 1], [16, 0])}px`,
         }}
       >
-        AI·IT 소식,
+        IT 소식, 그래서 나는?
         <br />
-        매일 아침 8시 <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
+        <span style={{ color: EXPLAIN_GOLD }}>{channel}</span>
       </div>
     </AbsoluteFill>
   );
@@ -589,7 +590,7 @@ const NewsOutro: React.FC<{ channel: string }> = ({ channel }) => {
         {channel.toUpperCase()} · AI NEWS
       </div>
       <div style={{ marginTop: 18, fontFamily, fontWeight: 700, fontSize: 36, color: colors.muted, opacity: line }}>
-        AI·IT 소식, 매일 아침 8시
+        IT 소식, 그래서 나는 뭘 하면 되나
       </div>
     </AbsoluteFill>
   );
