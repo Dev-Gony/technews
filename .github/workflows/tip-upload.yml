@@ -1,0 +1,57 @@
+name: Tip Shorts (one-time upload)
+
+# 사용자가 확인한 시안(실행 53269451027)을 다시 만들지 않고 그대로 바로 공개로 올린다. 한 번 쓰고 지운다.
+on:
+  push:
+    branches: [claude/daily-tips]
+    paths: [.github/workflows/tip-upload.yml]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  upload:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: tip-draft
+          run-id: 53269451027
+          github-token: ${{ github.token }}
+          path: chosen
+      - name: Upload to YouTube (public)
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          VIDEO=chosen/2026-12-29_topicid-39913/short.mp4
+          echo "3bdcf39f1fe13cace2eb8876068a28ebdd8f65e6  $VIDEO" | sha1sum -c -
+          python - "$VIDEO" <<'PY'
+          import sys
+          import shorts
+
+          script = shorts.validate_script(shorts.load_json("drafts/tip-kakaocloud-leak.json", {}))
+          link = "https://news.hada.io/topic?id=39913"
+          article = next(a for a in shorts.issue_articles(shorts.load_issue("2026-12-29")) if a["link"] == link)
+          history = shorts.load_json(shorts.SHORTS_HISTORY_FILE, [])
+          video_id, privacy = shorts.upload_youtube(sys.argv[1], script, article, history)
+          print(f"업로드 완료 ({privacy}): https://youtu.be/{video_id}", flush=True)
+
+          try:
+              problem = shorts.set_youtube_thumbnail(video_id, "drafts/tip-kakaocloud-leak-thumb.png")
+          except Exception as error:
+              problem = str(error)
+
+          print(f"썸네일: {problem or '적용 완료'}")
+          shorts.notify_slack(f"[{shorts.CHANNEL_NAME}] 새 Shorts ({privacy})\n*{script['title']}*\nhttps://youtu.be/{video_id}")
+          PY
