@@ -1,0 +1,59 @@
+name: Tip Shorts (draft)
+
+# daily 기사 + 공식 안내로 만든 "할 일" 쇼츠 시안. 업로드하지 않고 결과물(artifact)로만 남긴다.
+on:
+  push:
+    branches: [claude/daily-tips]
+    paths: [drafts/tip-kakaocloud-leak.json, .github/workflows/tip-draft.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tip-draft
+  cancel-in-progress: true
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: video/package-lock.json
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+      - name: Install video renderer (Remotion)
+        working-directory: video
+        run: |
+          npm ci
+          npx remotion browser ensure
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-small-v1
+      - name: Make draft (no upload)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python shorts.py --date 2026-12-29 --link "https://news.hada.io/topic?id=39913" --script drafts/tip-kakaocloud-leak.json --no-upload
+      - name: Keep draft as artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tip-draft
+          path: |
+            runtime/shorts/*/short.mp4
+            runtime/shorts/*/script.json
+            runtime/shorts/*/qa.json
+          if-no-files-found: ignore
+          retention-days: 14
