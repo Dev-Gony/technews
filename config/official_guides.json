@@ -1,0 +1,86 @@
+[
+  {
+    "topic": "내 아이디·비밀번호가 다크웹에 떠도는지 확인하기 (털린 내 정보 찾기)",
+    "url": "https://kidc.eprivacy.go.kr/",
+    "checked": "2027-01-02",
+    "text": "서비스 이름: 털린 내 정보 찾기. 사이트 주소: kidc.eprivacy.go.kr\n하는 일: 내 계정정보(아이디 또는 이메일, 비밀번호)가 다크웹 등에서 불법으로 유통되고 있는지 확인한다.\n1. 사이트에서 '유출여부 조회하기'를 누르고 이메일 인증을 한다.\n2. 조회할 아이디 또는 이메일 주소와 비밀번호를 입력한다 (최대 3회).\n3. 결과를 확인한다.\n유출 이력이 있으면 그 계정을 쓰는 사이트의 비밀번호를 바로 바꾼다.\n입력한 계정정보는 암호화해서 비교만 하고 저장하지 않는다고 안내한다.\n주의: 특정 회사의 사고로 내 정보가 유출됐는지를 알려 주는 서비스는 아니다."
+  },
+  {
+    "topic": "챗GPT가 내 대화를 AI 학습에 쓰지 않게 끄기",
+    "url": "https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt",
+    "checked": "2027-01-02",
+    "text": "개인용 챗GPT(Free, Plus, Pro)는 대화를 모델 개선에 쓰는 설정이 기본으로 켜져 있다.\n웹: 프로필 메뉴 → Settings(설정) → Data controls(데이터 제어) → Improve the model for everyone 끄기.\n휴대폰 앱: 사이드바 → 프로필 아이콘(설정) → Data controls → Improve the model for everyone 끄기.\n로그인한 상태에서 바꾸면 웹과 휴대폰에 함께 적용된다. 꺼도 저장된 대화는 지워지지 않는다.\nBusiness, Enterprise, Edu는 기본으로 학습에 쓰지 않는다."
+  },
+  {
+    "topic": "Claude가 내 대화를 AI 학습에 쓰지 않게 끄기",
+    "url": "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+    "checked": "2027-01-02",
+    "text": "대상: 개인용 Claude(Free, Pro, Max).\n웹·컴퓨터·휴대폰: 내 이름 → Settings(설정) → Privacy(개인정보) → Help Improve our AI models 끄기.\n끄면 새 대화는 앞으로의 모델 학습에 쓰지 않는다. 이미 시작됐거나 끝난 학습에 들어간 데이터는 그대로 남는다.\n안전 분류기가 표시한 대화는 안전 목적의 개선에 쓰일 수 있다."
+  },
+  {
+    "topic": "Gemini 대화 기록 끄거나 지우기",
+    "url": "https://support.google.com/gemini/answer/13278892?hl=ko",
+    "checked": "2027-01-02",
+    "text": "만 18세 이상이면 Gemini 기록이 기본으로 켜져 있다.\n컴퓨터에서 Gemini를 열고 → 하단 설정 → Gemini 기록.\n끄기: 위쪽의 '사용'을 눌러 '사용 중지' 또는 '기록 사용 중지 및 삭제'를 고른다.\n지우기: '삭제'를 눌러 전체 기간이나 원하는 기간을 고른다.\n기록을 꺼도 서비스 제공 등을 위해 대화가 약 2개월 동안 계정에 저장된다. 끄면 일부 연결된 앱을 쓸 수 없다."
+  },
+  {
+    "topic": "Grok이 내 대화를 AI 학습에 쓰지 않게 끄기",
+    "url": "https://x.ai/legal/faq",
+    "checked": "2027-01-02",
+    "text": "휴대폰 Grok 앱: Settings(설정) → Data Controls → Improve the model 선택 해제.\nGrok 웹사이트: Settings → Data → Improve the Model 선택 해제.\n끄면 새 대화는 모델 학습에 쓰지 않는다. Private Chat으로 대화해도 학습에 들어가지 않는다."
+  },
+  {
+    "topic": "구글 계정에 2단계 인증 켜기",
+    "url": "https://support.google.com/accounts/answer/185839?hl=ko",
+    "checked": "2027-01-02",
+    "text": "비밀번호가 도용돼도 계정을 지키도록 한 단계를 더 확인하는 기능.\n1. Google 계정을 연다.\n2. '보안 및 로그인'을 누른다.\n3. 'Google에 로그인하는 방법'에서 '2단계 인증 사용'을 고른다.\n4. 화면 안내를 따른다.\n회사·학교 계정은 다를 수 있다."
+  },
+  {
+    "topic": "구글에 저장한 비밀번호가 유출됐는지 진단하기",
+    "url": "https://support.google.com/accounts/answer/9457609?hl=ko",
+    "checked": "2027-01-02",
+    "text": "Google에 저장한 비밀번호 중 유출된 것, 약한 것, 여러 곳에 같이 쓴 것을 찾아 준다.\n1. 컴퓨터에서 Chrome을 연다.\n2. 오른쪽 위 더보기 → 비밀번호 및 자동 완성 → Google 비밀번호 관리자.\n3. 왼쪽에서 '진단'을 고른다.\n유출된 비밀번호는 최대한 빨리 바꾸는 것이 좋다."
+  },
+  {
+    "topic": "내 구글 계정에 로그인된 낯선 기기 확인하고 로그아웃하기",
+    "url": "https://support.google.com/accounts/answer/3067630?hl=ko",
+    "checked": "2027-01-02",
+    "text": "1. Google 계정으로 간다.\n2. '보안 및 로그인'을 누른다.\n3. '내 기기'에서 '모든 기기 관리'를 누른다.\n4. 모르는 기기나 더 이상 쓰지 않는 기기를 누르고 '로그아웃'을 누른다."
+  },
+  {
+    "topic": "카카오계정에 2단계 인증 켜기",
+    "url": "https://talksafety.kakao.com/toolandguide/account/auth",
+    "checked": "2027-01-02",
+    "text": "카카오톡에서 설정 > 카카오계정 > 2단계 인증으로 들어가 켠다.\n켜 두면 다른 사람이 내 카카오계정과 비밀번호를 알아도 추가 인증 없이는 로그인할 수 없다.\n카카오톡이나 전화번호로 설정하고, 휴대전화를 못 쓸 때를 대비해 비상 연락용 이메일을 넣을 수 있다."
+  },
+  {
+    "topic": "애플 계정에 이중 인증 켜기",
+    "url": "https://support.apple.com/ko-kr/102660",
+    "checked": "2027-01-02",
+    "text": "대부분의 계정은 이미 켜져 있다.\n1. iPhone·iPad는 설정, Mac은 시스템 설정을 연다.\n2. 내 이름 → '로그인 및 보안'을 고른다.\n3. 이중 인증을 켜고 화면 안내를 따른다."
+  },
+  {
+    "topic": "아이폰·아이패드를 최신 버전으로 업데이트하기",
+    "url": "https://support.apple.com/ko-kr/118575",
+    "checked": "2027-01-02",
+    "text": "1. 기기를 백업한다.\n2. 전원에 연결하고 Wi-Fi에 연결한다.\n3. 설정 → 일반 → 소프트웨어 업데이트.\n4. 업데이트가 있으면 '다운로드 및 설치'를 누른다.\n자동으로 받으려면 같은 화면의 '자동 업데이트'에서 '자동 설치'를 켠다."
+  },
+  {
+    "topic": "안드로이드폰 보안 업데이트 확인하기",
+    "url": "https://support.google.com/android/answer/7680439?hl=ko",
+    "checked": "2027-01-02",
+    "text": "Wi-Fi에 연결하고 75% 이상 충전한 뒤 한다.\n1. 설정 앱을 연다.\n2. 시스템 → 소프트웨어 업데이트를 누른다.\n3. 화면 안내를 따른다.\n업데이트 시기는 기기, 제조업체, 통신사에 따라 다르다. 메뉴 이름은 기기마다 다를 수 있다."
+  },
+  {
+    "topic": "크롬 브라우저를 최신 버전으로 업데이트하기",
+    "url": "https://support.google.com/chrome/answer/95414?hl=ko",
+    "checked": "2027-01-02",
+    "text": "1. 컴퓨터에서 Chrome을 연다.\n2. 오른쪽 위 더보기 → 도움말 → Chrome 정보.\n3. '다시 시작'을 누른다. 이 버튼이 없으면 이미 최신 버전이다.\n열려 있던 탭은 다시 열리지만 시크릿 창은 다시 열리지 않는다."
+  },
+  {
+    "topic": "윈도우 업데이트 확인하기",
+    "url": "https://support.microsoft.com/ko-kr/windows/deployment/updates-lifecycle/install-windows-updates",
+    "checked": "2027-01-02",
+    "text": "윈도우 11: 시작 → 설정 → Windows 업데이트 → 업데이트 확인.\n윈도우 10: 시작 → 설정 → 업데이트 및 보안 → Windows 업데이트 → 업데이트 확인.\n업데이트가 있으면 '다운로드 및 설치'를 누르고, 안내가 나오면 다시 시작한다."
+  }
+]

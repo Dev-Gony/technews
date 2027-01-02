@@ -410,7 +410,8 @@ VIEWER_PICK_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. �
 이 채널의 영상은 IT 소식을 전한 뒤 "그래서 나는 지금 뭘 하면 되나"를 알려 준다.
 후보 기사마다 action(시청자가 오늘 휴대폰·PC로 몇 분 안에 혼자 할 수 있는 일 한 줄)을 적고, 그 영상이 얼마나 도움이 될지 점수(1~10)를 매긴다.
 action 예: "내 계정이 유출됐는지 확인하고 비밀번호 바꾸기", "휴대폰을 새 버전으로 업데이트하기", "새로 생긴 무료 기능 켜 보기".
-- 기사에 방법이 없어도, 정부나 그 서비스의 공식 안내에 방법이 있을 만한 일이면 적는다.
+- 기사에 방법이 없어도, 아래 "방법을 확인해 둔 공식 안내"에 맞는 일이 있거나 그 서비스의 공식 안내에 방법이 있을 만한 일이면 적는다.
+- 기사 속 회사와 이름이 비슷한 다른 서비스를 헷갈리지 않는다 (예: 기업용 카카오클라우드 사고는 카카오톡 계정 사고가 아니다).
 - 기사 소식과 자연스럽게 이어져야 한다. 억지로 붙인 일반 상식이면 action은 빈 문자열.
 - 개발자·회사 담당자만 할 수 있는 일(서버 설정, 라이브러리 업데이트, 명령어), "지켜보기"·"알아 두기"는 action이 아니다. 빈 문자열로 둔다.
 - 최근 영상과 할 일이 사실상 같으면 빈 문자열.
@@ -444,6 +445,7 @@ VIEWER_PICK_SCHEMA = {
 
 def viewer_pick_prompt(candidates, recent_titles=()):
     lines = ["최근 영상:", *[f"- {title}" for title in recent_titles], ""] if recent_titles else []
+    lines += ["방법을 확인해 둔 공식 안내 (기사와 맞으면 우선 쓴다):", *[f"- {guide['topic']}" for guide in guides.load_catalog()], ""]
     lines.append("후보 기사:")
 
     for index, article in enumerate(candidates):
@@ -1826,34 +1828,40 @@ def verify_script(script, article, source_text, keep=lambda name, data: None):
 
 def research_action(article, source_text, keep=lambda name, data: None):
     """시청자가 할 일을 정하고 공식 안내를 붙인다. 돌려주는 값: (할 일이 담긴 기사, 대본이 근거로 쓸 원문)."""
-    found, search_error = [], None
+    def decide(found):
+        request = guides.plan_request(article, source_text, found)
 
-    try:
-        urls = claude_json(
-            guides.SEARCH_PROMPT, guides.article_block(article, source_text), guides.SEARCH_SCHEMA, model=CANDIDATE_MODEL, tools="WebSearch"
-        )["urls"]
-        found, failed = guides.fetch_guides(urls, page_text)
+        for name, ask in (("claude", claude_json), ("gemini", gemini_json)):
+            try:
+                return guides.checked_plan(ask(guides.PLAN_PROMPT, request, guides.PLAN_SCHEMA))
+            except Exception as error:
+                print(f"할 일 정하기({name}) 실패: {error}")
 
-        if failed and not found:
-            search_error = "공식 안내 페이지에 접속하지 못했습니다: " + ", ".join(failed)
-    except Exception as error:
-        search_error = error
-        print(f"공식 안내 검색 실패, 기사만으로 판단합니다: {error}")
-
-    request = guides.plan_request(article, source_text, found)
-    plan = None
-
-    for name, ask in (("claude", claude_json), ("gemini", gemini_json)):
-        try:
-            plan = guides.checked_plan(ask(guides.PLAN_PROMPT, request, guides.PLAN_SCHEMA))
-            break
-        except Exception as error:
-            print(f"할 일 정하기({name}) 실패: {error}")
-
-    keep("action.json", {"plan": plan, "guides": found, "search_error": str(search_error or "")})
-
-    if plan is None:
         raise ResearchUnavailable("Claude와 Gemini를 모두 쓸 수 없어 할 일을 정하지 못했습니다.")
+
+    # 1) 확인해 둔 안내 목록과 기사만으로 정해지면 끝. 2) 아니면 웹에서 공식 안내를 찾아 다시 정한다.
+    found, search_error = guides.load_catalog(), None
+    plan = decide(found)
+
+    if not plan["doable"]:
+        try:
+            urls = claude_json(
+                guides.SEARCH_PROMPT, guides.article_block(article, source_text), guides.SEARCH_SCHEMA, model=CANDIDATE_MODEL, tools="WebSearch"
+            )["urls"]
+            searched, failed = guides.fetch_guides(urls, page_text)
+
+            if searched:
+                found = searched
+                plan = decide(found)
+            elif failed:
+                search_error = "공식 안내 페이지에 접속하지 못했습니다: " + ", ".join(failed)
+        except ResearchUnavailable:
+            raise
+        except Exception as error:
+            search_error = error
+            print(f"공식 안내 검색 실패: {error}")
+
+    keep("action.json", {"plan": plan, "guide": guides.chosen_guide(plan, found), "search_error": str(search_error or "")})
 
     if not plan["doable"]:
         if search_error:

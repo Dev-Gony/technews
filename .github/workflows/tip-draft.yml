@@ -1,6 +1,6 @@
 name: Tip Shorts (draft)
 
-# daily 할 일 쇼츠 시험. 업로드하지 않는다. main에 합치기 전에 지운다.
+# daily 할 일 쇼츠 시험(안내 목록 추가 후). 업로드하지 않는다. main에 합치기 전에 지운다.
 on:
   push:
     branches: [claude/daily-tips]
@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 20
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
         date: ["2026-12-22", "2026-12-24", "2026-12-26", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01"]
     env:

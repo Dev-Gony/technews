@@ -1,12 +1,20 @@
 """공식 안내 찾기: daily 기사에 방법이 안 나와 있을 때, 시청자가 따라 할 공식 안내 페이지를 붙인다.
 
-모델은 주소를 "제안"만 한다. 여기서 미리 정한 공식 사이트인지 확인하고 본문을 직접 받아 온다.
+먼저 사람이 직접 열어 보고 정리해 둔 목록(config/official_guides.json)에서 찾고, 없으면 웹 검색을 한다.
+검색에서 모델은 주소를 "제안"만 한다. 여기서 미리 정한 공식 사이트인지 확인하고 본문을 직접 받아 온다.
 대본은 이렇게 받은 글에 있는 방법만 쓸 수 있다 (shorts.py 팩트체크가 기사 + 공식 안내와 대조한다).
 """
 
+import json
 import re
 import urllib.parse
 import urllib.request
+from datetime import date
+
+# 정부 사이트는 GitHub Actions(해외 IP)에서 접속이 안 되므로, 자주 쓰는 안내는 한국에서 확인해 저장해 둔다.
+CATALOG_FILE = "config/official_guides.json"
+# 메뉴 위치가 바뀔 수 있어 이보다 오래된 안내는 쓰지 않는다. 페이지를 다시 확인하고 checked 날짜를 고친다.
+CATALOG_MAX_AGE_DAYS = 180
 
 # 공식 사이트. 값은 화면·설명란에 적을 이름.
 # go.kr 전체를 열면 지자체 자유게시판 글까지 들어오므로 기관을 하나씩 적는다.
@@ -30,7 +38,10 @@ OFFICIAL_SITES = {
     "support.microsoft.com": "Microsoft 지원",
     "help.openai.com": "OpenAI 고객센터",
     "support.claude.com": "Claude 고객센터",
+    "privacy.claude.com": "Claude 개인정보 센터",
+    "x.ai": "xAI",
     "cs.kakao.com": "카카오 고객센터",
+    "talksafety.kakao.com": "카카오",
     "help.naver.com": "네이버 고객센터",
     "help.instagram.com": "Instagram 고객센터",
     "faq.whatsapp.com": "WhatsApp 고객센터",
@@ -122,6 +133,21 @@ def official_site(url):
 
 def publisher(url):
     return OFFICIAL_SITES[official_site(url)]
+
+
+def load_catalog(path=CATALOG_FILE, today=None):
+    """확인해 둔 공식 안내 중 아직 유효한 것: [{topic, url, publisher, text}]"""
+    today = today or date.today()
+
+    with open(path, encoding="utf-8") as file:
+        entries = json.load(file)
+
+    fresh = [entry for entry in entries if (today - date.fromisoformat(entry["checked"])).days <= CATALOG_MAX_AGE_DAYS]
+
+    if len(fresh) < len(entries):
+        print(f"공식 안내 목록: 확인한 지 {CATALOG_MAX_AGE_DAYS}일이 넘은 {len(entries) - len(fresh)}개를 뺍니다. 다시 확인이 필요합니다.")
+
+    return [{"topic": entry["topic"], "url": entry["url"], "publisher": publisher(entry["url"]), "text": entry["text"]} for entry in fresh]
 
 
 class OfficialOnlyRedirect(urllib.request.HTTPRedirectHandler):

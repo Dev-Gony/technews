@@ -60,6 +60,26 @@ class FetchGuidesTests(unittest.TestCase):
             self.assertIn("비밀번호", guides.download_guide("https://korea.kr/a")[1])
 
 
+class CatalogTests(unittest.TestCase):
+    def test_saved_guides_are_official_and_expire(self):
+        import json
+        from datetime import date, timedelta
+
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), guides.CATALOG_FILE)
+        with open(path, encoding="utf-8") as file:
+            entries = json.load(file)
+
+        newest = max(date.fromisoformat(entry["checked"]) for entry in entries)
+        oldest = min(date.fromisoformat(entry["checked"]) for entry in entries)
+        self.assertEqual(len(guides.load_catalog(path, oldest)), len(entries))
+        self.assertEqual(guides.load_catalog(path, newest + timedelta(days=guides.CATALOG_MAX_AGE_DAYS + 1)), [])
+
+        for entry in entries:
+            self.assertIsNotNone(guides.official_site(entry["url"]), entry["url"])
+            source = guides.with_guide("", {**entry, "publisher": ""}, 9999)
+            self.assertEqual(guides.unknown_addresses({"tips": [entry["text"]]}, source), [], entry["topic"])
+
+
 class PlanTests(unittest.TestCase):
     def test_chosen_guide_ignores_bad_numbers(self):
         found = [{"url": "u1"}, {"url": "u2"}]

@@ -403,15 +403,23 @@ class ShortsTest(unittest.TestCase):
         guide = {"url": "https://kidc.eprivacy.go.kr/", "publisher": "개인정보보호위원회", "text": "이메일 인증 후 조회"}
         plan = {"doable": True, "guide": 1, "action": "유출 확인", "steps": ["이메일 인증", "조회"], "caveat": "이 사고 확인은 아님", "reason": ""}
 
-        def run(claude, gemini=RuntimeError("no key"), found=(guide,), failed=()):
+        no_way = {**plan, "doable": False, "guide": 0, "reason": "방법 없음"}
+
+        def run(claude, gemini=RuntimeError("no key"), catalog=(), found=(), failed=()):
             with mock.patch.object(shorts, "claude_json", side_effect=claude) as ask, \
                     mock.patch.object(shorts, "gemini_json", side_effect=gemini), \
+                    mock.patch.object(shorts.guides, "load_catalog", return_value=list(catalog)), \
                     mock.patch.object(shorts.guides, "fetch_guides", return_value=(list(found), list(failed))):
                 return shorts.research_action(article, "기사 본문"), ask
 
-        (planned, source), ask = run([{"urls": ["https://kidc.eprivacy.go.kr/"]}, plan])
-        self.assertEqual(ask.call_args_list[0].kwargs["tools"], "WebSearch")
-        self.assertNotIn("tools", ask.call_args_list[1].kwargs)
+        # 확인해 둔 목록에 있으면 검색하지 않는다
+        (planned, source), ask = run([plan], catalog=(guide,))
+        self.assertEqual(ask.call_count, 1)
+        self.assertEqual(planned["guide"], guide)
+
+        # 목록에 없으면 웹 검색 (검색할 때만 WebSearch 허용)
+        (planned, source), ask = run([no_way, {"urls": [guide["url"]]}, plan], found=(guide,))
+        self.assertEqual([call.kwargs.get("tools") for call in ask.call_args_list], [None, "WebSearch", None])
         self.assertIn("이메일 인증 후 조회", source)
         self.assertIn("기사 본문", source)
 
@@ -429,18 +437,17 @@ class ShortsTest(unittest.TestCase):
             shorts.finish_tip({**script, "tips": ["https://fake-eprivacy.com"]}, planned, source)
 
         # 방법이 없는 기사는 건너뛰고(기록), 검색·모델이 안 된 경우는 기록 없이 다음에 다시
-        no_way = {**plan, "doable": False, "reason": "방법 없음"}
         with self.assertRaises(shorts.NoActionFound):
-            run([{"urls": []}, no_way], found=())
+            run([no_way, {"urls": []}])
         with self.assertRaises(shorts.ResearchUnavailable):
-            run([RuntimeError("search"), no_way])
+            run([no_way, RuntimeError("search")])
         with self.assertRaises(shorts.ResearchUnavailable):
             run(RuntimeError("limit"))
         with self.assertRaises(shorts.ResearchUnavailable):
-            run([{"urls": ["https://korea.kr/a"]}, no_way], found=(), failed=("https://korea.kr/a",))
+            run([no_way, {"urls": ["https://korea.kr/a"]}], failed=("https://korea.kr/a",))
 
-        # 검색이 안 돼도 기사에 방법이 있으면 기사만으로 만든다
-        (planned, source), _ = run([RuntimeError("search"), {**plan, "guide": 0}])
+        # 기사에 방법이 있으면 안내 없이 기사만으로 만든다
+        (planned, source), _ = run([{**plan, "guide": 0}], catalog=(guide,))
         self.assertIsNone(planned["guide"])
         self.assertEqual(source, "기사 본문")
         self.assertNotIn("source_label", shorts.finish_tip({"title": "t"}, planned, source))
