@@ -8,13 +8,20 @@ import re
 import urllib.parse
 import urllib.request
 
-# 누구나 글을 올릴 수 없는 공식 사이트만. 값은 화면·설명란에 적을 이름 (없으면 주소를 그대로 쓴다)
+# 공식 사이트. 값은 화면·설명란에 적을 이름.
+# go.kr 전체를 열면 지자체 자유게시판 글까지 들어오므로 기관을 하나씩 적는다.
 OFFICIAL_SITES = {
     "privacy.go.kr": "개인정보보호위원회",
     "pipc.go.kr": "개인정보보호위원회",
     "eprivacy.go.kr": "개인정보보호위원회",
     "korea.kr": "대한민국 정책브리핑",
-    "go.kr": "",
+    "gov.kr": "정부24",
+    "msit.go.kr": "과학기술정보통신부",
+    "kcc.go.kr": "방송통신위원회",
+    "police.go.kr": "경찰청",
+    "fsc.go.kr": "금융위원회",
+    "ftc.go.kr": "공정거래위원회",
+    "nts.go.kr": "국세청",
     "kisa.or.kr": "한국인터넷진흥원",
     "boho.or.kr": "한국인터넷진흥원",
     "fss.or.kr": "금융감독원",
@@ -32,7 +39,7 @@ OFFICIAL_SITES = {
     "samsungsvc.co.kr": "삼성전자서비스",
 }
 # 공식 사이트 안이라도 이용자가 쓴 글 (예: support.google.com/…/thread/…)
-USER_CONTENT_PATH = re.compile(r"/(threads?|community|communities|forums?|discussions?)(/|$)", re.IGNORECASE)
+USER_CONTENT_PATH = re.compile(r"/(threads?|community|communities|forums?|discussions?|free(board)?|qna)(/|$)", re.IGNORECASE)
 
 GUIDE_MAX_URLS = 4
 GUIDE_MAX_BYTES = 3 * 1024 * 1024
@@ -64,6 +71,7 @@ PLAN_PROMPT = """너는 한국어 IT 쇼츠 채널의 편집장이다. 시청자
 doable은 아래를 모두 만족할 때만 true:
 - 할 일의 방법(어디서, 무엇을)이 기사나 공식 안내 본문에 실제로 적혀 있다. 짐작하거나 상식으로 채워야 하면 false.
 - 이 소식과 자연스럽게 이어진다. 억지로 붙인 일반 상식이면 false.
+- 공식 안내 본문은 그 기관·회사가 쓴 글이다. 이용자·민원인이 쓴 글로 보이면 방법으로 치지 않는다.
 - 휴대폰이나 PC로 몇 분 안에 끝난다. 개발자용 설치·명령어·서버 설정, "지켜보기"·"관심 갖기"는 false.
 guide: 방법이 적힌 공식 안내의 번호(1부터). 기사만으로 충분하면 0.
 action: 할 일 한 줄. steps: 본문에 적힌 순서 그대로 1~4단계.
@@ -85,8 +93,13 @@ PLAN_SCHEMA = {
     "additionalProperties": False,
 }
 
-# 대본에 나온 주소처럼 보이는 글자 (예: kidc.eprivacy.go.kr). Node.js 같은 이름은 걸리지 않는다.
-ADDRESS = re.compile(r"(?<![\w@.-])(?:[a-z0-9-]+\.)+(?:com|net|org|kr|io|ai|dev|app|me)(?![\w-])", re.IGNORECASE)
+# 대본에 나온 주소처럼 보이는 글자 (예: kidc.eprivacy.go.kr). 뒤에 조사("…kr로")가 붙어도 찾는다. Node.js 같은 이름은 걸리지 않는다.
+ADDRESS = re.compile(
+    r"(?<![A-Za-z0-9_@.-])(?:(?:[a-z0-9-]+\.)+(?:com|net|org|kr|io|ai|dev|app|me|co|info|biz|xyz|ly|gg|gl|cc|to|us|tv|site|online|shop|store|link|page|club|top|cloud|tech)"
+    r"|[a-z0-9가-힣-]+\.한국)(?![A-Za-z0-9_-])",
+    re.IGNORECASE,
+)
+FULL_URL = re.compile(r"https?://[^\s<>\"')\]가-힣]+", re.IGNORECASE)
 
 
 def official_site(url):
@@ -99,7 +112,7 @@ def official_site(url):
 
     host = (parts.hostname or "").lower()
 
-    if parts.scheme != "https" or port not in (None, 443) or parts.username or USER_CONTENT_PATH.search(parts.path):
+    if parts.scheme != "https" or port not in (None, 443) or parts.username or USER_CONTENT_PATH.search(urllib.parse.unquote(parts.path)):
         return None
 
     matches = [site for site in OFFICIAL_SITES if host == site or host.endswith("." + site)]
@@ -108,7 +121,7 @@ def official_site(url):
 
 
 def publisher(url):
-    return OFFICIAL_SITES.get(official_site(url) or "") or urllib.parse.urlsplit(url).hostname
+    return OFFICIAL_SITES[official_site(url)]
 
 
 class OfficialOnlyRedirect(urllib.request.HTTPRedirectHandler):
@@ -144,8 +157,10 @@ def download_guide(url):
 
 
 def fetch_guides(urls, to_text, download=download_guide):
-    """제안받은 주소 중 공식 사이트이고 본문이 있는 것만: [{url, publisher, text}]"""
-    guides, seen = [], set()
+    """제안받은 주소 중 공식 사이트이고 본문이 있는 것만.
+
+    돌려주는 값: ([{url, publisher, text}], 접속이 안 된 주소들). 접속 실패는 기사 탓이 아니라서 따로 알린다."""
+    guides, seen, failed = [], set(), []
 
     for url in urls[:GUIDE_MAX_URLS]:
         if not official_site(url):
@@ -157,6 +172,7 @@ def fetch_guides(urls, to_text, download=download_guide):
             text = to_text(html)
         except Exception as error:
             print(f"공식 안내를 받지 못했습니다: {url} ({error})")
+            failed.append(url)
             continue
 
         if len(text) < GUIDE_MIN_CHARS:
@@ -167,7 +183,7 @@ def fetch_guides(urls, to_text, download=download_guide):
             seen.add(final_url)
             guides.append({"url": final_url, "publisher": publisher(final_url), "text": text[:GUIDE_MAX_CHARS]})
 
-    return guides
+    return guides, failed
 
 
 def article_block(article, source_text):
@@ -189,9 +205,25 @@ def plan_request(article, source_text, guides):
     return "\n\n".join([article_block(article, source_text), *(blocks or ["공식 안내: 찾지 못함"])])
 
 
+def checked_plan(plan):
+    """모델이 준 계획의 모양 확인 (Gemini는 스키마를 어길 수 있다). 이상하면 ValueError."""
+    steps = plan.get("steps")
+
+    if not isinstance(plan.get("doable"), bool) or not isinstance(plan.get("guide"), int):
+        raise ValueError("할 일 계획의 doable·guide 형식이 이상합니다")
+
+    if not isinstance(steps, list) or not all(isinstance(step, str) for step in steps):
+        raise ValueError("할 일 계획의 steps 형식이 이상합니다")
+
+    if plan["doable"] and not (steps and str(plan.get("action") or "").strip()):
+        raise ValueError("할 일이나 단계가 비어 있습니다")
+
+    return {**plan, **{key: str(plan.get(key) or "") for key in ("action", "caveat", "reason")}}
+
+
 def chosen_guide(plan, guides):
     """계획이 고른 공식 안내. 0이거나 없는 번호면 None."""
-    number = plan.get("guide") or 0
+    number = plan["guide"]
 
     return guides[number - 1] if 1 <= number <= len(guides) else None
 
@@ -206,8 +238,19 @@ def with_guide(source_text, guide, max_chars):
     return head + source_text[: max(max_chars - len(head), 0)]
 
 
+# 시청자에게 보이거나 들리는 글자만. images(원문 이미지 주소)처럼 화면에 안 나오는 값은 보지 않는다.
+SPOKEN_KEYS = ("title", "question", "cover", "summary", "tips", "caution", "hashtags", "cuts")
+
+
+def bare_host(host):
+    return host.lower().removeprefix("www.")
+
+
 def unknown_addresses(script, source_text):
-    """대본(화면·대사·설명란)에 나온 주소 중 원문에 없는 것. 시청자를 엉뚱한 사이트로 보내지 않게 막는다."""
+    """대본에 나온 주소 중 믿을 수 없는 것. 시청자를 엉뚱한 사이트로 보내지 않게 막는다.
+
+    정해 둔 공식 사이트이면서 원문(기사·공식 안내)에도 있는 주소만 통과한다. https://…로 적은 것은 경로까지 원문과 같아야 한다.
+    """
     def texts(value):
         if isinstance(value, str):
             yield value
@@ -218,7 +261,13 @@ def unknown_addresses(script, source_text):
             for item in value:
                 yield from texts(item)
 
-    known = {found.lower() for found in ADDRESS.findall(source_text or "")}
-    found = {address.lower() for text in texts(script) for address in ADDRESS.findall(text)}
+    source_text = source_text or ""
+    known = {bare_host(host) for host in ADDRESS.findall(source_text)}
+    bad = set()
 
-    return sorted(found - known)
+    for text in texts([script.get(key) for key in SPOKEN_KEYS]):
+        bad.update(host.lower() for host in ADDRESS.findall(text)
+                   if bare_host(host) not in known or not official_site(f"https://{host}/"))
+        bad.update(url for url in FULL_URL.findall(text) if url.rstrip("/.,") not in source_text)
+
+    return sorted(bad)

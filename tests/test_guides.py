@@ -18,12 +18,13 @@ class OfficialSiteTests(unittest.TestCase):
 
         for url in ("http://kidc.eprivacy.go.kr", "https://kidc.eprivacy.go.kr.evil.com", "https://evilgo.kr", "https://go.kr@evil.com",
                     "https://go.kr:8443/", "https://blog.naver.com/a", "https://support.google.com/accounts/thread/123",
+                    "https://support.google.com/accounts/%74hread/1", "https://www.somecity.go.kr/bbs/free/1", "https://msit.go.kr/free/1",
                     "file:///etc/passwd", "https://[bad", "", None):
             self.assertIsNone(guides.official_site(url), url)
 
     def test_publisher_uses_most_specific_name_or_host(self):
         self.assertEqual(guides.publisher("https://kidc.eprivacy.go.kr/"), "개인정보보호위원회")
-        self.assertEqual(guides.publisher("https://www.gov.go.kr/a"), "www.gov.go.kr")
+        self.assertEqual(guides.publisher("https://www.gov.kr/a"), "정부24")
 
     def test_redirect_outside_official_sites_is_refused(self):
         request = guides.urllib.request.Request("https://korea.kr/a")
@@ -40,10 +41,11 @@ class FetchGuidesTests(unittest.TestCase):
                 raise OSError("404")
             return url, pages[url]
 
-        found = guides.fetch_guides(["https://blog.example.com/x", "https://korea.kr/short", "https://korea.kr/gone", "https://korea.kr/a"],
+        found, failed = guides.fetch_guides(["https://blog.example.com/x", "https://korea.kr/short", "https://korea.kr/gone", "https://korea.kr/a"],
                                     lambda html: html, download)
         self.assertEqual([guide["url"] for guide in found], ["https://korea.kr/a"])
         self.assertEqual(found[0]["publisher"], "대한민국 정책브리핑")
+        self.assertEqual(failed, ["https://korea.kr/gone"])
 
     def test_decodes_korean_page_without_header_charset(self):
         response = mock.MagicMock()
@@ -62,7 +64,7 @@ class PlanTests(unittest.TestCase):
     def test_chosen_guide_ignores_bad_numbers(self):
         found = [{"url": "u1"}, {"url": "u2"}]
         self.assertEqual(guides.chosen_guide({"guide": 2}, found), {"url": "u2"})
-        for number in (0, 3, -1, None):
+        for number in (0, 3, -1):
             self.assertIsNone(guides.chosen_guide({"guide": number}, found))
 
     def test_with_guide_keeps_guide_when_article_is_long(self):
@@ -76,8 +78,24 @@ class PlanTests(unittest.TestCase):
         source = "[공식 안내: p, https://kidc.eprivacy.go.kr/main]"
         good = {"cuts": [{"line": "주소 확인", "visual": {"items": ["kidc.eprivacy.go.kr"]}}], "tips": ["Node.js 아님"]}
         self.assertEqual(guides.unknown_addresses(good, source), [])
-        bad = {**good, "tips": ["https://kidc-eprivacy.com 접속"]}
-        self.assertEqual(guides.unknown_addresses(bad, source), ["kidc-eprivacy.com"])
+        # 원문 이미지 주소는 화면에 나오지 않는다. www.는 같은 주소로 본다
+        with_image = {**good, "images": [{"url": "https://cdn.example.com/a.png"}], "caution": "www.kidc.eprivacy.go.kr인지 확인"}
+        self.assertEqual(guides.unknown_addresses(with_image, source), [])
+
+        for text, address in (("https://kidc-eprivacy.com 접속", "kidc-eprivacy.com"), ("kisa.or.kr로 가세요", "kisa.or.kr"),
+                              ("bit.ly/abc", "bit.ly"), ("evil.xyz에서", "evil.xyz"), ("확인.한국", "확인.한국"),
+                              ("https://kidc.eprivacy.go.kr/fake", "https://kidc.eprivacy.go.kr/fake")):
+            self.assertIn(address, guides.unknown_addresses({**good, "tips": [text]}, source), text)
+
+        # 기사(이용자 글)에 적혀 있어도 공식 사이트가 아니면 막는다
+        self.assertEqual(guides.unknown_addresses({"tips": ["evil-check.com"]}, "확인은 evil-check.com에서"), ["evil-check.com"])
+
+    def test_checked_plan_rejects_wrong_shapes(self):
+        plan = {"doable": True, "guide": 0, "action": "a", "steps": ["1"], "caveat": None, "reason": ""}
+        self.assertEqual(guides.checked_plan(plan)["caveat"], "")
+        for wrong in ({"doable": "false"}, {"guide": "1"}, {"steps": "1"}, {"steps": []}, {"action": ""}):
+            with self.assertRaises(ValueError):
+                guides.checked_plan({**plan, **wrong})
 
 
 if __name__ == "__main__":

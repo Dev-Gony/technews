@@ -538,7 +538,7 @@ SCRIPT_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널 "{channel}"�
   기술 용어가 꼭 필요하면 바로 일상 사물로 풀어 준다. (예: "API, 그러니까 / 프로그램끼리 쓰는 / 주문서예요.")
 - 숫자는 영상 전체에서 1~2개만, 가장 센 것만. 체감되게 바꿔 말한다. (예: 성공률 74.8% → "100번 중 / 약 75번 성공")
   바꿔 말한 값도 원문 숫자와 같아야 한다 (반올림하면 "약"을 붙인다).
-- 일상 비유 하나로 끝까지 설명한다: 학교·식당·집·택배·놀이터·도서관처럼 아이도 아는 장면. 비유와 실제 기술을 꼭 짝지어 말한다.
+- 어려운 동작 원리를 꼭 설명해야 할 때만 일상 비유를 하나 쓴다 (할 일을 알려 주는 게 먼저다): 학교·식당·집·택배·놀이터·도서관처럼 아이도 아는 장면. 비유와 실제 기술을 꼭 짝지어 말한다.
   비유가 사실을 왜곡하면 안 된다.
 - 대사마다 스스로 묻는다: "5살 아이가 이 말을 듣고 머릿속에 그림이 그려지나?" 아니면 더 쉬운 말로 바꾼다.
 
@@ -555,11 +555,11 @@ SCRIPT_SYSTEM_PROMPT = """너는 한국어 개발/AI 쇼츠 채널 "{channel}"�
 구조 (무슨 일 → 나한테 왜 중요 → 지금 할 일. 영상의 절반 이상을 "지금 할 일"에 쓴다):
 1. 1컷(훅, 첫 3초): 인사·채널 소개·"오늘은" 절대 금지. 전문 용어 없이, 시청자가 "어, 나도?" 하고 멈추게 하는 한마디.
    (예: "내 비밀번호, / 이미 털렸을 / 수도 있어요.", "이 설정, / 아직 / 켜져 있을걸요?") 원문에 없는 겁주기·과장은 금지.
-2. 2컷: 무슨 일인지 한 문장으로 쉽게 (누가 무엇을 했는지). scene3d로 연기한다.
+2. 2컷: 무슨 일인지 한 문장으로 쉽게 (누가 무엇을 했는지). scene3d로 연기한다 (결과물을 보여 줄 원문 이미지가 있으면 image).
    시청자에게 "끝까지 보세요"라고 시키거나 내용을 미리 늘어놓지 않는다.
 3. 3~4컷: 나와 무슨 상관인지. 오해하기 쉬운 점(대상이 아닌 사람, 다른 서비스)이 있으면 여기서 바로잡는다. scene3d로.
 4. 다음 2~4컷: 지금 할 일. 대본 요청의 "지금 할 일"과 원문에 적힌 순서 그대로, 어디서 무엇을 누르는지 따라 할 수 있게.
-   단계는 flow 카드로. 공식 사이트에 들어가야 하면 주소를 keywords 카드 하나(items 1개)에 원문 그대로 띄운다. 주소를 소리 내어 읽지는 않는다.
+   단계는 flow 카드로. 공식 사이트에 들어가야 하면 [공식 안내]의 주소를 keywords 카드 하나(items 1개)에 원문 그대로 띄운다. 그 밖의 주소(.com 등)는 대본 어디에도 쓰지 않는다. 주소를 소리 내어 읽지는 않는다.
 5. 주의할 점이 원문에 있으면 1컷 (가짜 사이트, 조건, 되는 기기). 없으면 넣지 않는다.
    원문에 없는 조언·절차·일반 상식은 지어내지 않는다. 그래픽(flow 단계, keywords 등)도 원문에 나온 행동만.
 6. 마지막 컷: 잇고니의 한 방 결말. 채널 소개·"구독해 주세요"·"매일 올려요" 금지.
@@ -579,7 +579,7 @@ emphasis: 그 컷에서 화면 자막 색을 바꿀 핵심 단어 0~2개. line�
 visual: 컷마다 화면 가운데에 띄울 그래픽 하나. 같은 type을 연달아 3번 이상 쓰지 않는다.
 - hook: 1컷 전용. 1컷 동안은 cover(제목)가 화면 가운데에 크게 나오므로 이 그래픽은 화면에 그리지 않는다. 1컷 visual은 hook으로 둔다.
 - metaphor: 공간·역할 비유를 입체 사물 그림(아이소메트릭)으로 보여준다. 그림이 있으면 시청자가 넘기지 않고 보므로,
-  비유를 꺼내는 컷에 꼭 1번, 구조가 바뀌는 지점에 한 번 더 써도 된다.
+  비유를 쓸 때 1번까지.
   rooms에 핵심부터 2~3개(가로로 나란히 놓인다). place는 비유 이름(8자 이내, 예: "내 주방"), actual은 그것이 뜻하는 실제 기술(12자 이내, 예: "자체 호스팅 GLM").
   icon은 그 실제 기술을 가장 직관적으로 보여줄 사물 하나: {icons}.
   (서버·모델=server, GPU·칩=gpu, 클라우드·외부 서비스=cloud, 데이터=database, AI 에이전트·봇=robot, 사용자·직원=person,
@@ -593,7 +593,7 @@ visual: 컷마다 화면 가운데에 띄울 그래픽 하나. 같은 type을 �
 - question: 질문 카드. label은 line을 그대로 옮기지 말고 12자 이내로 더 짧게.
 - none: 그래픽 없이 자막만 크게. 흐름상 쉬어가는 컷에만.
 
-움직이는 그림 그래픽 (시청자가 넘기지 않고 보게 만든다. 영상마다 아래 중 2개 이상을 쓰고, 같은 종류는 한 번씩만):
+움직이는 그림 그래픽 (시청자가 넘기지 않고 보게 만든다. scene3d를 먼저 고르고, 나머지는 내용에 꼭 맞을 때만 한 번씩):
 - diagram: 구조도. 동작 방식·요청 흐름·구성을 사물 2~4개와 화살표로 보여준다. 화살표가 그려지고 일감이 흐른 뒤 카메라가 focus 마디로 밀고 들어간다.
   nodes에 흐름 순서대로 {{label(10자 이내), icon}}, focus에 핵심 마디 번호(0부터). 예: 사용자(person) → 게이트웨이(lock) → 자체 모델(server) → GPU(gpu), focus 2.
 - beforeafter: 전후 비교. 기사에 바뀌기 전과 후의 값이 둘 다 있을 때만. before / after에 {{title(8자 이내), value(숫자+단위, 10자 이내), icon}}.
@@ -601,9 +601,8 @@ visual: 컷마다 화면 가운데에 띄울 그래픽 하나. 같은 type을 �
 - scale: 규모. 같은 사물을 격자로 깔아 숫자를 체감시킨다. count에 깔 개수(1~60), icon, value에 화면에 크게 쓸 말(예: "B200 56개"), label에 설명.
   실제 숫자가 60보다 크면 count는 상징적인 개수(예: 40)로 두고 value와 label에 실제 숫자를 쓴다.
 - scene3d: 3D 꼬마 캐릭터 장면. 꼬마들과 사물이 있는 입체 장면을 크게 띄우고, 카메라가 대사 속 배역으로 다가간다.
-  쉬운 설명의 중심이다. 영상마다 꼭 2~3번 쓴다 (비유 컷은 metaphor·diagram보다 scene3d를 먼저 고른다):
-  비유를 처음 꺼내는 컷(보통 3~4번째 컷)에 한 번, 비유가 이어지며 "어떻게" 되는지 보여 주는 컷에 한 번,
-  결과나 "나한테 뭐가 달라지나"가 나오는 뒤쪽 컷에 한 번. 연달아 써도 되지만 컷마다 다른 배역에 이름표를 붙여 이야기가 이어지게 한다.
+  쉬운 설명의 중심이다. 영상마다 꼭 2~3번 쓴다 (metaphor·diagram보다 먼저 고른다):
+  무슨 일인지 보여 주는 2컷과 나와 무슨 상관인지 말하는 3~4컷에 나눠 쓴다. "지금 할 일" 컷은 flow·keywords로. 연달아 써도 되지만 컷마다 다른 배역에 이름표를 붙여 이야기가 이어지게 한다.
   같은 장면을 다시 써도 되지만, 다시 쓸 때는 다른 배역(꼬마·사물)에 이름표를 붙여 이야기가 이어지게 한다.
   문제와 해결이 다르면 다른 장면도 좋다(예: 문제는 vault3d, 해결은 deploy3d). scene은 주제에 가장 맞는 것 하나:
   vault3d(보안·유출·해킹·인증) / law3d(법·규제·소송·저작권) / coins3d(비용·절감·가격) / server3d(서버·클라우드·인프라·성능)
@@ -1833,7 +1832,10 @@ def research_action(article, source_text, keep=lambda name, data: None):
         urls = claude_json(
             guides.SEARCH_PROMPT, guides.article_block(article, source_text), guides.SEARCH_SCHEMA, model=CANDIDATE_MODEL, tools="WebSearch"
         )["urls"]
-        found = guides.fetch_guides(urls, page_text)
+        found, failed = guides.fetch_guides(urls, page_text)
+
+        if failed and not found:
+            search_error = "공식 안내 페이지에 접속하지 못했습니다: " + ", ".join(failed)
     except Exception as error:
         search_error = error
         print(f"공식 안내 검색 실패, 기사만으로 판단합니다: {error}")
@@ -1843,7 +1845,7 @@ def research_action(article, source_text, keep=lambda name, data: None):
 
     for name, ask in (("claude", claude_json), ("gemini", gemini_json)):
         try:
-            plan = ask(guides.PLAN_PROMPT, request, guides.PLAN_SCHEMA)
+            plan = guides.checked_plan(ask(guides.PLAN_PROMPT, request, guides.PLAN_SCHEMA))
             break
         except Exception as error:
             print(f"할 일 정하기({name}) 실패: {error}")
@@ -1853,9 +1855,9 @@ def research_action(article, source_text, keep=lambda name, data: None):
     if plan is None:
         raise ResearchUnavailable("Claude와 Gemini를 모두 쓸 수 없어 할 일을 정하지 못했습니다.")
 
-    if not plan["doable"] or not plan["steps"]:
+    if not plan["doable"]:
         if search_error:
-            raise ResearchUnavailable(f"공식 안내를 검색하지 못했고 기사에는 방법이 없습니다: {search_error}")
+            raise ResearchUnavailable(f"공식 안내를 확인하지 못했고 기사에는 방법이 없습니다: {search_error}")
 
         raise NoActionFound(plan["reason"])
 
@@ -1869,11 +1871,11 @@ def research_action(article, source_text, keep=lambda name, data: None):
 
 
 def finish_tip(script, article, source_text):
-    """마지막 검사와 출처: 원문에 없는 주소가 하나라도 있으면 올리지 않는다."""
+    """마지막 검사와 출처: 믿을 수 없는 주소가 하나라도 있으면 올리지 않는다."""
     unknown = guides.unknown_addresses(script, source_text)
 
     if unknown:
-        raise FactCheckFailed("원문에 없는 주소가 대본에 있습니다: " + ", ".join(unknown))
+        raise FactCheckFailed("공식 사이트가 아니거나 원문에 없는 주소가 대본에 있습니다: " + ", ".join(unknown))
 
     guide = article.get("guide")
 
@@ -3557,9 +3559,10 @@ def main():
 
             break
         except ResearchUnavailable as error:
-            print(f"이번 실행은 업로드하지 않습니다: {error}")
+            # 기사 탓이 아니므로 기록하지 않고(다음 실행에서 다시), 이번에는 다른 기사로 넘어간다.
+            print(f"이 기사는 이번에 만들지 않습니다: {error}")
             notify_slack(f"[{CHANNEL_NAME}] Shorts 건너뜀 (할 일 확인 불가)\n*{article['title']}*\n{str(error)[:500]}")
-            return
+            used_links.add(article["link"])
         except ScriptQualityFailed as error:
             # 예비 대본이 부실하면 이번 실행은 올리지 않는다. 기록에 안 남기므로 다음 실행에서 같은 기사를 다시 시도한다.
             print(f"예비(Gemini) 대본 품질 미달로 이번 실행은 업로드하지 않습니다: {error}")

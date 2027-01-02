@@ -403,10 +403,10 @@ class ShortsTest(unittest.TestCase):
         guide = {"url": "https://kidc.eprivacy.go.kr/", "publisher": "개인정보보호위원회", "text": "이메일 인증 후 조회"}
         plan = {"doable": True, "guide": 1, "action": "유출 확인", "steps": ["이메일 인증", "조회"], "caveat": "이 사고 확인은 아님", "reason": ""}
 
-        def run(claude, gemini=RuntimeError("no key"), found=(guide,)):
+        def run(claude, gemini=RuntimeError("no key"), found=(guide,), failed=()):
             with mock.patch.object(shorts, "claude_json", side_effect=claude) as ask, \
                     mock.patch.object(shorts, "gemini_json", side_effect=gemini), \
-                    mock.patch.object(shorts.guides, "fetch_guides", return_value=list(found)):
+                    mock.patch.object(shorts.guides, "fetch_guides", return_value=(list(found), list(failed))):
                 return shorts.research_action(article, "기사 본문"), ask
 
         (planned, source), ask = run([{"urls": ["https://kidc.eprivacy.go.kr/"]}, plan])
@@ -436,6 +436,8 @@ class ShortsTest(unittest.TestCase):
             run([RuntimeError("search"), no_way])
         with self.assertRaises(shorts.ResearchUnavailable):
             run(RuntimeError("limit"))
+        with self.assertRaises(shorts.ResearchUnavailable):
+            run([{"urls": ["https://korea.kr/a"]}, no_way], found=(), failed=("https://korea.kr/a",))
 
         # 검색이 안 돼도 기사에 방법이 있으면 기사만으로 만든다
         (planned, source), _ = run([RuntimeError("search"), {**plan, "guide": 0}])
